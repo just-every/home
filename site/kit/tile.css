@@ -16,7 +16,7 @@
 }
 .app-key > img { width: 74%; height: 74%; object-fit: contain; }
 .app-tile b { font-size: var(--fs-small); line-height: 1.15; font-weight: 640; letter-spacing: -.026em; overflow-wrap: anywhere; }
-.app-tile b + span { font-size: var(--fs-micro); line-height: 1.18; color: #4b5b6b; }
+.app-tile b + span { font-size: var(--fs-micro); line-height: 1.18; color: var(--muted); }
 a.app-tile:hover .app-key { transform: translateY(-2px); }
 a.app-tile:hover b { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); }
 
@@ -27,7 +27,7 @@ a.app-tile:hover b { text-decoration: underline; text-underline-offset: .2em; te
   background: linear-gradient(140deg, #edf0ed, #d2d8d9 95%);
 }
 .app-tile.is-rented .app-key > svg { width: 42%; height: 42%; color: #64707d; }
-.app-tile.is-rented b + span { color: #5b6773; }
+.app-tile.is-rented b + span { color: var(--rent-ink); }
 
 /* the dock: a shelf of tiles along the foot of a field */
 .dock {
@@ -53,4 +53,5 @@ a.app-tile:hover b { text-decoration: underline; text-underline-offset: .2em; te
   .app-tile { --key: 3rem; }
   .app-tile.is-large { --key: 3.8rem; }
   .dock { grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); padding-inline: .25rem; }
+  .tile-row { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: var(--s5) var(--s2); }
 }

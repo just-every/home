@@ -36,6 +36,7 @@
 .job.is-featured {
   grid-column: 1 / -1; grid-template-columns: minmax(0, 4.65fr) minmax(0, 7.35fr); gap: 0;
   overflow: hidden; border-radius: var(--radius-field); background: var(--field); margin-bottom: var(--s5);
+  --muted: #42547a;
 }
 .job.is-featured .job-copy { align-self: center; padding: clamp(var(--s5), 4vw, var(--s7)); }
 .job.is-featured .job-tool { gap: var(--s3); font-size: var(--fs-body); }

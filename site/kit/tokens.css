@@ -115,7 +115,7 @@
    Inputs: --tool (its colors.accent) and --tool-pastel (its colors.pastel), set inline on the element or <body>.
    Without them a field takes the page's focus colour. Outputs, used by every component that sits on a field:
    --field (the wash), --field-a/b (its two stops), --field-edge (rules and frames on it), --field-ink (a tinted label
-   colour, at least 4.9:1 on the wash for all 49 tools), --field-deep (a deeper wash for a shape behind a screen). */
+   colour, at least 5.7:1 on the wash for all 49 tools), --field-deep (a deeper wash for a shape behind a screen). */
 :root, body, [data-focus] { --tool: var(--focus); --tool-pastel: var(--focus-wash); }
 :root, body, [style*="--tool"], [data-focus] {
   --field-a: color-mix(in srgb, var(--tool-pastel) 42%, #fcf7e8);

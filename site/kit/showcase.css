@@ -71,6 +71,11 @@
 .showcase.is-head .window { --tilt: perspective(1400px) rotateY(-9deg) rotateZ(-3deg) skewX(-2deg); width: 84%; height: 82%; top: 4%; }
 .showcase.is-head .mark-tile { width: 21%; bottom: 3%; }
 
+/* a tool with no screens yet (coming soon): its mark tile alone, larger, on the wash */
+.showcase.is-mark .showcase-art { aspect-ratio: 16 / 9; }
+.showcase.is-mark .showcase-art::before { left: 28%; right: 18%; bottom: 14%; }
+.showcase.is-mark .mark-tile { left: 50%; bottom: 50%; width: 30%; translate: -50% 50%; transform: perspective(500px) rotateY(-15deg) rotateZ(-8deg) skewY(3deg); }
+
 /* beside words, on a .wash of its own */
 .showcase.is-half { padding: clamp(1rem, 3cqw, 2rem); }
 .showcase.is-half .showcase-art { aspect-ratio: 4 / 3; }
