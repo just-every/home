@@ -3,8 +3,8 @@
 The JustEvery site: a static site (the homepage's desk scene, a page per tool,
 the tool directory and the hand-built pages) served by a Cloudflare Worker
 whose only code is the site's API: tool matching, suggestions, contact
-messages, the usage log and the token count. D1 stores what the API keeps;
-R2 (`assets.justevery.com`) serves the product reels.
+messages, the waitlist, the usage log and the token count. D1 stores what the
+API keeps; R2 (`assets.justevery.com`) serves the product reels.
 
 ## How it fits together
 
@@ -67,6 +67,8 @@ data and change only that way.
   `public/video/<slug>-720.mp4` and a poster.
 - `npm run suggestions [-- --remote]` — recent suggestions, contact messages
   and unmatched searches.
+- `npm run waitlist [-- --remote]` — the waitlist in queue order: invite-code
+  holders (the front of the queue) first, then by when each address joined.
 - `npm run usage [-- --remote] [-- --days 7]` — page views, the share with an
   event, and each event's counts and top details.
 - `npm run tokens:publish` — measures the tokens spent building the products
@@ -80,7 +82,9 @@ pushed commit changes `public/video/` it uploads the reels to R2, then it runs
 and purges the zone cache. Pull requests run `.github/workflows/verify.yml`
 (lint, type-check, tests, brand and listings checks, the build). Reels are Git
 LFS files; `.husky/pre-push` runs `git lfs pre-push`. Production secrets:
-`npx wrangler secret put ANTHROPIC_API_KEY`; D1 migrations:
+`npx wrangler secret put ANTHROPIC_API_KEY` and
+`npx wrangler secret put WAITLIST_INVITE_CODES` (the waitlist's invite codes,
+comma separated; without it no code is recognised); D1 migrations:
 `npm run db:migrate:remote`.
 
 ## Public manifests

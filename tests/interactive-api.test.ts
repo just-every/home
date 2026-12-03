@@ -26,7 +26,13 @@ function useEnv(overrides: Partial<CloudflareEnv>) {
 
 const call = (request: Request) =>
   worker.fetch(request, env, proxy.ctx as unknown as ExecutionContext);
-const [contact, events, match, suggest] = [call, call, call, call];
+const [contact, events, match, suggest, waitlist] = [
+  call,
+  call,
+  call,
+  call,
+  call,
+];
 
 /** Claude's structured output for every request, as the Messages API sends it. */
 function fakeClaude(output: object) {
@@ -206,6 +212,80 @@ test('contact: stores the message, refuses the honeypot and bad input, then rate
   for (let i = 0; i < 10; i += 1) statuses.push((await send(message)).status);
   assert.deepEqual(statuses.slice(0, 9), Array(9).fill(201));
   assert.equal(statuses[9], 429);
+});
+
+test('waitlist: joins, a valid code moves an address to the front, joining again updates its row', async () => {
+  useEnv({ WAITLIST_INVITE_CODES: 'SYDNEY26, other-code' });
+  const join = async (body: object) => {
+    const response = await waitlist(
+      post('/api/waitlist', { website: '', ...body }, '198.51.100.30')
+    );
+    return { status: response.status, body: await response.json() };
+  };
+
+  assert.deepEqual(
+    await join({ email: 'Ada@Example.com', company: 'Ada Ltd', page: '/' }),
+    {
+      status: 201,
+      body: { ok: true, priority: false, invite: 'none', returning: false },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: 'grace@example.com', code: '  sydney26 ', page: '/' }),
+    {
+      status: 201,
+      body: { ok: true, priority: true, invite: 'accepted', returning: false },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: 'ada@example.com', code: 'SYDNEY25', page: '/plans/' }),
+    {
+      status: 200,
+      body: { ok: true, priority: false, invite: 'unknown', returning: true },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: ' ada@example.com', code: 'Sydney26' }),
+    {
+      status: 200,
+      body: { ok: true, priority: true, invite: 'accepted', returning: true },
+    }
+  );
+  assert.equal((await join({ email: 'not an email' })).status, 400);
+
+  const { results } = await proxy.env.DB.prepare(
+    'SELECT email, company, invite_code, priority, page, joins FROM waitlist ORDER BY priority DESC, created_at, id'
+  ).all();
+  assert.deepEqual(results, [
+    {
+      email: 'ada@example.com',
+      company: 'Ada Ltd',
+      invite_code: 'Sydney26',
+      priority: 1,
+      page: '/',
+      joins: 3,
+    },
+    {
+      email: 'grace@example.com',
+      company: null,
+      invite_code: '  sydney26 ',
+      priority: 1,
+      page: '/',
+      joins: 1,
+    },
+  ]);
+
+  // With no codes configured, a typed code is never treated as recognised.
+  useEnv({ WAITLIST_INVITE_CODES: undefined });
+  assert.deepEqual(
+    (await join({ email: 'lin@example.com', code: 'sydney26' })).body,
+    {
+      ok: true,
+      priority: false,
+      invite: 'unknown',
+      returning: false,
+    }
+  );
 });
 
 test('events: stores page views and events without an IP; refuses unknown beacons', async () => {

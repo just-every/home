@@ -43,5 +43,13 @@ name = "EVENTS_RATE_LIMITER"
 namespace_id = "2026101601"
 simple = { limit = 120, period = 60 }
 
-# ANTHROPIC_API_KEY is a secret: `npx wrangler secret put ANTHROPIC_API_KEY`
-# in production, .dev.vars locally (see .dev.vars.example).
+# Per-visitor limit for /api/waitlist: more than a form, because a room of
+# people on one network (a conference) may join in the same minute.
+[[ratelimits]]
+name = "WAITLIST_RATE_LIMITER"
+namespace_id = "2026120401"
+simple = { limit = 60, period = 60 }
+
+# ANTHROPIC_API_KEY and WAITLIST_INVITE_CODES are secrets:
+# `npx wrangler secret put <NAME>` in production, .dev.vars locally (see
+# .dev.vars.example).

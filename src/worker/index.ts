@@ -8,6 +8,7 @@ import { events } from './routes/events';
 import { match } from './routes/match';
 import { suggest } from './routes/suggest';
 import { tokens } from './routes/tokens';
+import { waitlist } from './routes/waitlist';
 
 type Handler = (
   request: Request,
@@ -21,6 +22,7 @@ const ROUTES: Record<string, { method: string; handler: Handler }> = {
   '/api/match': { method: 'POST', handler: match },
   '/api/suggest': { method: 'POST', handler: suggest },
   '/api/tokens': { method: 'GET', handler: tokens },
+  '/api/waitlist': { method: 'POST', handler: waitlist },
 };
 
 const NO_STORE = { 'cache-control': 'no-store' };

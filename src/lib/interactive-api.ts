@@ -35,6 +35,27 @@ export interface SuggestResponse {
   ok: true;
 }
 
+export const WAITLIST_COMPANY_MAX = 120;
+export const WAITLIST_CODE_MAX = 64;
+export const WAITLIST_PAGE_MAX = 200;
+
+/**
+ * POST /api/waitlist: 201 for a new address, 200 when it was already on the
+ * list (the row is updated, never duplicated).
+ */
+export interface WaitlistResponse {
+  ok: true;
+  /** The address is at the front of the queue (now or from an earlier code). */
+  priority: boolean;
+  /**
+   * This request's code: none typed, `accepted`, or `unknown` (typed but not
+   * one of the configured codes; the visitor is on the list without it).
+   */
+  invite: 'none' | 'accepted' | 'unknown';
+  /** The address had joined before. */
+  returning: boolean;
+}
+
 export type ApiErrorCode =
   /** Missing, empty or too long input. 400. */
   | 'invalid_request'

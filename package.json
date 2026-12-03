@@ -19,6 +19,7 @@
     "seeds:sync": "node --import tsx scripts/seeds-sync/index.mjs",
     "suggestions": "node scripts/suggestions.mjs",
     "usage": "node scripts/usage.mjs",
+    "waitlist": "node scripts/waitlist.mjs",
     "tokens:measure": "node scripts/token-count/measure.mjs",
     "tokens:publish": "node scripts/token-count/publish.mjs",
     "prepare": "husky",
