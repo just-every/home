@@ -3,9 +3,10 @@
 // dist/sitemap.xml and dist/robots.txt. Every page folder also answers its
 // address without the trailing slash with a 301, so the old site's links
 // (/uptime, /contact) keep their search ranking.
-import { writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { lastModified } from './lastmod.mjs';
 import { DIST, ORIGIN } from './paths.mjs';
 
 /**
@@ -23,8 +24,10 @@ export const MOVED = [
   ...['beacon', 'relay', 'ferry', 'lily', 'brook', 'delta', 'barrow', 'linen'].map(
     slug => [`/${slug}`, '/tools/']
   ),
+  // Sign-up addresses: the product takes people from its waitlist (Dec 2026).
+  ['/join', '/waitlist/'],
   // The 2025 site, removed 12 Dec 2025.
-  ['/signup', '/plans/'],
+  ['/signup', '/waitlist/'],
   ['/docs', '/how-it-works/'],
   ['/task', '/how-it-works/'],
   ['/mech', '/how-it-works/'],
@@ -64,13 +67,25 @@ export function redirectRules(pages) {
   return lines;
 }
 
-export function writeRoutes(pages, stubs) {
+/**
+ * A moved-page stub is never served (its address has a redirect rule, applied before any file), so none ships:
+ * each must be a MOVED address, and its folder is removed from dist.
+ */
+export function removeStubs(stubs) {
+  const moved = new Set(MOVED.map(([from]) => `${from.slice(1)}/`));
+  for (const stub of stubs) {
+    if (!moved.has(stub)) throw new Error(`/${stub} is a moved-page stub with no MOVED address in routes.mjs`);
+    rmSync(join(DIST, stub), { recursive: true });
+  }
+}
+
+export function writeRoutes(pages) {
   const rules = redirectRules(pages);
   writeFileSync(join(DIST, '_redirects'), `${rules.join('\n')}\n`);
 
-  const listed = pages.filter(page => !stubs.has(page));
-  const urls = listed
-    .map(page => `  <url><loc>${ORIGIN}/${page}</loc></url>`)
+  const days = lastModified(pages);
+  const urls = pages
+    .map(page => `  <url><loc>${ORIGIN}/${page}</loc><lastmod>${days.get(page)}</lastmod></url>`)
     .join('\n');
   writeFileSync(
     join(DIST, 'sitemap.xml'),
@@ -78,7 +93,7 @@ export function writeRoutes(pages, stubs) {
   );
   writeFileSync(
     join(DIST, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`
   );
-  return { redirects: rules.length, sitemap: listed.length };
+  return { redirects: rules.length, sitemap: pages.length };
 }

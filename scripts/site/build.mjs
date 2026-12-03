@@ -11,24 +11,28 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { assemble } from './assemble.mjs';
+import { optimiseAssets } from './assets.mjs';
 import { checkReferences } from './check.mjs';
 import { decoratePages, localiseFiles } from './head.mjs';
 import { writeHeaders } from './headers.mjs';
 import { applyListings, readListings, readSiteTools } from './listings.mjs';
 import { writeNotFound } from './not-found.mjs';
 import { DIST, filesUnder, pagePaths } from './paths.mjs';
-import { isStub, writeRoutes } from './routes.mjs';
+import { isStub, removeStubs, writeRoutes } from './routes.mjs';
 
 const copied = assemble();
 const fresh = applyListings();
-const pages = pagePaths(filesUnder(DIST));
+const allPages = pagePaths(filesUnder(DIST));
 const stubs = new Set(
-  pages.filter(page => isStub(readFileSync(join(DIST, page, 'index.html'), 'utf8')))
+  allPages.filter(page => isStub(readFileSync(join(DIST, page, 'index.html'), 'utf8')))
 );
+removeStubs(stubs);
+const pages = allPages.filter(page => !stubs.has(page));
 const localised = localiseFiles(filesUnder(DIST));
-decoratePages(pages, stubs, readSiteTools(), readListings());
+const optimised = await optimiseAssets();
+decoratePages(pages, readSiteTools(), readListings());
 writeNotFound();
-const routes = writeRoutes(pages, stubs);
+const routes = writeRoutes(pages);
 writeHeaders();
 
 const redirectSources = new Set(
@@ -43,9 +47,10 @@ checkReferences(files, redirectSources);
 console.log(
   [
     `dist/: ${files.length} files (${copied.site} from site/, ${copied.public} from public/)`,
-    `pages: ${pages.length} (${stubs.size} moved-page stubs), 404.html`,
+    `pages: ${pages.length} (${stubs.size} moved-page stubs left out), 404.html`,
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
     `files pointed at this deployment: ${localised}`,
+    `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed, scene bundled`,
     `_redirects: ${routes.redirects} rules; sitemap.xml: ${routes.sitemap} pages`,
     'every referenced file is present',
   ].join('\n')

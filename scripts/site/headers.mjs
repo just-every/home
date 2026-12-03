@@ -1,9 +1,12 @@
-// dist/_headers: the security headers the Next.js middleware used to set,
-// for every page and file. Cloudflare applies them to static files and
-// redirects; the Worker's JSON answers (/api/*) carry their own.
-// Files keep Cloudflare's default caching (revalidate on every use, by ETag):
-// the site's file names carry no content hash, so nothing may be cached as
-// immutable, and the deploy purges the zone cache.
+// dist/_headers: the security headers the Next.js middleware used to set, for every page and file, and how long
+// each kind of file may be cached. Cloudflare applies them to static files and redirects; the Worker's JSON answers
+// (/api/*) carry their own.
+// Caching: pages, stylesheets and scripts keep Cloudflare's default (`public, max-age=0, must-revalidate`, an ETag
+// check on every use): their file names carry no content hash, so nothing about them may be cached as immutable, and
+// the deploy's cache purge (and the next load) makes a release visible at once. A Cache-Control set here replaces
+// that default for the matching files (checked under `wrangler dev`). Images and posters change rarely and are only
+// ever replaced by a deploy: a day, then revalidated in the background for a week. The one font is never edited in
+// place: a year.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -31,6 +34,10 @@ export const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+const FONT_CACHE = 'public, max-age=31536000, immutable';
+const IMAGE_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
+const IMAGE_FOLDERS = ['/marks', '/seeds', '/video', '/img', '/og', '/data/tool-heroes'];
+
 export function writeHeaders() {
   const rules = [
     '/*',
@@ -41,6 +48,9 @@ export function writeHeaders() {
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()',
     '/404',
     '  X-Robots-Tag: noindex',
+    '/kit/fonts/*',
+    `  Cache-Control: ${FONT_CACHE}`,
+    ...IMAGE_FOLDERS.flatMap(folder => [`${folder}/*`, `  Cache-Control: ${IMAGE_CACHE}`]),
   ];
   writeFileSync(join(DIST, '_headers'), `${rules.join('\n')}\n`);
 }
