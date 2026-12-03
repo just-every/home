@@ -14,7 +14,7 @@ const MAIN = `<main id="main" class="wrap">
     <h1 class="h1">This page is not here.</h1>
     <p class="lede">The address may be mistyped, or the page may have moved when the site changed. Every tool and page is a click from here.</p>
   </header>
-  <p class="btn-row">
+  <p class="btn-row section">
     <a class="btn btn-say" href="/">Home</a>
     <a class="btn" href="/tools/">Every tool</a>
     <a class="btn" href="/how-it-works/">How it works</a>
@@ -35,7 +35,7 @@ export function writeNotFound() {
     .replace(/<title>[^<]*<\/title>/, '<title>Page not found | JustEvery</title>')
     .replace(/<meta name="description"[^>]*>\n?/, '<meta name="robots" content="noindex">\n');
   const nav = absolute(block(page, 'nav')).replace(/ aria-current="[^"]*"/g, '');
-  const foot = absolute(block(page, 'foot'));
+  const foot = absolute(block(page, 'foot')).replace(/ aria-current="[^"]*"/g, '');
   const html = `<!doctype html>
 <html lang="en">
 <head>
