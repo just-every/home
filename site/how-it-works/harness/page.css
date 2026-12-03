@@ -1,0 +1,33 @@
+/* Keep the skill filters and live search together, then stack them on phones. */
+.skill-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: end;
+  gap: var(--s3) var(--s5);
+  margin-bottom: var(--s2);
+}
+
+.skill-controls .filters {
+  min-height: 3rem;
+}
+
+.skill-search {
+  display: grid;
+  gap: var(--s2);
+}
+
+#code li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .skill-controls .label {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .skill-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

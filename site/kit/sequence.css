@@ -1,0 +1,42 @@
+/* JustEvery kit · sequence and duo. Sequence: a few drawn stations joined by one fine lane, each with a short label.
+   For a mechanism told in order (the first day, a key's life, leaving). The station that needs you is .is-say.
+   Three to five stations; each shows a different object. */
+
+.sequence { margin: 0; padding: var(--s6) var(--s5) var(--s5); }
+.sequence-steps {
+  list-style: none; position: relative; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column;
+  gap: var(--s5);
+}
+/* the lane: a thin double line behind the drawings, as in the lanes of "What got done today" */
+.sequence-steps::before {
+  content: ''; position: absolute; z-index: 0; left: 6%; right: 6%; top: calc(var(--art-h, 8.5rem) * .62);
+  height: 7px; border-block: 1px solid #8290a3b0; background: #fffdf6b0;
+}
+.sequence-step { position: relative; z-index: 1; display: grid; grid-template-rows: var(--art-h, 8.5rem) auto auto; justify-items: center; text-align: center; gap: .3rem; min-width: 0; }
+.sequence-art { display: grid; place-items: end center; width: 100%; height: 100%; min-height: 0; }
+.sequence-art .drawing { width: auto; max-width: 100%; height: 100%; max-height: var(--art-h, 8.5rem); }
+.sequence-art.is-tiles { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.sequence-step b { margin-top: var(--s3); color: var(--ink); font-size: 1rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+.sequence-step span { max-width: 22ch; font-size: var(--fs-small); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+.sequence-step.is-say b { color: var(--vermilion-deep); }
+.sequence-step.is-say b::before {
+  content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; vertical-align: .1em;
+  border-radius: 50%; background: var(--vermilion);
+}
+.sequence-step.is-later { opacity: .62; }   /* a station that has not happened yet (a key that expired, management that ended) */
+
+@media (max-width: 760px) {
+  .sequence { padding: var(--s5) var(--s4); }
+  .sequence-steps { grid-auto-flow: row; grid-auto-columns: auto; gap: var(--s5); }
+  .sequence-steps::before { left: calc(var(--s4) + 2.6rem); right: auto; top: 1rem; bottom: 1rem; width: 7px; height: auto; border-block: 0; border-inline: 1px solid #8290a3b0; }
+  .sequence-step { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto auto; justify-items: start; text-align: left; column-gap: var(--s4); row-gap: .15rem; }
+  .sequence-art { grid-row: 1 / span 2; height: 4.6rem; place-items: center; }
+  .sequence-art .drawing { max-height: 4.6rem; }
+  .sequence-step b { margin-top: .2rem; align-self: end; }
+}
+
+/* duo: two drawings that overlap on one field (the repository and the account; the desk and its approval) */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; margin: 0; }
+.duo > .drawing:first-of-type { position: relative; z-index: 1; transform: translateY(-.6rem) rotate(-2deg); }
+.duo > .drawing:nth-of-type(2) { position: relative; z-index: 2; margin-left: -14%; width: 114%; transform: translateY(1.2rem); }
+.duo > figcaption { grid-column: 1 / -1; margin-top: var(--s5); font-size: var(--fs-small); color: var(--body); text-align: center; }

@@ -1,0 +1,22 @@
+/* The contact form: topic chips (one of four), plain fields, the deck's status lines. Used by contact/ and bring-your-project/. */
+
+.contact-form { max-width: 36rem; }
+.contact-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.contact-form legend { padding: 0; margin-bottom: var(--s2); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.topics { display: flex; flex-wrap: wrap; gap: .5rem; }
+.topics label.chip { position: relative; display: inline-flex; font-weight: 550; margin: 0; cursor: pointer; }
+.topics input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.topics label.chip:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.topics label.chip:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.contact-form textarea { min-height: 9rem; }
+.contact-form .counter { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contact-form .after { font-size: var(--fs-small); color: var(--muted); margin-top: calc(var(--s2) * -1); }
+.contact-form .form-status { margin-top: calc(var(--s2) * -1); }
+.contact-form .form-status.is-ok { color: var(--ink); font-weight: 600; }
+.contact-form .form-status.is-bad { color: var(--ink); }
+.contact-form .form-status a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.contact-form .btn-row { align-items: center; }
+
+@media (max-width: 760px) {
+  .contact-routes td:empty { display: none; }
+}

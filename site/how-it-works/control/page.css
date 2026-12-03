@@ -1,0 +1,23 @@
+/* Control page placement. */
+#map { margin-top: var(--s7); }
+#amounts .card { max-width: var(--measure); }
+#amounts output { overflow-wrap: anywhere; }
+#try-amount { max-width: 11rem; }
+
+@media (min-width: 1101px) {
+  .cta { grid-template-columns: minmax(0, 1fr) max-content; }
+}
+
+@media (max-width: 1100px) {
+  .cta { grid-template-columns: minmax(0, 1fr); }
+  .cta .btn-row { justify-content: flex-start; }
+}
+
+@media (max-width: 900px) {
+  .amount-policy { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .action-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta .btn-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+}

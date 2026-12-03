@@ -1,0 +1,92 @@
+/* JustEvery kit · controls: buttons, chips, the install command, search, forms */
+
+/* ---- buttons: terse bare verbs ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 2.75rem; padding: 0 1.4rem;
+  border: 1px solid var(--ink); border-radius: var(--radius-pill);
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: .95rem; font-weight: 580; line-height: 1; white-space: nowrap;
+  cursor: pointer; transition: background var(--quick) ease, color var(--quick) ease, border-color var(--quick) ease;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--ink-deep); border-color: var(--ink-deep); }
+/* your say, and the main action of a view: Start, Approve, Try the demo. One per view. */
+.btn-say { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+.btn-say:hover { background: var(--vermilion-deep); border-color: var(--vermilion-deep); color: #fff; }
+.btn-quiet { border-color: var(--rule-strong); }
+.btn-quiet:hover { border-color: var(--ink); }
+.btn-sm { min-height: 2.25rem; padding: 0 1rem; font-size: var(--fs-small); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+
+/* ---- chips: a row of toggles above a list or table (the page's script filters) ---- */
+.filters { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.filters .label { font-size: var(--fs-small); color: var(--muted); margin-right: .3rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; white-space: nowrap;
+  font-size: var(--fs-small); font-weight: 540; color: var(--ink); line-height: 1;
+  background: transparent; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill);
+  padding: .5rem .9rem;
+  transition: background var(--quick) ease, border-color var(--quick) ease, color var(--quick) ease;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip .count { font-variant-numeric: tabular-nums; opacity: .7; font-size: .92em; }
+.filter-empty { padding: var(--s5) 0; color: var(--muted); }
+
+/* ---- install command with Copy ---- */
+.cmd {
+  display: flex; align-items: stretch; max-width: 100%; overflow: hidden;
+  border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); background: var(--paper-lift);
+}
+.cmd code {
+  flex: 1; min-width: 0; padding: .8rem 1rem; overflow-x: auto; white-space: nowrap;
+  font-family: var(--mono); font-size: .84rem; line-height: 1.4; color: var(--ink); scrollbar-width: thin;
+}
+.cmd code::before { content: '$ '; color: var(--muted); }
+.cmd button {
+  flex: none; border: 0; border-left: 1px solid var(--rule-strong); background: transparent;
+  padding: 0 1.05rem; font-size: var(--fs-small); font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.cmd button:hover { background: var(--ink); color: var(--paper); }
+.cmd-note { font-size: var(--fs-small); color: var(--muted); margin-top: .5rem; }
+
+/* ---- search field ---- */
+.search { display: flex; gap: .6rem; align-items: center; max-width: 40rem; }
+.search .field { position: relative; flex: 1; }
+.search .field::before {
+  content: ''; position: absolute; left: 1.05rem; top: 50%; width: 1rem; height: 1rem; translate: 0 -50%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.6' fill='none' stroke='%23586b8c' stroke-width='1.5'/%3E%3Cpath d='M10.4 10.4L14 14' stroke='%23586b8c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.search input {
+  width: 100%; min-height: 3rem; padding: 0 1.2rem 0 2.75rem;
+  border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--paper-lift);
+  font-size: 1rem; color: var(--ink);
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.search .btn { min-height: 3rem; }
+.search-help { font-size: var(--fs-small); color: var(--muted); margin-top: .5rem; }
+.search-status { font-size: var(--fs-small); color: var(--muted); min-height: 1.4em; }
+
+/* ---- form fields ---- */
+.form { display: grid; gap: var(--s4); max-width: 34rem; }
+.form label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.form label > input, .form label > textarea, .form label > select { display: block; margin-top: .4rem; }
+.form label > .help { display: block; margin-top: .35rem; }
+.form .opt { font-weight: 400; color: var(--muted); }
+.form input, .form textarea, .form select {
+  width: 100%; padding: .7rem .9rem; border: 1px solid var(--control-line); border-radius: var(--radius-sm);
+  background: var(--paper-lift); font-size: 1rem; font-weight: 400; color: var(--ink);
+}
+.form textarea { min-height: 6.5rem; resize: vertical; }
+.form input:focus, .form textarea:focus, .form select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.form .help { font-weight: 400; color: var(--muted); }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* honeypot */
+.form-status { font-size: var(--fs-small); min-height: 1.4em; color: var(--body); }
+
+@media (max-width: 760px) {
+  .search .btn { padding: 0 1.1rem; }
+}

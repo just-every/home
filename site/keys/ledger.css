@@ -1,0 +1,87 @@
+/* Group C (careful companies): page-only components shared by keys/, ownership/, plans/, proof/ and register/.
+   Every colour is a kit token and means what KIT.md says it means. */
+
+/* ---- a plate beside its numbered key, then ruled sections below ---- */
+.hero-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: start; margin-top: var(--s7); }
+.hero-split .plate { position: sticky; top: var(--s5); }
+.hero-split .key-head { color: var(--muted); margin-bottom: var(--s3); }
+.hero-split .hero-text > * + * { margin-top: var(--s4); }
+.hero-split .key { margin-top: var(--s5); }
+.key-ruled .key-t { line-height: 1.4; }
+
+/* ---- on this page ---- */
+.toc { margin-top: var(--s7); display: flex; flex-wrap: wrap; gap: .4rem var(--s5); align-items: baseline; padding-block: var(--s3); border-block: 1px solid var(--rule); }
+.toc .eyebrow { color: var(--muted); margin-right: var(--s2); }
+.toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem var(--s5); font-size: var(--fs-small); }
+.toc a { color: var(--ink); border-bottom: 1px solid var(--rule-strong); padding-bottom: .05em; }
+.toc a:hover { border-bottom-color: var(--ink); }
+
+/* ---- a ledger section: its name and note on the left, the statements on the right ---- */
+.ledger { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s7); margin-top: var(--s9); padding-top: var(--s6); border-top: 1px solid var(--rule-strong); }
+.ledger-head { align-self: start; position: sticky; top: var(--s5); }
+.ledger-head h2, .ledger-head h3 { font-size: 1.62rem; line-height: 1.15; font-weight: 700; letter-spacing: -.014em; color: var(--ink); text-wrap: balance; }
+.ledger-head .small { margin-top: var(--s3); max-width: 22rem; }
+.ledger-body { min-width: 0; max-width: 52rem; }
+.ledger-body > * + * { margin-top: var(--s4); }
+.ledger-body > h3, .ledger-body > .h3 { margin-top: var(--s7); }
+.ledger-body > h3 + *, .ledger-body > .h3 + * { margin-top: var(--s3); }
+.ledger-body p { max-width: 40rem; }
+.ledger-body a:not(.btn):not(.link-more):not(.term) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); }
+.ledger-body a:not(.btn):not(.link-more):hover { text-decoration-color: var(--ink); }
+.ledger-body strong { color: var(--ink); font-weight: 650; }
+
+/* ---- statements: one ruled sentence each ---- */
+.stmts { list-style: none; border-top: 1px solid var(--rule); }
+.stmts > li { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+.stmts .t b { color: var(--ink); font-weight: 600; }
+
+/* ---- sequences: numbered, ruled, in the order they happen ---- */
+.steps { list-style: none; counter-reset: step; border-top: 1px solid var(--rule); }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+.steps > li::before { content: counter(step, decimal-leading-zero); font-variant-numeric: tabular-nums; font-weight: 600; font-size: var(--fs-small); color: var(--muted); padding-top: .12rem; }
+.steps > li > :first-child b { color: var(--ink); font-weight: 600; }
+
+/* ---- a calm aside: a rule and a sentence ---- */
+.note { padding-left: var(--s4); border-left: 2px solid var(--ink); color: var(--ink); max-width: 38rem; }
+.note-muted { padding-left: var(--s4); border-left: 1px solid var(--rule-strong); max-width: 38rem; }
+
+/* ---- comparison tables: plans across, facts down; the column being read takes the wash ---- */
+.compare-wrap { margin-top: var(--s6); overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.45; table-layout: fixed; }
+.compare caption { text-align: left; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .85rem 1.1rem .85rem .9rem; border-bottom: 1px solid var(--rule); transition: background var(--quick) ease; }
+.compare thead th { border-bottom: 1px solid var(--rule-strong); vertical-align: bottom; padding-bottom: .7rem; }
+.compare thead th.plan { font-size: 1.18rem; font-weight: 700; letter-spacing: -.01em; color: var(--ink); text-transform: none; }
+.compare thead th.plan .tag { display: block; font-size: var(--fs-micro); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+.compare tbody th { width: 11rem; font-size: var(--fs-micro); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); padding-left: 0; }
+.compare thead th:first-child { padding-left: 0; width: 11rem; }
+.compare td b, .compare td strong { color: var(--ink); font-weight: 600; }
+.compare td .big { display: block; font-size: 1.35rem; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.2; }
+.compare td .big small { font-size: var(--fs-small); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.compare td.dash { color: var(--muted); }
+.compare td > * + * { margin-top: .4rem; }
+.compare-hint { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s3); }
+/* the column under the pointer or focus takes the plate's wash (sage: yours) */
+.compare:has(.c1:hover) .c1, .compare:has(.c1:focus-within) .c1,
+.compare:has(.c2:hover) .c2, .compare:has(.c2:focus-within) .c2,
+.compare:has(.c3:hover) .c3, .compare:has(.c3:focus-within) .c3 { background: color-mix(in srgb, var(--tint-sage) 42%, transparent); }
+
+@media (max-width: 1100px) {
+  .ledger { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .ledger-head { position: static; }
+}
+@media (max-width: 760px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); gap: var(--s6); margin-top: var(--s6); }
+  .hero-split .plate { position: static; order: -1; }
+  .toc { gap: .3rem var(--s4); }
+  /* comparison: each fact becomes a block, each plan a labelled line */
+  .compare-wrap { overflow: visible; }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto !important; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare tbody tr { padding: var(--s4) 0; border-bottom: 1px solid var(--rule-strong); }
+  .compare tbody th { padding: 0 0 .3rem; border: 0; }
+  .compare td { border: 0; padding: .35rem 0; }
+  .compare td[data-label]::before { content: attr(data-label); display: block; font-size: var(--fs-micro); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink); margin-bottom: .1rem; }
+  .compare-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .compare th, .compare td { transition: none; } }

@@ -1,0 +1,152 @@
+.workday {
+  padding-block: var(--s8) 0;
+  color: var(--ink);
+}
+.workday-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s7);
+  margin-bottom: var(--s7);
+}
+.workday-intro h2 {
+  color: var(--ink);
+  font: 640 var(--fs-h1)/1.03 var(--font);
+  letter-spacing: -.055em;
+}
+.workday-intro p {
+  max-width: 25rem;
+  color: var(--body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.workday-board {
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  background: var(--paper-lift);
+  overflow: clip;
+}
+.workday-controls {
+  padding: var(--s4) var(--s5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.workday-example {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-small);
+  font-weight: 550;
+}
+.workday-example svg { color: var(--body); }
+.workday-toggle, .workday-note-browse button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: 550 var(--fs-small)/1 var(--font);
+  color: var(--ink);
+  cursor: pointer;
+}
+.workday-toggle { min-width: 5rem; height: 2.25rem; gap: .55rem; }
+.workday-toggle:hover { background: var(--paper); border-color: var(--ink); }
+.workday-transport-symbol {
+  width: 0; height: 0;
+  border-style: solid;
+  border-color: transparent transparent transparent currentColor;
+  border-width: 5px 0 5px 8px;
+}
+[data-workday-playing="true"] .workday-transport-symbol {
+  height: 11px; width: 9px;
+  border: 0;
+  border-inline: 3px solid currentColor;
+}
+.workday-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--s5);
+  min-height: 8.1rem;
+  padding: var(--s5) var(--s6);
+  background: var(--ink);
+  color: var(--paper-lift);
+}
+.workday-note-emblem {
+  display: grid;
+  place-items: center;
+  width: 3.85rem; height: 3.85rem;
+  border-radius: 13px;
+  background: var(--paper-lift);
+}
+.workday-note-emblem img { width: 2.75rem; height: 2.75rem; }
+.workday-note-meta {
+  font-size: var(--fs-micro);
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  line-height: 1.45;
+  color: #e1e6ef;
+}
+.workday-meta-sep { opacity: .62; }
+.workday-note-meta time, .workday-plot time { font-variant-numeric: tabular-nums; }
+.workday-note-state {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: .4rem;
+  color: #d6e1e6;
+}
+.workday-note-state::before {
+  content: '';
+  width: .4rem; height: .4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.workday-note-state[data-workday-status="owner"] { color: #ffb9a6; }
+.workday-note-text h3 {
+  margin-block: .32rem .25rem;
+  font-size: var(--fs-h3);
+  font-weight: 590;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+.workday-note-text p {
+  color: #e2e6ef;
+  font-size: var(--fs-small);
+  max-width: 51rem;
+  line-height: 1.5;
+}
+.workday-note-browse { display: flex; align-items: center; gap: .45rem; }
+.workday-note-browse button { width: 2.55rem; height: 2.55rem; color: var(--paper-lift); border-color: #8292b1; }
+.workday-note-browse [data-workday-back] { display: none; }
+.workday-note-browse button:hover { background: #233e70; border-color: var(--paper); }
+.workday-note-browse button:focus-visible { outline-color: var(--paper); }
+@media (max-width: 900px) {
+  .workday-intro { align-items: start; flex-direction: column; gap: var(--s4); }
+  .workday-intro p { max-width: 34rem; }
+}
+@media (max-width: 680px) {
+  .workday { padding-block: var(--s7) 0; }
+  .workday-intro { gap: var(--s3); margin-bottom: var(--s5); }
+  .workday-intro h2 { font-size: var(--fs-h1); }
+  .workday-controls { padding: var(--s3) var(--s4); }
+  .workday-detail { grid-template-columns: 1fr auto; gap: var(--s3); align-items: start; min-height: 13.25rem; padding: var(--s4); }
+  .workday-note-emblem { display: none; }
+  .workday-note-text { grid-column: 1 / -1; }
+  .workday-note-text p { min-height: 3rem; }
+  .workday-note-browse { grid-column: 1 / -1; width: 100%; }
+  .workday-note-browse [data-workday-back] { display: inline-flex; width: auto; margin-right: auto; padding: 0; border-color: transparent; font-weight: 450; font-size: var(--fs-small); }
+  .workday-note-browse [data-workday-back]::before { content: '↑'; margin-right: .35rem; }
+  .workday-note-browse button { width: 2.75rem; height: 2.75rem; }
+  .workday-toggle { height: 2.75rem; }
+}
+
+@media (max-width: 360px) {
+  .workday-detail { min-height: 14.5rem; }
+}

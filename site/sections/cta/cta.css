@@ -1,0 +1,61 @@
+.home-signup .home-signup-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--ink);
+  color: #e1e7f1;
+}
+
+.home-signup .home-signup-copy {
+  padding: var(--s7) 0 var(--s7) var(--s7);
+}
+
+.home-signup h2 {
+  max-inline-size: 13ch;
+  color: var(--paper);
+  font-size: var(--fs-h1);
+  font-weight: 650;
+  line-height: var(--lh-tight);
+  letter-spacing: -.046em;
+  text-wrap: balance;
+}
+
+.home-signup p {
+  max-inline-size: 31ch;
+  margin-block-start: var(--s4);
+  font-size: var(--fs-lede);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.home-signup .btn-say {
+  margin-block-start: var(--s5);
+}
+
+.home-signup .btn-say:focus-visible {
+  outline-color: var(--paper);
+}
+
+.home-signup .home-signup-art {
+  justify-self: end;
+  inline-size: 100%;
+  max-inline-size: 38rem;
+  block-size: auto;
+}
+
+@media (max-width: 900px) {
+  .home-signup .home-signup-copy { padding-inline-start: var(--s6); }
+}
+
+@media (max-width: 760px) {
+  .home-signup .home-signup-panel { grid-template-columns: minmax(0, 1fr); }
+  .home-signup .home-signup-copy { padding: var(--s6) var(--s5) 0; }
+  .home-signup .home-signup-art { max-inline-size: 30rem; }
+}
+
+@media print {
+  .home-signup .home-signup-panel { display: block; background: none; color: var(--ink); }
+  .home-signup .home-signup-copy { padding: 0; }
+  .home-signup h2 { color: var(--ink); font-size: var(--fs-h2); }
+}

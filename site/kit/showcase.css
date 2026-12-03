@@ -1,0 +1,92 @@
+/* JustEvery kit · showcase: a tool's real screen on its colour field, as a tilted window with earlier screens
+   layered behind and the tool's mark on a tile in front (after "Move the line" and "Off your desk").
+   Sizes: .is-head (a tool page's header), .is-half (beside words), .is-card (a small card). */
+
+.showcase { margin: 0; }
+.showcase-art {
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 10.5;
+  container-type: inline-size;
+}
+/* the window's hatched footprint on the field */
+.showcase-art::before {
+  content: ''; position: absolute; z-index: -1; left: 16%; right: 0; bottom: 3%; height: 13%;
+  border-radius: 50%; transform: skewX(-30deg) rotate(3deg);
+  background: repeating-linear-gradient(175deg, #33426055 0 .7px, transparent 1px 3px);
+  -webkit-mask: radial-gradient(ellipse, #000 17%, #0007 58%, transparent 73%);
+  mask: radial-gradient(ellipse, #000 17%, #0007 58%, transparent 73%);
+}
+
+/* the front window: a drawn bezel with a title bar, holding a real screen */
+.window {
+  position: absolute; top: 5%; right: 3%; width: 82%; height: 80%;
+  display: grid; grid-template-rows: 1.45rem minmax(0, 1fr); padding: .41rem .4rem .45rem;
+  border: 1.6px solid #253653; border-radius: .73rem;
+  background: linear-gradient(128deg, #fafaf0 1%, #cfd3d3 42%, #f9f8ed 74%, #dbdfdc);
+  box-shadow: var(--edge-device);
+  transform: var(--tilt, perspective(1000px) rotateY(-12deg) rotateZ(-5deg) skewX(-5deg));
+}
+.window-bar {
+  display: flex; align-items: center; gap: .75rem; padding-inline: .65rem; min-width: 0;
+  color: #203754; background: #fffdf6; border: 1px solid #84909b; border-bottom: 0; border-radius: .4rem .4rem 0 0;
+  font-size: var(--fs-micro); line-height: 1; font-weight: 650; white-space: nowrap; overflow: hidden;
+}
+.window-bar::before {   /* three window dots, drawn as one gradient so the bar needs no extra markup */
+  content: ''; flex: none; width: 18px; height: 4px;
+  background: radial-gradient(circle 2px, #99a4a6 98%, transparent) 0 0 / 7px 4px repeat-x;
+}
+.window-glass {
+  position: relative; overflow: hidden; background: #f9f8f2;
+  border: 1px solid #7b8793; border-radius: 0 0 .37rem .37rem;
+}
+.window-glass > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: var(--crop, left top);
+  transform: scale(var(--zoom, 1)); transform-origin: var(--crop, left top);
+}
+
+/* earlier screens, layered behind: plain sheets of the real thing, turned further */
+.window-back {
+  position: absolute; width: 68%; height: 74%; left: 7%; top: 9%; max-width: none;
+  object-fit: cover; object-position: left top;
+  background: #fdfaf0; border: .28rem solid #f0eee2; border-top-width: .76rem; border-radius: .49rem;
+  outline: 1.25px solid var(--line-screen); box-shadow: var(--edge-screen);
+  transform: rotate(-11deg) skewX(-4deg);
+}
+.window-back + .window-back { left: 2%; top: 16%; transform: rotate(-17deg) skewX(-3deg); }
+
+/* the tool's real mark on a tile, standing in front */
+.mark-tile {
+  position: absolute; z-index: 2; bottom: 1%; left: 2.2%; width: 24%; aspect-ratio: 1; padding: 3.3%;
+  display: grid; place-items: center;
+  border: 1.8px solid #273650; border-radius: var(--radius-tile);
+  background: linear-gradient(128deg, #fffdf2, color-mix(in srgb, var(--tool-pastel) 66%, #fcfaf5));
+  box-shadow: inset 0 0 0 2.5px #fffcf0, inset 0 0 0 3.5px #52607d50, var(--edge-tile);
+  transform: perspective(500px) rotateY(-15deg) rotateZ(-11deg) skewY(3deg);
+}
+.mark-tile > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---- sizes ---- */
+/* a tool page's header: calmer, so the screen stays readable */
+.showcase.is-head .showcase-art { aspect-ratio: 16 / 11; }
+.showcase.is-head .window { --tilt: perspective(1400px) rotateY(-9deg) rotateZ(-3deg) skewX(-2deg); width: 84%; height: 82%; top: 4%; }
+.showcase.is-head .mark-tile { width: 21%; bottom: 3%; }
+
+/* beside words, on a .wash of its own */
+.showcase.is-half { padding: clamp(1rem, 3cqw, 2rem); }
+.showcase.is-half .showcase-art { aspect-ratio: 4 / 3; }
+
+/* a small card: one window, no layers behind */
+.showcase.is-card { padding: .75rem; }
+.showcase.is-card .showcase-art { aspect-ratio: 16 / 11; }
+.showcase.is-card .window { width: 86%; height: 84%; top: 3%; grid-template-rows: 1.05rem minmax(0, 1fr); padding: .25rem; border-radius: .5rem; }
+.showcase.is-card .window-bar { font-size: .62rem; padding-inline: .35rem; gap: .35rem; }
+.showcase.is-card .window-back { display: none; }
+.showcase.is-card .mark-tile { width: 30%; padding: 4.5%; box-shadow: inset 0 0 0 1px #ffffef, 1px 1px #cfd0c2, 2px 2px #67758a, 3px 3px #d0cec3, 4px 4px #354966; }
+
+@container (max-width: 26rem) {
+  .window { grid-template-rows: 1.05rem minmax(0, 1fr); padding: .22rem; border-radius: .45rem; }
+  .window-bar { font-size: .62rem; padding-inline: .3rem; gap: .35rem; }
+  .window-back { border-width: .15rem; border-top-width: .4rem; }
+  .window-back + .window-back { display: none; }
+  .mark-tile { box-shadow: inset 0 0 0 1px #ffffef, 1px 1px #cfd0c2, 2px 2px #67758a, 3px 3px #d0cec3, 4px 4px #354966; }
+}

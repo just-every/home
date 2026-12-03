@@ -1,0 +1,41 @@
+/* JustEvery kit · tables: the ruled table, the questions table, the dated log */
+
+/* ---- ruled table: hairlines, no fills, numbers aligned ---- */
+.ruled { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+.ruled caption { text-align: left; font-size: var(--fs-small); font-weight: 650; color: var(--ink); padding-bottom: var(--s3); }
+.ruled th, .ruled td { text-align: left; vertical-align: top; padding: .85rem 1.25rem .85rem 0; border-bottom: 1px solid var(--rule); }
+.ruled th:last-child, .ruled td:last-child { padding-right: 0; }
+.ruled thead th {
+  font-size: var(--fs-small); font-weight: 600; color: var(--muted);
+  border-bottom: 1px solid var(--line); padding-bottom: .6rem;
+}
+.ruled tbody th { color: var(--ink); font-weight: 620; }
+.ruled td.num, .ruled th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ruled tbody tr { transition: background var(--quick) ease; }
+.ruled tbody tr:hover { background: color-mix(in srgb, var(--field-a) 70%, transparent); }
+
+/* ---- the questions table: Question · Answer, grouped under topic rows (a page script filters by topic) ---- */
+.questions { width: 100%; border-collapse: collapse; }
+.questions th, .questions td { text-align: left; vertical-align: top; padding: 1.1rem 1.5rem 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.questions td { padding-right: 0; }
+.questions thead th { font-size: var(--fs-small); font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+.questions tbody th { width: 36%; font-weight: 620; color: var(--ink); line-height: 1.4; }
+.questions td.a { line-height: 1.6; }
+.questions tr.topic th { padding-top: var(--s7); font-size: var(--fs-h3); font-weight: 650; letter-spacing: -.026em; color: var(--ink); border-bottom: 1px solid var(--line); }
+.questions tr[hidden] { display: none; }
+
+/* ---- dated log: one row per date, what shipped ---- */
+.log { list-style: none; display: grid; border-top: 1px solid var(--rule-strong); }
+.log-entry { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s5); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); }
+.log-entry time { font-variant-numeric: tabular-nums; font-weight: 620; color: var(--ink); font-size: var(--fs-small); padding-top: .15rem; }
+.log-entry p + p { margin-top: .4rem; }
+
+@media (max-width: 760px) {
+  /* tables become stacked rows: each cell on its own line, labelled */
+  .questions thead, .ruled.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .questions tr, .ruled.stack tr { display: block; padding: var(--s4) 0; border-bottom: 1px solid var(--rule); }
+  .questions th, .questions td, .ruled.stack th, .ruled.stack td { display: block; width: auto !important; border: 0; padding: .15rem 0; }
+  .questions tr.topic th { padding-top: var(--s5); }
+  .ruled.stack td[data-label]::before { content: attr(data-label) ' · '; color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
+  .log-entry { grid-template-columns: 1fr; gap: .3rem; }
+}

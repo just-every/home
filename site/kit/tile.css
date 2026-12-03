@@ -1,0 +1,56 @@
+/* JustEvery kit · app tiles: a tool's real mark on a rounded tile with its name and function, and its rented
+   twin: a neutral locked tile carrying a rented product's real name in plain text (never its logo).
+   A row of tiles sits on a .dock. */
+
+.app-tile {
+  display: grid; justify-items: center; align-content: start; gap: .2rem; min-width: 0;
+  text-align: center; color: var(--ink);
+}
+.app-key {
+  position: relative; display: grid; place-items: center; margin-bottom: .55rem;
+  width: var(--key, 3.65rem); aspect-ratio: 1.09; border-radius: var(--radius-tile);
+  border: 1.15px solid #33415c;
+  background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 78%, #fffdf3));
+  box-shadow: inset 0 0 0 2px #fffefa85, inset 0 0 0 3px #677b9023, var(--edge-key);
+  transition: transform var(--quick) ease;
+}
+.app-key > img { width: 74%; height: 74%; object-fit: contain; }
+.app-tile b { font-size: var(--fs-small); line-height: 1.15; font-weight: 640; letter-spacing: -.026em; overflow-wrap: anywhere; }
+.app-tile b + span { font-size: var(--fs-micro); line-height: 1.18; color: #4b5b6b; }
+a.app-tile:hover .app-key { transform: translateY(-2px); }
+a.app-tile:hover b { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); }
+
+/* rented: cool grey, a lock instead of a mark, the product's name in text */
+.app-tile.is-rented { color: var(--rent-ink); }
+.app-tile.is-rented .app-key {
+  border-color: var(--rent-line);
+  background: linear-gradient(140deg, #edf0ed, #d2d8d9 95%);
+}
+.app-tile.is-rented .app-key > svg { width: 42%; height: 42%; color: #64707d; }
+.app-tile.is-rented b + span { color: #5b6773; }
+
+/* the dock: a shelf of tiles along the foot of a field */
+.dock {
+  list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 1rem .4rem;
+  padding: 1.05rem .5rem .8rem;
+  background: linear-gradient(170deg, #fdfbf225, #fffdf59c 40%, #fffbef80), linear-gradient(0deg, #5f72871c, transparent 76%);
+  border-top: 1px solid #73808c87; box-shadow: inset 0 2px #f8f5e79c, inset 0 -3px #6a768530;
+}
+.dock > li { display: grid; min-width: 0; }
+
+/* a row of tiles on the page itself (related tools, a category) */
+.tile-row { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: var(--s6) var(--s4); }
+.tile-row > li { display: grid; min-width: 0; }
+.app-tile .tag-soon { margin-top: .2rem; }
+
+/* a tile on its own, at a larger size (a list of tools, a header) */
+.app-tile.is-large { --key: 4.6rem; }
+.app-tile.is-large b { font-size: var(--fs-body); }
+.app-tile.is-small { --key: 2.6rem; }
+.app-tile.is-small .app-key { margin-bottom: .4rem; }
+
+@media (max-width: 760px) {
+  .app-tile { --key: 3rem; }
+  .app-tile.is-large { --key: 3.8rem; }
+  .dock { grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); padding-inline: .25rem; }
+}

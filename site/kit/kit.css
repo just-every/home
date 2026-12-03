@@ -1,0 +1,22 @@
+/* JustEvery kit: link this one file. Each part has one job; see KIT.md. */
+@import url('tokens.css');
+@import url('base.css');
+@import url('layout.css');
+@import url('shell.css');
+@import url('head.css');
+@import url('blocks.css');
+@import url('media.css');
+@import url('table.css');
+@import url('controls.css');
+@import url('marks.css');
+@import url('wash.css');
+@import url('showcase.css');
+@import url('tile.css');
+@import url('tool-head.css');
+@import url('job.css');
+@import url('own-rent.css');
+@import url('sequence.css');
+@import url('numeral.css');
+@import url('flow.css');
+@import url('close.css');
+@import url('print.css');

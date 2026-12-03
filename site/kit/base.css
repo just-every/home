@@ -1,0 +1,89 @@
+/* JustEvery kit · base: reset, root size, type, links */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 16px, 17px from 1024px wide. Fixed: a wide window shows more paper, not bigger words. */
+html {
+  font-size: 16px;
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+@media (min-width: 1024px) { html { font-size: 17px; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+  text-rendering: optimizeLegibility;
+}
+img, video, svg, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; }
+ol, ul { padding: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--focus-wash); color: var(--ink); }
+
+/* ---- type ---- */
+.h1 { font-size: var(--fs-h1); line-height: 1.04; font-weight: 680; letter-spacing: -.048em; color: var(--ink); text-wrap: balance; }
+.h2 { font-size: var(--fs-h2); line-height: 1.12; font-weight: 660; letter-spacing: -.036em; color: var(--ink); text-wrap: balance; }
+.h3 { font-size: var(--fs-h3); line-height: 1.25; font-weight: 650; letter-spacing: -.026em; color: var(--ink); text-wrap: balance; }
+.h4 { font-size: 1rem; line-height: 1.4; font-weight: 620; color: var(--ink); }
+.lede { font-size: var(--fs-lede); line-height: 1.5; color: var(--body); text-wrap: pretty; }
+.small { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.eyebrow { font-size: var(--fs-small); font-weight: 600; letter-spacing: -.005em; color: var(--field-ink); line-height: 1.3; }
+.num { font-variant-numeric: tabular-nums; }
+code, .code { font-family: var(--mono); font-size: .88em; }
+p code, li code, dd code, td code {
+  color: var(--ink); background: var(--paper-lift); padding: .08em .35em;
+  border: 1px solid var(--rule); border-radius: var(--radius-sm); white-space: nowrap;
+}
+b, strong { font-weight: 620; color: var(--ink); }
+
+/* ---- links: underlined in running text; .link-more is the one standalone text link ---- */
+a { color: inherit; text-decoration: none; }
+.prose a, a.link {
+  color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .22em; text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color var(--quick) ease;
+}
+.prose a:hover, a.link:hover { text-decoration-color: var(--ink); }
+a.link-more {
+  display: inline-flex; align-items: baseline; gap: .35em;
+  color: var(--ink); font-weight: 580;
+  border-bottom: 1px solid var(--rule-strong); padding-bottom: .08em;
+  transition: border-color var(--quick) ease;
+}
+a.link-more::after { content: '→'; font-weight: 400; transition: translate var(--quick) ease; }
+a.link-more:hover { border-bottom-color: var(--ink); }
+a.link-more:hover::after { translate: .15em 0; }
+
+/* ---- reading column ---- */
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--s4); }
+.prose h2 { font-size: var(--fs-h2); line-height: 1.12; font-weight: 660; letter-spacing: -.036em; color: var(--ink); margin-top: var(--s8); }
+.prose h3 { font-size: var(--fs-h3); line-height: 1.25; font-weight: 650; letter-spacing: -.026em; color: var(--ink); margin-top: var(--s6); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--s3); }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li + li { margin-top: var(--s2); }
+.prose li::marker { color: var(--muted); }
+.prose blockquote { padding-left: var(--s5); border-left: 2px solid var(--focus); color: var(--ink); }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip { position: absolute; left: -999px; top: .5rem; z-index: 20; background: var(--paper); padding: .5rem 1rem; border: 1px solid var(--ink); }
+.skip:focus { left: .5rem; }
+
+@media (max-width: 760px) {
+  :root { --section: var(--s8); --s8: 3.5rem; }
+}

@@ -1,0 +1,44 @@
+/* JustEvery kit · owned and rented: "Move the line" held still. Yours, in your own accounts, on a field in the
+   page's (or a tool's) colour; rented, in the provider's cloud, on cool grey; the vermilion line between them.
+   Each side: a heading, a drawing, a dock of tiles, the facts. For pages about ownership; not a control. */
+
+.own-rent {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-field);
+}
+.own-rent > .wash { border: 0; border-radius: 0; display: grid; grid-template-rows: auto minmax(11rem, 1fr) auto auto; }
+.own-rent::after {   /* the line */
+  content: ''; position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, var(--vermilion-deep) 3.8rem);
+}
+.own-rent-head { display: grid; padding: 1.1rem var(--s5) 0; }
+.own-rent-head strong { font-size: var(--fs-h3); font-weight: 650; line-height: 1.2; letter-spacing: -.035em; color: var(--ink); }
+.own-rent-head span { font-size: var(--fs-small); color: #465874; }
+.is-rented > .own-rent-head { text-align: right; }
+.own-rent-art { position: relative; display: grid; place-items: center; padding: var(--s4) var(--s5); }
+.own-rent-art .drawing { max-width: 19rem; }
+.own-rent .dock { grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); }
+.own-rent-facts {
+  list-style: none; display: grid; gap: .5rem; padding: var(--s5); margin: 0;
+  border-top: 1px solid #73808c40; background: #fffdf650;
+  font-size: var(--fs-small); line-height: 1.45; color: var(--body);
+}
+.own-rent-facts li { position: relative; padding-left: 1.4rem; }
+.own-rent-facts li::before {
+  content: ''; position: absolute; left: 0; top: .28em; width: .95rem; height: .95rem; border-radius: 50%;
+  border: 1.15px solid var(--ink); background: var(--d-paper);
+}
+.own-rent > :first-child .own-rent-facts li::after {   /* a tick on what is yours */
+  content: ''; position: absolute; left: .3rem; top: .45em; width: .32rem; height: .5rem;
+  border: solid var(--ink); border-width: 0 1.6px 1.6px 0; transform: rotate(40deg);
+}
+.own-rent > .is-rented .own-rent-facts li::before { border-color: var(--rent-line); background: #e1e3df; }
+
+@media (max-width: 760px) {
+  .own-rent { grid-template-columns: minmax(0, 1fr); }
+  .own-rent::after { top: auto; bottom: auto; left: 0; right: 0; width: auto; height: 2px; transform: none;
+    background: var(--vermilion-deep); grid-row: 2; position: relative; }
+  .is-rented > .own-rent-head { text-align: left; }
+  .own-rent > .wash { grid-template-rows: auto minmax(9rem, auto) auto auto; }
+  .own-rent-head, .own-rent-facts { padding-inline: var(--s4); }
+}

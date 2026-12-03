@@ -1,0 +1,12 @@
+/* Suggest page layout; the kit supplies the page and form components. */
+
+.suggest { margin-top: var(--s8); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: start; }
+.suggest > .page-head { padding-top: 0; }
+.suggest .form { max-width: 34rem; }
+.idea-preview { margin-top: var(--s4); overflow-wrap: anywhere; }
+.on-the-way { margin-top: var(--s9); }
+
+@media (max-width: 900px) {
+  .suggest { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .on-the-way { margin-top: var(--s8); }
+}

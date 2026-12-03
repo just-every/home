@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <path id="top" d="M141.2 138.4 416.6 89 538.9 193 263.4 242.4Z"/>
+    <path id="left" d="M189.5 164 275.9 237.6V327L189.5 253.4Z"/>
+    <path id="front" d="M275.9 237.6 490.5 199.2V288.6L275.9 327Z"/>
+    <path id="rim" d="M141.2 138.4 263.4 242.4 538.9 193V211.9L263.4 261.3 141.2 157.3Z"/>
+
+    <linearGradient id="lane" x1="68" y1="18" x2="265" y2="133" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#829bc7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#829bc7" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="rim-tone" x1="145" y1="170" x2="525" y2="239" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7b90b2"/>
+      <stop offset=".53" stop-color="#50698e"/>
+      <stop offset="1" stop-color="#263f70"/>
+    </linearGradient>
+    <linearGradient id="left-tone" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#1c3762"/>
+      <stop offset=".64" stop-color="#647b9f"/>
+      <stop offset="1" stop-color="#425a82"/>
+    </linearGradient>
+    <linearGradient id="front-tone" x1="0" x2=".82" y1="0" y2="1">
+      <stop stop-color="#152f59"/>
+      <stop offset=".62" stop-color="#344f7b"/>
+      <stop offset="1" stop-color="#1d3665"/>
+    </linearGradient>
+    <radialGradient id="desk-light" cx=".39" cy=".4" r=".78" gradientTransform="translate(0 .08) scale(1 .8)">
+      <stop stop-color="#ece8de"/>
+      <stop offset=".6" stop-color="#b5c2d7"/>
+      <stop offset="1" stop-color="#889bbc"/>
+    </radialGradient>
+    <linearGradient id="floor-ink" x1="180" y1="280" x2="575" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99b1da" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#99b1da" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#99b1da" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="top-lines" patternUnits="userSpaceOnUse" width="240" height="3.5" patternTransform="rotate(-10.15)">
+      <path d="M0 1.7C38 1.7 53 .3 82 .3S137 3.1 170 3.1S211 1.7 240 1.7" fill="none" stroke="#284570" stroke-width=".8"/>
+    </pattern>
+    <pattern id="side-lines" patternUnits="userSpaceOnUse" width="3.8" height="5" patternTransform="rotate(-43)">
+      <path d="M1.9 0v5" stroke="#142d58" stroke-width="1.15"/>
+    </pattern>
+    <pattern id="front-lines" patternUnits="userSpaceOnUse" width="4.2" height="4.2" patternTransform="rotate(-28)">
+      <path d="M0 2.1h4.2M2.1 0v4.2" stroke="#b1c2dc" stroke-width=".46"/>
+    </pattern>
+    <pattern id="rim-lines" patternUnits="userSpaceOnUse" width="3.2" height="6" patternTransform="rotate(-37)">
+      <path d="M1.6 0v6" stroke="#d5dfeb" stroke-width=".66"/>
+    </pattern>
+  </defs>
+
+  <!-- The same incoming lane as the opening scene, drawn idle at the desk. -->
+  <g fill="none" stroke="url(#lane)" stroke-linecap="round">
+    <path d="M57 16 185 95q23 15 32 30l31 29M69 13l127 78q23 15 35 33l26 25" stroke-width="1"/>
+    <path d="M35 11 178 99q19 12 29 30l25 28M87 14l116 72q24 16 38 33l28 29" stroke-width=".8"/>
+  </g>
+  <g stroke="#385480" stroke-width="1.2" stroke-linejoin="round">
+    <path d="m94 32 50-9 10 9-51 9Z" fill="#6881a9" opacity=".4"/>
+    <path d="m122 49 56-10 12 11-56 10Z" fill="#7891b7" opacity=".58"/>
+    <path d="m150 67 60-11 14 12-60 11Z" fill="#afbed5" opacity=".78"/>
+    <path d="m178 85 65-12 16 14-65 12Z" fill="#c7cfdf"/>
+  </g>
+
+  <!-- The model's overhanging slab and recessed base, in the opening scene's ink. -->
+  <path d="M165 261 426 222 573 285 284 344Z" fill="#091e4c" opacity=".58"/>
+  <path d="M179 259 286 339 545 293M180 264 280 343 551 295M182 269 275 344 558 298M186 277 270 345 564 301M191 285 263 345 530 307M196 293 256 345 497 313M201 302 249 345 465 318M211 316 241 345 433 322M220 329 234 345 399 328" fill="none" stroke="url(#floor-ink)" stroke-width=".85"/>
+  <g stroke="#0b2049" stroke-width="1.35" stroke-linejoin="round">
+    <use href="#left" xlink:href="#left" fill="url(#left-tone)"/>
+    <use href="#front" xlink:href="#front" fill="url(#front-tone)"/>
+  </g>
+  <use href="#left" xlink:href="#left" fill="url(#side-lines)" opacity=".65"/>
+  <use href="#front" xlink:href="#front" fill="url(#front-lines)" opacity=".52"/>
+  <path d="m190 247 86 73 214-38v6.6L275.9 327 189.5 253.4Z" fill="#0e2854" opacity=".49"/>
+  <path d="M189.5 165 275.9 239 490.5 202v23L277 273 190 200Z" fill="#0c244f" opacity=".35"/>
+  <path d="M189.7 201v52.5l86.2 73.2 214.6-38.3v-62.9M276.1 261v65.6" fill="none" stroke="#8ba2c5" stroke-width=".82" opacity=".74"/>
+
+  <use href="#rim" xlink:href="#rim" fill="url(#rim-tone)" stroke="#152d59" stroke-width="1.25" stroke-linejoin="round"/>
+  <use href="#rim" xlink:href="#rim" fill="url(#rim-lines)" opacity=".74"/>
+  <use href="#top" xlink:href="#top" fill="url(#desk-light)" stroke="#102b59" stroke-width="1.6" stroke-linejoin="round"/>
+  <use href="#top" xlink:href="#top" fill="url(#top-lines)" opacity=".67"/>
+  <path d="M142 140.6 263.6 244.1 538 194.9M143.4 154.8 263.6 257.7 537.5 209" fill="none" stroke="#e6e9e9" stroke-width="1.05" stroke-linejoin="round" opacity=".72"/>
+  <path d="m269.6 250 259.6-46.4" fill="none" stroke="#203c68" stroke-width=".7" opacity=".8"/>
+
+  <g stroke="#385480" stroke-width="1.2" stroke-linejoin="round">
+    <path d="m207 108 70-13 23 20-71 13Z" fill="#173460" opacity=".31"/>
+    <path d="m205 105 70-13 23 20-71 13Z" fill="#e0dedb"/>
+    <path d="m231 127 72-13 25 21-73 13Z" fill="#173460" opacity=".31"/>
+    <path d="m229 124 72-13 25 21-73 13Z" fill="#efebe1"/>
+    <path d="m208 105 66-12m-42 31 69-12" fill="none" stroke="#f8f4eb" stroke-width=".7" opacity=".8"/>
+  </g>
+
+  <!-- The double rule and tab reproduce the waiting sheet on the homepage model. -->
+  <path d="M234.4 159.2 341.7 139.9 418.7 205.6 311.4 224.8Z" fill="#304d79" fill-opacity=".24" stroke="#263f6d" stroke-width="1.15"/>
+  <path d="M239.5 160.2 340.6 142.1 413.6 204.3 312.5 222.4Z" fill="none" stroke="#324b76" stroke-width=".82"/>
+  <path d="M269.7 168.5 336.8 156.6 392.2 203 323.9 216Z" fill="#122b58" opacity=".36"/>
+  <g transform="matrix(145 -26 94 80 340 164.75)">
+    <path d="M-.4244-.1122H.0356V.4678H-.4244Z" fill="#fbf7ed" stroke="#1b365f" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
+    <!-- The Nectar silhouette comes from the real tool mark. -->
+    <path transform="translate(-.356 -.045) scale(.000078 -.000078) translate(-78 -940)" fill="#304c79" d="M717 940c-99-8-173-57-199-130-3-11-5-11-10-4-10 14-28 16-51 5-18-9-22-23-10-40 3-5 9-17 9-19 0-2-3-2-13 2-69 23-179-11-250-78-119-112-128-323-20-459 145-182 515-181 673 3 144 168 84 442-116 523-7 3-8 5-2 7 42 11 82 47 105 92 28 55 26 79-8 88-28 8-82 13-108 10z"/>
+    <path d="M-.354.085h.282m-.282.054h.244m-.244.054h.312m-.312.054h.260m-.26.054h.199" fill="none" stroke="#34517a" stroke-width="1.7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <path d="M-.086-.157h.069v.203h-.069Z" fill="#d34225" stroke="#a63830" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+    <path d="M-.081-.145h.059" fill="none" stroke="#f48f71" stroke-width=".72" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

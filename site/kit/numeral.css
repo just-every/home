@@ -1,0 +1,27 @@
+/* JustEvery kit · numeral: one strong, real figure drawn as an engraved numeral (concentric contour lines
+   inside Inter's own glyphs), with one statement and its proof. kit/js/numeral.js draws it from the text. */
+
+.numeral { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: var(--s5) 5%; align-items: center; margin: 0; }
+.numeral-art { position: relative; margin: 0; color: var(--numeral, #b4412c); line-height: 1; }
+/* before the drawing (and for screen readers) the figure is plain text in the same place */
+.numeral-n {
+  display: block; font-size: clamp(6rem, 3rem + 14vw, 14rem); font-weight: 760; letter-spacing: -.045em;
+  line-height: .9; font-variant-numeric: lining-nums tabular-nums;
+}
+.numeral-art.is-drawn .numeral-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.numeral-art svg { display: block; width: 100%; height: auto; max-height: 24rem; }
+.numeral-copy { display: grid; justify-items: start; row-gap: var(--s4); }
+.numeral-title { color: var(--ink); font-size: var(--fs-h1); font-weight: 650; line-height: var(--lh-tight); letter-spacing: -.047em; text-wrap: balance; }
+.numeral-proof { max-width: 36ch; font-size: var(--fs-lede); line-height: 1.5; text-wrap: pretty; }
+
+/* .is-small: beside other content, or several in a row */
+.numeral.is-small { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.numeral.is-small .numeral-art svg { max-height: 9rem; width: auto; max-width: 100%; }
+.numeral.is-small .numeral-n { font-size: 6rem; }
+.numeral.is-small .numeral-title { font-size: var(--fs-h3); letter-spacing: -.025em; }
+.numeral.is-small .numeral-proof { font-size: var(--fs-body); }
+
+@media (max-width: 760px) {
+  .numeral { grid-template-columns: minmax(0, 1fr); }
+  .numeral-art svg { max-height: 13rem; width: auto; max-width: 100%; }
+}

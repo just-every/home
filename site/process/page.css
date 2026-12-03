@@ -1,0 +1,9 @@
+/* Shared reading layout for Quality, written down and The long way round. */
+.reading-page {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.reading-intro { margin-top: var(--s7); }
+.reading-chapter { margin-top: var(--s8); }
+.reading-sources a { overflow-wrap: anywhere; }

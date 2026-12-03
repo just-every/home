@@ -1,0 +1,63 @@
+/* JustEvery kit · job block (after "Off your desk"): the tool, the job in one line, what the agent does, what
+   you approve, and a real screen crop on the tool's colour field. Set two in a .jobs grid; .is-featured runs the
+   full width with the words on the field. */
+
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s7); }
+.jobs > .job:not(.is-featured) { grid-row: span 3; display: grid; grid-template-rows: subgrid; }
+.job { display: grid; gap: var(--s4); min-width: 0; align-content: start; }
+.job-head, .job-copy { min-width: 0; padding-inline: var(--s2); }
+.job-id { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s3); }
+.job-tool {
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px;
+  color: var(--ink); font-size: var(--fs-small); font-weight: 625;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 39%, transparent); text-underline-offset: .22em;
+}
+.job-tool:hover { text-decoration-color: currentColor; }
+.job-tool .tool-mark { --s: 2.15rem; }
+.job-area { color: var(--muted); font-size: var(--fs-micro); font-weight: 550; }
+.job-title {
+  margin-top: var(--s1); color: var(--ink); font-size: var(--fs-h3); font-weight: 660;
+  letter-spacing: -.026em; line-height: var(--lh-head); text-wrap: pretty;
+}
+.job-work { max-width: 43ch; text-wrap: pretty; }
+/* what you approve: the one vermilion mark in the block */
+.job-say {
+  max-width: 44ch; margin-top: var(--s3); padding-left: var(--s3); border-left: 2px solid var(--vermilion);
+  color: var(--ink); font-size: var(--fs-small); font-weight: 600; line-height: 1.5; text-wrap: pretty;
+}
+.job-visual {
+  position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; margin: 0;
+  padding: clamp(var(--s4), 3vw, var(--s6)); overflow: hidden;
+  border-radius: var(--radius); background: var(--field);
+}
+.job-visual .screen { width: 100%; max-width: var(--screen-max, none); }
+
+/* featured: words on the field beside the screen; the tool's mark washed large behind it (set --mark) */
+.job.is-featured {
+  grid-column: 1 / -1; grid-template-columns: minmax(0, 4.65fr) minmax(0, 7.35fr); gap: 0;
+  overflow: hidden; border-radius: var(--radius-field); background: var(--field); margin-bottom: var(--s5);
+}
+.job.is-featured .job-copy { align-self: center; padding: clamp(var(--s5), 4vw, var(--s7)); }
+.job.is-featured .job-tool { gap: var(--s3); font-size: var(--fs-body); }
+.job.is-featured .job-tool .tool-mark { --s: 3.3rem; }
+.job.is-featured .job-title { max-width: 19ch; margin-top: var(--s2); font-size: var(--fs-h2); letter-spacing: -.035em; }
+.job.is-featured .job-work { margin-top: var(--s3); }
+.job.is-featured .job-visual { align-self: stretch; padding: var(--s7) clamp(var(--s5), 4vw, var(--s7)) var(--s7) var(--s4); border-radius: 0; background: none; }
+.job.is-featured[style*="--mark"] .job-visual::before {
+  content: ''; position: absolute; z-index: -1; inset: -14% -17% auto auto; width: 101%; aspect-ratio: 1;
+  background: var(--field-deep);
+  -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat;
+}
+
+@media (max-width: 900px) {
+  .jobs { column-gap: var(--s6); }
+  .job.is-featured .job-visual { padding-block: var(--s5); }
+}
+@media (max-width: 760px) {
+  .jobs { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .jobs > .job:not(.is-featured) { grid-row: auto; grid-template-rows: none; }
+  .job.is-featured { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+  .job.is-featured .job-visual { padding: var(--s3) var(--s5) var(--s5) var(--s4); }
+  .job-visual { padding: var(--s3); }
+  .job-head, .job-copy { padding-inline: var(--s1); }
+}

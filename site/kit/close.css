@@ -1,0 +1,48 @@
+/* JustEvery kit · the sign-up close (.cta): the navy band every page ends on, the drawn desk in light ink, one
+   Sign up button. .is-compact is a single row for short pages. One per page, last in <main>. */
+
+.cta {
+  /* the drawings' inks on navy */
+  --d-ink: #e8edf6; --d-line: #c9d4e8; --d-soft: #8fa2c6; --d-hatch: #9fb1d3;
+  --d-paper: #34508c; --d-mist: #284277; --d-shade: #1f3769; --d-deep: #182f5e; --d-tint: #c9d4e8; --d-sheet: #f2ecdf;
+  margin-top: var(--section); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center;
+  overflow: hidden; border-radius: var(--radius-field); background: var(--close); color: var(--close-text);
+}
+.cta > :first-child { padding: var(--s7) 0 var(--s7) var(--s7); }
+.cta .h2 {
+  max-width: 13ch; color: var(--paper); font-size: var(--fs-h1); font-weight: 650;
+  line-height: var(--lh-tight); letter-spacing: -.046em;
+}
+.cta p { max-width: 31ch; margin-top: var(--s4); font-size: var(--fs-lede); line-height: 1.45; text-wrap: pretty; }
+.cta .btn-say, .cta .btn-row { margin-top: var(--s5); }
+.cta .btn-row .btn-say { margin-top: 0; }
+.cta .btn:not(.btn-say) { border-color: rgba(242, 236, 223, .45); color: var(--paper); }
+.cta .btn:not(.btn-say):hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.cta :focus-visible { outline-color: var(--paper); }
+.cta-art { justify-self: end; align-self: end; width: 100%; max-width: 34rem; padding: var(--s6) var(--s6) var(--s3) 0; }
+
+/* compact: words, the button and a small desk on one row */
+.cta.is-compact { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s6); }
+.cta.is-compact > :first-child { padding: var(--s6) 0 var(--s6) var(--s6); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s6); }
+.cta.is-compact .h2 { max-width: 22ch; font-size: var(--fs-h2); letter-spacing: -.035em; }
+.cta.is-compact p { grid-column: 1; margin-top: var(--s2); max-width: 40ch; font-size: var(--fs-body); }
+.cta.is-compact .btn-say { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.cta.is-compact .cta-art { width: 12rem; padding: var(--s4) var(--s5) var(--s2) 0; }
+
+@media (max-width: 900px) {
+  .cta > :first-child { padding-left: var(--s6); }
+}
+@media (max-width: 760px) {
+  .cta, .cta.is-compact { grid-template-columns: minmax(0, 1fr); }
+  .cta > :first-child, .cta.is-compact > :first-child { padding: var(--s6) var(--s5) 0; }
+  .cta.is-compact > :first-child { grid-template-columns: minmax(0, 1fr); }
+  .cta.is-compact .btn-say { grid-column: 1; grid-row: auto; margin-top: var(--s4); justify-self: start; }
+  .cta-art { max-width: 24rem; padding: var(--s4) var(--s4) var(--s2); }
+  .cta.is-compact .cta-art { width: 9rem; padding: var(--s3) var(--s4) var(--s2); }
+}
+@media print {
+  .cta { display: block; background: none; color: #000; }
+  .cta > :first-child { padding: 0; }
+  .cta .h2 { color: #000; font-size: var(--fs-h2); }
+  .cta-art { display: none; }
+}

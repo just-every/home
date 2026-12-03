@@ -1,0 +1,5 @@
+/* Page-specific placement; the kit owns component appearance. */
+.os-index { margin-top: var(--s6); }
+.os-run-picker { max-width: 24rem; }
+.os-update-steps { max-width: 44rem; }
+.os-essays { max-width: 52rem; }

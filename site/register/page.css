@@ -1,0 +1,33 @@
+/* Keep the section links within reach beside the catalogue on wide screens. */
+.register-layout { margin-top: var(--s8); }
+.register-nav ol { display: grid; gap: var(--s2); list-style: none; margin-top: var(--s3); }
+.release-log { margin-top: var(--s7); }
+.release-log .log-entry { scroll-margin-top: var(--s3); }
+.release-log .log-summary { margin-top: var(--s2); }
+.release-log .btn-row { margin-top: var(--s3); }
+
+/* The tool's title link covers its feature. */
+.coming-tools { list-style: none; }
+.coming-tools .feature { position: relative; }
+.coming-tools a::after { content: ''; position: absolute; inset: 0; }
+
+@media screen and (min-width: 901px) {
+  .register-layout {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: start;
+  }
+  .register-nav { position: sticky; top: var(--s5); }
+  .release-log { margin-top: 0; }
+}
+
+@media screen and (max-width: 760px) {
+  .release-table.stack tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--s3);
+  }
+  .release-table tbody th { overflow-wrap: anywhere; }
+  .release-table tbody td:last-child { grid-column: 1 / -1; }
+}

@@ -1,0 +1,2575 @@
+{
+  "uptime": {
+    "headline": "Catch website outages and missed jobs",
+    "subhead": "Get a failure alert when checks confirm an outage. Your on-call team can see which response failed and when scheduled checks showed the service had recovered.",
+    "capabilities": [
+      {
+        "lead": "Start with one URL.",
+        "text": "Uptime suggests checks for pages and endpoints it finds on your site, and you choose which to start."
+      },
+      {
+        "lead": "Check what your site returns.",
+        "text": "Verify that a website or API returns the expected HTTP status or text and responds within the time you set."
+      },
+      {
+        "lead": "Catch a missed backup.",
+        "text": "Have a scheduled job check in when it succeeds so Uptime can tell when the next check-in is overdue."
+      },
+      {
+        "lead": "Confirm outages and recovery.",
+        "text": "Uptime opens an incident when the monitor’s failure rules are met and closes it when scheduled checks verify recovery."
+      },
+      {
+        "lead": "See gaps in coverage.",
+        "text": "Each monitor’s availability report shows passing time, missing results and maintenance separately."
+      },
+      {
+        "lead": "Plan maintenance.",
+        "text": "Schedule a window to mute alerts while checks keep running, or pause both until the window ends."
+      }
+    ],
+    "suits": "Uptime suits teams responsible for a customer-facing website, checkout or API. Put checks in place before a launch or when an overnight job becomes important enough that someone needs to know if it misses a run.",
+    "agents": "JustEvery agents can set up Uptime in your Cloudflare account, configure your website checks and connect a runner for job heartbeats. They review check history, follow confirmed incidents and flag gaps in coverage. If company policy requires approval to change who receives outage alerts, the agent brings the proposed change to your desk before applying it.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-uptime",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/03-new-monitor.webp",
+        "caption": "Choose among suggested checks for the homepage, status page and pricing page of the sample site, ChargeDesk.",
+        "otherBrand": "ChargeDesk"
+      },
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/02-monitor-detail.webp",
+        "caption": "See the expected response, recent checks and gaps in coverage for a checkout API.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/04-job-monitor.webp",
+        "caption": "See the database backup’s heartbeat requirement, last check and alert recipients.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/uptime/gallery/02-monitor-detail.webp",
+      "caption": "The Checkout API monitor is marked Degraded and shows its evidence coverage and a recent HTTP 503 among passing checks."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/02-monitor-detail.webp",
+        "caption": "The Checkout API monitor is marked Degraded and shows its evidence coverage and a recent HTTP 503 among passing checks."
+      },
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/04-job-monitor.webp",
+        "caption": "The Healthy database backup heartbeat monitor shows evidence coverage, a one-minute receipt requirement, and alert recipients."
+      },
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/01-monitors.webp",
+        "caption": "The Monitors dashboard shows one Healthy and one Unknown monitor, with search, filters, and the start of the results table."
+      },
+      {
+        "url": "https://justevery.com/seeds/uptime/gallery/03-new-monitor.webp",
+        "caption": "The New monitor screen lists four proposed checks from chargedesk.com, with two selected to start."
+      }
+    ]
+  },
+  "happytohelp": {
+    "headline": "Fix the problem behind the support ticket",
+    "subhead": "Give customers a fix and a reply that explains what changed. Codex or Claude can investigate on a computer you control, make an approved change and bring the evidence back to the ticket.",
+    "capabilities": [
+      {
+        "lead": "Work from one inbox.",
+        "text": "Read and answer support email and website chat in the same place."
+      },
+      {
+        "lead": "Hand off with context.",
+        "text": "Assign a conversation to a teammate and leave private notes alongside the customer’s messages."
+      },
+      {
+        "lead": "See what changed.",
+        "text": "The local agent brings its findings and evidence back to the conversation after it investigates or makes a fix."
+      },
+      {
+        "lead": "Review replies before sending.",
+        "text": "Open the suggested reply in the inbox to edit and send it yourself."
+      },
+      {
+        "lead": "Give customers answers they can find.",
+        "text": "Publish searchable help articles for common questions."
+      },
+      {
+        "lead": "Bring your support history.",
+        "text": "Review conversations, contacts and help articles from an export before importing them."
+      }
+    ],
+    "suits": "HappyToHelp suits software companies and online shops where a support question can turn into a job for a developer. When a customer reports a broken checkout, the team can work on the fix and follow up in the same conversation.",
+    "agents": "JustEvery agents set up your support desk and prepare the chat widget for your site. They can assign incoming tickets and draft replies, and you can send a problem to a local agent on a computer you’ve paired. You approve the proposed fix before it runs, and your team reviews and sends the reply.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-happytohelp",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/happytohelp/gallery/01-inbox.webp",
+        "caption": "Inbox showing a checkout fix, the sent reply and the customer confirming it worked",
+        "otherBrand": "Juniper Goods, MacBook, Codex, Claude — The inbox names two supported coding tools."
+      },
+      {
+        "url": "https://justevery.com/seeds/happytohelp/gallery/02-move-in.webp",
+        "caption": "Move in showing a support export ready to approve and import",
+        "otherBrand": "Juniper Goods, Zendesk, Workers Paid, D1 — The import screen names another help desk in the export selector and the sample filename."
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/video/happytohelp-poster.webp",
+      "caption": "A customer chat preview shows a shopper asking for help with coupon code SPRING20 on order #4821."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/happytohelp/gallery/01-inbox.webp",
+        "caption": "Olivia Bennett confirms that her checkout coupon works in a support thread beside the local agent’s completed fix and suggested reply."
+      },
+      {
+        "url": "https://justevery.com/seeds/happytohelp/gallery/02-move-in.webp",
+        "caption": "The Move in screen has a Juniper Goods support export ready for review and approval."
+      }
+    ]
+  },
+  "nook": {
+    "headline": "Keep the decision with the discussion",
+    "subhead": "See what your team agreed and who took on the work. Nook keeps decisions and requests alongside the messages they came from.",
+    "capabilities": [
+      {
+        "lead": "Keep replies in context.",
+        "text": "Talk in team channels, private channels or direct messages, and use threads to follow a specific conversation."
+      },
+      {
+        "lead": "Keep a decision on record.",
+        "text": "Turn a message into a decision and see the earlier wording if the decision changes."
+      },
+      {
+        "lead": "Get a clear handoff.",
+        "text": "Turn a message into a request with a due date so the person you ask can accept it and mark it done."
+      },
+      {
+        "lead": "See what needs you.",
+        "text": "Open Attention for mentions and requests, then snooze an item until you can get back to it."
+      },
+      {
+        "lead": "Make room to focus.",
+        "text": "Quiet time holds routine items for later while named urgent requests still show up in Attention."
+      },
+      {
+        "lead": "Find the original message.",
+        "text": "Filter search by conversation, person or date and jump from a result to the surrounding discussion."
+      }
+    ],
+    "suits": "Nook suits project teams that make decisions in chat or hand work from one shift to the next. When a launch date moves, the next person can find the new date, the discussion behind it and who agreed to follow up.",
+    "agents": "JustEvery sets up Nook and connects an agent with the access of a team member you authorize. The agent can maintain channel checklists and record decisions that don’t involve spending. Set decisions to require your approval and the proposed wording comes to your desk.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-nook",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/nook/gallery/01-channel.webp",
+        "caption": "In the launch channel, the agreed demo time and the accepted room booking sit under the messages that prompted them.",
+        "otherBrand": "Acme"
+      },
+      {
+        "url": "https://justevery.com/seeds/nook/gallery/02-attention.webp",
+        "caption": "When the client asks for an earlier start, the urgent request to move the booking reaches Sam during quiet time.",
+        "otherBrand": "Acme"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/nook/gallery/01-channel.webp",
+      "caption": "The #launch channel shows an accepted room-booking request and a recorded decision for Friday’s Acme demo."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/nook/gallery/01-channel.webp",
+        "caption": "The #launch channel shows an accepted room-booking request and a recorded decision for Friday’s Acme demo."
+      },
+      {
+        "url": "https://justevery.com/seeds/nook/gallery/02-attention.webp",
+        "caption": "The Attention view shows one urgent request about Acme’s new demo time and three items saved for later during quiet time."
+      }
+    ]
+  },
+  "lamp": {
+    "headline": "Keep customers informed through outages and maintenance",
+    "subhead": "Customers can check your public status page to see what’s affected, what still works and when they’ll hear from you again. Your team writes one update for the page and the subscribers who follow the affected service.",
+    "capabilities": [
+      {
+        "lead": "A branded status page",
+        "text": "shows the overall status and lets customers check the services they use."
+      },
+      {
+        "lead": "An incident timeline",
+        "text": "carries updates from the first report through recovery, with a link your team can share."
+      },
+      {
+        "lead": "Private drafts",
+        "text": "let your team preview the public page and notification email before publishing."
+      },
+      {
+        "lead": "Maintenance notices",
+        "text": "tell customers when work is planned, which services are affected and when the window changes."
+      },
+      {
+        "lead": "Targeted notifications",
+        "text": "let subscribers follow the services they use and receive updates through the channels you connect."
+      },
+      {
+        "lead": "Uptime history",
+        "text": "shows how each service has held up over time."
+      },
+      {
+        "lead": "A saved copy of the page",
+        "text": "shows the last known status when fresh data is unavailable."
+      }
+    ],
+    "suits": "Lamp suits companies that run a customer-facing app, online checkout or API. It’s especially useful when a service issue sends the same questions to support and engineering.",
+    "agents": "Agents set up the page in your Cloudflare account, add the services you want to show and connect your monitoring and notification channels with the access you grant. They review incoming alerts, draft customer updates, track when the next update is due and schedule maintenance notices. You decide which updates agents can publish and which wait for your approval.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-lamp",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/01-status-page.webp",
+        "caption": "Northwind’s sample page tells shoppers that card payments are failing, their baskets still work and another update is due.",
+        "otherBrand": "Northwind"
+      },
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/02-incident.webp",
+        "caption": "A responder writes who is affected and what still works while the public notice takes shape beside the draft.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/03-maintenance.webp",
+        "caption": "The team can schedule a database upgrade and choose which services to include in the notice.",
+        "otherBrand": "atlascloud.example"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/lamp/gallery/02-incident.webp",
+      "caption": "The incident editor pairs a draft checkout outage update with private operator actions and a preview of the public page."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/02-incident.webp",
+        "caption": "The incident editor pairs a draft checkout outage update with private operator actions and a preview of the public page."
+      },
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/01-status-page.webp",
+        "caption": "Northwind’s public status page shows a major checkout outage, who is affected, what still works, and when the next update is due."
+      },
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/03-maintenance.webp",
+        "caption": "The Maintenance screen shows two scheduled upgrade windows alongside a form for scheduling maintenance by component."
+      },
+      {
+        "url": "https://justevery.com/seeds/lamp/gallery/04-subscribers.webp",
+        "caption": "The Subscribers screen shows an active webhook for all components and a form for adding an endpoint."
+      }
+    ]
+  },
+  "cradle": {
+    "headline": "See where every project stands",
+    "subhead": "Keep each project’s client, lead and deadline together. The same record opens from the team’s working table or its pipeline board.",
+    "capabilities": [
+      {
+        "lead": "Linked tables.",
+        "text": "Build tables with fields for dates, budgets and status, and link tasks to projects and projects to clients."
+      },
+      {
+        "lead": "Saved views.",
+        "text": "Save your filters, sort order and columns so the next handover starts with the records your team needs."
+      },
+      {
+        "lead": "Project pipeline.",
+        "text": "See the same projects as cards grouped by status, from planned to done."
+      },
+      {
+        "lead": "Intake forms.",
+        "text": "Give your team a form that adds each new task directly to the right table and links it to a project."
+      },
+      {
+        "lead": "Record comments.",
+        "text": "Keep questions on the record and mention the teammate who can answer them."
+      },
+      {
+        "lead": "CSV import and export.",
+        "text": "Preview how a CSV file will map to a table and export just the rows and columns in a saved view."
+      }
+    ],
+    "suits": "Cradle suits studios and operations teams that track clients, projects and tasks in separate spreadsheets. When a producer changes a deadline, the account lead can see the new date on the same project.",
+    "agents": "JustEvery agents set up Cradle in your account and help organize your project tracker. They can find overdue work and prepare a private view of the records that need attention. You can reserve changes to the tracker for your desk, such as making a budget mandatory on new projects.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-cradle",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/01-records.webp",
+        "caption": "See linked clients, leads, budgets and due dates together in the projects table.",
+        "otherBrand": "Fernhill Bakery, Atlas Cycles, Kestrel Outdoor, Lumen Dental, Harbour & Pine, Northwind Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/02-pipeline.webp",
+        "caption": "The same projects appear as cards under planned, in progress and done.",
+        "otherBrand": "Fernhill Bakery, Atlas Cycles, Kestrel Outdoor, Lumen Dental, Harbour & Pine, Northwind Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/03-new-task.webp",
+        "caption": "Add a task, choose its project and set a priority and due date.",
+        "otherBrand": "Northwind Studio"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/cradle/gallery/01-records.webp",
+      "caption": "Cradle’s Records workspace shows six projects in the Studio work base, with linked clients and filtering, grouping and view controls."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/01-records.webp",
+        "caption": "Cradle’s Records workspace shows six projects in the Studio work base, with linked clients and filtering, grouping and view controls."
+      },
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/02-pipeline.webp",
+        "caption": "The Pipeline board groups six project cards under Planned, In progress and Done, with each card showing a client, lead and due date."
+      },
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/03-new-task.webp",
+        "caption": "The New task form shows a draft task, six linked project choices, a priority selector and a due date field."
+      },
+      {
+        "url": "https://justevery.com/seeds/cradle/gallery/04-comments.webp",
+        "caption": "Purchase order PO-2048 has a draft delivery comment, with @Owner selected for notification."
+      }
+    ]
+  },
+  "vector": {
+    "headline": "Decide which issues your team tackles next",
+    "subhead": "Turn incoming reports into an ordered list of work. The evidence and the triage decision stay with each issue, so the person picking it up knows why it matters.",
+    "capabilities": [
+      {
+        "lead": "See what needs attention.",
+        "text": "Current shows reports awaiting a decision, work underway or overdue, and upcoming work, with a reason beside each issue."
+      },
+      {
+        "lead": "Make the triage call.",
+        "text": "Accept a report and assign it, defer it to a date, or decline it with a recorded reason."
+      },
+      {
+        "lead": "Give each person a worklist.",
+        "text": "Each person sees what’s waiting, what to work on now and what comes next, alongside progress for their active cycles."
+      },
+      {
+        "lead": "Find what’s blocking work.",
+        "text": "Open a blocked project to see which linked issues still need to be resolved."
+      },
+      {
+        "lead": "Plan around available capacity.",
+        "text": "Compare assigned estimates with each person’s stated capacity for a cycle or due-date range."
+      },
+      {
+        "lead": "Keep the details with the issue.",
+        "text": "Record the expected outcome and customer impact, discuss the work in comments, and see who changed what in the issue history."
+      }
+    ],
+    "suits": "Vector suits product and engineering teams handling customer-reported bugs alongside planned delivery work. It fits when reports arrive faster than the team can agree on what to take on, who should own it and what can wait.",
+    "agents": "JustEvery agents can set up Vector in your Cloudflare account and use the access you grant to file reports with evidence, update issues and add internal comments. If you reserve triage decisions for yourself, the agent brings you the evidence, a proposed assignee and the reason to take the issue on.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-vector",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/01-current.webp",
+        "caption": "Current shows a webhook report, its evidence and the options to accept, defer or decline it.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/02-my-work.webp",
+        "caption": "My work shows the accepted webhook issue in the assignee’s Now list alongside the next task and cycle progress.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/03-issue.webp",
+        "caption": "Issue detail shows a checkout fix with fields for its expected outcome and customer impact.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/vector/gallery/01-current.webp",
+      "caption": "Current shows a webhook issue awaiting a decision alongside its operator report and a triage panel for assigning and routing the work."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/01-current.webp",
+        "caption": "Current shows a webhook issue awaiting a decision alongside its operator report and a triage panel for assigning and routing the work."
+      },
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/02-my-work.webp",
+        "caption": "Maya Ortiz’s My work view puts the accepted webhook issue under Now and a dashboard issue under Next, with Sarah Chen’s decision and reason visible."
+      },
+      {
+        "url": "https://justevery.com/seeds/vector/gallery/03-issue.webp",
+        "caption": "The issue detail for a checkout fix shows its Todo status, High priority, description and fields for expected outcome and customer impact."
+      }
+    ]
+  },
+  "slate": {
+    "headline": "Put the right procedure in your team’s hands",
+    "subhead": "Give a new starter the handbook, the checklist and the name of the person to ask. Slate keeps them together in a searchable company wiki.",
+    "capabilities": [
+      {
+        "lead": "Write a team handbook.",
+        "text": "Organize procedures and onboarding guides in nested pages, with links to related pages and mentions for teammates."
+      },
+      {
+        "lead": "Put checklists in the instructions.",
+        "text": "Add tick boxes to a page so staff can work through the steps as they read."
+      },
+      {
+        "lead": "See where projects stand.",
+        "text": "Give records fields for status, owner and due date, then see them together on a board grouped by status."
+      },
+      {
+        "lead": "Find what you need.",
+        "text": "Search pages and database records, with results limited to what each person can open."
+      },
+      {
+        "lead": "Share with the right people.",
+        "text": "Give teammates and groups permission to view, comment on or edit a page."
+      },
+      {
+        "lead": "Recover an earlier version.",
+        "text": "Compare revisions to see what changed and restore the version you want."
+      },
+      {
+        "lead": "Bring your documents over.",
+        "text": "Bring pages into the wiki from a workspace export, a .docx document or a Markdown file."
+      }
+    ],
+    "suits": "Slate suits growing teams that need to teach a job across shifts or offices. When a new hire asks how to open the warehouse, a colleague can point them to the checklist and supplier contacts on the same page.",
+    "agents": "JustEvery agents set up the wiki in your Cloudflare account. Working with a teammate’s permissions, an agent can find an onboarding guide or read the opening checklist to answer a question about the next shift. You choose whether those reads need your approval and can pause agent access from the wiki.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-slate",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/01-page.webp",
+        "caption": "A launch plan with a teammate mention, a linked checklist and a task.",
+        "otherBrand": "Brightwater"
+      },
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/02-board.webp",
+        "caption": "A project board grouped by status, with owners and due dates on the cards.",
+        "otherBrand": "Brightwater"
+      },
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/03-checklist.webp",
+        "caption": "A warehouse opening checklist with a link to supplier contacts and three checks before the first truck.",
+        "otherBrand": "Northwind Field..."
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/slate/gallery/03-checklist.webp",
+      "caption": "The Warehouse opening checklist sits in the Operations Handbook space and links to Supplier contacts above three tasks under Before the first truck."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/03-checklist.webp",
+        "caption": "The Warehouse opening checklist sits in the Operations Handbook space and links to Supplier contacts above three tasks under Before the first truck."
+      },
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/02-board.webp",
+        "caption": "The Projects database shows five records grouped by status in a Board view, with assignees and due dates on the cards."
+      },
+      {
+        "url": "https://justevery.com/seeds/slate/gallery/01-page.webp",
+        "caption": "The Launch plan page shows an @alice mention, a link to Launch checklist and a to-do inside Brightwater’s page tree."
+      }
+    ]
+  },
+  "pencil": {
+    "headline": "Let each answer choose the next question",
+    "subhead": "Find out why someone gave a rating while the visit is fresh in their mind. Pencil lets you choose a follow-up for each answer and brings the ratings and comments back to your team.",
+    "capabilities": [
+      {
+        "lead": "Branch on an answer.",
+        "text": "Ask a happy customer what worked and a disappointed one what would have helped."
+      },
+      {
+        "lead": "Try the paths first.",
+        "text": "Use test answers to see which questions people will reach before you publish."
+      },
+      {
+        "lead": "Share the form.",
+        "text": "Send a link, print a QR code or embed the form on your site."
+      },
+      {
+        "lead": "Change a live form.",
+        "text": "Edit questions in a draft while people keep answering the published version."
+      },
+      {
+        "lead": "Search the feedback.",
+        "text": "See how many people picked each option and search comments for a specific issue."
+      },
+      {
+        "lead": "Give feedback an owner.",
+        "text": "Turn a result into an action with someone responsible, a metric to track and a review date."
+      }
+    ],
+    "suits": "Pencil suits customer experience and operations teams that collect feedback or field incoming requests. Use it after a visit or support interaction, or when you need different details depending on what someone asks for.",
+    "agents": "JustEvery sets up Pencil in your Cloudflare account and connects it with your authorization. Agents draft forms, revise questions and test where each answer leads. If you reserve publishing or closing a form for approval, that change comes to your desk.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-pencil",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/01-respondent.webp",
+        "caption": "The Aurora Coffee sample form asks a customer to rate their visit and shows how many questions remain.",
+        "otherBrand": "Aurora Coffee"
+      },
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/02-answers.webp",
+        "caption": "Visit ratings sit beside customers’ own words about what went well and what could improve.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/03-results.webp",
+        "caption": "For one published revision, the team can see written feedback, check which devices people started on and export the answers.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/pencil/gallery/02-answers.webp",
+      "caption": "Post-visit feedback shows 42 ratings alongside responses to “What made it great?” and “What would make it great?”"
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/02-answers.webp",
+        "caption": "Post-visit feedback shows 42 ratings alongside responses to “What made it great?” and “What would make it great?”"
+      },
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/03-results.webp",
+        "caption": "Morning visit feedback shows two ratings, two written responses and starts by device class for Revision 1."
+      },
+      {
+        "url": "https://justevery.com/seeds/pencil/gallery/01-respondent.webp",
+        "caption": "Aurora Coffee’s respondent form shows the first of two questions, a privacy notice and three ratings, with Great selected."
+      }
+    ]
+  },
+  "orbit": {
+    "headline": "Know which deals need attention today",
+    "subhead": "Start with the deal that needs you most and see what put it there. Orbit brings the customer’s latest reply, booked meeting or overdue follow-up into the same view as the deal.",
+    "capabilities": [
+      {
+        "lead": "Work deals in priority order.",
+        "text": "The Now queue ranks open deals that need attention and shows why each one is there."
+      },
+      {
+        "lead": "Keep the deal history together.",
+        "text": "Give each deal an owner and stage, link the company and contacts, and see what has already happened on its timeline."
+      },
+      {
+        "lead": "See what changed.",
+        "text": "Follow the evidence behind a deal’s priority back to the customer activity, such as a form submission, a reply or a booked meeting."
+      },
+      {
+        "lead": "Catch overdue follow-ups.",
+        "text": "The daily brief groups new replies and meetings by account and shows which promises are overdue."
+      },
+      {
+        "lead": "Prepare for the next meeting.",
+        "text": "Open a meeting plan with attendees, recent interactions and outstanding promises, then save your agenda with the record."
+      },
+      {
+        "lead": "Draft the next email.",
+        "text": "Connect your AI provider to draft a one-to-one email from the customer activity you select, ready for a salesperson to edit and approve."
+      }
+    ],
+    "suits": "Orbit suits small sales teams managing several open deals, especially when customer replies, bookings and promises are spread across inboxes, calendars and notes. It gives a founder or sales lead a shared view of what needs attention and who is picking it up.",
+    "agents": "JustEvery agents set up Orbit in your Cloudflare account, configure your pipeline and connect the sources you choose, such as your website form and calendar. With the access you grant, they read deal activity, prepare follow-up drafts and hand off next steps with the evidence behind them. Your policy decides which handoffs wait for your approval, and a person with send permission approves the exact message before it goes to a customer.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-orbit",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/01-now-queue.webp",
+        "caption": "Now queue shows which deals to work first, who owns them and why they’re on the list.",
+        "otherBrand": "Fieldhouse Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/02-brief.webp",
+        "caption": "Daily brief puts new replies and overdue promises in view by account.",
+        "otherBrand": "Brightwork Studio, Seabright Hotels"
+      },
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/03-follow-up.webp",
+        "caption": "Follow-up preview shows the recipient and the customer evidence that will go into the draft request.",
+        "otherBrand": "Fieldhouse Studio"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/video/orbit-poster.webp",
+      "caption": "Orbit’s NOW queue ranks three deals and shows the customer reply or priority change behind each one."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/04-sources.webp",
+        "caption": "Signal sources lists enabled calendar and website form connections with no accepted events and no replies awaiting review."
+      },
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/02-brief.webp",
+        "caption": "Your brief surfaces one customer reply and two missing next steps across Brightwork Studio and Seabright Hotels."
+      },
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/01-now-queue.webp",
+        "caption": "The NOW queue shows four ranked opportunities with owner, stage and band filters and a Why NOW reason on each row."
+      },
+      {
+        "url": "https://justevery.com/seeds/orbit/gallery/03-follow-up.webp",
+        "caption": "The AI follow-up request shows the Fieldhouse Studio opportunity, two cited signals and the proposed recipient before a draft is generated."
+      }
+    ]
+  },
+  "mango": {
+    "headline": "Send newsletters to people who asked for them",
+    "subhead": "See who can receive each issue before you schedule it. Mango keeps the signup record, approved email and delivery report together, so you can follow a mailing from opt-in to delivery.",
+    "capabilities": [
+      {
+        "lead": "Confirmed signups.",
+        "text": "Share a signup page or embed a form on your site, then let readers confirm by email."
+      },
+      {
+        "lead": "Consent history.",
+        "text": "Look up how and when each contact opted in and see their current email and SMS status separately."
+      },
+      {
+        "lead": "Audience checks.",
+        "text": "See how many contacts qualify for a campaign and why others are excluded before you schedule it."
+      },
+      {
+        "lead": "Saved email previews.",
+        "text": "Write in rich text or HTML and see how the saved issue looks on desktop and mobile."
+      },
+      {
+        "lead": "Approval for each revision.",
+        "text": "Mango schedules the exact saved version an operator approves."
+      },
+      {
+        "lead": "Checks at send time.",
+        "text": "Mango checks consent again before handing off each message, so someone who opted out after scheduling is skipped."
+      },
+      {
+        "lead": "Delivery reports.",
+        "text": "See which messages your provider accepted or confirmed as delivered, along with recorded bounces and complaints."
+      }
+    ],
+    "suits": "Mango suits publishers and shops with a regular newsletter. When you bring over a mailing list, you can see which readers have given permission before the first issue goes out.",
+    "agents": "JustEvery agents set up Mango in your account and can check that you’ve claimed it and saved a sender profile. They can prepare newsletter copy for your team and bring a proposed promotion to your desk. An authorized operator reviews the audience and approves the saved issue in Mango before it goes out.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-mango",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/mango/gallery/01-consent.webp",
+        "caption": "See email and SMS consent side by side, including contacts who have opted out or been suppressed.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/mango/gallery/02-campaign.webp",
+        "caption": "Review the saved audience and email preview for a Field Notes issue before approving it.",
+        "otherBrand": "Field Notes"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/mango/gallery/01-consent.webp",
+      "caption": "The contact ledger lists nine contacts with separate email and SMS consent statuses and last activity dates."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/mango/gallery/01-consent.webp",
+        "caption": "The contact ledger lists nine contacts with separate email and SMS consent statuses and last activity dates."
+      },
+      {
+        "url": "https://justevery.com/seeds/mango/gallery/02-campaign.webp",
+        "caption": "The Field Notes campaign review shows a saved newsletter preview, a subscribed-only email audience and an Approve & schedule button."
+      }
+    ]
+  },
+  "dial": {
+    "headline": "Let customers book a time you’re free",
+    "subhead": "Give customers a single link to book a consultation, demo or appointment. They choose from times that fit your hours, and Dial checks your connected calendar again before confirming.",
+    "capabilities": [
+      {
+        "lead": "Share a booking page.",
+        "text": "Customers choose from your published appointment types and book without creating an account."
+      },
+      {
+        "lead": "Keep busy times clear.",
+        "text": "A meeting already on your connected calendar takes that time out of the booking options."
+      },
+      {
+        "lead": "Protect the hours you need.",
+        "text": "Set working hours, minimum notice and buffers before or after appointments."
+      },
+      {
+        "lead": "Make time zones clear.",
+        "text": "Customers can see available slots in their own time zone."
+      },
+      {
+        "lead": "Take requests for other times.",
+        "text": "When you enable requests, customers can suggest windows and you can review them in both time zones."
+      },
+      {
+        "lead": "Let customers change a booking.",
+        "text": "A private link lets customers reschedule or cancel within the rules you set."
+      },
+      {
+        "lead": "Find the right booking.",
+        "text": "Search by customer name or email and filter by date, appointment type or booking status."
+      }
+    ],
+    "suits": "Dial suits consultancies and service businesses that book client calls or appointments every week. It’s a fit when arranging each meeting takes several emails, especially with clients in other time zones.",
+    "agents": "JustEvery agents set up Dial in your Cloudflare account, prepare your booking pages and configure the hours you want to offer. With the access you grant, they check calendar and mail health and flag requests for alternative times. If you review new booking pages, the agent brings the proposed session and hours to your desk before publishing.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-dial",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/01-booking-page.webp",
+        "caption": "A client can choose a 30-minute product kickoff, with Google Meet listed as the sample meeting location.",
+        "otherBrand": "Google Meet"
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/02-picker.webp",
+        "caption": "Customers browse available times and switch to their own time zone.",
+        "otherBrand": "RunEditRun"
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/05-requests.webp",
+        "caption": "Review the windows a customer suggests in both their time zone and yours.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/video/dial-poster.webp",
+      "caption": "Dial’s time picker shows five suggested London slots alongside the equivalent New York host times."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/03-bookings.webp",
+        "caption": "The Bookings workspace lists a cancelled, rescheduled and confirmed call, with the selected call shown in both parties’ timezones."
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/05-requests.webp",
+        "caption": "The Requests inbox shows three submitted requests, with Priya Shah’s proposed windows displayed in London and New York time."
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/01-booking-page.webp",
+        "caption": "Maya Chen’s booking page introduces her work and offers a 30-minute Product kickoff session on Google Meet."
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/02-picker.webp",
+        "caption": "Dial Dev’s booking picker shows suggested and other times for a strategy consultation, with a timezone selector and weekly navigation."
+      },
+      {
+        "url": "https://justevery.com/seeds/dial/gallery/04-booking-detail.webp",
+        "caption": "An imported Office hours booking shows host and invitee times, the original calendar entry status, a Google Meet link and an intake answer."
+      }
+    ]
+  },
+  "penny": {
+    "headline": "Show customers what their feedback changed",
+    "subhead": "Decide what to build with customer evidence, then tell the people who asked when it ships. Penny keeps requests, roadmap decisions and release updates in one place.",
+    "capabilities": [
+      {
+        "lead": "Give customers a place to ask.",
+        "text": "Customers can submit requests, vote on existing ideas, discuss them and follow their progress on a public feedback board."
+      },
+      {
+        "lead": "Review feedback before it goes live.",
+        "text": "Edit the public title and description, choose where the request appears and approve what customers can see."
+      },
+      {
+        "lead": "Bring duplicate requests together.",
+        "text": "Combine matching requests so the discussion and followers stay together and each voter counts once."
+      },
+      {
+        "lead": "Compare what you could build.",
+        "text": "Put options side by side with customer quotes and affected accounts, then record who owns the decision, why they chose it and when to review it."
+      },
+      {
+        "lead": "Share the roadmap.",
+        "text": "Publish approved plans by stage and link them back to the requests that prompted them."
+      },
+      {
+        "lead": "Tell customers when it ships.",
+        "text": "Publish a release note for shipped work and email the followers who opted in for updates."
+      }
+    ],
+    "suits": "Penny suits B2B software companies whose product teams hear the same requests in sales calls and support conversations. It fits the moment when you need to choose between competing requests, record why you chose one and remember who to tell when it ships.",
+    "agents": "JustEvery’s agents set up Penny in your Cloudflare account and create boards for the topics you track. They can file requests from customer notes, suggest duplicates and attach the evidence to a decision. You review what goes on the public roadmap and approve the release update before it goes out to followers.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-penny",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/01-feedback-board.webp",
+        "caption": "The public feedback board shows request status, vote and comment counts, and sorting by activity or votes.",
+        "otherBrand": "RunEditRun — The feedback board and roadmap carry a Run Edit Run footer credit."
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/04-decision.webp",
+        "caption": "A decision brief compares two options and records the chosen feature, its rationale and the review date.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/02-roadmap.webp",
+        "caption": "The public roadmap shows a planned feature with a link to the related request.",
+        "otherBrand": "RunEditRun — The feedback board and roadmap carry a Run Edit Run footer credit."
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/penny/gallery/04-decision.webp",
+      "caption": "The decision brief records a commitment to SCIM provisioning, links to the roadmap and compares it with shared external threads."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/05-moderation.webp",
+        "caption": "The moderation screen lets an operator edit a monthly reporting request, approve or reject it and see follower notification counts."
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/04-decision.webp",
+        "caption": "The decision brief records a commitment to SCIM provisioning, links to the roadmap and compares it with shared external threads."
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/01-feedback-board.webp",
+        "caption": "Penny’s public feedback board shows two published requests with status, vote and comment counts and a Submit feedback button."
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/02-roadmap.webp",
+        "caption": "The public roadmap shows SCIM provisioning under Planned, with Under review, In progress and Shipped empty."
+      },
+      {
+        "url": "https://justevery.com/seeds/penny/gallery/03-operator-overview.webp",
+        "caption": "The planning workspace shows a decision due for review, a request from Studio North and a planned delivery item."
+      }
+    ]
+  },
+  "oncall": {
+    "headline": "Know who’s on call before you need them",
+    "subhead": "See who can respond now, who’s next and when they take over. Oncall keeps rotas, monitoring alerts and incident decisions together alongside your existing pager.",
+    "capabilities": [
+      {
+        "lead": "Set the handover.",
+        "text": "Put primary and backup responders on their own rotations and set the handover in your team’s time zone."
+      },
+      {
+        "lead": "Spot gaps before the shift.",
+        "text": "Preview the week to see which hours still need primary or backup coverage."
+      },
+      {
+        "lead": "Arrange cover for a shift.",
+        "text": "Assign someone else for a few hours or days and keep the regular rotation in place."
+      },
+      {
+        "lead": "Turn an alert into an incident.",
+        "text": "Declare an incident from a monitoring alert and give the response a named lead."
+      },
+      {
+        "lead": "Keep the response in one place.",
+        "text": "Work through the service checklist and record decisions, evidence and recovery in a timeline that shows who did what."
+      },
+      {
+        "lead": "Give follow-up work an owner.",
+        "text": "Assign a person and due date to each action and retain the evidence when they finish it."
+      }
+    ],
+    "suits": "Oncall suits engineering and IT teams that share responsibility for a live service after hours. It becomes useful when a second team joins the rota or an incident lasts long enough for a new responder to take over.",
+    "agents": "JustEvery agents set up Oncall and build rotas from your coverage rules. They can check for gaps, update the incident timeline and submit evidence that a follow-up is complete. If your policy reserves rota changes for you, the proposed change comes to your desk for approval.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-oncall",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/02-schedules.webp",
+        "caption": "The checkout rota shows the primary and backup responders for the coverage window you choose.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/01-incident.webp",
+        "caption": "A checkout error has a named incident commander, a checked runbook step and a recorded decision to roll back.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/03-incident-detail.webp",
+        "caption": "The next responder can pick up the latency investigation from the timeline and see which checks remain.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/video/oncall-poster.webp",
+      "caption": "A primary rotation card names Priya Shah as on now, Tom Okafor as next, and Monday at 09:00 as the handover."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/02-schedules.webp",
+        "caption": "The Checkout on-call schedule shows primary and backup rotations alongside a preview of coverage assignments."
+      },
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/01-incident.webp",
+        "caption": "A critical checkout incident shows its evidence timeline, a partially completed runbook, and a form for assigning follow-up work."
+      },
+      {
+        "url": "https://justevery.com/seeds/oncall/gallery/03-incident-detail.webp",
+        "caption": "A checkout latency incident shows recorded response decisions, a timeline note field, and a three-step runbook."
+      }
+    ]
+  },
+  "spool": {
+    "headline": "Trace JavaScript errors to the line that failed",
+    "subhead": "See where a production error started, how often it happened and whether it came back after a fix. Spool groups repeat reports and uses your build’s source maps to show developers the code behind the error.",
+    "capabilities": [
+      {
+        "lead": "Catch errors in production.",
+        "text": "Collect JavaScript errors from your browser app or Node.js service in one place."
+      },
+      {
+        "lead": "Group repeat failures.",
+        "text": "See how often an error has occurred and when it last came in."
+      },
+      {
+        "lead": "Find the original source line.",
+        "text": "Upload a matching source map to see the file and line behind a minified stack trace."
+      },
+      {
+        "lead": "Focus the issue list.",
+        "text": "Search by error text, filter by status or release, and sort by priority or occurrence count."
+      },
+      {
+        "lead": "Spot regressions.",
+        "text": "See when an issue you resolved in one release returns in a later one."
+      },
+      {
+        "lead": "Know when errors spike.",
+        "text": "Set project alerts for new issues, regressions or spikes in reported errors."
+      },
+      {
+        "lead": "Hand off the evidence.",
+        "text": "Download a packet with recent occurrences, release details and scrubbed stack traces so a developer can start investigating."
+      }
+    ],
+    "suits": "Spool suits teams that sell, take bookings or serve customers through a JavaScript site or app. It’s especially useful when you ship often and a report like “checkout won’t load” leaves your developers guessing what changed.",
+    "agents": "Agents can set up Spool in your Cloudflare account, connect your app’s error reporting and check that a test error from the app maps to the original source. They review new and returning errors, collect stack traces for developers and propose grouping related reports. You can require agents to bring a grouping change to your desk with the affected reports before it takes effect.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-spool",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/01-issues.webp",
+        "caption": "See new and returning errors with occurrence counts and last-seen times in the Cedar Dispatch sample project.",
+        "otherBrand": "Cedar Dispatch"
+      },
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/02-issue-detail.webp",
+        "caption": "Follow a stack trace to its original file and line, with a downloadable evidence packet beside it in the Larkspur sample project.",
+        "otherBrand": "Larkspur"
+      },
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/03-issues-filtered.webp",
+        "caption": "Find a regression flagged by release alongside search, status and release controls in the Larkspur sample project.",
+        "otherBrand": "Larkspur"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/spool/gallery/02-issue-detail.webp",
+      "caption": "A TypeError detail page highlights the original source at src/account.ts:42:25 and offers a downloadable evidence packet."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/02-issue-detail.webp",
+        "caption": "A TypeError detail page highlights the original source at src/account.ts:42:25 and offers a downloadable evidence packet."
+      },
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/03-issues-filtered.webp",
+        "caption": "The Larkspur issues list shows four open errors, including a regression in release r43, with search and filter controls."
+      },
+      {
+        "url": "https://justevery.com/seeds/spool/gallery/01-issues.webp",
+        "caption": "The Cedar Dispatch issues list shows two open JavaScript errors, their release and occurrence counts, and a regression marker."
+      }
+    ]
+  },
+  "balm": {
+    "headline": "Take a therapy visit from booking to payment",
+    "subhead": "See which patients have completed intake, which visits still need a signed note and which invoices are waiting for payment. Balm keeps reception, therapists and billing staff working from the same visit.",
+    "capabilities": [
+      {
+        "lead": "Online booking.",
+        "text": "Patients book open times online, and staff see the day or week by practitioner or room."
+      },
+      {
+        "lead": "Private intake.",
+        "text": "Send patients a private link to complete your clinic’s intake form before their visit, so reception can see what’s been received."
+      },
+      {
+        "lead": "Signed treatment notes.",
+        "text": "Clinicians draft notes against each visit, sign them and make later changes by addendum."
+      },
+      {
+        "lead": "Visit reminders.",
+        "text": "Set when Balm emails reminders for upcoming appointments through your clinic’s mail provider."
+      },
+      {
+        "lead": "Patient invoices and payments.",
+        "text": "Turn attended visits into approved, numbered invoices and collect balances through private pay links with your clinic’s Stripe account."
+      },
+      {
+        "lead": "Insurance billing.",
+        "text": "Export checked claim files for submission and import payer remittances to post payments and adjustments to the visit invoice."
+      }
+    ],
+    "suits": "Balm suits small US physical, occupational and speech therapy practices where the front desk hands each attended visit to a biller. The clinic can try that workflow with sample patients during its privacy review.",
+    "agents": "JustEvery agents can set up your services, fees and treatment rooms, prepare intake updates and use a clinic-issued key to draft invoices for attended visits. If your policy calls for approval, a change to your initial evaluation fee goes to your desk before it takes effect. A person at the clinic approves each invoice, and the treating clinician signs the note.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-balm",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/02-week.webp",
+        "caption": "Practitioner’s week shows where visits fall across the week, with attendance and signed notes marked on the calendar.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/03-client.webp",
+        "caption": "Patient file shows contact details, upcoming visits and which appointments have intake on file.",
+        "otherBrand": "Cedar Grove Physical Therapy"
+      },
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/04-invoices.webp",
+        "caption": "Invoices and reminders shows drafts awaiting approval, invoices marked paid and reminder text ready for review.",
+        "otherBrand": "Cedar Grove Physical Therapy"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/balm/gallery/02-week.webp",
+      "caption": "A practitioner’s week view plots appointments by day and time and shows attendance and whether notes were signed."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/02-week.webp",
+        "caption": "A practitioner’s week view plots appointments by day and time and shows attendance and whether notes were signed."
+      },
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/04-invoices.webp",
+        "caption": "The Invoices and reminders screen shows draft invoices awaiting approval, paid invoices, and a prepared appointment reminder."
+      },
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/01-schedule.webp",
+        "caption": "The clinic schedule lists six attended visits with unsigned notes above the day and practitioner controls."
+      },
+      {
+        "url": "https://justevery.com/seeds/balm/gallery/03-client.webp",
+        "caption": "Ruth Abernathy’s client page shows contact details and booked appointments with intake received and reminder controls."
+      }
+    ]
+  },
+  "beam": {
+    "headline": "Train your staff on the way you work",
+    "subhead": "Turn your written procedures into training for each role. See who finished, which version they took and when they need a refresher.",
+    "capabilities": [
+      {
+        "lead": "Teach from your own procedures.",
+        "text": "Link each lesson to the version it teaches and have a reviewer sign off before the course goes to staff."
+      },
+      {
+        "lead": "Catch changes that affect training.",
+        "text": "Upload a new version of a procedure and Beam flags published courses that cite the earlier version."
+      },
+      {
+        "lead": "Assign training by role.",
+        "text": "Give a team its courses in order, with a due date for each one and a schedule for refreshers."
+      },
+      {
+        "lead": "Resume a course.",
+        "text": "Each learner can see what’s due and pick up at the next unread lesson."
+      },
+      {
+        "lead": "Check understanding.",
+        "text": "Set quiz pass marks and retry limits, and send practical evidence to a named assessor."
+      },
+      {
+        "lead": "Keep proof of completion.",
+        "text": "Beam issues numbered certificates and records the exact course version each person completed, along with their assessment evidence where required."
+      },
+      {
+        "lead": "Find overdue and expiring training.",
+        "text": "Filter the training report by course, team and status, then download the results as a CSV."
+      }
+    ],
+    "suits": "It suits operations and people teams that onboard staff regularly and need to show who finished required training. Bring it in when a new location or hiring wave makes it hard to track onboarding and refresher training by hand.",
+    "agents": "JustEvery agents set up Beam in your Cloudflare account and draft lessons from the procedures you provide. They check for overdue training and prepare reminders. If you handle reminder approvals, the recipients and proposed wording come to your desk for a decision before the reminders reach staff.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-beam",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/04-role-paths.webp",
+        "caption": "A sample clinic’s onboarding paths show required courses, prerequisites and renewal intervals.",
+        "otherBrand": "Harbour Physio"
+      },
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/02-report.webp",
+        "caption": "Sample records show what each learner completed, the course revision and any assessment still waiting for a decision.",
+        "otherBrand": "Harbour Physio"
+      },
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/03-agent-work.webp",
+        "caption": "A sample reminder shows who would receive it, why they were selected and exactly what they would see.",
+        "otherBrand": "Harbour Physio"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/beam/gallery/02-report.webp",
+      "caption": "The Training report shows learner completion, quiz results, certificate links, and an option to download a CSV."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/02-report.webp",
+        "caption": "The Training report shows learner completion, quiz results, certificate links, and an option to download a CSV."
+      },
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/01-my-learning.webp",
+        "caption": "My learning shows due and overdue course reminders, two pending agent proposals, and progress bars for three assigned courses."
+      },
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/04-role-paths.webp",
+        "caption": "The Role paths page lists the course order, completion windows, and renewal intervals for clinician and front-desk teams."
+      },
+      {
+        "url": "https://justevery.com/seeds/beam/gallery/03-agent-work.webp",
+        "caption": "Agent work previews two overdue-course reminder messages with reasons and Approve and Decline controls."
+      }
+    ]
+  },
+  "cabin": {
+    "headline": "Keep check-ins on track across your rentals",
+    "subhead": "See who’s arriving and which homes still need work before check-in. Cabin brings your booking calendars, guest email, cleaning and monthly owner statements together.",
+    "capabilities": [
+      {
+        "lead": "Plan from one calendar.",
+        "text": "See bookings from your linked feeds alongside direct stays, cleaning windows and flagged overlaps."
+      },
+      {
+        "lead": "Keep up with guests.",
+        "text": "With email set up, Cabin sends scheduled check-in details, checkout reminders and review requests, and gives you draft replies to review in each guest’s thread."
+      },
+      {
+        "lead": "Line up the next clean.",
+        "text": "Set a default cleaner and checklist for each home so confirmed stays generate cleaning jobs with a window for the work."
+      },
+      {
+        "lead": "Check readiness before arrival.",
+        "text": "See the next check-in alongside completed checklists, photos and anything still holding up the home."
+      },
+      {
+        "lead": "Cover a cancelled clean.",
+        "text": "Review a proposed replacement cleaner, any guest credit and the exact guest message, then track the job through to verified readiness."
+      },
+      {
+        "lead": "Explain what owners are owed.",
+        "text": "Match imported payouts to stays and show booking revenue, fees and commission in a monthly USD statement each owner can view after approval."
+      }
+    ],
+    "suits": "Cabin is for US short-stay property management companies handling bookings across several channels. It suits the team whose Saturday checkouts and arrivals leave a short window to get several homes ready at once.",
+    "agents": "JustEvery agents set up Cabin in your Cloudflare account and prepare your first booking calendars for review. During the week they can check which homes are ready and draft cleaner assignments, then prepare statements at month end. You or your property manager approve the proposed calendar changes, assignments and statements.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-cabin",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/01-calendar.webp",
+        "caption": "The calendar shows bookings and cleaning windows across homes, with an overlapping request marked as declined.",
+        "otherBrand": "Airbnb, Vrbo, Booking.com — The calendar and readiness board show third-party booking channel names in sample stays."
+      },
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/03-readiness.webp",
+        "caption": "The readiness board shows which home is waiting for checkout, which cleaner is assigned and how many photos they’ve submitted.",
+        "otherBrand": "Airbnb, Vrbo, Seam — The calendar and readiness board show third-party booking channel names in sample stays. The readiness board also names a smart-lock provider."
+      },
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/04-recovery.webp",
+        "caption": "After a cleaner cancels, a manager reviews the replacement, a proposed $40 credit and the message the guest would receive.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/cabin/gallery/04-recovery.webp",
+      "caption": "A Stay recovery case proposes a replacement cleaner, a $40.00 guest credit and the exact guest message for approval."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/04-recovery.webp",
+        "caption": "A Stay recovery case proposes a replacement cleaner, a $40.00 guest credit and the exact guest message for approval."
+      },
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/01-calendar.webp",
+        "caption": "A month calendar stacks colour-coded stays and cleaner assignments by home alongside a stay recovery panel with a proposed $40.00 guest credit."
+      },
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/02-inbox.webp",
+        "caption": "The guest inbox shows a question about the hot tub and parking with an unsent reply awaiting approval."
+      },
+      {
+        "url": "https://justevery.com/seeds/cabin/gallery/03-readiness.webp",
+        "caption": "Readiness cards show each home’s next arrival, turnover, photo count and door code, with one chalet marked Not ready."
+      }
+    ]
+  },
+  "chest": {
+    "headline": "Keep the approved copy in reach",
+    "subhead": "Find the right version of a supplier certificate, safety record or agreement and see when it needs attention. Chest gives your team shared file storage and a private library for records that need sign-off.",
+    "capabilities": [
+      {
+        "lead": "Share team folders.",
+        "text": "Give each team its own space and set who can read, comment or edit."
+      },
+      {
+        "lead": "Collect files from suppliers.",
+        "text": "Send an upload-only link that delivers submissions to the folder you choose."
+      },
+      {
+        "lead": "File routine arrivals.",
+        "text": "Route incoming files to folders using rules based on file type, sender or words in the document."
+      },
+      {
+        "lead": "Search inside documents.",
+        "text": "Find words in PDFs and office files you have permission to open."
+      },
+      {
+        "lead": "Review replacements.",
+        "text": "Keep the last approved copy current while its replacement goes through review."
+      },
+      {
+        "lead": "Track review and expiry dates.",
+        "text": "Record who completed each check and what they found."
+      },
+      {
+        "lead": "See who did what.",
+        "text": "The audit trail shows who submitted a version, approved it or requested changes."
+      }
+    ],
+    "suits": "Chest suits operations teams that rely on supplier certificates, safety records or signed agreements. When a supplier sends a replacement, everyone still needs to know which copy they can use and who needs to review the new one.",
+    "agents": "JustEvery sets up Chest in your Cloudflare account and connects its agent to the folders you authorize. The agent can propose where to file a document and check who has access to it. If external sharing needs your approval, the proposed share comes to your desk.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-chest",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/01-library.webp",
+        "caption": "The library lists approved supplier documents beside the reviews and expiry dates coming up.",
+        "otherBrand": "Kestrel Freight, Northgate"
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/03-versions.webp",
+        "caption": "Version three of the hire terms stays approved while the reviewer asks for a correction to clause seven in version four.",
+        "otherBrand": "Northgate"
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/05-audit.webp",
+        "caption": "The audit trail names the people who opened each record, requested changes or approved a version.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/chest/gallery/05-audit.webp",
+      "caption": "The Audit trail lists who opened records, submitted versions, requested changes and recorded approvals, newest first."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/04-people-access.webp",
+        "caption": "People & settings shows staff invitations and session controls beside collections with reader, editor and reviewer roles."
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/05-audit.webp",
+        "caption": "The Audit trail lists who opened records, submitted versions, requested changes and recorded approvals, newest first."
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/01-library.webp",
+        "caption": "The Document library lists approved records with their owners and dates next to a Review and expiry work queue."
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/02-record.webp",
+        "caption": "A general liability certificate record shows its current approved file, a submitted replacement and controls to review it or record completed work."
+      },
+      {
+        "url": "https://justevery.com/seeds/chest/gallery/03-versions.webp",
+        "caption": "The version history keeps v3 marked Current approved while v4 shows the reviewer’s request to correct the damage waiver rate."
+      }
+    ]
+  },
+  "coaster": {
+    "headline": "Know what you owe each employee and why",
+    "subhead": "Give staff one place to claim out-of-pocket expenses. Coaster keeps receipts, manager decisions and payment records together so finance can see where each claim stands.",
+    "capabilities": [
+      {
+        "lead": "Set expense rules.",
+        "text": "Choose when receipts are required and set category limits that flag expenses for review."
+      },
+      {
+        "lead": "Capture the expense.",
+        "text": "Staff attach receipt photos or PDFs and add mileage or per diem to the same claim."
+      },
+      {
+        "lead": "Code the costs.",
+        "text": "Split a purchase across categories and cost centers so the books show where the money went."
+      },
+      {
+        "lead": "Catch exceptions early.",
+        "text": "Flag missing receipts, over-limit expenses and possible duplicates so staff can explain or correct them before submission."
+      },
+      {
+        "lead": "Keep a record of decisions.",
+        "text": "Managers approve, return or reject the submitted version, and each earlier version keeps its receipts and decision."
+      },
+      {
+        "lead": "Reconcile reimbursements.",
+        "text": "Finance groups approved claims and checks that the accounting lines and amounts owed to staff both add up to the batch total."
+      },
+      {
+        "lead": "Close out the payment.",
+        "text": "Download separate CSVs for the books and per-person reimbursements, then record the payment date and reference once the money goes out."
+      }
+    ],
+    "suits": "Coaster suits companies whose staff regularly pay for travel, supplies or client meals out of pocket. It gives managers and finance a shared process when approvals and reimbursements have outgrown email and spreadsheets.",
+    "agents": "Agents set up Coaster in your Cloudflare account with your expense categories, receipt rules and approval roles. Day to day, they draft claims from receipts and propose batches from approved claims. Employees review their draft claims, managers decide what to reimburse and finance brings batches to you for sign-off when your payment rules require it.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-coaster",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/01-claim.webp",
+        "caption": "Two receipts add up to the reimbursed claim, with the manager’s approval in its history.",
+        "otherBrand": "Uber, Officeworks, Kmart — The sample data names a ride service and retailers."
+      },
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/02-approval.webp",
+        "caption": "The manager sees the meal limit and the employee’s explanation beside the decision.",
+        "otherBrand": "Hunter Brewing, Margan Restaurant, Hunter Valley Resort — The sample data names a client and merchants."
+      },
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/04-batch-paid.webp",
+        "caption": "Finance can see each employee’s reimbursement and the payment reference for the batch.",
+        "otherBrand": "Design Week Sydney, CBA — The sample reference includes a bank identifier."
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/coaster/gallery/03-batch-draft.webp",
+      "caption": "Draft batch RB-0002 reconciles two reimbursements to AUD 562.32 and asks for a check before approval."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/03-batch-draft.webp",
+        "caption": "Draft batch RB-0002 reconciles two reimbursements to AUD 562.32 and asks for a check before approval."
+      },
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/01-claim.webp",
+        "caption": "A reimbursed studio supplies claim shows two receipt items, an AUD 128.35 total and its history beside a prepared rides claim."
+      },
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/02-approval.webp",
+        "caption": "The approvals queue opens a launch dinner claim with an over-limit meal and controls to approve, return or reject it."
+      },
+      {
+        "url": "https://justevery.com/seeds/coaster/gallery/04-batch-paid.webp",
+        "caption": "Paid batch RB-0001 lists three reimbursements totalling AUD 1,398.25 with CSV downloads and a payment reference."
+      }
+    ]
+  },
+  "coffer": {
+    "headline": "Know who gave and who needs a thank-you",
+    "subhead": "Give each donor a receipt, see whose thank-you is due and build your next appeal from the people who want to hear from you. Coffer keeps the gifts and the follow-up on the same donor record.",
+    "capabilities": [
+      {
+        "lead": "Online giving.",
+        "text": "Publish campaign pages for one-time and monthly gifts through your Stripe account, with each confirmed payment recorded once in Coffer."
+      },
+      {
+        "lead": "Donor records.",
+        "text": "See gifts, pledges and contact permissions on each donor’s record, alongside their household relationships."
+      },
+      {
+        "lead": "Daily follow-up.",
+        "text": "See which gifts still need a thank-you, which letters are overdue and which batches need attention."
+      },
+      {
+        "lead": "Online receipts.",
+        "text": "Use your own wording for the receipt Coffer emails when an online gift is paid and automatic receipts are enabled."
+      },
+      {
+        "lead": "Letters and statements.",
+        "text": "Prepare and approve batches of thank-you letters and year-end giving statements, then email or print them."
+      },
+      {
+        "lead": "Consent-checked appeals.",
+        "text": "Build an email or postal list from donors who are currently opted in, see why others were left out and export the approved list."
+      },
+      {
+        "lead": "Donor retention.",
+        "text": "Compare giving across years to see who kept giving, who lapsed and who came back."
+      }
+    ],
+    "suits": "Coffer suits US nonprofits that raise money from individual donors. It fits a small fundraising team that shares the work of recording mailed checks, answering donor questions and getting year-end statements out.",
+    "agents": "JustEvery agents set up Coffer in your account and prepare your donor import for review. With the access you grant, they can check payments against the gift ledger, queue missing receipts and prepare an appeal list. The proposed list can come to your desk with the recipients and consent exclusions for approval before export.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-coffer",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/01-today.webp",
+        "caption": "See due and overdue letters alongside batches waiting for action.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/04-appeal.webp",
+        "caption": "Review the proposed recipients and see how many donors were left out for missing or withdrawn consent.",
+        "otherBrand": "Giving Tuesday"
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/05-retention.webp",
+        "caption": "Compare giving by year and open the lists of retained, new, lapsed or recaptured donors.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/coffer/gallery/01-today.webp",
+      "caption": "The Today dashboard shows 41 donors, $42,755.00 given in 2026, acknowledgement letters due and work waiting on a person."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/01-today.webp",
+        "caption": "The Today dashboard shows 41 donors, $42,755.00 given in 2026, acknowledgement letters due and work waiting on a person."
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/03-letters.webp",
+        "caption": "Acknowledgement letters shows six gifts waiting, four letters ready to prepare and thank-you batches with approval, export and sent statuses."
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/05-retention.webp",
+        "caption": "Donor retention compares 2025 with 2026 year to date and breaks giving down by retained, new, lapsed and recaptured donors."
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/02-donors.webp",
+        "caption": "The searchable donor list shows gift totals, last gifts and contact consent alongside the Add a donor form."
+      },
+      {
+        "url": "https://justevery.com/seeds/coffer/gallery/04-appeal.webp",
+        "caption": "An email appeal for 25 recipients awaits audience approval and counts the people excluded because consent was missing or withdrawn."
+      }
+    ]
+  },
+  "easel": {
+    "headline": "See what your hiring plan does to cash",
+    "subhead": "Plan twelve months of revenue, hiring and spending against the cash you expect to have. At each close, see where actual results departed from the budget and the forecast.",
+    "capabilities": [
+      {
+        "lead": "Model revenue and costs.",
+        "text": "Forecast revenue, hiring and expenses from inputs like sales volume, customer churn and planned start dates."
+      },
+      {
+        "lead": "See when cash gets tight.",
+        "text": "Start with your opening balance and project month-end cash using the timing of receipts and payments."
+      },
+      {
+        "lead": "Agree a budget across departments.",
+        "text": "Collect submissions, return them for changes and freeze the approved version with a record of who approved it and when."
+      },
+      {
+        "lead": "Bring in the month’s actuals.",
+        "text": "Import a general ledger CSV, check for duplicate and rejected rows, and reconcile mapped amounts by month."
+      },
+      {
+        "lead": "Test a change before making it.",
+        "text": "Branch the forecast and compare what a slower hiring plan would do to profit and cash."
+      },
+      {
+        "lead": "Find what drove each variance.",
+        "text": "Compare actuals with the approved budget and the forecast from before close, then trace a difference back to its ledger rows."
+      },
+      {
+        "lead": "Keep a record of decisions.",
+        "text": "Publish a monthly review with confirmed explanations, decisions and a named owner and due date for each action."
+      }
+    ],
+    "suits": "Easel suits companies where finance and department heads share responsibility for the budget. It’s a fit when a proposed hire or a change in sales means reconciling several copies of the forecast before anyone can say what it does to cash.",
+    "agents": "JustEvery agents can set up Easel in your Cloudflare account with your fiscal year, departments and planning lines. With the access you grant, they can compare scenarios, read closed-month variances and draft explanations that cite the accepted ledger rows. If hiring changes need your approval, the agent brings the proposed start date and its effect on cash to your desk before finance updates the plan.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-easel",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/01-overview.webp",
+        "caption": "Two cash forecasts sit above a monthly breakdown of revenue and costs.",
+        "otherBrand": "Harbour Analytics"
+      },
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/03-scenarios.webp",
+        "caption": "Compare the working forecast with a slower-hiring alternative while keeping the approved budget intact.",
+        "otherBrand": "Harbour Analytics"
+      },
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/04-review.webp",
+        "caption": "Cloud hosting came in above budget, and its row shows that someone has confirmed the explanation.",
+        "otherBrand": "Harbour Analytics"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/easel/gallery/01-overview.webp",
+      "caption": "Overview shows the FY2027 closing-cash forecast and a slower-hiring downside case above monthly profit and loss with September actuals shaded."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/01-overview.webp",
+        "caption": "Overview shows the FY2027 closing-cash forecast and a slower-hiring downside case above monthly profit and loss with September actuals shaded."
+      },
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/04-review.webp",
+        "caption": "The September 2026 monthly review compares actuals with budget and the prior forecast, with a confirmed explanation for the cloud-hosting variance."
+      },
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/03-scenarios.webp",
+        "caption": "Scenarios lists the approved FY2027 budget, working forecast and slower-hiring case, with controls to branch and compare them."
+      },
+      {
+        "url": "https://justevery.com/seeds/easel/gallery/02-plan.webp",
+        "caption": "The Plan tab lists implementation services and subscriptions and shows a form for adding a revenue model."
+      }
+    ]
+  },
+  "gasket": {
+    "headline": "Keep equipment ready for the next shift",
+    "subhead": "Know what needs servicing, who has the job and what they found. Gasket brings the equipment register, preventive schedules and work orders together.",
+    "capabilities": [
+      {
+        "lead": "Find each asset.",
+        "text": "See where a machine is, who looks after it and whether it is in service or down."
+      },
+      {
+        "lead": "Plan preventive service.",
+        "text": "Schedule recurring work by date, by a meter reading such as run hours, or by both."
+      },
+      {
+        "lead": "Assign work.",
+        "text": "Give preventive jobs and repairs a due date and a technician responsible for the work."
+      },
+      {
+        "lead": "Capture the inspection.",
+        "text": "The work order keeps the original checklist alongside the technician’s results, meter readings, photos and downtime."
+      },
+      {
+        "lead": "Track spare parts.",
+        "text": "Record parts issued and returned against the job and see which stock has fallen below its minimum."
+      },
+      {
+        "lead": "Review before closing.",
+        "text": "A supervisor can approve completed work or return it with a reason."
+      },
+      {
+        "lead": "See what needs attention.",
+        "text": "One view shows overdue jobs, open follow-ups, equipment down now and downtime over the last 30 days."
+      }
+    ],
+    "suits": "Gasket suits small manufacturers and commercial kitchens with their own maintenance crews. It gives the next shift a record of the inspection when a technician finds a fault that someone else needs to fix.",
+    "agents": "JustEvery agents can set up the equipment register in your Cloudflare account and prepare preventive schedules. During the week they can check overdue jobs, assign repairs and propose a new service interval with the reason for the change. You or your maintenance lead review the proposed schedule before it takes effect.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-gasket",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/03-assets.webp",
+        "caption": "Asset register showing machine locations, custodians, service status and upcoming due dates.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/02-work-order.webp",
+        "caption": "Combi oven work order with a service checklist, inspection notes and a linked follow-up repair.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/04-overdue.webp",
+        "caption": "Overdue work alongside equipment down now and 30 days of downtime by asset.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/gasket/gallery/02-work-order.webp",
+      "caption": "An in-progress combi oven service order shows two of three checklist items complete and a follow-up to replace a sticking drain valve."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/02-work-order.webp",
+        "caption": "An in-progress combi oven service order shows two of three checklist items complete and a follow-up to replace a sticking drain valve."
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/01-work.webp",
+        "caption": "The Work queue lists open maintenance orders by equipment, due date, assignee and status, including an overdue blast chiller inspection."
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/03-assets.webp",
+        "caption": "The asset register shows equipment locations, custodians, criticality and service status, with the pass-through dishwasher marked Down."
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/04-overdue.webp",
+        "caption": "Overdue and downtime brings overdue work, items waiting for review, open follow-ups and recent downtime into one view."
+      },
+      {
+        "url": "https://justevery.com/seeds/gasket/gallery/05-proposals.webp",
+        "caption": "Proposals shows a pending rinse-aid parts count with approval and rejection controls, followed by a pending preventive schedule for the cooler compressor."
+      }
+    ]
+  },
+  "gauge": {
+    "headline": "Turn the week’s approved work into client invoices",
+    "subhead": "See what you can bill this week and who has room for the next job. Gauge ties time, expenses and staffing back to each client project.",
+    "capabilities": [
+      {
+        "lead": "See what needs attention.",
+        "text": "The weekly review links missing time, staffing conflicts and unbilled work to the records behind them."
+      },
+      {
+        "lead": "Track work against the estimate.",
+        "text": "See approved hours against the agreed estimate for each project and record changes to scope in a new version of its terms."
+      },
+      {
+        "lead": "Review the hours that go into billing.",
+        "text": "Staff log time by task or use a timer, then submit each entry for a reviewer to approve or return for correction."
+      },
+      {
+        "lead": "Bill at the agreed rate.",
+        "text": "When time is approved, Gauge saves the rate that applied on the work date and the rounding rules from the project terms."
+      },
+      {
+        "lead": "Find room for the next job.",
+        "text": "See remaining hours person by person, with leave accounted for and tentative bookings shown separately from committed work."
+      },
+      {
+        "lead": "Hand billing to the bookkeeper.",
+        "text": "Group approved time, eligible expenses and milestones in a packet that finance can sign off and export without billing the same line twice."
+      },
+      {
+        "lead": "Create client invoices.",
+        "text": "Finance can turn an approved packet into a numbered invoice and download the PDF for the client."
+      }
+    ],
+    "suits": "Gauge is for owners and operations leads at design, marketing and software agencies that bill for time, fixed-fee milestones or both. It fits when several client projects share the same team and end-of-week billing means chasing timesheets while working out who can take the next job.",
+    "agents": "JustEvery sets up Gauge and connects an agent to prepare proposals from your project records. Staff approve drafts of their own time, and project leads can choose between staffing options with the hours and assumptions beside them. If you handle finance, proposed billing packets come to your desk, and you sign off the finished packet before export.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-gauge",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/01-review.webp",
+        "caption": "Compare two people for launch work, see what each option would cost and choose which one to approve.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/04-capacity.webp",
+        "caption": "Next month’s view shows hours remaining for each person and flags a booking conflict.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/05-billing.webp",
+        "caption": "Finance can see the time and expenses available to bill alongside a draft packet awaiting approval.",
+        "otherBrand": "Harbour Coffee"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/gauge/gallery/01-review.webp",
+      "caption": "Week in review puts two staffing alternatives for the launch campaign beside a queue of missing time and decisions due."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/01-review.webp",
+        "caption": "Week in review puts two staffing alternatives for the launch campaign beside a queue of missing time and decisions due."
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/03-time.webp",
+        "caption": "Recorded work lists submitted and approved time entries with controls to approve a revision, return it for correction or review its history."
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/04-capacity.webp",
+        "caption": "Next-month capacity shows available, committed, tentative and remaining hours by person, with a capacity conflict flagged for Ella Patel."
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/05-billing.webp",
+        "caption": "The billing screen lists eligible source lines and an A$370 draft packet for Harbour Coffee with an approval action."
+      },
+      {
+        "url": "https://justevery.com/seeds/gauge/gallery/02-engagements.webp",
+        "caption": "Engagements and agreed work compares approved hours with estimates for three client projects above the client and team lists."
+      }
+    ]
+  },
+  "glove": {
+    "headline": "Take service jobs from request to invoice",
+    "subhead": "Give your office and technicians one record for each job. The office books the work the customer agreed to, the technician records what happened on site and those details carry through to billing.",
+    "capabilities": [
+      {
+        "lead": "Price the work.",
+        "text": "Build a quote from your price book or add custom lines, then record which version the customer accepts."
+      },
+      {
+        "lead": "Let customers book online.",
+        "text": "Publish a service that needs no deposit and let customers in an eligible ZIP code choose an arrival window when a technician is free."
+      },
+      {
+        "lead": "Book the visit.",
+        "text": "Assign accepted work on the dispatch board and review any overlaps before you confirm the booking."
+      },
+      {
+        "lead": "Keep working through a lost signal.",
+        "text": "Technicians record arrival, checklists, notes, photos and materials on their phones, and Glove syncs those records when the connection returns."
+      },
+      {
+        "lead": "Get the customer’s sign-off.",
+        "text": "Close the job with a work summary and a signature, or record why the customer couldn’t sign."
+      },
+      {
+        "lead": "Get invoices ready for accounting.",
+        "text": "Review and export invoices based on the accepted quote and materials used, with a record of any corrections."
+      },
+      {
+        "lead": "See what happened on each job.",
+        "text": "The job timeline shows who recorded the work, changed the booking or approved a step."
+      }
+    ],
+    "suits": "Glove suits plumbing, electrical and HVAC contractors with technicians on the road. It fits when one person coordinates several technicians and the office needs their notes and a list of materials used before it can bill the job.",
+    "agents": "With the access you grant, agents set up your booking time zone, team roles and price book. Day to day, they draft quotes and invoices and propose a technician and time for visits. You choose which proposals your dispatcher can approve and which quotes or invoices come to your desk for sign-off.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-glove",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/01-dispatch.webp",
+        "caption": "The dispatch board shows each technician’s visits and an accepted quote waiting to be booked.",
+        "otherBrand": "Birchgrove Early Learning"
+      },
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/02-job.webp",
+        "caption": "The job record shows the completed checklist, visit notes and timeline through invoice export.",
+        "otherBrand": "Balmain Bakehouse, Harbourview Dental, White Bay Studios, Birchgrove Early Learning, Rozelle Physio"
+      },
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/03-quotes.webp",
+        "caption": "The quotes list shows a request logged by phone alongside an agent draft and quotes customers have accepted.",
+        "otherBrand": "Rozelle Physio, White Bay Studios, Birchgrove Early Learning, Balmain Bakehouse, Harbourview Dental"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/glove/gallery/01-dispatch.webp",
+      "caption": "The Dispatch calendar shows three technicians’ timed visits and a separate Waiting to book card for an accepted quote."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/01-dispatch.webp",
+        "caption": "The Dispatch calendar shows three technicians’ timed visits and a separate Waiting to book card for an accepted quote."
+      },
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/02-job.webp",
+        "caption": "The selected classroom service job shows the accepted price, completed checklist, field evidence, visit notes, and invoice export in its timeline."
+      },
+      {
+        "url": "https://justevery.com/seeds/glove/gallery/03-quotes.webp",
+        "caption": "An open phone request sits above a Quotes table with totals and Sent, Accepted, Agent draft, and Draft statuses."
+      }
+    ]
+  },
+  "larder": {
+    "headline": "Know what you can ship and what you need to make",
+    "subhead": "Before you promise a delivery, see which finished goods are available and which materials the workshop still needs. Follow the order through production, partial shipments and the handoff to your accountant.",
+    "capabilities": [
+      {
+        "lead": "See what needs attention.",
+        "text": "Start the day with shortages, overdue purchases, quarantined stock and decisions waiting for approval in one view."
+      },
+      {
+        "lead": "Reserve stock for each order.",
+        "text": "See what’s on hand, what’s spoken for and what’s due in, then set aside stock so it can’t be sold twice."
+      },
+      {
+        "lead": "Plan what to buy or make.",
+        "text": "Draft a purchase or work order from a shortage with the quantity, date needed and orders behind it."
+      },
+      {
+        "lead": "Receive stock by lot.",
+        "text": "Record partial deliveries and hold suspect stock in quarantine until someone decides to release or reject it."
+      },
+      {
+        "lead": "Track what each job used.",
+        "text": "Keep each job on the bill of materials it started with and record materials used, finished units, scrap and actual material cost."
+      },
+      {
+        "lead": "Ship what’s ready.",
+        "text": "Pick and pack from reserved stock, record the carrier and tracking, and see what’s still owed after a partial shipment."
+      },
+      {
+        "lead": "Hand off to your accountant.",
+        "text": "Export a CSV of receipts, production costs and invoice lines, then match each line against your accountant’s ledger."
+      }
+    ],
+    "suits": "Larder suits small manufacturers who buy materials or components and make the products they sell, from woodworking shops to small assembly teams. It gives sales and the shop floor a shared view when several orders draw on the same stock or part of an order has to ship ahead of the rest.",
+    "agents": "JustEvery agents set up Larder in your account and show you which items, stock balances and open orders your import would bring in. They check for shortages and draft purchase or work orders for your team to approve. If you reserve large purchases for your desk, you see what the restock costs and which orders need it.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-larder",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/01-today.webp",
+        "caption": "A shortage, a lot on hold and a late purchase share the page with a restock ready for review.",
+        "otherBrand": "Tasmanian Timber Co, Paper & Parcel"
+      },
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/02-order.webp",
+        "caption": "See how many walnut serving boards have shipped, how many are reserved and how many are still short.",
+        "otherBrand": "Harbour Kitchen Co"
+      },
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/04-handoff.webp",
+        "caption": "Opening stock, a customer shipment and a supplier receipt are ready to download as a CSV.",
+        "otherBrand": "Harbour Kitchen Co, Tasmanian Timber Co"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/larder/gallery/03-stock.webp",
+      "caption": "Stock on hand breaks out on-hand, reserved, available, quarantined, expected, and to-promise quantities by item."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/03-stock.webp",
+        "caption": "Stock on hand breaks out on-hand, reserved, available, quarantined, expected, and to-promise quantities by item."
+      },
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/01-today.webp",
+        "caption": "Today lists four exceptions and a draft purchase order with Approve and Review controls under Needs a person."
+      },
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/02-order.webp",
+        "caption": "A part-shipped order for walnut serving boards shows the quantity short, available-to-promise stock, and actions to reserve or pick and pack."
+      },
+      {
+        "url": "https://justevery.com/seeds/larder/gallery/04-handoff.webp",
+        "caption": "A sent accounting handoff lists stock, shipment, and receipt lines waiting for ledger acknowledgement and offers a CSV download."
+      }
+    ]
+  },
+  "locket": {
+    "headline": "Send the contract version your team approved",
+    "subhead": "Keep customer and supplier contracts moving from draft to signature. Once a contract is signed, see who owes what and the last day to give notice.",
+    "capabilities": [
+      {
+        "lead": "Start from approved templates.",
+        "text": "Fill in the required fields and record the clause wording you use."
+      },
+      {
+        "lead": "See what changed.",
+        "text": "Compare revisions line by line and keep the original files for each version."
+      },
+      {
+        "lead": "Review the exact wording.",
+        "text": "Record findings against your clause playbook with the quoted passage and any proposed wording."
+      },
+      {
+        "lead": "Approve the exact version.",
+        "text": "After approval, a new version or a change to the contract value sends the agreement back for review."
+      },
+      {
+        "lead": "Prepare the signing handoff.",
+        "text": "Download the approved version as a PDF with the recipients in signing order for your signing service."
+      },
+      {
+        "lead": "Keep obligations on schedule.",
+        "text": "Give each obligation an owner, a due date and a schedule if it repeats."
+      },
+      {
+        "lead": "Act before notice is due.",
+        "text": "See deadlines in each agreement’s time zone and record whether to renew, renegotiate or terminate."
+      }
+    ],
+    "suits": "Locket suits operations and legal teams at growing companies that manage their own customer and supplier contracts. It fits when your team has outgrown email threads for approvals and a spreadsheet for renewal dates.",
+    "agents": "JustEvery agents set up Locket in your Cloudflare account and prepare new contract requests from the details you provide. They can also draft a renewal notice against an existing agreement. If you’re the approver, the draft comes to your desk so you can check the wording before it goes out.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-locket",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/02-review-findings.webp",
+        "caption": "Review findings compares a 60-day payment clause with the playbook’s 45-day limit and a proposed rewrite at 30 days.",
+        "otherBrand": "Harbour Supplies"
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/04-renewals.webp",
+        "caption": "Renewals shows notice deadlines in local time and the options to renew, renegotiate or terminate.",
+        "otherBrand": "Brightside Energy, Lumina Cloud, Atlas Logistics, Wattle Workspace, Fern Accounting"
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/05-proposals.webp",
+        "caption": "Proposals shows an agent’s proposed contract request, supporting evidence and approval controls.",
+        "otherBrand": "Banksia Health"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/locket/gallery/02-review-findings.webp",
+      "caption": "The Review tab flags a 60-day payment clause on version 1, proposes 30-day wording, and offers a form to record another finding on that version."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/02-review-findings.webp",
+        "caption": "The Review tab flags a 60-day payment clause on version 1, proposes 30-day wording, and offers a form to record another finding on that version."
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/01-agreements.webp",
+        "caption": "The Agreements register shows status filters and a selected print production agreement with its status timeline and version history."
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/03-terms-obligations.webp",
+        "caption": "An executed design retainer shows a confirmed end date and notice period alongside a proposed quarterly obligation to confirm or reject."
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/04-renewals.webp",
+        "caption": "Renewals lists upcoming notice deadlines and lets the owner choose whether to renew, renegotiate, or terminate the selected agreement."
+      },
+      {
+        "url": "https://justevery.com/seeds/locket/gallery/05-proposals.webp",
+        "caption": "Proposals shows a pending intake extraction with the agent’s proposed changes, evidence, and fields to approve or reject it."
+      }
+    ]
+  },
+  "lodge": {
+    "headline": "Track each vacancy from approval to offer",
+    "subhead": "Know where each role stands and what needs your team’s attention. Lodge keeps applications, interview feedback and approvals together from the vacancy request to the offer decision.",
+    "capabilities": [
+      {
+        "lead": "Approve the role before it goes live.",
+        "text": "Sign off on the pay range, headcount and hiring manager before publishing the vacancy."
+      },
+      {
+        "lead": "Give candidates a place to apply.",
+        "text": "Publish an application page for each approved role and give applicants a receipt when they submit."
+      },
+      {
+        "lead": "See why an application moved.",
+        "text": "The application history records who moved it, when and why."
+      },
+      {
+        "lead": "Find an interview time.",
+        "text": "Collect availability from the candidate and panel, then download a calendar invitation for the agreed time."
+      },
+      {
+        "lead": "Collect independent feedback.",
+        "text": "Interviewers score candidates against the agreed criteria, and each scorecard stays private until the hiring manager releases feedback."
+      },
+      {
+        "lead": "Approve the exact offer.",
+        "text": "Review the pay and start date alongside the candidate’s stage history and released scorecards before signing off on the terms."
+      },
+      {
+        "lead": "Hand off the hire.",
+        "text": "Record the outcome and export the accepted hire’s role, pay and start date for HR."
+      }
+    ],
+    "suits": "Lodge suits companies where one recruiter or operations lead coordinates hiring for several managers. When two roles reach interviews in the same week, the team can see who still owes feedback and which offer needs a decision.",
+    "agents": "JustEvery’s agents can set up Lodge in your Cloudflare account and draft vacancies from your hiring brief. With the access your policy allows, they can propose interview arrangements, draft candidate updates and prepare debriefs from released scorecards. You or your designated approver decide which proposals to apply and sign off on the exact vacancy and offer terms.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-lodge",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/01-overview.webp",
+        "caption": "Open roles, active applications, pending approvals and scorecards still to write.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/03-application.webp",
+        "caption": "One application with its stage history, scheduled interview and scorecard status.",
+        "otherBrand": "Northline Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/04-approvals.webp",
+        "caption": "A vacancy approval showing the pay range, headcount, stages and scoring criteria, with an offer approval below.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/lodge/gallery/01-overview.webp",
+      "caption": "Lodge’s overview counts two open vacancies, six active applications, two pending approvals and five scorecards to write."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/04-approvals.webp",
+        "caption": "The Approvals page shows Maya Chen’s vacancy and offer requests, with a decision field and a place to record the reason on the vacancy request."
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/02-applications.webp",
+        "caption": "The Applications page groups candidates under Product Designer and Full Stack Engineer and shows each candidate’s stage and panel scorecard count."
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/01-overview.webp",
+        "caption": "Lodge’s overview counts two open vacancies, six active applications, two pending approvals and five scorecards to write."
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/03-application.webp",
+        "caption": "Daniel Brooks’s Product Designer application shows his stage history, a scheduled interview and which panel scorecards are still waiting."
+      },
+      {
+        "url": "https://justevery.com/seeds/lodge/gallery/05-audit.webp",
+        "caption": "The audit history records who did what and when for applications, candidate requests, drafted messages and scheduling proposals."
+      }
+    ]
+  },
+  "nectar": {
+    "headline": "Show customers how you arrived at their bill",
+    "subhead": "Answer a billing question down to the seat, service period or usage event. Nectar brings the calculation, the invoice and the outstanding balance into one place.",
+    "capabilities": [
+      {
+        "lead": "Bill plans, seats and usage together.",
+        "text": "Nectar puts recurring fees, seat charges and metered usage on the same invoice."
+      },
+      {
+        "lead": "Check usage before billing.",
+        "text": "Import a CSV or connect your metering feed, then spot days with no usage and events that arrived after the period closed."
+      },
+      {
+        "lead": "Review the whole bill run.",
+        "text": "Compare totals with the previous run and see which draft invoices need attention before you issue them."
+      },
+      {
+        "lead": "Show how a charge was calculated.",
+        "text": "Open an invoice line to see its quantity, price and the usage events or service dates behind it."
+      },
+      {
+        "lead": "Preview a change in terms.",
+        "text": "See what a proposed discount or price change would do to the affected invoices before you approve it."
+      },
+      {
+        "lead": "Follow up on overdue invoices.",
+        "text": "See how long each balance has been overdue and draft a reminder from the amounts still owed."
+      }
+    ],
+    "suits": "Nectar suits B2B software and service companies that charge a recurring fee plus seats or usage. It helps when two customers can use the same amount and owe different totals because their contracts have different prices.",
+    "agents": "JustEvery sets up Nectar and connects your metering feed with the access you grant. Agents can submit usage, draft overdue reminders and propose a correction when usage changes. Proposed corrections and price changes come to you or your finance operator for approval with the effect on the invoice.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-nectar",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/01-bill-run.webp",
+        "caption": "The August bill run shows six issued invoices, with tax and totals for each customer and for the month.",
+        "otherBrand": "Atlas Field Services, Cedar Health Systems, Harbor Logistics, Juniper Analytics"
+      },
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/02-usage.webp",
+        "caption": "Finance can check event counts, totals and unbilled usage from earlier periods before calculating charges.",
+        "otherBrand": "Atlas Field Services, Cedar Health Systems, Harbor Logistics"
+      },
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/04-proposal.webp",
+        "caption": "The owner sees exactly how much a proposed renewal discount would take off each of the next two invoices.",
+        "otherBrand": "Cedar"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/nectar/gallery/01-bill-run.webp",
+      "caption": "The finalised August 2026 bill run shows six invoices totalling $8,800.74, no exceptions and a review link for each visible invoice."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/01-bill-run.webp",
+        "caption": "The finalised August 2026 bill run shows six invoices totalling $8,800.74, no exceptions and a review link for each visible invoice."
+      },
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/02-usage.webp",
+        "caption": "The October pre-rating view lists customer meter totals and counts unbilled events from earlier periods that will be billed as late usage."
+      },
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/03-receivables.webp",
+        "caption": "Receivables shows balances by customer and ageing band, with $6,335.16 past due and a Draft reminder button on each row."
+      },
+      {
+        "url": "https://justevery.com/seeds/nectar/gallery/04-proposal.webp",
+        "caption": "The pending Cedar renewal proposal shows how a 5% discount changes the November and December invoices and gives the owner a place to decide."
+      }
+    ]
+  },
+  "pantry": {
+    "headline": "Close the month with reconciled books",
+    "subhead": "See what customers owe, where the money went and which transactions need your attention. Pantry brings bank and card activity, receipts, invoices and bills into one set of books.",
+    "capabilities": [
+      {
+        "lead": "Reconcile to your statements.",
+        "text": "Bring in bank and card transactions from feeds or statement files, file routine items with rules and see which entries still need a match."
+      },
+      {
+        "lead": "Keep the receipts with the books.",
+        "text": "Upload or forward receipts and attach them to the matching transactions so you can find the evidence from the ledger."
+      },
+      {
+        "lead": "Track what’s owed.",
+        "text": "Send invoices, follow up on unpaid balances and keep supplier bills alongside their source documents."
+      },
+      {
+        "lead": "Trace the numbers.",
+        "text": "Switch between cash and accrual views of profit and loss or the balance sheet and open the entries behind a figure."
+      },
+      {
+        "lead": "Resolve unclear transactions.",
+        "text": "Pantry asks what an unexplained payment was for, links to the transaction and shows how your answer would change the books."
+      },
+      {
+        "lead": "Close with your accountant.",
+        "text": "Work through the month-end checklist, lock the period and hand over a package with the reports, ledger and reconciliation records."
+      }
+    ],
+    "suits": "Pantry suits a US service business with one legal entity, a bookkeeper and an outside accountant. It’s a fit when bank downloads, receipts and invoice records are spread across systems and your team has to pull them together at every close.",
+    "agents": "JustEvery agents set up Pantry in your Cloudflare account and help bring in opening balances and connect the bank feeds you authorize. During the month they propose matches and journal entries that cite source records, then prepare the close packet. Proposed entries come to you or your bookkeeper with the records you need to approve them, and you decide who can lock the month.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-pantry",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/02-bank.webp",
+        "caption": "A rule has filed one subscription while another transaction is still pending.",
+        "otherBrand": "American Express, Blue Bottle Coffee, Adobe Creative Cloud, Home Depot, Stripe, Dana Ruiz Photography, Cedar Studio, Chase — The sample bank feed names third-party products, including a software subscription."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/04-questions.webp",
+        "caption": "The owner explains a $2,000 transfer and sees the effect on net income before confirming.",
+        "otherBrand": "Claude Sonnet 5.5 — The settings panel names the model used to interpret the answer."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/03-close.webp",
+        "caption": "September’s trial balance checks out, and the checklist identifies a bill with no document or recorded explanation.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/pantry/gallery/03-close.webp",
+      "caption": "The September 2026 close shows five checks to resolve, the disabled period lock and an empty approval history."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/03-close.webp",
+        "caption": "The September 2026 close shows five checks to resolve, the disabled period lock and an empty approval history."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/02-bank.webp",
+        "caption": "Bank shows pending and filed transactions beside live Chase feeds and an American Express card that needs to be re-linked."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/01-sales.webp",
+        "caption": "Sales & bills shows invoice totals by status alongside customer invoices with issue dates, due dates and open balances."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/04-questions.webp",
+        "caption": "Pantry asks about a $2,000 payment, proposes filing it under 6000 Contractors, shows the effect on September net income and asks the owner to confirm."
+      },
+      {
+        "url": "https://justevery.com/seeds/pantry/gallery/05-agent-work.webp",
+        "caption": "Agent work shows a proposed explanation for the Northstar retainer’s share of invoiced revenue with Approve and Reject controls."
+      }
+    ]
+  },
+  "pier": {
+    "headline": "Ship from the right warehouse",
+    "subhead": "See which warehouse can fill an order and what still needs picking before the carrier arrives. Pier keeps the sales order, reserved stock and pick list together so the team can split a shipment or resolve a shortage.",
+    "capabilities": [
+      {
+        "lead": "Stock by bin.",
+        "text": "See what’s available to sell by warehouse and bin, with separate figures for reservations, quarantine, transit and expected receipts."
+      },
+      {
+        "lead": "Order routing.",
+        "text": "Route incoming orders by channel or shipping zone, reserve what’s available and track the rest as backorders."
+      },
+      {
+        "lead": "Pick, pack and dispatch.",
+        "text": "Scan bins and items as you pick, pack orders into cartons and see what’s still due before each carrier pickup."
+      },
+      {
+        "lead": "Receiving and transfers.",
+        "text": "Scan deliveries against purchase orders and track stock sent between warehouses until the receiving team checks it in."
+      },
+      {
+        "lead": "Physical counts.",
+        "text": "Reconcile a physical count against stock movements and review differences before adjusting a bin’s balance."
+      },
+      {
+        "lead": "Replenishment.",
+        "text": "Use demand, supplier lead times and expected receipts to calculate what to buy and draft purchase orders."
+      },
+      {
+        "lead": "Retail EDI.",
+        "text": "Bring in retailer purchase orders in X12 format and prepare acknowledgments, ship notices, carton labels and shipment invoices."
+      }
+    ],
+    "suits": "Pier is for wholesalers and distributors that buy finished goods and ship to business customers. It fits teams that take orders from several channels or serve different regions from different warehouses.",
+    "agents": "At setup, JustEvery agents map your item, bin and opening stock files and flag discrepancies for review. They check shortages and draft purchase orders using current demand, incoming stock and supplier lead times. When your spending rules assign a purchase to you, it reaches your desk with the supplier, quantities, cost and expected delivery date.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-pier",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/01-sales-orders.webp",
+        "caption": "Compare a split shipment, a backorder or a stock reallocation for a short order that lists UPS Ground as the carrier.",
+        "otherBrand": "Riverside Building, Metro Materials, Granite City Supply, Hartwell Hardware, Red Rock Hardware, Valley Supply Co, Frontier Supply, Sterling Builders, High Plains Supply, Cobalt Construction, Summit Industrial, Lakeside Tools, UPS Ground, Harbor Ceramics"
+      },
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/02-stock.webp",
+        "caption": "Check what’s on hand, reserved and available in each Reno warehouse bin.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/03-purchasing.webp",
+        "caption": "Compare projected stockouts and suggested purchase quantities by item and warehouse.",
+        "otherBrand": "Collins Supply Co."
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/pier/gallery/02-stock.webp",
+      "caption": "The Stock screen breaks down on-hand, reserved, available, quarantined and expected quantities by item and bin in Reno DC."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/02-stock.webp",
+        "caption": "The Stock screen breaks down on-hand, reserved, available, quarantined and expected quantities by item and bin in Reno DC."
+      },
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/01-sales-orders.webp",
+        "caption": "The Sales orders screen highlights a 28-mug shortage and offers split shipment, backorder and reallocation options."
+      },
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/03-purchasing.webp",
+        "caption": "The Purchasing screen lists projected stockouts, reorder rules and suggested purchase quantities for Newark DC and Reno DC."
+      },
+      {
+        "url": "https://justevery.com/seeds/pier/gallery/04-edi.webp",
+        "caption": "Retail EDI shows four documents due across two retailers and lists two missed transmission deadlines."
+      }
+    ]
+  },
+  "purse": {
+    "headline": "Control spending from request to receipt",
+    "subhead": "See who approved a purchase, what the supplier delivered and whether the invoice matches. Follow each line from the original request through to the receipt.",
+    "capabilities": [
+      {
+        "lead": "Capture what teams need.",
+        "text": "Draft requests with line items, a need-by date, a cost centre and supporting files."
+      },
+      {
+        "lead": "Compare supplier quotes.",
+        "text": "Review quoted prices, freight, tax and delivery terms together, with each currency shown separately."
+      },
+      {
+        "lead": "Set who can approve spending.",
+        "text": "Give approvers limits and budgets by category and project, and record each decision against the exact request revision."
+      },
+      {
+        "lead": "Turn approvals into purchase orders.",
+        "text": "Create a numbered order from approved lines, download it for the supplier and record when you issue it."
+      },
+      {
+        "lead": "Track what arrives.",
+        "text": "Record partial deliveries and returns against order lines so buyers can see what’s still due."
+      },
+      {
+        "lead": "Catch invoice discrepancies.",
+        "text": "Compare invoice lines with orders and receipts to flag price differences, quantity mismatches and receipt shortfalls."
+      },
+      {
+        "lead": "See what you’ve committed.",
+        "text": "See how much is still committed in each currency, which deliveries are overdue and which supplier agreements are up for renewal."
+      }
+    ],
+    "suits": "Purse suits companies where several teams buy from known suppliers and finance needs a consistent approval process. It’s a fit when someone has to piece together emails and spreadsheets to tell whether a purchase was approved, ordered or received.",
+    "agents": "JustEvery agents can set up Purse in your Cloudflare account with your supplier records, purchasing roles and approval limits. With the access you grant, they can draft requests, compare quotes and check what’s still due on open orders. If your company requires owner approval before an order is issued, the agent brings the supplier, amount and line items to your desk for a decision.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-purse",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/01-overview.webp",
+        "caption": "See outstanding commitments, requests awaiting approval and an overdue purchase order.",
+        "otherBrand": "Northside Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/02-requests.webp",
+        "caption": "Requests and approvals shows each request’s need-by date, amount and approval status.",
+        "otherBrand": "Northside Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/04-authority.webp",
+        "caption": "Approval authority shows approvers, spending limits, budgets and a delegation with an expiry date.",
+        "otherBrand": "Northside Studio"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/purse/gallery/03-orders.webp",
+      "caption": "Purchase orders and receiving shows order statuses and due dates above an invoice discrepancy table."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/03-orders.webp",
+        "caption": "Purchase orders and receiving shows order statuses and due dates above an invoice discrepancy table."
+      },
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/01-overview.webp",
+        "caption": "The Northside Studio overview shows outstanding commitments by currency, requests awaiting approval, an overdue purchase order and supplier renewals."
+      },
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/02-requests.webp",
+        "caption": "Requests and approvals lists purchase requests with need-by dates, amounts and decision statuses."
+      },
+      {
+        "url": "https://justevery.com/seeds/purse/gallery/04-authority.webp",
+        "caption": "Approval authority lists category-specific spending limits and budgets alongside an active delegation."
+      }
+    ]
+  },
+  "willow": {
+    "headline": "Carry staff changes from HR through to payroll",
+    "subhead": "Give payroll the right changes for each pay period. Willow keeps start dates, role changes, departures and approved leave in one people register and prepares a file for the payroll provider you already use.",
+    "capabilities": [
+      {
+        "lead": "Find the right record.",
+        "text": "See each person’s role, department, location and manager in the directory, then open their employment history."
+      },
+      {
+        "lead": "See when a change takes effect.",
+        "text": "Schedule a new role, manager or working pattern from a specific date and keep the earlier terms on record."
+      },
+      {
+        "lead": "Give each task an owner.",
+        "text": "Use checklists with assignees and due dates when someone joins, changes roles or leaves."
+      },
+      {
+        "lead": "Work out leave in hours.",
+        "text": "Employees see what a request would leave in their balance, and the request goes to the manager or leave team for a decision."
+      },
+      {
+        "lead": "Keep sensitive records private.",
+        "text": "Set who can see pay, private documents and personal details, with an audit trail for access to sensitive records."
+      },
+      {
+        "lead": "Hand off payroll changes.",
+        "text": "Preview starts, departures, changes to employment terms and approved leave for the pay period, then export the reviewed file."
+      }
+    ],
+    "suits": "Willow fits small and midsize US employers that want to keep their payroll provider while bringing employee records and leave together. It’s for the HR or operations lead whose next hire needs a manager, IT and payroll ready by the start date.",
+    "agents": "Agents set Willow up in your Cloudflare account using the company details and access you provide. Day to day, agents can check the employee records they have permission to see and draft onboarding plans that show exactly what would change. You set what agents may do and approve leave policies, and HR approves each onboarding plan before Willow applies it.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-willow",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/03-person.webp",
+        "caption": "An employee’s current terms, a scheduled role change and their leave balance",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/04-proposal.webp",
+        "caption": "A proposed new starter’s details, ready for HR to review",
+        "otherBrand": "harbour-field.example"
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/05-payroll.webp",
+        "caption": "A draft payroll batch with two starts, a role change and the CSV preview",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/willow/gallery/03-person.webp",
+      "caption": "The employee record shows current and scheduled roles, pay and a paid time off balance."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/02-people.webp",
+        "caption": "The People register lists each employee’s role, department, location, manager and employment status."
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/03-person.webp",
+        "caption": "The employee record shows current and scheduled roles, pay and a paid time off balance."
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/05-payroll.webp",
+        "caption": "A draft payroll export lists two starts, one job-title change and a preview of the output file."
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/01-home.webp",
+        "caption": "The Harbor & Field dashboard shows tasks for joiners, movers and leavers next to leave requests and the signed-in user’s paid time off balance."
+      },
+      {
+        "url": "https://justevery.com/seeds/willow/gallery/04-proposal.webp",
+        "caption": "The pending joiner proposal lists the exact employee record fields the People planning assistant prepared for approval."
+      }
+    ]
+  },
+  "buoy": {
+    "headline": "See which renewals need attention",
+    "subhead": "Give your team time to act before a notice deadline. Buoy brings contract dates, billing and support evidence, and renewal decisions together on each customer account.",
+    "capabilities": [
+      {
+        "lead": "See when notice is due.",
+        "text": "Buoy calculates the notice deadline from each confirmed renewal date and its contract terms."
+      },
+      {
+        "lead": "Find the reason for a risk flag.",
+        "text": "Open the account to see the overdue invoice or urgent support ticket count behind the flag, with its source and observation date."
+      },
+      {
+        "lead": "Spot evidence that needs a refresh.",
+        "text": "Buoy marks stale or missing billing and support observations on the account."
+      },
+      {
+        "lead": "Give follow-up a due date.",
+        "text": "Approve a proposed next step to create a task, then record what happened when the work is done."
+      },
+      {
+        "lead": "Keep a record of the decision.",
+        "text": "See whether the customer renewed, left or deferred, with the reason, evidence and who approved it."
+      },
+      {
+        "lead": "Check the impact of an import.",
+        "text": "Preview which accounts and records a billing or support data import would change before applying it."
+      }
+    ],
+    "suits": "Buoy suits founders and customer success leads at B2B companies with recurring contracts. It helps when the person calling a customer about renewal has to ask finance about an unpaid invoice and support about an unresolved ticket.",
+    "agents": "JustEvery sets up Buoy in your Cloudflare account. Agents check upcoming renewals against the evidence on each account and draft the next step or a renewal decision. You or an authorized admin review the proposal and its evidence before it becomes a task or a recorded outcome.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-buoy",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/01-accounts.webp",
+        "caption": "The renewal list shows which notice deadlines are coming up and why an account needs attention.",
+        "otherBrand": "Harbour Studio, Cedar Health, Northstar Logistics, Orchard Workshop, Mariner Analytics, Willow Learning, Summit Engineering, Atlas Coffee, Juniper Design"
+      },
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/02-account.webp",
+        "caption": "A customer’s renewal terms sit beside the overdue invoice and urgent ticket behind its risk flag.",
+        "otherBrand": "Harbour Studio"
+      },
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/03-playbook.webp",
+        "caption": "The account history shows a follow-up awaiting approval and why an earlier renewal decision was deferred.",
+        "otherBrand": "Harbour Studio"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/buoy/gallery/02-account.webp",
+      "caption": "Harbour Studio is marked at risk, with its renewal deadline, overdue invoice and urgent support ticket shown together."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/02-account.webp",
+        "caption": "Harbour Studio is marked at risk, with its renewal deadline, overdue invoice and urgent support ticket shown together."
+      },
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/01-accounts.webp",
+        "caption": "The Accounts grid shows renewal dates, notice deadlines and billing or support risk signals for each customer."
+      },
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/03-playbook.webp",
+        "caption": "Harbour Studio’s approval history shows a prepared next-step proposal, an approved support follow-up and an approved renewal deferral."
+      },
+      {
+        "url": "https://justevery.com/seeds/buoy/gallery/04-tasks.webp",
+        "caption": "Harbour Studio’s record shows a completed invoice review, an open support follow-up and the evidence for a deferred renewal."
+      }
+    ]
+  },
+  "lanyard": {
+    "headline": "Staff the week and get hours ready for payroll",
+    "subhead": "Your crew knows when to come in, and payroll gets a file of the hours your managers have approved. Staff clock in and out on their phones.",
+    "capabilities": [
+      {
+        "lead": "Plan around availability.",
+        "text": "Check the draft roster for overlapping shifts, approved time off and assignments outside someone’s available hours."
+      },
+      {
+        "lead": "Confirm the week.",
+        "text": "Once a manager publishes the roster, each person can see and confirm their own shifts."
+      },
+      {
+        "lead": "Capture time on the floor.",
+        "text": "Staff clock in, record unpaid breaks and clock out on their phones to submit a timesheet."
+      },
+      {
+        "lead": "Resolve missed punches.",
+        "text": "A manager can enter missed time with a reason or correct an approved timesheet while keeping the original record."
+      },
+      {
+        "lead": "Hand off approved hours.",
+        "text": "Review hours by employee and payroll ID, then export a CSV for your existing payroll process."
+      },
+      {
+        "lead": "Carry corrections forward.",
+        "text": "If approved hours change after export, the next payroll file carries just the difference."
+      }
+    ],
+    "suits": "Lanyard suits US cafés, shops and service businesses that schedule hourly staff by the week. It’s a fit when a manager writes the roster, but the person preparing payroll still has to piece together late starts, breaks and missed punches.",
+    "agents": "Agents set up Lanyard in your company’s account with your venue’s time zone. They can draft the next roster from staff availability and prepare a payroll file from approved timesheets, asking you first when your policy requires it. A manager publishes the roster, approves worked time and signs off on the export.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-lanyard",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/01-roster.webp",
+        "caption": "See who confirmed opening and lunch service while the following week is still in draft.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/02-timesheets.webp",
+        "caption": "A manager can see where each entry came from, how long the break was and which hours still need approval.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/03-payroll.webp",
+        "caption": "Preview the next CSV before export and find the provider reference for the previous batch.",
+        "otherBrand": null
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/lanyard/gallery/01-roster.webp",
+      "caption": "Published and draft roster weeks sit above shift cards with staff assignments, times, breaks and confirmations."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/01-roster.webp",
+        "caption": "Published and draft roster weeks sit above shift cards with staff assignments, times, breaks and confirmations."
+      },
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/02-timesheets.webp",
+        "caption": "Submitted and approved timesheets show shift times, breaks, how each shift was recorded and options to approve or correct entries."
+      },
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/03-payroll.webp",
+        "caption": "Two payroll batches show CSV previews, a download for the acknowledged batch and an approval checkbox for the draft export."
+      },
+      {
+        "url": "https://justevery.com/seeds/lanyard/gallery/04-people.webp",
+        "caption": "Team cards list staff and managers with payroll IDs, active status and invitation controls."
+      }
+    ]
+  },
+  "terrace": {
+    "headline": "See where rent is overdue and repairs need a decision",
+    "subhead": "Open a tenancy to see what the tenant owes, when the lease ends and which repairs you’ve approved. Terrace keeps the inspection photos and the repair handoff with the property.",
+    "capabilities": [
+      {
+        "lead": "Tenancy records.",
+        "text": "Look up who lives at each address, who owns it, when the lease ends and how often rent is due."
+      },
+      {
+        "lead": "Rent and arrears.",
+        "text": "Log rent charges and payments received elsewhere to see what’s outstanding and what’s overdue."
+      },
+      {
+        "lead": "Lease renewals.",
+        "text": "Prepare a new end date and rent for approval and keep a record of the previous terms."
+      },
+      {
+        "lead": "Photo inspections.",
+        "text": "Save dated notes and original photos against the tenancy so you can refer back to what you found."
+      },
+      {
+        "lead": "Maintenance handoffs.",
+        "text": "Approve the scope, trade contact, estimate and due date, then record when you pass the approved work to the contractor."
+      },
+      {
+        "lead": "Owner statements.",
+        "text": "Export a CSV that shows the opening balance, rent charges, recorded receipts and closing balance for a tenancy over a selected period."
+      },
+      {
+        "lead": "Tenancy imports.",
+        "text": "Preview a tenancy CSV and approve the rows before they become live records."
+      }
+    ],
+    "suits": "Independent landlords can see who’s behind on rent and which leases are coming up for renewal. Small property managers can keep inspection evidence and repair approvals with each tenancy while taking payments through their existing system.",
+    "agents": "JustEvery agents set up Terrace in your Cloudflare account and prepare your tenancy list for import. With the access you grant, they can check for expiring leases and draft arrears follow-ups or maintenance proposals. If your policy calls for your approval on repairs above a set amount, the agent brings the scope, estimate and due date to your desk.",
+    "command": "npx -y @runeditrun/rer dev just-every/run-terrace",
+    "screens": [
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/02-tenancy.webp",
+        "caption": "Review proposed rent and a new lease end date alongside the current terms.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/03-rent.webp",
+        "caption": "Check outstanding and overdue balances and record a payment received elsewhere.",
+        "otherBrand": null
+      },
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/04-inspections.webp",
+        "caption": "A completed inspection with a photo sits alongside approved work awaiting handoff.",
+        "otherBrand": "River City Cooling"
+      }
+    ],
+    "hero": {
+      "url": "https://justevery.com/seeds/terrace/gallery/02-tenancy.webp",
+      "caption": "A Paddington tenancy shows its current lease and rent beside a pending renewal proposal and a form to prepare a renewal."
+    },
+    "gallery": [
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/03-rent.webp",
+        "caption": "Rent & arrears shows outstanding and overdue balances, weekly charges and a form to record an external receipt."
+      },
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/01-tenancies.webp",
+        "caption": "The Tenancies list shows property addresses, tenants, lease end dates, rent amounts and which renewals are pending."
+      },
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/02-tenancy.webp",
+        "caption": "A Paddington tenancy shows its current lease and rent beside a pending renewal proposal and a form to prepare a renewal."
+      },
+      {
+        "url": "https://justevery.com/seeds/terrace/gallery/04-inspections.webp",
+        "caption": "A completed inspection with a kitchen sink photo sits beside an approved air conditioner service awaiting external handoff."
+      }
+    ]
+  }
+}
