@@ -4,7 +4,7 @@
  * copied from SITE_SOURCE (default: the final/ folder of the harness site
  * project). Repeatable: site/ is removed and copied whole each time, so a page
  * deleted at the source disappears here too. The source's tooling and notes
- * stay behind (build/, any src/ folder, *.md, names starting with . or _,
+ * stay behind (build/, any src/ or shots/ folder, *.md, names starting with . or _,
  * the kit specimen); everything else is copied byte for byte. `npm run build:cloudflare` does the rest.
  *
  *   npm run site:sync
@@ -30,6 +30,7 @@ function servedFile(path) {
     !/^[._]/.test(name) &&
     !name.endsWith('.md') &&
     name !== 'src' &&
+    name !== 'shots' &&
     !LEFT_OUT.has(rel)
   );
 }
