@@ -31,18 +31,15 @@
   </header>
 
   <section class="section first-day" aria-labelledby="first-day-h">
-    <div class="figure is-wide" data-figure="first-day"></div>
     <h2 class="sr-only" id="first-day-h">The first day</h2>
-    <ol class="steps is-row glance">
-      <li class="step"><span class="step-n">1</span><h3 class="h3">Sign in</h3><p>An emailed link or your GitHub account.</p><a class="link-more" href="#step-1">Step 1</a></li>
-      <li class="step"><span class="step-n">2</span><h3 class="h3">Name your Business</h3><p>Your company's account, with a proposed set of tools.</p><a class="link-more" href="#step-2">Step 2</a></li>
-      <li class="step"><span class="step-n">3</span><h3 class="h3">Tell it about your company</h3><p>Your details, entered once.</p><a class="link-more" href="#step-3">Step 3</a></li>
-      <li class="step"><span class="step-n">4</span><h3 class="h3">Pair an agent</h3><p>Your own Claude Code or Codex, with only the access you tick.</p><a class="link-more" href="#step-4">Step 4</a></li>
-      <li class="step"><span class="step-n">5</span><h3 class="h3">Grant access</h3><p>Approved on each provider's own page.</p><a class="link-more" href="#step-5">Step 5</a></li>
-      <li class="step"><span class="step-n">6</span><h3 class="h3">Agents set up, tool by tool</h3><p>One helper per tool, in your own Cloudflare account.</p><a class="link-more" href="#step-6">Step 6</a></li>
-      <li class="step"><span class="step-n">7</span><h3 class="h3">Check it is done</h3><p>Open each tool at its own address, under your name.</p><a class="link-more" href="#step-7">Step 7</a></li>
-      <li class="step"><span class="step-n">8</span><h3 class="h3">Switch over, when you choose</h3><p>Nothing moves until you say yes.</p><a class="link-more" href="#step-8">Step 8</a></li>
-    </ol>
+    <figure class="sequence wash" id="fig-first-day" aria-label="The first day: you sign in, grant access, agents set up your tools, and anything that needs you comes to your desk">
+      <ol class="sequence-steps">
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 290 186" aria-hidden="true"><use href="../kit/draw/drawings.svg#person-desk"/></svg></span><b>You sign in</b><span>By emailed link or GitHub.</span></li>
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>You grant access</b><span>On Cloudflare’s and GitHub’s own pages.</span></li>
+        <li class="sequence-step"><span class="sequence-art is-tiles"><span class="app-tile is-small" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt=""></span></span><span class="app-tile is-small" style="--tool-pastel:#cfccf4"><span class="app-key"><img src="../marks/uptime.svg" alt=""></span></span><span class="app-tile is-small" style="--tool-pastel:#a9e5ed"><span class="app-key"><img src="../marks/happytohelp.svg" alt=""></span></span></span><b>Agents set up your tools</b><span>One helper per tool, in your own account.</span></li>
+        <li class="sequence-step is-say"><span class="sequence-art"><svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk"/></svg></span><b>Your desk</b><span>Anything that needs your say comes here.</span></li>
+      </ol>
+    </figure>
     <p class="small onward">The path goes on past the first day. <a class="link" href="#step-9">Step 9, day to day</a> continues in <a class="link" href="every-day/">A normal week</a>, and <a class="link" href="#step-10">step 10, decide or pause</a> in <a class="link" href="your-desk/">What agents ask you about</a>.</p>
   </section>
 
@@ -192,9 +189,10 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">Your part is a few clicks.</h2>
-      <p>Ask for access, sign in, name your Business, pair an agent and grant access. Agents take it from there, and anything that needs your say comes to your desk.</p>
+      <p>Sign in and grant access. Agents take it from there, and anything that needs your say comes to your desk.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
     </div>
-    <div class="btn-row"><a class="btn btn-say" href="https://app.runeditrun.com/">Start</a><a class="btn" href="../plans/">See plans</a></div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

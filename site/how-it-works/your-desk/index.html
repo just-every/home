@@ -10,6 +10,7 @@
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="page.css">
 </head>
 <body data-focus="sage">
 <div class="page">
@@ -30,37 +31,29 @@
   </header>
 
   <section class="section" id="question" aria-labelledby="question-h">
-    <div class="stack">
-      <div class="split">
-        <div class="stack">
-          <h2 class="h2" id="question-h">How a question arrives</h2>
-          <ul class="bullets">
-            <li>One question at a time</li>
-            <li>The options, with what each one means</li>
-            <li>The default they will take if you do not answer</li>
-          </ul>
-        </div>
-        <div id="plate-your-desk"><div class="figure" data-figure="your-desk"></div></div>
+    <div class="split">
+      <div class="stack">
+        <h2 class="h2" id="question-h">How a question arrives</h2>
+        <ul class="bullets">
+          <li>One question at a time</li>
+          <li>The options, with what each one means</li>
+          <li>The default they will take if you do not answer</li>
+        </ul>
       </div>
-      <div class="cols-2">
-        <div class="feature">
-          <h3 class="h3">Pause stops all agent work</h3>
-          <p>Press Pause at any time. A paused Business refuses all agent work until you resume it.</p>
-        </div>
-        <div class="feature">
-          <h3 class="h3">What reaches you</h3>
-          <p>Money, what customers see, where data lives, a new grant, an acceptance that looks wrong, or anything against your own words.</p>
-          <p>They keep working on everything else while they wait.</p>
-        </div>
-      </div>
+      <figure class="duo wash desk-duo" id="fig-your-desk" aria-label="An agent’s work waits on your desk for you to approve or revise">
+        <svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk"/></svg>
+        <svg class="drawing" viewBox="0 0 266 170" aria-hidden="true"><use href="../../kit/draw/drawings.svg#approval"/></svg>
+        <figcaption>Work that needs your say waits on your desk. Approve it, or send it back with a note.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section" id="ask-about" aria-labelledby="ask-h">
     <div class="section-head">
       <h2 class="h2" id="ask-h">They ask about</h2>
+      <p class="lede">Six kinds of thing. They keep working on everything else while they wait.</p>
     </div>
-    <div class="cols-3">
+    <div class="cols-3 is-ruled">
       <div class="feature"><h3 class="h3">Money.</h3><p>Anything that spends it.</p></div>
       <div class="feature"><h3 class="h3">What customers see.</h3><p>Any switch a customer would notice, with an undo.</p></div>
       <div class="feature"><h3 class="h3">Where data lives.</h3><p>Which account and which place your company's records are kept.</p></div>
@@ -70,24 +63,62 @@
     </div>
   </section>
 
-  <section class="section" id="decide" aria-labelledby="decide-h">
+  <section class="section" id="examples" aria-labelledby="examples-h">
+    <div class="section-head">
+      <h2 class="h2" id="examples-h">What reaches the desk</h2>
+      <p class="lede">The work is done. What waits for you is the one decision.</p>
+    </div>
+    <div class="jobs">
+      <article class="job is-featured" style="--tool:#e5261f;--tool-pastel:#ffc6bd;--mark:url(../marks/larder.svg)" aria-labelledby="job-larder">
+        <div class="job-copy">
+          <p class="job-id"><a class="job-tool" href="../../larder/"><img class="tool-mark" src="../../marks/larder.svg" alt="" width="56" height="56">Larder</a><span class="job-area">Operations</span></p>
+          <h3 class="job-title" id="job-larder">Restock before orders stall.</h3>
+          <p class="job-work">Your agent checks what’s in stock against confirmed orders and drafts a purchase order for what’s missing.</p>
+          <p class="job-say">You decide whether to place the order.</p>
+        </div>
+        <figure class="job-visual"><span class="screen"><picture><source media="(max-width: 600px)" srcset="../../kit/screens/larder-needs-a-person-narrow.webp" width="405" height="186"><img src="../../kit/screens/larder-needs-a-person.webp" width="646" height="323" alt="Larder’s draft purchase order to replenish stock for confirmed orders, with Approve and Review actions." loading="lazy"></picture></span></figure>
+      </article>
+      <article class="job" style="--tool:#e02a21;--tool-pastel:#ffc6bd" aria-labelledby="job-lodge">
+        <header class="job-head"><p class="job-id"><a class="job-tool" href="../../lodge/"><img class="tool-mark" src="../../marks/lodge.svg" alt="" width="36" height="36">Lodge</a><span class="job-area">People</span></p>
+          <h3 class="job-title" id="job-lodge">Draft the job posting.</h3></header>
+        <figure class="job-visual"><span class="screen"><picture><source media="(max-width: 600px)" srcset="../../kit/screens/lodge-vacancy-narrow.webp" width="342" height="106"><img src="../../kit/screens/lodge-vacancy.webp" width="600" height="284" alt="Lodge’s proposed vacancy with the pay range, headcount and hiring manager listed." loading="lazy"></picture></span></figure>
+        <div class="job-copy"><p class="job-work">Your agent turns the hiring brief into a job posting and lays out the interview stages.</p>
+          <p class="job-say">You sign off on pay and headcount before the role goes live.</p></div>
+      </article>
+      <article class="job" style="--tool:#101a33;--tool-pastel:#c9d6f1" aria-labelledby="job-pantry">
+        <header class="job-head"><p class="job-id"><a class="job-tool" href="../../pantry/"><img class="tool-mark" src="../../marks/pantry.svg" alt="" width="36" height="36">Pantry</a><span class="job-area">Finance</span></p>
+          <h3 class="job-title" id="job-pantry">Find the bill holding up month-end.</h3></header>
+        <figure class="job-visual"><span class="screen"><img src="../../kit/screens/pantry-month-end.webp" width="414" height="234" alt="Pantry’s month-end checklist shows three checks passed and a bill still missing its source document." loading="lazy"></span></figure>
+        <div class="job-copy"><p class="job-work">Your agent prepares the month-end checks and flags the bill that still needs a receipt.</p>
+          <p class="job-say">You sign off on the entries and decide when to close the books.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section is-ruled" id="decide" aria-labelledby="decide-h">
     <div class="section-head">
       <p class="eyebrow">Step 10 of the setup guide</p>
       <h2 class="h2" id="decide-h">Decide, or pause</h2>
     </div>
-    <dl class="defs is-cols">
-      <div><dt>You</dt><dd><p>Answer the questions that reach you. Press <b>Pause</b> to stop all agent work at any time.</p></dd></div>
-      <div><dt>Agents</dt><dd><p>Ask one question at a time, with the options, what each one means, and what they will do if you do not answer. Keep working on everything else while they wait.</p></dd></div>
-      <div><dt>You see</dt><dd><p>Needs on your desk. A paused Business refuses all agent work until you resume it.</p></dd></div>
-    </dl>
+    <div class="stack-lg">
+      <dl class="defs is-cols">
+        <div><dt>You</dt><dd><p>Answer the questions that reach you. Press <b>Pause</b> to stop all agent work at any time.</p></dd></div>
+        <div><dt>Agents</dt><dd><p>Ask one question at a time, with the options, what each one means, and what they will do if you do not answer. Keep working on everything else while they wait.</p></dd></div>
+        <div><dt>You see</dt><dd><p>Needs on your desk, each with its options and its default.</p></dd></div>
+      </dl>
+      <div class="callout is-say" id="pause">
+        <h3 class="h3">Pause stops all agent work</h3>
+        <p>Press Pause at any time. A paused Business refuses all agent work until you resume it. Nothing is lost.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="section is-aside" id="never" aria-labelledby="never-h">
+  <section class="section is-aside is-ruled" id="never" aria-labelledby="never-h">
     <div class="section-head">
       <h2 class="h2" id="never-h">What agents never do without you</h2>
     </div>
     <div class="section-body measure">
-      <ul class="bullets">
+      <ul class="checklist">
         <li>Spend money.</li>
         <li>Change what customers see without your yes, and without an undo ready.</li>
         <li>Change where your data lives.</li>
@@ -100,6 +131,15 @@
       </ul>
       <p class="btn-row"><a class="btn btn-ink" href="../control/">See how you set the limits</a></p>
     </div>
+  </section>
+
+  <section class="cta" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">One sheet on the desk is yours.</h2>
+      <p>Agents bring you only what needs a person, and get on with everything else.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

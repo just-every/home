@@ -1,4 +1,5 @@
-/* The tools directory (/tools/): layout only; components come from the kit. */
+/* The tools directory (/tools/): places kit components. Each card is a small showcase (kit/showcase.css) of the
+   tool's real screen on its own colour field (--tool, --tool-pastel on the card), then its name, function and line. */
 
 .dir-head .meta { margin-top: var(--s5); }
 
@@ -14,7 +15,9 @@
 .dir-bar .search { max-width: none; flex-wrap: wrap; column-gap: .6rem; }
 .dir-bar .search .field { flex: 1 1 12rem; max-width: 36rem; }
 .dir-bar .search-help { flex: 1 1 14rem; margin: 0 0 0 var(--s4); max-width: 22rem; line-height: 1.4; }
-.dir-bar .filter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem var(--s5); }
+.dir-bar .filter-row { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: .4rem; }
+.dir-bar .filters { flex-wrap: nowrap; gap: .3rem; }
+.dir-bar .chip { flex: none; gap: .3rem; padding: .4rem .55rem; font-size: .84rem; }
 .dir-browse .search-status:empty { display: none; }
 .dir-browse .search-status { margin-top: var(--s4); }
 .ask-answer, .no-result { margin-top: var(--s5); }
@@ -23,55 +26,69 @@
 .ask-list p { font-size: var(--fs-small); }
 
 /* ---- groups and the grid ---- */
-.dir-groups { margin-top: var(--s5); }
-.tool-group { padding-top: var(--s6); scroll-margin-top: 9rem; }
-.tool-group + .tool-group { margin-top: var(--s5); }
-.tool-group-head { display: flex; align-items: baseline; gap: .4rem var(--s4); flex-wrap: wrap; padding-bottom: var(--s4); margin-bottom: var(--s5); border-bottom: 1px solid var(--rule); }
-.tool-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
-
-/* a card: the real mark, the name, what it is, its line. The whole card opens the tool's page. */
-.tool-card {
-  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto;
-  column-gap: var(--s4); padding: var(--s5); min-height: 100%;
-  background: var(--paper-lift); border: 1px solid var(--rule); border-radius: var(--radius);
-  transition: border-color var(--quick) ease, box-shadow var(--quick) ease, transform var(--quick) ease;
+.dir-groups { margin-top: var(--s4); }
+.tool-group { padding-top: var(--s8); scroll-margin-top: 9rem; }
+.tool-group-head {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem var(--s5);
+  padding-bottom: var(--s4); margin-bottom: var(--s6); border-bottom: 1px solid var(--rule);
 }
-.tool-card:hover { border-color: color-mix(in srgb, var(--accent) 70%, var(--ink)); box-shadow: var(--shadow); transform: translateY(-2px); }
-.tool-card:focus-within { border-color: var(--ink); }
-.tool-card .tool-mark { --s: 2.35rem; grid-row: 1 / span 2; align-self: center; }
-.tool-card-name { font-size: 1.08rem; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; color: var(--ink); align-self: end; }
-.tool-card-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }   /* the whole card is the link */
+.tool-group-head p { color: var(--muted); }
+.tool-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s5); }
+
+.tool-card {
+  position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0;
+  background: #fcf9f2; border: 1px solid var(--line-card); border-radius: var(--radius-field); box-shadow: var(--edge);
+  transition: border-color var(--quick) ease, transform var(--quick) ease;
+}
+.tool-card > .showcase { margin: .45rem .45rem 0; border-radius: var(--radius); }
+.tool-card .showcase-art { aspect-ratio: 16 / 9.5; }
+.tool-card-body { display: grid; grid-template-rows: auto auto 1fr auto; padding: var(--s4) var(--s5) var(--s4); }
+.tool-card-name { font-size: 1.15rem; line-height: 1.2; font-weight: 660; letter-spacing: -.026em; color: var(--ink); }
+.tool-card-name a::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }   /* the whole card is the link */
 .tool-card-name a:focus-visible { outline: none; }
-.tool-card-fn { font-size: var(--fs-small); color: var(--muted); line-height: 1.3; }
-.tool-card-line { grid-column: 1 / -1; margin-top: var(--s4); font-size: .94rem; line-height: 1.5; color: var(--body); }
-.tool-card-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: var(--s3); margin-top: var(--s4); font-size: var(--fs-small); color: var(--muted); }
+.tool-card:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tool-card-fn { margin-top: .1rem; font-size: var(--fs-small); color: color-mix(in oklab, var(--tool) 26%, var(--ink)); font-weight: 560; }
+.tool-card-line { margin-top: var(--s3); font-size: .94rem; line-height: 1.5; color: var(--body); text-wrap: pretty; }
+.tool-card-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s3);
+  margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule);
+  font-size: var(--fs-micro); color: var(--muted);
+}
 .tool-card-ver { font-variant-numeric: tabular-nums; }
-.tool-card-desks { position: relative; z-index: 1; color: var(--ink); border-bottom: 1px solid var(--rule-strong); }
+.tool-card-desks { position: relative; z-index: 4; color: var(--ink); border-bottom: 1px solid var(--rule-strong); }
 .tool-card-desks:hover { border-bottom-color: var(--ink); }
-.tool-card.is-soon { background: transparent; border-style: dashed; border-color: var(--soon-line); }
-.tool-card.is-soon .tool-mark { filter: saturate(.55); opacity: .85; }
-.tool-card.is-soon:hover .tool-mark { filter: none; opacity: 1; }
-.tool-card.is-target { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.tool-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.tool-card:hover .tool-card-name a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); }
+.tool-card.is-target { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--edge-ink); }
+@media (prefers-reduced-motion: reduce) { .tool-card:hover { transform: none; } }
 
 /* ---- below the grid ---- */
 .dir-more { align-items: stretch; }
 .dir-more .card p { max-width: 30rem; }
 .dir-more .cmd { margin-top: var(--s4); }
-.dir-more .cmd code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+.dir-more .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dir-suggest .form { max-width: 36rem; }
 
 @media (max-width: 1100px) {
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dir-bar .filter-row { flex-wrap: wrap; }
 }
 @media (max-width: 760px) {
   .dir-bar { position: static; padding-block: 0 var(--s3); }
   .dir-bar .search-help { margin: .5rem 0 0; flex-basis: 100%; }
-  .dir-bar .filter-row { flex-direction: column; flex-wrap: nowrap; }
-  .dir-bar .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .dir-bar .filter-row { flex-direction: column; align-items: stretch; }
+  .dir-bar .filters { min-width: 0; max-width: calc(100% + 2 * var(--pad)); overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
   .dir-bar .filters::-webkit-scrollbar { display: none; }
+  .tool-group { padding-top: var(--s7); }
+  .tool-group-head { margin-bottom: var(--s4); }
+  /* on a phone a card lies on its side: the screen on its field left, the words right */
   .tool-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-  .tool-card { padding: var(--s4); }
+  .tool-card { grid-template-rows: none; grid-template-columns: 8.4rem minmax(0, 1fr); }
+  .tool-card > .showcase { margin: .4rem 0 .4rem .4rem; align-self: start; }
+  .tool-card .showcase-art { aspect-ratio: 1; }
+  .tool-card .showcase.is-card { padding: .4rem; }
+  .tool-card-body { padding: var(--s3) var(--s4) var(--s3) var(--s4); }
+  .tool-card-name { font-size: 1.05rem; }
+  .tool-card-line { margin-top: var(--s2); font-size: var(--fs-small); line-height: 1.45; }
+  .tool-card-foot { margin-top: var(--s3); padding-top: var(--s2); }
 }

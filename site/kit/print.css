@@ -4,7 +4,7 @@
   html { font-size: 11pt; }
   body { background: #fff; }
   .site-nav .links, .site-nav .signin, .site-foot .cols, .btn, .btn-row, .search, .filters, .cmd button,
-  .figure, .stage, .showcase-art, .own-rent-art, .drawing, .media video, .reel-toggle, .reel-note, .skip, form, .no-print { display: none !important; }
+  .stage, .showcase-art, .own-rent-art, .drawing, .media video, .reel-toggle, [data-film-play], .skip, form, .no-print { display: none !important; }
   .band { background: none; box-shadow: none; }
   .split, .cols-2, .cols-3, .cols-4, .section.is-aside { display: block; }
   .step, .log-entry, .card, tr { break-inside: avoid; }

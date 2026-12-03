@@ -20,3 +20,5 @@
   .plan-start td + td { margin-top: var(--s4); }
   .plan-start td > :first-child { margin-top: var(--s2); }
 }
+
+.plan-art { width: auto; height: 6.75rem; margin-bottom: var(--s3); }

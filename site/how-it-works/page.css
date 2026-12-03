@@ -1,8 +1,12 @@
 /* How it works: page-only layout. Every component comes from the kit; this file places them and adds the step rail. */
 
-/* the first day: the model, then the eight steps at a glance */
-.first-day .glance { margin-top: var(--s6); }
 .first-day .onward { margin-top: var(--s5); }
+
+/* the three tiles of the first-day figure share a phone-width column with their words */
+@media (max-width: 760px) {
+  .first-day .sequence-art.is-tiles .app-tile { --key: 1.5rem; }
+  .first-day .sequence-art.is-tiles { gap: .25rem; }
+}
 
 /* the steps, with a rail that follows the reader (page.js marks the step being read) */
 .steps-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s7); align-items: start; }

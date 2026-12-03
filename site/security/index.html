@@ -25,7 +25,7 @@
 <!-- /shell:nav -->
 <main id="main" class="wrap">
   <header class="page-head">
-    <p class="eyebrow">Security</p>
+    <p class="eyebrow">For careful companies</p>
     <h1 class="h1">Security</h1>
     <p class="lede">Agents work with keys that last minutes, reach only what you grant, and never touch your DNS, billing or members. Every tool's code is public, so you can read exactly what runs. If you find a problem, tell us privately at <a class="link" href="mailto:security@runeditrun.com">security@runeditrun.com</a>.</p>
   </header>
@@ -51,10 +51,10 @@
         <div class="section-head"><h2 class="h2" id="access-title">How access works</h2></div>
         <div class="stack">
           <div class="cols-2 is-ruled">
-            <div class="feature"><p>Agents never see a long-lived key. Each command gets a short-lived key for that job: Cloudflare at most 15 minutes, GitHub at most an hour, a single isolated request at most 60 seconds. Keys are masked in anything an agent prints.</p></div>
-            <div class="feature"><p>You approve access on each provider's own page. Cloudflare access reaches Workers, D1, R2, Queues and KV, and never DNS, billing or members. GitHub access reaches only the repositories you approve, and new repositories are private.</p></div>
-            <div class="feature"><p>Sign-in is by emailed link or GitHub, so there is no password to manage. Connection credentials for the accounts you link are stored encrypted.</p></div>
-            <div class="feature"><p>A paired computer's connection lapses after 30 days without use, and you can disconnect it at any time.</p></div>
+            <div class="feature"><h3 class="h3">Keys that last minutes</h3><p>Agents never see a long-lived key. Each command gets a short-lived key for that job: Cloudflare at most 15 minutes, GitHub at most an hour, a single isolated request at most 60 seconds. Keys are masked in anything an agent prints.</p></div>
+            <div class="feature"><h3 class="h3">You approve each grant</h3><p>You approve access on each provider's own page. Cloudflare access reaches Workers, D1, R2, Queues and KV, and never DNS, billing or members. GitHub access reaches only the repositories you approve, and new repositories are private.</p></div>
+            <div class="feature"><h3 class="h3">No passwords</h3><p>Sign-in is by emailed link or GitHub, so there is no password to manage. Connection credentials for the accounts you link are stored encrypted.</p></div>
+            <div class="feature"><h3 class="h3">Connections that lapse</h3><p>A paired computer's connection lapses after 30 days without use, and you can disconnect it at any time.</p></div>
           </div>
           <p class="measure">Every limit is set out on <a class="link" href="../keys/">Keys, data and recovery</a>.</p>
         </div>
@@ -98,8 +98,8 @@
 
       <section class="section is-ruled" id="while" aria-labelledby="while-title">
         <div class="section-head"><h2 class="h2" id="while-title">While you look</h2></div>
-        <div class="prose">
-          <ul>
+        <div class="stack">
+          <ul class="bullets">
             <li>Use only accounts and data that are yours, and stop as soon as you reach someone else’s.</li>
             <li>Do not disrupt the service or anyone’s installation, and do not send testing traffic that loads it.</li>
             <li>Give us a reasonable time to fix the problem before you disclose it publicly.</li>
@@ -116,6 +116,15 @@
       </section>
     </div>
   </div>
+
+  <section class="cta is-compact" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">Access you can read, limit and take back.</h2>
+      <p>Sign up, choose a tool, grant access. Agents do the rest.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 300 216" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk"/></svg>
+  </section>
 </main>
 <!-- shell:foot -->
 <footer class="site-foot">

@@ -9,7 +9,6 @@
 <link rel="icon" type="image/svg+xml" href="../../kit/favicon.svg">
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
-<link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
 </head>
 <body data-focus="ink">
@@ -30,25 +29,44 @@
     <p class="lede">A manager for each live tool keeps it healthy, up to date, backed up and inside its limits. Your part is to answer the needs that reach your desk.</p>
   </header>
 
-  <section class="section is-ruled" id="week" aria-labelledby="week-h">
+  <section class="section" id="week" aria-labelledby="week-h">
     <div class="section-head">
       <h2 class="h2" id="week-h">This is the week they run.</h2>
     </div>
-    <div class="week-watch">
-      <div>
-        <dl class="defs">
-          <div><dt>Every five minutes</dt><dd><p>Each tool's health is read by a check that uses no AI model.</p><p class="small"><b>Who</b> The tool watch</p></dd></div>
-          <div><dt>Every hour</dt><dd><p>The watch looks for new signed releases of each tool.</p><p class="small"><b>Who</b> The tool watch</p></dd></div>
-        </dl>
-        <p class="small week-note">The first two lines are kept by a separate check that uses no AI model. It wakes a manager when something changes.</p>
+    <figure class="flow wash" data-flow id="fig-every-day" style="--tool:#587a52;--tool-pastel:#c9dcbf" aria-label="A normal week: health checks, updates and backups run on schedule; one update waits for you">
+      <figcaption class="flow-head"><span class="flow-title">An example week</span><span class="flow-note">The jobs agents repeat, on schedule, and the one that needs you</span></figcaption>
+      <div class="flow-body">
+        <div class="flow-map" style="--now:58">
+          <ol class="flow-scale" aria-hidden="true"><li style="--at:4"><span>Mon</span></li><li style="--at:27"><span>Tue</span></li><li style="--at:50"><span>Wed</span></li><li style="--at:73"><span>Thu</span></li><li style="--at:96"><span>Fri</span></li></ol>
+          <span class="flow-now" data-label="Now" aria-hidden="true"></span>
+          <div class="flow-lane"><p class="flow-lane-name">Health checks</p><ol class="flow-items">
+            <li class="flow-item" style="--at:14"><img src="../../marks/uptime.svg" alt=""><span><small>Uptime</small>All checks passing</span></li>
+            <li class="flow-item is-later" style="--at:78"><img src="../../marks/spool.svg" alt=""><span><small>Spool</small>Daily watch</span></li></ol></div>
+          <div class="flow-lane has-say" style="--say-at:44"><p class="flow-lane-name">Updates</p><ol class="flow-items">
+            <li class="flow-item" style="--at:20"><img src="../../marks/orbit.svg" alt=""><span><small>Orbit</small>Restore point made</span></li></ol></div>
+          <div class="flow-lane"><p class="flow-lane-name">Backups</p><ol class="flow-items">
+            <li class="flow-item" style="--at:30"><img src="../../marks/pantry.svg" alt=""><span><small>Pantry</small>Export saved to R2</span></li>
+            <li class="flow-item is-later" style="--at:88"><img src="../../marks/locket.svg" alt=""><span><small>Locket</small>Backup saved</span></li></ol></div>
+        </div>
+        <div class="flow-desk">
+          <svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk"/></svg>
+          <p class="flow-desk-name">Your desk</p>
+          <div class="flow-item is-say"><img src="../../marks/lamp.svg" alt=""><span><small>Lamp · needs you</small>Approve a change to the public page</span></div>
+        </div>
       </div>
-      <div id="plate-every-day">
-        <div class="figure" data-figure="every-day"></div>
-      </div>
+    </figure>
+  </section>
+
+  <section class="section is-ruled" id="schedule" aria-labelledby="schedule-h">
+    <div class="section-head">
+      <h2 class="h2" id="schedule-h">Who does what, and when</h2>
+      <p class="lede">The first two lines run all the time, in a separate check that uses no AI model. It wakes a manager when something changes.</p>
     </div>
-    <table class="ruled stack week-table">
+    <table class="ruled stack">
       <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Who</th></tr></thead>
       <tbody>
+        <tr><th scope="row">Every five minutes</th><td data-label="What">Each tool's health is read by a check that uses no AI model.</td><td data-label="Who">The tool watch</td></tr>
+        <tr><th scope="row">Every hour</th><td data-label="What">The watch looks for new signed releases of each tool.</td><td data-label="Who">The tool watch</td></tr>
         <tr><th scope="row">At least once a day</th><td data-label="What">A manager watches each live tool: health, version, your way in, anything about to expire.</td><td data-label="Who">Manager, one per tool</td></tr>
         <tr><th scope="row">When something breaks</th><td data-label="What">The manager opens an incident, works it, and tells you what customers saw.</td><td data-label="Who">Manager</td></tr>
         <tr><th scope="row">When an update ships</th><td data-label="What">A restore point first, then the update, with the undo ready. Your own changes are carried into the new version and checked against what you asked for.</td><td data-label="Who">Manager</td></tr>
@@ -60,13 +78,24 @@
     </table>
   </section>
 
-  <section class="section is-ruled" aria-labelledby="part-h">
+  <section class="section is-ruled is-aside" id="part" aria-labelledby="part-h">
     <div class="section-head">
       <p class="eyebrow">Your part in a normal week</p>
       <h2 class="h2" id="part-h">Answer the needs that reach your desk.</h2>
-      <p class="lede">Read the session reports if you want to. Nothing else is required of you.</p>
     </div>
-    <p class="btn-row"><a class="link-more" href="../your-desk/">What agents ask you about</a><a class="link-more" href="../">The first day, step by step</a></p>
+    <div class="section-body stack">
+      <p class="lede">Read the session reports if you want to. Nothing else is required of you.</p>
+      <p class="link-row"><a class="link-more" href="../your-desk/">What agents ask you about</a><a class="link-more" href="../">The first day, step by step</a></p>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">Give your agents the week.</h2>
+      <p>You choose the tools. Your agents set them up and look after them.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

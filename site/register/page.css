@@ -5,6 +5,14 @@
 .release-log .log-entry { scroll-margin-top: var(--s3); }
 .release-log .log-summary { margin-top: var(--s2); }
 .release-log .btn-row { margin-top: var(--s3); }
+.register-more { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+
+/* a tool's real mark on its tile, then its name */
+.release-table .app-key { --key: 2.1rem; display: inline-grid; vertical-align: middle; margin: 0 var(--s3) .35rem 0; }
+.tool-cell { color: var(--ink); vertical-align: middle; }
+.tool-cell:hover { text-decoration: underline; text-underline-offset: .2em; }
+.release-table tbody th, .release-table tbody td { vertical-align: middle; }
+.release-table tbody th { white-space: nowrap; }
 
 /* The tool's title link covers its feature. */
 .coming-tools { list-style: none; }
@@ -25,9 +33,9 @@
 @media screen and (max-width: 760px) {
   .release-table.stack tbody tr {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--s3);
+    align-items: center;
   }
-  .release-table tbody th { overflow-wrap: anywhere; }
   .release-table tbody td:last-child { grid-column: 1 / -1; }
 }

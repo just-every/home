@@ -32,6 +32,10 @@
   .sequence-step { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto auto; justify-items: start; text-align: left; column-gap: var(--s4); row-gap: .15rem; }
   .sequence-art { grid-row: 1 / span 2; height: 4.6rem; place-items: center; }
   .sequence-art .drawing { max-height: 4.6rem; }
+  /* tiles share the art column: three fit side by side in 5.5rem */
+  .sequence-art.is-tiles { gap: .25rem; }
+  .sequence-art.is-tiles .app-tile { --key: 1.5rem; }
+  .sequence-art.is-tiles .app-key { margin-bottom: 0; }
   .sequence-step b { margin-top: .2rem; align-self: end; }
 }
 

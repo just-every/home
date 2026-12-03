@@ -32,7 +32,6 @@
   "demoUrl": "https://demo.run-uptime.com/",
   "homepageUrl": "https://run-uptime.com",
   "repoUrl": "https://github.com/just-every/run-uptime",
-  "onTheFloor": true,
   "headline": "Catch website outages and missed jobs",
   "subhead": "Get a failure alert when checks confirm an outage. Your on-call team can see which response failed and when scheduled checks showed the service had recovered.",
   "capabilities": [
@@ -139,7 +138,6 @@
   "demoUrl": "https://demo.happytohelp.com/",
   "homepageUrl": "https://happytohelp.com",
   "repoUrl": "https://github.com/just-every/run-happytohelp",
-  "onTheFloor": true,
   "headline": "Fix the problem behind the support ticket",
   "subhead": "Give customers a fix and a reply that explains what changed. Codex or Claude can investigate on a computer you control, make an approved change and bring the evidence back to the ticket.",
   "capabilities": [
@@ -231,7 +229,6 @@
   "demoUrl": "https://demo.run-nook.com/",
   "homepageUrl": "https://run-nook.com",
   "repoUrl": "https://github.com/just-every/run-nook",
-  "onTheFloor": true,
   "headline": "Keep the decision with the discussion",
   "subhead": "See what your team agreed and who took on the work. Nook keeps decisions and requests alongside the messages they came from.",
   "capabilities": [
@@ -324,7 +321,6 @@
   "demoUrl": "https://demo.run-lamp.com/",
   "homepageUrl": "https://run-lamp.com",
   "repoUrl": "https://github.com/just-every/run-lamp",
-  "onTheFloor": true,
   "headline": "Keep customers informed through outages and maintenance",
   "subhead": "Customers can check your public status page to see what’s affected, what still works and when they’ll hear from you again. Your team writes one update for the page and the subscribers who follow the affected service.",
   "capabilities": [
@@ -433,7 +429,6 @@
   "demoUrl": "https://demo.run-cradle.com/",
   "homepageUrl": "https://run-cradle.com",
   "repoUrl": "https://github.com/just-every/run-cradle",
-  "onTheFloor": true,
   "headline": "See where every project stands",
   "subhead": "Keep each project’s client, lead and deadline together. The same record opens from the team’s working table or its pipeline board.",
   "capabilities": [
@@ -539,7 +534,6 @@
   "demoUrl": "https://demo.run-vector.com/",
   "homepageUrl": "https://run-vector.com",
   "repoUrl": "https://github.com/just-every/run-vector",
-  "onTheFloor": true,
   "headline": "Decide which issues your team tackles next",
   "subhead": "Turn incoming reports into an ordered list of work. The evidence and the triage decision stay with each issue, so the person picking it up knows why it matters.",
   "capabilities": [
@@ -641,7 +635,6 @@
   "demoUrl": "https://demo.run-slate.com/",
   "homepageUrl": "https://run-slate.com",
   "repoUrl": "https://github.com/just-every/run-slate",
-  "onTheFloor": true,
   "headline": "Put the right procedure in your team’s hands",
   "subhead": "Give a new starter the handbook, the checklist and the name of the person to ask. Slate keeps them together in a searchable company wiki.",
   "capabilities": [
@@ -747,7 +740,6 @@
   "demoUrl": "https://demo.run-pencil.com/",
   "homepageUrl": "https://run-pencil.com",
   "repoUrl": "https://github.com/just-every/run-pencil",
-  "onTheFloor": true,
   "headline": "Let each answer choose the next question",
   "subhead": "Find out why someone gave a rating while the visit is fresh in their mind. Pencil lets you choose a follow-up for each answer and brings the ratings and comments back to your team.",
   "capabilities": [
@@ -849,7 +841,6 @@
   "demoUrl": "https://demo.run-orbit.com/",
   "homepageUrl": "https://run-orbit.com",
   "repoUrl": "https://github.com/just-every/run-orbit",
-  "onTheFloor": true,
   "headline": "Know which deals need attention today",
   "subhead": "Start with the deal that needs you most and see what put it there. Orbit brings the customer’s latest reply, booked meeting or overdue follow-up into the same view as the deal.",
   "capabilities": [
@@ -954,7 +945,6 @@
   "demoUrl": "https://demo.run-mango.com/",
   "homepageUrl": "https://run-mango.com",
   "repoUrl": "https://github.com/just-every/run-mango",
-  "onTheFloor": true,
   "headline": "Send newsletters to people who asked for them",
   "subhead": "See who can receive each issue before you schedule it. Mango keeps the signup record, approved email and delivery report together, so you can follow a mailing from opt-in to delivery.",
   "capabilities": [
@@ -1051,7 +1041,6 @@
   "demoUrl": "https://demo.run-dial.com/",
   "homepageUrl": "https://run-dial.com",
   "repoUrl": "https://github.com/just-every/run-dial",
-  "onTheFloor": true,
   "headline": "Let customers book a time you’re free",
   "subhead": "Give customers a single link to book a consultation, demo or appointment. They choose from times that fit your hours, and Dial checks your connected calendar again before confirming.",
   "capabilities": [
@@ -1165,7 +1154,6 @@
   "demoUrl": "https://demo.run-penny.com/",
   "homepageUrl": "https://run-penny.com",
   "repoUrl": "https://github.com/just-every/run-penny",
-  "onTheFloor": true,
   "headline": "Show customers what their feedback changed",
   "subhead": "Decide what to build with customer evidence, then tell the people who asked when it ships. Penny keeps requests, roadmap decisions and release updates in one place.",
   "capabilities": [
@@ -1274,7 +1262,6 @@
   "demoUrl": "https://demo.run-oncall.com/",
   "homepageUrl": "https://run-oncall.com",
   "repoUrl": "https://github.com/just-every/run-oncall",
-  "onTheFloor": true,
   "headline": "Know who’s on call before you need them",
   "subhead": "See who can respond now, who’s next and when they take over. Oncall keeps rotas, monitoring alerts and incident decisions together alongside your existing pager.",
   "capabilities": [
@@ -1376,7 +1363,6 @@
   "demoUrl": "https://demo.run-spool.com/",
   "homepageUrl": "https://run-spool.com",
   "repoUrl": "https://github.com/just-every/run-spool",
-  "onTheFloor": true,
   "headline": "Trace JavaScript errors to the line that failed",
   "subhead": "See where a production error started, how often it happened and whether it came back after a fix. Spool groups repeat reports and uses your build’s source maps to show developers the code behind the error.",
   "capabilities": [
@@ -1482,7 +1468,6 @@
   "demoUrl": "https://demo.run-balm.com/",
   "homepageUrl": "https://run-balm.com",
   "repoUrl": "https://github.com/just-every/run-balm",
-  "onTheFloor": true,
   "headline": "Take a therapy visit from booking to payment",
   "subhead": "See which patients have completed intake, which visits still need a signed note and which invoices are waiting for payment. Balm keeps reception, therapists and billing staff working from the same visit.",
   "capabilities": [
@@ -1588,7 +1573,6 @@
   "demoUrl": "https://demo.run-beam.com/",
   "homepageUrl": "https://run-beam.com",
   "repoUrl": "https://github.com/just-every/run-beam",
-  "onTheFloor": true,
   "headline": "Train your staff on the way you work",
   "subhead": "Turn your written procedures into training for each role. See who finished, which version they took and when they need a refresher.",
   "capabilities": [
@@ -1701,7 +1685,6 @@
   "demoUrl": "https://demo.run-cabin.com/",
   "homepageUrl": "https://run-cabin.com",
   "repoUrl": "https://github.com/just-every/run-cabin",
-  "onTheFloor": true,
   "headline": "Keep check-ins on track across your rentals",
   "subhead": "See who’s arriving and which homes still need work before check-in. Cabin brings your booking calendars, guest email, cleaning and monthly owner statements together.",
   "capabilities": [
@@ -1807,7 +1790,6 @@
   "demoUrl": "https://demo.run-chest.com/",
   "homepageUrl": "https://run-chest.com",
   "repoUrl": "https://github.com/just-every/run-chest",
-  "onTheFloor": true,
   "headline": "Keep the approved copy in reach",
   "subhead": "Find the right version of a supplier certificate, safety record or agreement and see when it needs attention. Chest gives your team shared file storage and a private library for records that need sign-off.",
   "capabilities": [
@@ -1921,7 +1903,6 @@
   "demoUrl": "https://demo.run-coaster.com/",
   "homepageUrl": "https://run-coaster.com",
   "repoUrl": "https://github.com/just-every/run-coaster",
-  "onTheFloor": true,
   "headline": "Know what you owe each employee and why",
   "subhead": "Give staff one place to claim out-of-pocket expenses. Coaster keeps receipts, manager decisions and payment records together so finance can see where each claim stands.",
   "capabilities": [
@@ -2034,7 +2015,6 @@
   "demoUrl": "https://demo.run-coffer.com/",
   "homepageUrl": "https://run-coffer.com",
   "repoUrl": "https://github.com/just-every/run-coffer",
-  "onTheFloor": true,
   "headline": "Know who gave and who needs a thank-you",
   "subhead": "Give each donor a receipt, see whose thank-you is due and build your next appeal from the people who want to hear from you. Coffer keeps the gifts and the follow-up on the same donor record.",
   "capabilities": [
@@ -2148,7 +2128,6 @@
   "demoUrl": "https://demo.run-easel.com/",
   "homepageUrl": "https://run-easel.com",
   "repoUrl": "https://github.com/just-every/run-easel",
-  "onTheFloor": true,
   "headline": "See what your hiring plan does to cash",
   "subhead": "Plan twelve months of revenue, hiring and spending against the cash you expect to have. At each close, see where actual results departed from the budget and the forecast.",
   "capabilities": [
@@ -2261,7 +2240,6 @@
   "demoUrl": "https://demo.run-gasket.com/",
   "homepageUrl": "https://run-gasket.com",
   "repoUrl": "https://github.com/just-every/run-gasket",
-  "onTheFloor": true,
   "headline": "Keep equipment ready for the next shift",
   "subhead": "Know what needs servicing, who has the job and what they found. Gasket brings the equipment register, preventive schedules and work orders together.",
   "capabilities": [
@@ -2375,7 +2353,6 @@
   "demoUrl": "https://demo.run-gauge.com/",
   "homepageUrl": "https://run-gauge.com",
   "repoUrl": "https://github.com/just-every/run-gauge",
-  "onTheFloor": true,
   "headline": "Turn the week’s approved work into client invoices",
   "subhead": "See what you can bill this week and who has room for the next job. Gauge ties time, expenses and staffing back to each client project.",
   "capabilities": [
@@ -2489,7 +2466,6 @@
   "demoUrl": "https://demo.run-glove.com/",
   "homepageUrl": "https://run-glove.com",
   "repoUrl": "https://github.com/just-every/run-glove",
-  "onTheFloor": true,
   "headline": "Take service jobs from request to invoice",
   "subhead": "Give your office and technicians one record for each job. The office books the work the customer agreed to, the technician records what happened on site and those details carry through to billing.",
   "capabilities": [
@@ -2598,7 +2574,6 @@
   "demoUrl": "https://demo.run-larder.com/",
   "homepageUrl": "https://run-larder.com",
   "repoUrl": "https://github.com/just-every/run-larder",
-  "onTheFloor": true,
   "headline": "Know what you can ship and what you need to make",
   "subhead": "Before you promise a delivery, see which finished goods are available and which materials the workshop still needs. Follow the order through production, partial shipments and the handoff to your accountant.",
   "capabilities": [
@@ -2708,7 +2683,6 @@
   "demoUrl": "https://demo.run-locket.com/",
   "homepageUrl": "https://run-locket.com",
   "repoUrl": "https://github.com/just-every/run-locket",
-  "onTheFloor": true,
   "headline": "Send the contract version your team approved",
   "subhead": "Keep customer and supplier contracts moving from draft to signature. Once a contract is signed, see who owes what and the last day to give notice.",
   "capabilities": [
@@ -2825,7 +2799,6 @@
   "demoUrl": "https://demo.run-lodge.com/",
   "homepageUrl": "https://run-lodge.com",
   "repoUrl": "https://github.com/just-every/run-lodge",
-  "onTheFloor": true,
   "headline": "Track each vacancy from approval to offer",
   "subhead": "Know where each role stands and what needs your team’s attention. Lodge keeps applications, interview feedback and approvals together from the vacancy request to the offer decision.",
   "capabilities": [
@@ -2939,7 +2912,6 @@
   "demoUrl": "https://demo.run-nectar.com/",
   "homepageUrl": "https://run-nectar.com",
   "repoUrl": "https://github.com/just-every/run-nectar",
-  "onTheFloor": true,
   "headline": "Show customers how you arrived at their bill",
   "subhead": "Answer a billing question down to the seat, service period or usage event. Nectar brings the calculation, the invoice and the outstanding balance into one place.",
   "capabilities": [
@@ -3048,7 +3020,6 @@
   "demoUrl": "https://demo.run-pantry.com/",
   "homepageUrl": "https://run-pantry.com",
   "repoUrl": "https://github.com/just-every/run-pantry",
-  "onTheFloor": true,
   "headline": "Close the month with reconciled books",
   "subhead": "See what customers owe, where the money went and which transactions need your attention. Pantry brings bank and card activity, receipts, invoices and bills into one set of books.",
   "capabilities": [
@@ -3158,7 +3129,6 @@
   "demoUrl": "https://demo.run-pier.com/",
   "homepageUrl": "https://run-pier.com",
   "repoUrl": "https://github.com/just-every/run-pier",
-  "onTheFloor": true,
   "headline": "Ship from the right warehouse",
   "subhead": "See which warehouse can fill an order and what still needs picking before the carrier arrives. Pier keeps the sales order, reserved stock and pick list together so the team can split a shipment or resolve a shortage.",
   "capabilities": [
@@ -3268,7 +3238,6 @@
   "demoUrl": "https://demo.run-purse.com/",
   "homepageUrl": "https://run-purse.com",
   "repoUrl": "https://github.com/just-every/run-purse",
-  "onTheFloor": true,
   "headline": "Control spending from request to receipt",
   "subhead": "See who approved a purchase, what the supplier delivered and whether the invoice matches. Follow each line from the original request through to the receipt.",
   "capabilities": [
@@ -3378,7 +3347,6 @@
   "demoUrl": "https://demo.run-willow.com/",
   "homepageUrl": "https://run-willow.com",
   "repoUrl": "https://github.com/just-every/run-willow",
-  "onTheFloor": true,
   "headline": "Carry staff changes from HR through to payroll",
   "subhead": "Give payroll the right changes for each pay period. Willow keeps start dates, role changes, departures and approved leave in one people register and prepares a file for the payroll provider you already use.",
   "capabilities": [
@@ -3488,7 +3456,6 @@
   "demoUrl": "https://demo.run-buoy.com/",
   "homepageUrl": "https://run-buoy.com",
   "repoUrl": "https://github.com/just-every/run-buoy",
-  "onTheFloor": true,
   "headline": "See which renewals need attention",
   "subhead": "Give your team time to act before a notice deadline. Buoy brings contract dates, billing and support evidence, and renewal decisions together on each customer account.",
   "capabilities": [
@@ -3597,7 +3564,6 @@
   "demoUrl": "https://demo.run-lanyard.com/",
   "homepageUrl": "https://run-lanyard.com",
   "repoUrl": "https://github.com/just-every/run-lanyard",
-  "onTheFloor": true,
   "headline": "Staff the week and get hours ready for payroll",
   "subhead": "Your crew knows when to come in, and payroll gets a file of the hours your managers have approved. Staff clock in and out on their phones.",
   "capabilities": [
@@ -3703,7 +3669,6 @@
   "demoUrl": "https://demo.run-terrace.com/",
   "homepageUrl": "https://run-terrace.com",
   "repoUrl": "https://github.com/just-every/run-terrace",
-  "onTheFloor": true,
   "headline": "See where rent is overdue and repairs need a decision",
   "subhead": "Open a tenancy to see what the tenant owes, when the lease ends and which repairs you’ve approved. Terrace keeps the inspection photos and the repair handoff with the property.",
   "capabilities": [
@@ -3813,7 +3778,6 @@
   "demoUrl": "https://demo.run-auth.com/",
   "homepageUrl": "https://run-auth.com",
   "repoUrl": "https://github.com/just-every/run-auth",
-  "onTheFloor": false,
   "headline": null,
   "hero": null,
   "chosenHero": null,
@@ -3851,7 +3815,6 @@
   "demoUrl": "https://demo.run-blotter.com/",
   "homepageUrl": "https://run-blotter.com",
   "repoUrl": "https://github.com/just-every/run-blotter",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -3897,7 +3860,6 @@
   "demoUrl": "https://demo.run-crank.com/",
   "homepageUrl": "https://run-crank.com",
   "repoUrl": "https://github.com/just-every/run-crank",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -3943,7 +3905,6 @@
   "demoUrl": "https://demo.run-evidence.com/",
   "homepageUrl": "https://run-evidence.com",
   "repoUrl": "https://github.com/just-every/run-evidence",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -3989,7 +3950,6 @@
   "demoUrl": "https://demo.run-inkwell.com/",
   "homepageUrl": "https://run-inkwell.com",
   "repoUrl": "https://github.com/just-every/run-inkwell",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4035,7 +3995,6 @@
   "demoUrl": "https://demo.run-mallet.com/",
   "homepageUrl": "https://run-mallet.com",
   "repoUrl": "https://github.com/just-every/run-mallet",
-  "onTheFloor": false,
   "headline": null,
   "hero": null,
   "chosenHero": null,
@@ -4073,7 +4032,6 @@
   "demoUrl": "https://demo.run-pane.com/",
   "homepageUrl": "https://run-pane.com",
   "repoUrl": "https://github.com/just-every/run-pane",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4119,7 +4077,6 @@
   "demoUrl": "https://demo.run-placemat.com/",
   "homepageUrl": "https://run-placemat.com",
   "repoUrl": "https://github.com/just-every/run-placemat",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4165,7 +4122,6 @@
   "demoUrl": "https://demo.run-platter.com/",
   "homepageUrl": "https://run-platter.com",
   "repoUrl": "https://github.com/just-every/run-platter",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4211,7 +4167,6 @@
   "demoUrl": "https://demo.run-plinth.com/",
   "homepageUrl": "https://run-plinth.com",
   "repoUrl": "https://github.com/just-every/run-plinth",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4257,7 +4212,6 @@
   "demoUrl": "https://demo.run-satchel.com/",
   "homepageUrl": "https://run-satchel.com",
   "repoUrl": "https://github.com/just-every/run-satchel",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4303,7 +4257,6 @@
   "demoUrl": "https://demo.run-stall.com/",
   "homepageUrl": "https://run-stall.com",
   "repoUrl": "https://github.com/just-every/run-stall",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4349,7 +4302,6 @@
   "demoUrl": "https://demo.run-strap.com/",
   "homepageUrl": "https://run-strap.com",
   "repoUrl": "https://github.com/just-every/run-strap",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {
@@ -4395,7 +4347,6 @@
   "demoUrl": "https://demo.run-vane.com/",
   "homepageUrl": "https://run-vane.com",
   "repoUrl": "https://github.com/just-every/run-vane",
-  "onTheFloor": false,
   "headline": null,
   "hero": "screen",
   "chosenHero": {

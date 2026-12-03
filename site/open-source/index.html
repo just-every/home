@@ -25,74 +25,143 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <h1 class="h1">Open source</h1>
-    <p class="lede">Every tool is open source under the MIT licence. Paying us buys a service. It never buys permission to keep using the code, because you already have that.</p>
-    <ul class="meta"><li>MIT</li><li>Code on GitHub</li><li>A demo for every tool</li><li>Written promises for every tool</li></ul>
-    <div class="btn-row"><a class="btn btn-ink" href="#run">Run one yourself</a><a class="btn" href="https://github.com/just-every">Code on GitHub</a></div>
-  </header>
+  <h1 class="sr-only">Open source</h1>
 
-  <nav class="link-row os-index" aria-label="On this page">
-    <a class="link-more" href="#licence">The licence</a>
-    <a class="link-more" href="#code">Where the code is</a>
-    <a class="link-more" href="#run">Run one yourself</a>
-    <a class="link-more" href="#run-edit-run-again">Run. Edit. Run again.</a>
-    <a class="link-more" href="#essays">Essays</a>
-  </nav>
+  <section id="renting" aria-labelledby="renting-title">
+    <div class="renting-artboard">
+      <header class="renting-intro">
+        <h2 class="h1" id="renting-title">Stop renting<br>your software.</h2>
+        <p>Pick a tool you rent. Its open&#8209;source replacement is yours to run, change and keep.</p>
+      </header>
 
-  <section class="section is-aside is-ruled" id="licence" aria-labelledby="licence-h">
-    <header class="section-head">
+      <div class="sky-storm" aria-hidden="true"></div>
+      <div class="sky-sun" aria-hidden="true"></div>
+
+      <div class="renting-sheet renting-sheet-rented" role="group" aria-labelledby="renting-current-title">
+        <svg class="renting-sheet-edge" aria-hidden="true" focusable="false" viewBox="0 0 320 520" preserveAspectRatio="none">
+          <use href="opening/engraving.svg#rented-sheet"/>
+        </svg>
+        <header class="renting-sheet-heading">
+          <h3 id="renting-current-title">Your current stack</h3>
+          <p class="renting-sheet-note">List prices per year.</p>
+        </header>
+        <ol class="renting-rows" id="renting-current" data-rentals role="list"></ol>
+      </div>
+
+      <div class="renting-sheet renting-sheet-owned" role="group" aria-labelledby="renting-owned-title">
+        <svg class="renting-sheet-edge" aria-hidden="true" focusable="false" viewBox="0 0 320 520" preserveAspectRatio="none">
+          <use href="opening/engraving.svg#owned-sheet"/>
+        </svg>
+        <header class="renting-sheet-heading">
+          <h3 id="renting-owned-title">JustEvery Stack</h3>
+          <p class="renting-sheet-note">MIT licence. No licence fee.</p>
+        </header>
+        <ol class="renting-rows" id="renting-owned" data-replacements role="list"></ol>
+      </div>
+
+      <div class="renting-result">
+        <div class="renting-icon">
+          <svg class="renting-trails" aria-hidden="true" focusable="false" viewBox="0 0 560 144" preserveAspectRatio="none">
+            <use href="opening/engraving.svg#trails"/>
+          </svg>
+          <svg class="renting-tile" aria-hidden="true" focusable="false" viewBox="0 0 180 158">
+            <use href="opening/engraving.svg#tile"/>
+            <use class="renting-transfer" href="opening/engraving.svg#transfer-arrow"/>
+          </svg>
+          <img data-current-mark src="../marks/mango.svg" alt="" width="74" height="74" hidden>
+        </div>
+        <p class="renting-pair" data-current-name>Choose a tool to switch.</p>
+        <a class="btn btn-say renting-link" data-tool-link inert>
+          <span data-link-text></span>
+          <span class="renting-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="renting-controls" role="group" aria-label="Switch the whole stack">
+          <button type="button" class="btn btn-quiet" data-switch-all aria-controls="renting-current renting-owned">Switch all</button>
+          <button type="button" class="btn btn-quiet" data-reset aria-controls="renting-current renting-owned" aria-disabled="true">Reset</button>
+        </div>
+        <p class="renting-progress"><span data-count>0 of 12 switched</span></p>
+      </div>
+    </div>
+    <p class="sr-only" data-announcement aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <section class="section" id="licence" aria-labelledby="licence-h">
+    <div class="section-head">
       <p class="eyebrow">The licence</p>
       <h2 class="h2" id="licence-h">MIT, for every tool</h2>
-    </header>
-    <div class="section-body prose">
-      <p>Every tool’s source is public on GitHub under the <button type="button" class="term" data-term="MIT">MIT</button> licence. You can run it, change it, sell services on it or stop using us, at no charge and with no permission needed. The <button type="button" class="term" data-term="Harness">harness</button> agents work from is MIT too.</p>
-      <ul class="bullets">
-        <li><b>Tools:</b> <a href="https://github.com/just-every">JustEvery on GitHub</a></li>
-        <li><b>Harness:</b> <a href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></li>
-      </ul>
-      <p>You run a tool on accounts you choose and pay those providers directly: your cloud, your email and your AI.</p>
-      <blockquote class="quote"><p>Run it. Change it. Sell services on it. Stop using us.</p></blockquote>
+      <p class="lede">Paying us buys a service. It never buys permission to keep using the code, because you already have that.</p>
+    </div>
+    <figure class="numeral">
+      <div class="numeral-art"><span class="numeral-n">35</span></div>
+      <figcaption class="numeral-copy">
+        <p class="numeral-title">Open-source tools out now, every one under the MIT licence.</p>
+        <p class="numeral-proof">Run it. Change it. Sell services on it. Stop using us.</p>
+        <a class="link-more" href="../tools/">Explore the tools</a>
+      </figcaption>
+    </figure>
+    <div class="cols-2 is-ruled os-licence">
+      <div class="feature">
+        <h3 class="h3">The code is public</h3>
+        <p>Every tool’s source is on GitHub under the <button type="button" class="term" data-term="MIT">MIT</button> licence. You can run it, change it, sell services on it or stop using us, at no charge and with no permission needed. The <button type="button" class="term" data-term="Harness">harness</button> agents work from is MIT too.</p>
+      </div>
+      <div class="feature">
+        <h3 class="h3">You pay your providers, not us, to run it</h3>
+        <p>You run a tool on accounts you choose and pay those providers directly: your cloud, your email and your AI.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section is-aside is-ruled" id="code" aria-labelledby="code-h">
-    <header class="section-head">
+  <section class="section" id="code" aria-labelledby="code-h">
+    <div class="section-head">
       <p class="eyebrow">The code</p>
       <h2 class="h2" id="code-h">Where the code is</h2>
-    </header>
-    <div class="section-body">
-      <dl class="defs">
-        <div><dt>The harness</dt><dd><p><a class="link" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></p><p>Plain text in a public repository, under the MIT licence. Version 5, published 1 December 2026.</p></dd></div>
-        <div><dt>Every tool</dt><dd><p><a class="link" href="https://github.com/just-every">JustEvery on GitHub</a></p><p>One repository for each tool, public.</p></dd></div>
-        <div><dt>The command-line tool</dt><dd><p>npm package <code>@runeditrun/rer</code></p><p>135 versions published in its first 42 days.</p></dd></div>
-      </dl>
-      <div class="btn-row"><a class="btn btn-ink" href="https://github.com/runeditrun/agent-harness">Read the harness</a><a class="btn btn-quiet" href="../how-it-works/harness/">What is in it</a></div>
     </div>
+    <div class="cols-3 is-ruled">
+      <div class="feature">
+        <h3 class="h3">The harness</h3>
+        <p>Plain text in a public repository, under the MIT licence. Version 5, published 1 December 2026.</p>
+        <p><a class="link" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></p>
+      </div>
+      <div class="feature">
+        <h3 class="h3">Every tool</h3>
+        <p>One repository for each tool, public.</p>
+        <p><a class="link" href="https://github.com/just-every">JustEvery on GitHub</a></p>
+      </div>
+      <div class="feature">
+        <h3 class="h3">The command-line tool</h3>
+        <p>135 versions published in its first 42 days.</p>
+        <p>npm package <code>@runeditrun/rer</code></p>
+      </div>
+    </div>
+    <div class="btn-row os-code-actions"><a class="btn" href="https://github.com/runeditrun/agent-harness">Read the harness</a><a class="btn btn-quiet" href="../how-it-works/harness/">What is in it</a></div>
   </section>
 
-  <section class="section is-aside is-ruled" id="run" aria-labelledby="run-h">
+  <section class="section is-aside" id="run" aria-labelledby="run-h">
     <header class="section-head">
       <p class="eyebrow">Try a tool first</p>
       <h2 class="h2" id="run-h">Run one yourself</h2>
     </header>
-    <div class="section-body prose">
-      <p>Every tool starts on your own computer with one command, with you as its owner. Nothing is deployed. It clones the code, installs it and starts it.</p>
-      <div class="form os-run-picker">
-        <label for="run-tool">Choose a tool
-          <select id="run-tool" aria-controls="run-cmd run-installed-cmd"><option value="balm">Balm</option><option value="beam">Beam</option><option value="buoy">Buoy</option><option value="cabin">Cabin</option><option value="chest">Chest</option><option value="coaster">Coaster</option><option value="coffer">Coffer</option><option value="cradle">Cradle</option><option value="dial">Dial</option><option value="easel">Easel</option><option value="gasket">Gasket</option><option value="gauge">Gauge</option><option value="glove">Glove</option><option value="happytohelp">HappyToHelp</option><option value="lamp">Lamp</option><option value="lanyard">Lanyard</option><option value="larder">Larder</option><option value="locket">Locket</option><option value="lodge">Lodge</option><option value="mango">Mango</option><option value="nectar">Nectar</option><option value="nook">Nook</option><option value="oncall">Oncall</option><option value="orbit">Orbit</option><option value="pantry">Pantry</option><option value="pencil">Pencil</option><option value="penny">Penny</option><option value="pier">Pier</option><option value="purse">Purse</option><option value="slate">Slate</option><option value="spool">Spool</option><option value="terrace">Terrace</option><option value="uptime" selected>Uptime</option><option value="vector">Vector</option><option value="willow">Willow</option></select>
-        </label>
+    <div class="section-body">
+      <p class="measure">Every tool starts on your own computer with one command, with you as its owner. Nothing is deployed.</p>
+      <div class="card is-wash os-run" id="run-card" style="--tool:#16403d;--tool-pastel:#b5e3d7">
+        <div class="os-run-pick">
+          <div class="form">
+            <label for="run-tool">Choose a tool
+              <select id="run-tool" aria-controls="run-cmd run-installed-cmd"><option value="balm" data-fn="Clinical practices" data-accent="#16403d" data-pastel="#b5e3d7">Balm</option><option value="beam" data-fn="Training" data-accent="#191d29" data-pastel="#d3dbb4">Beam</option><option value="buoy" data-fn="Renewals" data-accent="#0b0b1f" data-pastel="#eac7fb">Buoy</option><option value="cabin" data-fn="Short-stay rentals" data-accent="#0f3d2e" data-pastel="#bedfd1">Cabin</option><option value="chest" data-fn="File storage" data-accent="#181818" data-pastel="#d4d0ff">Chest</option><option value="coaster" data-fn="Expense claims" data-accent="#1e9e3a" data-pastel="#b5e4b7">Coaster</option><option value="coffer" data-fn="Donations" data-accent="#6d4df5" data-pastel="#f6cda6">Coffer</option><option value="cradle" data-fn="Records and forms" data-accent="#d7f25b" data-pastel="#d8ea99">Cradle</option><option value="dial" data-fn="Booking pages" data-accent="#dcab3c" data-pastel="#e4d4b5">Dial</option><option value="easel" data-fn="Budgets and forecasts" data-accent="#f30270" data-pastel="#ffc4cf">Easel</option><option value="gasket" data-fn="Equipment upkeep" data-accent="#1a40e2" data-pastel="#c3d6ff">Gasket</option><option value="gauge" data-fn="Agency time" data-accent="#01b2bd" data-pastel="#ade1e5">Gauge</option><option value="glove" data-fn="Field service" data-accent="#fd4b07" data-pastel="#ffc7b7">Glove</option><option value="happytohelp" data-fn="Support desk" data-accent="#8fe3ee" data-pastel="#a9e5ed">HappyToHelp</option><option value="lamp" data-fn="Status page" data-accent="#f4c25c" data-pastel="#fbde9c">Lamp</option><option value="lanyard" data-fn="Rosters" data-accent="#167a33" data-pastel="#bbe2bf">Lanyard</option><option value="larder" data-fn="Makers&#x27; stock" data-accent="#e5261f" data-pastel="#ffc6bd">Larder</option><option value="locket" data-fn="Contracts" data-accent="#8e0f34" data-pastel="#ffc4ca">Locket</option><option value="lodge" data-fn="Hiring" data-accent="#e02a21" data-pastel="#ffc6bd">Lodge</option><option value="mango" data-fn="Newsletters" data-accent="#f6b828" data-pastel="#ffca9c">Mango</option><option value="nectar" data-fn="Subscription billing" data-accent="#fc5450" data-pastel="#ffc6c0">Nectar</option><option value="nook" data-fn="Team chat" data-accent="#c24e5b" data-pastel="#fbc2c4">Nook</option><option value="oncall" data-fn="On-call rota" data-accent="#d48f7f" data-pastel="#bfd1ea">Oncall</option><option value="orbit" data-fn="CRM" data-accent="#e85b1e" data-pastel="#febba9">Orbit</option><option value="pantry" data-fn="Bookkeeping" data-accent="#101a33" data-pastel="#c9d6f1">Pantry</option><option value="pencil" data-fn="Forms" data-accent="#f2b33d" data-pastel="#fed07c">Pencil</option><option value="penny" data-fn="Feature requests" data-accent="#c85d2f" data-pastel="#e7b99e">Penny</option><option value="pier" data-fn="Stock and orders" data-accent="#0b1020" data-pastel="#c2d6fe">Pier</option><option value="purse" data-fn="Purchasing" data-accent="#0067db" data-pastel="#bdd8ff">Purse</option><option value="slate" data-fn="Wiki" data-accent="#526f62" data-pastel="#b6dbca">Slate</option><option value="spool" data-fn="Error tracking" data-accent="#f9d357" data-pastel="#f7e890">Spool</option><option value="terrace" data-fn="Tenancies" data-accent="#12163a" data-pastel="#cdd5f1">Terrace</option><option value="uptime" data-fn="Uptime alerts" data-accent="#e8894f" data-pastel="#cfccf4">Uptime</option><option value="vector" data-fn="Issue tracking" data-accent="#2446dc" data-pastel="#b1c8fe">Vector</option><option value="willow" data-fn="People register" data-accent="#b1054f" data-pastel="#ffc4cf">Willow</option></select>
+            </label>
+          </div>
+          <a class="app-tile" id="run-tile" href="../balm/" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt=""></span><b>Balm</b><span>Clinical practices</span></a>
+        </div>
+        <div class="cmd"><code id="run-cmd">npx -y @runeditrun/rer dev just-every/run-balm</code><button type="button" data-copy>Copy</button></div>
+        <p class="cmd-note">Needs Node 22 and Git. Its code is at <a class="link" id="run-repo" href="https://github.com/just-every/run-balm">github.com/just-every/run-balm</a>.</p>
+        <p>Or install the command once, then use it for any tool:</p>
+        <div class="cmd"><code>curl -fsSL https://runeditrun.com/install.sh | sh</code><button type="button" data-copy>Copy</button></div>
+        <p class="cmd-note">Then <code id="run-installed-cmd">rer dev just-every/run-balm</code>.</p>
       </div>
-      <div class="cmd"><code id="run-cmd">npx -y @runeditrun/rer dev just-every/run-uptime</code><button type="button" data-copy>Copy</button></div>
-      <p class="cmd-note">Needs Node 22 and Git. Its code is at <a class="link" id="run-repo" href="https://github.com/just-every/run-uptime">github.com/just-every/run-uptime</a>.</p>
-      <p>Or install the command once, then use it for any tool:</p>
-      <div class="cmd"><code>curl -fsSL https://runeditrun.com/install.sh | sh</code><button type="button" data-copy>Copy</button></div>
-      <p class="cmd-note">Then <code id="run-installed-cmd">rer dev just-every/run-uptime</code>.</p>
-      <p class="small">On a quiet computer a tool starts for the first time in 51 to 55 seconds.</p>
     </div>
   </section>
 
-  <section class="section is-ruled" id="run-edit-run-again" aria-labelledby="run-edit-run-again-h">
+  <section class="section" id="run-edit-run-again" aria-labelledby="run-edit-run-again-h">
     <div class="section-head">
       <p class="eyebrow">Yours to change</p>
       <h2 class="h2" id="run-edit-run-again-h">Run. Edit. Run again.</h2>
@@ -114,22 +183,20 @@
     </div>
   </section>
 
-  <section class="section is-aside is-ruled" aria-labelledby="updates-h">
+  <section class="section is-ruled" id="updates" aria-labelledby="updates-h">
     <div class="section-head">
       <h2 class="h2" id="updates-h">Updates that keep your changes</h2>
+      <p class="small">In order, from a new release to the undo.</p>
     </div>
-    <div class="section-body">
-      <ol class="steps os-update-steps">
-        <li class="step"><span class="step-n" aria-hidden="true">1</span><p>A new signed release of the tool is published.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">2</span><p>Before anything changes, a <button type="button" class="term" data-term="Restore point">restore point</button> is made.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">3</span><p>The update is merged into your version.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">4</span><p>Your recorded changes are checked against your own requirements.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">5</span><p>If anything you asked for no longer holds, the update is not accepted and you are told what conflicted.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">6</span><p>The undo is ready throughout.</p></li>
-      </ol>
-      <div class="callout"><p>Every update is checked before it is accepted, and you are told when something you asked for no longer holds.</p></div>
-      <p><a class="link-more" href="../ownership/#run-edit-run">What is yours, and how to leave</a></p>
-    </div>
+    <ol class="steps is-row os-steps-3">
+      <li class="step"><span class="step-n" aria-hidden="true">1</span><p>A new signed release of the tool is published.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2</span><p>Before anything changes, a <button type="button" class="term" data-term="Restore point">restore point</button> is made.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3</span><p>The update is merged into your version.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">4</span><p>Your recorded changes are checked against your own requirements.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">5</span><p>If anything you asked for no longer holds, the update is not accepted and you are told what conflicted.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">6</span><p>The undo is ready throughout.</p></li>
+    </ol>
+    <p class="os-steps-link"><a class="link-more" href="../ownership/#run-edit-run">What is yours, and how to leave</a></p>
   </section>
 
   <section class="section is-aside is-ruled" id="essays" aria-labelledby="essays-h">
@@ -159,15 +226,19 @@
       <p class="eyebrow">Also</p>
       <h2 class="h2" id="creators-h">If you build a tool others run</h2>
     </header>
-    <div class="section-body prose">
-      <p>The creator programme is coming. If others run your tool on a paid plan, you share in the management fees we collect for it.</p>
+    <div class="section-body">
+      <p class="measure">The creator programme is coming. If others run your tool on a paid plan, you share in the management fees we collect for it.</p>
       <div class="btn-row"><a class="btn" href="../creators/">Creators</a><a class="btn" href="../bring-your-project/">Bring your project</a><a class="btn btn-quiet" href="../glossary/">Terms we use</a></div>
     </div>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
-    <div><h2 class="h2" id="close-h">The code was yours before you paid us.</h2></div>
-    <div class="btn-row"><a class="btn" href="../plans/">See plans</a><a class="btn btn-quiet" href="../terms/">Read the terms</a></div>
+    <div>
+      <h2 class="h2" id="close-h">The code is yours. Hand your agents the work.</h2>
+      <p>You choose the tool. Your agents set it up in your own Cloudflare account and run it.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->
@@ -187,5 +258,6 @@
 </div>
 <script type="module" src="../kit/js/kit.js"></script>
 <script type="module" src="page.js"></script>
+<script type="module" src="opening/stacks.js"></script>
 </body>
 </html>

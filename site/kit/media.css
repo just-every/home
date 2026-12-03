@@ -1,45 +1,7 @@
-/* JustEvery kit · media: the figure slot for a live model, the media frame for screenshots and reels,
+/* JustEvery kit · media: the media frame for screenshots and films, the stage, the films' Play button,
    the gallery and its viewer */
 
-/* ---- figure slot: <div class="figure" data-figure="first-day"></div> ----
-   Reserves its box before anything loads (no layout shift) and looks finished while empty: paper, a hairline.
-   The model draws a <canvas> that fills it. Ratios: default 16:9; .is-wide 21:9
-   (16:10 on phones); .is-band 3:1 (16:9 on phones); .is-square 1:1; .is-tall 4:5. */
-.figure {
-  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
-  container-type: inline-size;
-  --figure-paper: var(--field-a);
-  background: var(--field); border: 1px solid var(--line); border-radius: var(--radius-field);
-}
-.figure.is-wide { aspect-ratio: 21 / 9; }
-.figure.is-band { aspect-ratio: 3 / 1; }
-.figure.is-square { aspect-ratio: 1; }
-.figure.is-tall { aspect-ratio: 4 / 5; }
-.figure.is-bare { --figure-paper: var(--paper); background: transparent; border-color: transparent; }
-.figure > canvas, .figure-labels { position: absolute; inset: 0; width: 100%; height: 100%; }
-.figure-labels { pointer-events: none; }
-.figure-anchor, .figure-label { position: absolute; top: 0; left: 0; }
-.figure-anchor:not(.has-leader)::before {
-  content: ''; position: absolute; background: var(--muted);
-  width: 1px; height: var(--label-gap); opacity: .7;
-}
-.figure-anchor[data-side="above"]::before { bottom: 0; }
-.figure-anchor[data-side="left"]::before, .figure-anchor[data-side="right"]::before {
-  width: var(--label-gap); height: 1px;
-}
-.figure-anchor[data-side="left"]::before { right: 0; }
-.figure-leader {
-  position: absolute; top: -.5px; left: 0; height: 1px; background: var(--muted);
-  opacity: .7; transform-origin: 0 50%;
-}
-.figure-label {
-  pointer-events: auto; width: max-content; white-space: nowrap; padding: .13em .34em;
-  font-size: clamp(.78rem, 1.7cqw, .95rem); font-weight: 580; line-height: 1.15;
-  color: var(--ink); background: var(--figure-paper); border-radius: var(--radius-sm);
-}
-.caption { margin-top: var(--s3); font-size: var(--fs-small); color: var(--muted); max-width: var(--measure); }
-
-/* ---- media frame: a real screenshot, poster or reel, framed like a window on paper ---- */
+/* ---- media frame: a real screenshot or a film's poster, framed like a window on paper ---- */
 .media { position: relative; margin: 0; }
 .media-frame {
   position: relative; overflow: hidden; border-radius: var(--radius);
@@ -55,7 +17,7 @@
   border: 1px solid var(--line); border-radius: var(--radius-field); background: var(--field);
 }
 
-/* reel controls: poster first, sound off (kit/js/reel.js) */
+/* a film's Play button over its poster (a page's own script plays the film when pressed: tools/running) */
 .reel-toggle {
   position: absolute; right: var(--s4); bottom: var(--s4);
   display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
@@ -66,8 +28,6 @@
 .reel-toggle::before { content: ''; width: .6rem; height: .7rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .reel-toggle[data-state="playing"]::before { clip-path: none; background: linear-gradient(90deg, currentColor 0 34%, transparent 34% 66%, currentColor 66%); }
 .reel-toggle:hover { border-color: var(--ink); }
-.reel-note { position: absolute; left: var(--s4); bottom: var(--s4); font-size: var(--fs-micro); letter-spacing: .04em; color: var(--ink);
-  background: color-mix(in srgb, var(--paper) 88%, transparent); padding: .2rem .55rem; border-radius: var(--radius-sm); }
 
 /* ---- gallery: screens to browse; each opens in the viewer (kit/js/gallery.js), or as the file without script ---- */
 .gallery { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s5); }
@@ -101,12 +61,9 @@ dialog.viewer::backdrop { background: rgba(7, 26, 69, .55); }
 .viewer-fullsize:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 760px) {
-  .figure.is-wide { aspect-ratio: 16 / 10; }   /* a phone is narrow: wide figures get taller */
-  .figure.is-band { aspect-ratio: 16 / 9; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s3); }
   .reel-toggle { right: var(--s2); bottom: var(--s2); padding: .3rem .75rem .3rem .65rem; }
-  .reel-note { display: none; }
-  dialog.viewer { width: min(96vw, 46rem); max-width: calc(100vw - .5rem); max-height: 95vh; max-height: 95dvh; }
+    dialog.viewer { width: min(96vw, 46rem); max-width: calc(100vw - .5rem); max-height: 95vh; max-height: 95dvh; }
   .viewer img { max-height: 56vh; max-height: 56dvh; }
   .viewer-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); padding: var(--s3); }
   .viewer-bar .viewer-cap { grid-column: 1 / -1; grid-row: 1; }

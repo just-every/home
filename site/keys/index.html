@@ -28,17 +28,32 @@
     <p class="eyebrow">For careful companies</p>
     <h1 class="h1">Keys, data and recovery</h1>
     <p class="lede">Agents never hold a standing key to your accounts. Each command gets a key that lasts minutes and reaches only what you granted. You can run tools in your own account. Agents prepare an undo before making changes, and the decisions that matter stay yours.</p>
+    <nav class="link-row keys-index" aria-label="On this page">
+      <a class="link-more" href="#access">What each grant reaches</a>
+      <a class="link-more" href="#where">Where things run</a>
+      <a class="link-more" href="#store">What we store</a>
+      <a class="link-more" href="#yours">What stays yours</a>
+      <a class="link-more" href="#backups">Backups and restore</a>
+      <a class="link-more" href="#incidents">When a tool breaks</a>
+      <a class="link-more" href="#wrong">When an agent gets something wrong</a>
+      <a class="link-more" href="questions/">Every question, answered</a>
+    </nav>
   </header>
 
   <section class="section" id="keys-lifetimes" aria-labelledby="keys-lifetimes-h">
-    <div class="split lifetime-intro">
-      <div class="section-head">
-        <p class="eyebrow">Keys and access</p>
-        <h2 class="h2" id="keys-lifetimes-h">Keys that last minutes</h2>
-        <p class="lede">Agents never see a long-lived key. When a command needs access, it is given a <button type="button" class="term" data-term="Short-lived key">short-lived key</button> for that job, and the key is masked in anything the agent prints.</p>
-      </div>
-      <div class="figure" data-figure="keys"></div>
+    <div class="section-head">
+      <p class="eyebrow">Keys and access</p>
+      <h2 class="h2" id="keys-lifetimes-h">Keys that last minutes</h2>
+      <p class="lede">Agents never see a long-lived key. When a command needs access, it is given a <button type="button" class="term" data-term="Short-lived key">short-lived key</button> for that job, and the key is masked in anything the agent prints.</p>
     </div>
+    <figure class="sequence wash" style="--art-h:7rem" aria-label="Each command gets one short-lived key, which reaches your Cloudflare account or your GitHub repository for a short time and then expires">
+      <ol class="sequence-steps">
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 262 124" aria-hidden="true"><use href="../kit/draw/drawings.svg#key"/></svg></span><b>One key per command</b><span>Short-lived, and masked in the output.</span></li>
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>Your Cloudflare account</b><span>A key lasts 15 minutes at most.</span></li>
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#github"/></svg></span><b>Your GitHub repository</b><span>A key lasts one hour at most.</span></li>
+        <li class="sequence-step is-later"><span class="sequence-art"><svg class="drawing" viewBox="0 0 136 168" aria-hidden="true"><use href="../kit/draw/drawings.svg#shield"/></svg></span><b>Access expires</b><span>Agents never see a key.</span></li>
+      </ol>
+    </figure>
     <div class="cols-3 is-ruled lifetime-facts" id="plate-keys">
       <div class="feature"><h3 class="h3">Cloudflare.</h3><p>A key lasts at most 15 minutes.</p></div>
       <div class="feature"><h3 class="h3">A single isolated request.</h3><p>A key lasts at most 60 seconds.</p></div>
@@ -48,22 +63,6 @@
       <div class="feature"><h3 class="h3">A paired computer.</h3><p>Its connection lapses after 30 days without use, and you can disconnect it at any time from Business &gt; Computers.</p></div>
     </div>
   </section>
-
-  <nav class="section is-ruled on-page" aria-label="On this page">
-    <div class="section-head">
-      <h2 class="h2">On this page</h2>
-    </div>
-    <div class="cols-4">
-      <a class="link-more" href="#access">What each grant reaches</a>
-      <a class="link-more" href="#where">Where things run</a>
-      <a class="link-more" href="#store">What we store</a>
-      <a class="link-more" href="#yours">What stays yours</a>
-      <a class="link-more" href="#backups">Backups and restore</a>
-      <a class="link-more" href="#incidents">When a tool breaks</a>
-      <a class="link-more" href="#wrong">When an agent gets something wrong</a>
-      <a class="link-more" href="#vuln">Found a security issue?</a>
-    </div>
-  </nav>
 
   <section class="section is-ruled" id="access" aria-labelledby="access-h">
     <div class="section-head">
@@ -211,25 +210,21 @@
     </div>
   </section>
 
-  <section class="section is-aside is-ruled" id="wrong" aria-labelledby="wrong-h">
+  <section class="section is-ruled" id="wrong" aria-labelledby="wrong-h">
     <div class="section-head">
       <h2 class="h2" id="wrong-h">When an agent gets something wrong</h2>
       <p class="small">Every change is made so it can be undone.</p>
     </div>
-    <div class="section-body">
-      <div class="measure stack">
-        <ol class="steps">
-          <li class="step"><span class="step-n" aria-hidden="true">1</span><p><b>A restore point before every change.</b></p></li>
-          <li class="step"><span class="step-n" aria-hidden="true">2</span><p><b>The undo written down</b> before the change is made.</p></li>
-          <li class="step"><span class="step-n" aria-hidden="true">3</span><p><b>Rolling back</b> means redeploying the recorded earlier version.</p></li>
-          <li class="step"><span class="step-n" aria-hidden="true">4</span><p><b>If undoing a change would lose records,</b> you decide.</p></li>
-        </ol>
-        <div class="callout">
+    <ol class="steps is-row">
+      <li class="step"><span class="step-n" aria-hidden="true">1</span><p><b>A restore point before every change.</b></p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2</span><p><b>The undo written down</b> before the change is made.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3</span><p><b>Rolling back</b> means redeploying the recorded earlier version.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">4</span><p><b>If undoing a change would lose records,</b> you decide.</p></li>
+    </ol>
+    <div class="callout keys-problem">
           <p class="callout-title">If you find a problem</p>
           <p>Pause all agents from your Business, then write to <a href="mailto:support@runeditrun.com"><code>support@runeditrun.com</code></a>. For anything that looks like a security issue, write to <a href="mailto:security@runeditrun.com"><code>security@runeditrun.com</code></a>.</p>
         </div>
-      </div>
-    </div>
   </section>
 
   <section class="section is-aside is-ruled" id="vuln" aria-labelledby="vuln-h">
@@ -246,9 +241,11 @@
 
   <section class="cta" aria-labelledby="close-h">
     <div>
-      <h2 class="h2" id="close-h">Read every answer before you start.</h2>
+      <h2 class="h2" id="close-h">Keys that last minutes. Decisions that stay yours.</h2>
+      <p>You choose the tool and grant the access. Your agents do the rest.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
     </div>
-    <div class="btn-row"><a class="btn btn-ink" href="questions/">Read every question</a><a class="btn" href="../ownership/">What is yours</a></div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

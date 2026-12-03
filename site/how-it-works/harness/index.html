@@ -40,7 +40,7 @@
       <h2 class="h2" id="in-h">What is in it</h2>
     </div>
     <div class="stack-lg">
-      <div class="cols-4">
+      <div class="cols-4 is-ruled">
         <div class="feature">
           <h3 class="h3"><a class="link" href="#rules">The rules.</a></h3>
           <p class="measure">One file every agent reads first: what it may do alone, what is yours, how to ask, what "done" means, and how to report.</p>
@@ -65,32 +65,17 @@
   <section class="section is-ruled" id="roles" aria-labelledby="roles-h">
     <div class="section-head">
       <h2 class="h2" id="roles-h">Five roles</h2>
+      <p class="lede">The company manager is the session you start. It owns the outcome for your company, reads the handover, starts a helper for each tool, and brings you only what is yours to decide. Four more roles do the work.</p>
     </div>
-    <div class="stack-lg">
-      <div class="split is-top">
-        <div class="stack" id="plate-harness">
-          <div class="figure" data-figure="harness"></div>
-          <p class="measure">See <a class="link" href="../every-day/">A normal week</a> for how the manager runs each day.</p>
-          <p class="small measure">The roles are written for Claude Opus 5.5. Your own agent runs on whatever model you use with it.</p>
-        </div>
-        <dl class="defs">
-          <div><dt>Company manager<p class="small">The session you start</p></dt><dd><p class="measure">Owns the outcome for your company. Reads the handover, starts a helper for each tool, and brings you only what is yours to decide.</p></dd></div>
-          <div><dt>Strategy<p class="small">One per company</p></dt><dd><p class="measure">Shaped like a chief operating officer. Decides what should run and in what order. Does no software work itself.</p></dd></div>
-          <div><dt>Product<p class="small">One per tool</p></dt><dd><p class="measure">Chooses the software, brings it up, changes it to fit, puts it live and moves data in.</p></dd></div>
-          <div><dt>Business process<p class="small">For the company</p></dt><dd><p class="measure">Access, people, your domain, mail, links, switching over and bills.</p></dd></div>
-          <div><dt>Manager<p class="small">One per live tool</p></dt><dd><p class="measure">Runs scheduled passes: watch, incident, take an update, backup and restore, costs.</p></dd></div>
-        </dl>
-      </div>
-      <div class="cols-2 is-ruled">
-        <div class="feature">
-          <h3 class="h3">The rules every agent reads first</h3>
-          <p class="measure">One file. See <a class="link" href="#rules">The rules</a>.</p>
-        </div>
-        <div class="feature">
-          <h3 class="h3"><code>propose-next</code> <span class="tag-soon">Coming soon</span></h3>
-          <p class="measure">Suggests the next useful work for your company.</p>
-        </div>
-      </div>
+    <div class="cols-4" id="fig-harness">
+      <div class="feature"><svg class="drawing" viewBox="0 0 196 214" aria-hidden="true"><use href="../../kit/draw/drawings.svg#sheet"/></svg><h3 class="h3">Strategy</h3><p class="small">One per company</p><p>Shaped like a chief operating officer. Decides what should run and in what order. Does no software work itself.</p></div>
+      <div class="feature"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../../kit/draw/drawings.svg#github"/></svg><h3 class="h3">Product</h3><p class="small">One per tool</p><p>Chooses the software, brings it up, changes it to fit, puts it live and moves data in.</p></div>
+      <div class="feature"><svg class="drawing" viewBox="0 0 262 124" aria-hidden="true"><use href="../../kit/draw/drawings.svg#key"/></svg><h3 class="h3">Business process</h3><p class="small">For the company</p><p>Access, people, your domain, mail, links, switching over and bills.</p></div>
+      <div class="feature"><svg class="drawing" viewBox="0 0 136 168" aria-hidden="true"><use href="../../kit/draw/drawings.svg#shield"/></svg><h3 class="h3">Manager</h3><p class="small">One per live tool</p><p>Runs scheduled passes: watch, incident, take an update, backup and restore, costs.</p></div>
+    </div>
+    <div class="stack measure roles-note">
+      <p>See <a class="link" href="../every-day/">A normal week</a> for how the manager runs each day.</p>
+      <p class="small">The roles are written for Claude Opus 5.5. Your own agent runs on whatever model you use with it.</p>
     </div>
   </section>
 
@@ -201,7 +186,7 @@
       <p class="small">Or install the command once, then run it:</p>
       <div class="cmd"><code>curl -fsSL https://runeditrun.com/install.sh | sh</code><button type="button" data-copy>Copy</button></div>
       <div class="cmd"><code>rer dev just-every/run-uptime</code><button type="button" data-copy>Copy</button></div>
-      <p class="cmd-note">Needs Node 22 and Git. On a quiet machine the first start took 51 to 55 seconds.</p>
+      <p class="cmd-note">Needs Node 22 and Git.</p>
     </div>
   </section>
 
@@ -222,16 +207,26 @@
     </div>
   </section>
 
-  <section class="cta" id="code" aria-labelledby="code-h">
-    <div class="stack">
+  <section class="section is-aside is-ruled" id="code" aria-labelledby="code-h">
+    <div class="section-head">
       <h2 class="h2" id="code-h">Where the code is</h2>
+    </div>
+    <div class="section-body">
       <ul class="bullets">
         <li>The harness: <a class="link-more" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></li>
-        <li>Every tool: <span class="code">github.com/just-every/run-&lt;tool&gt;</span></li>
-        <li>The command-line tool: npm package <span class="code">@runeditrun/rer</span>. 135 versions were published in its first 42 days.</li>
+        <li>Every tool: <code>github.com/just-every/run-&lt;tool&gt;</code></li>
+        <li>The command-line tool: npm package <code>@runeditrun/rer</code>. 135 versions were published in its first 42 days.</li>
       </ul>
     </div>
-    <div class="btn-row"><a class="btn btn-say" href="https://app.runeditrun.com/">Start</a><a class="btn" href="https://github.com/runeditrun/agent-harness">Read the harness</a></div>
+  </section>
+
+  <section class="cta" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">Put the harness to work.</h2>
+      <p>You choose the tools. Your agents set them up and run them, by the rules above.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

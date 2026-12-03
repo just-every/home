@@ -1,34 +1,29 @@
+/* See them running: one film at a time on the chosen tool's colour field (running.js sets --tool and --tool-pastel
+   on the stage), the film list as framed posters below. Films play only when pressed. */
+
 .film-showcase { margin-top: var(--s6); }
 
 .film-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: var(--s7);
-  align-items: center;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s7); align-items: center;
+  margin: 0; padding: clamp(var(--s4), 3.5vw, var(--s7));
+  transition: background var(--quick) ease;
 }
 .film-stage > figcaption { margin-top: 0; }
-.film-tool, .film-choice-name {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-}
+.film-stage .media-frame { box-shadow: var(--edge-screen); }
+.film-stage .media-frame > video { cursor: pointer; }
+.film-tool, .film-choice-name { display: flex; align-items: center; gap: var(--s3); }
+.film-tool { color: var(--ink); }
+.film-tool .tool-mark { --s: 2.6rem; }
 .film-tool > span, .film-choice-name > strong { overflow-wrap: anywhere; }
 #reel-status:empty { margin-top: 0; }
 
-.film-list {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--s6) var(--s4);
-  list-style: none;
-}
-.film-choice { display: grid; gap: var(--s2); }
-.film-choice .media-frame { display: block; }
+.film-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s6) var(--s4); list-style: none; }
+.film-choice { display: grid; gap: var(--s2); color: var(--ink); }
+.film-choice .media-frame { display: block; padding: .35rem; background: var(--field); border-color: var(--line-card); }
+.film-choice .media-frame img { border-radius: var(--radius-sm); }
 .film-choice:hover .film-choice-name,
-.film-choice[aria-current="true"] .film-choice-name {
-  text-decoration: underline;
-  text-underline-offset: .24em;
-}
-.film-choice[aria-current="true"] .media-frame { outline: 2px solid var(--focus); }
+.film-choice[aria-current="true"] .film-choice-name { text-decoration: underline; text-underline-offset: .24em; }
+.film-choice[aria-current="true"] .media-frame { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (max-width: 1100px) {
   .film-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--s5); }

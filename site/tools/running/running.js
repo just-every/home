@@ -1,10 +1,12 @@
-// The kit owns playback for each film. This page chooses which film is visible and shares the sound setting.
+// Choose which film is visible, play it only when the visitor asks (Play, the film itself, a film in the list or
+// Next), pause it when it scrolls away, share the sound setting, and wash the stage in the chosen tool's colour.
 const byId = (id) => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const screen = byId('reel-box');
 const sound = byId('reel-sound');
 const status = byId('reel-status');
 const next = byId('reel-next');
+const stage = byId('film-stage');
 
 const films = [...document.querySelectorAll('.film-choice')].map((link) => {
   const slug = link.hash.slice(1);
@@ -12,6 +14,19 @@ const films = [...document.querySelectorAll('.film-choice')].map((link) => {
   return { slug, link, panel, video: panel.querySelector('video'), play: panel.querySelector('.reel-toggle'),
     name: link.querySelector('strong').textContent };
 });
+
+function label(film) {
+  const { video, play } = film;
+  play.textContent = video.paused ? (video.ended ? 'Play again' : 'Play') : 'Pause';
+  play.dataset.state = video.paused ? 'paused' : 'playing';
+}
+
+function toggle(film) {
+  const { video } = film;
+  if (!video.paused) { video.pause(); return; }
+  if (!video.src) video.src = video.dataset.src;
+  video.play().catch(() => label(film));
+}
 
 let active = films[0];
 let muted = true;
@@ -52,6 +67,7 @@ function selectFilm(index, { activate = false, focus = false, updateHash = true 
     if (film.video.readyState > 0) film.video.currentTime = 0;
     film.link.setAttribute('aria-current', 'true');
     film.panel.hidden = false;
+    for (const name of ['--tool', '--tool-pastel']) stage.style.setProperty(name, film.link.style.getPropertyValue(name));
   }
 
   const tool = `../../${film.slug}/`;
@@ -70,7 +86,7 @@ function selectFilm(index, { activate = false, focus = false, updateHash = true 
   if (updateHash && location.hash !== film.link.hash) history.replaceState(null, '', film.link.hash);
   if (focus) film.play.focus({ preventScroll: true });
   if (activate) {
-    if (!reducedMotion.matches && film.video.paused) film.play.click();
+    if (film.video.paused) toggle(film);
     revealFilm();
   }
 }
@@ -82,10 +98,17 @@ sound.addEventListener('click', () => {
 });
 next.addEventListener('click', () => selectFilm((films.indexOf(active) + 1) % films.length, { activate: true }));
 screen.addEventListener('click', (event) => {
-  if (event.target === active.video) active.play.click();
+  if (event.target === active.video) toggle(active);
 });
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting && !active.video.paused) active.video.pause();
+}).observe(screen);
 
-films.forEach(({ link, video }, index) => {
+films.forEach((film, index) => {
+  const { link, video, play } = film;
+  play.addEventListener('click', () => toggle(film));
+  for (const type of ['play', 'pause', 'ended']) video.addEventListener(type, () => label(film));
+  video.loop = false;
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -102,12 +125,6 @@ films.forEach(({ link, video }, index) => {
   });
   video.addEventListener('error', () => {
     if (video === active.video) status.textContent = 'The film did not load.';
-  });
-  video.addEventListener('ended', () => {
-    if (video !== active.video || reducedMotion.matches || index === films.length - 1) return;
-    const { top, bottom } = screen.getBoundingClientRect();
-    const visible = Math.min(bottom, innerHeight) - Math.max(top, 0);
-    if (visible >= (bottom - top) / 2) selectFilm(index + 1);
   });
 });
 

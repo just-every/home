@@ -28,44 +28,70 @@
     <p class="eyebrow">For careful companies</p>
     <h1 class="h1">What is yours, and how to leave.</h1>
     <p class="lede">Every tool is open source under the MIT licence. Paying us buys a service. It never buys permission to keep using the code, because you already have that.</p>
+    <nav class="link-row own-index" aria-label="On this page">
+      <a class="link-more" href="#licence">The licence</a>
+      <a class="link-more" href="#yours">What is yours</a>
+      <a class="link-more" href="#leaving">Leaving, plan by plan</a>
+      <a class="link-more" href="#ways-out">Three ways out</a>
+      <a class="link-more" href="#run-edit-run">Run. Edit. Run again.</a>
+      <a class="link-more" href="#updates">Updates that keep your changes</a>
+    </nav>
   </header>
 
-  <section class="section" id="leaving-plate" aria-labelledby="plate-leaving">
-    <div class="split is-top">
-      <div>
-        <div class="section-head">
-          <p class="eyebrow">Of leaving</p>
-          <h2 class="h2" id="plate-leaving">You can leave at any time.</h2>
+  <section class="section" id="own-panel" aria-labelledby="own-panel-h">
+    <div class="section-head">
+      <h2 class="h2" id="own-panel-h">Stop renting. Own the tools.</h2>
+      <p class="lede">On Self-host and Assisted, your tools run in your own Cloudflare account and their source sits in your own GitHub.</p>
+    </div>
+    <figure class="own-rent" aria-label="What is yours, and what is rented">
+      <div class="wash">
+        <p class="own-rent-head"><strong>Yours</strong><span>Your Cloudflare account and your GitHub</span></p>
+        <div class="own-rent-art duo">
+          <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
+          <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
-        <ul class="bullets">
-          <li><b>Assisted: your tools keep running</b> in your Cloudflare account.</li>
-          <li><b>Your source stays in your GitHub.</b></li>
-          <li><b>Managed: databases, files and stored keys and values are kept for 30 days,</b> for you to take, then deleted.</li>
-          <li><b>Managed: running resources are deleted.</b> Nothing of yours is left running in our account.</li>
-          <li><b>Three ways out.</b> Keep running it yourself, hand it to someone else, or leave with your source and your data.</li>
+        <ul class="dock">
+          <li><a class="app-tile" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt=""></span><b>Lamp</b><span>Status page</span></a></li>
+          <li><a class="app-tile" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt=""></span><b>Locket</b><span>Contracts</span></a></li>
+          <li><a class="app-tile" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt=""></span><b>Beam</b><span>Training</span></a></li>
+        </ul>
+        <ul class="own-rent-facts">
+          <li>The source is in your GitHub. Change any part to fit the way you work.</li>
+          <li>Your records live in a database in your Cloudflare account.</li>
+          <li>End management and the tools keep running.</li>
         </ul>
       </div>
-      <div class="figure" data-figure="leaving"></div>
-    </div>
+      <div class="wash is-rented">
+        <p class="own-rent-head"><strong>Rented</strong><span>The provider’s cloud</span></p>
+        <div class="own-rent-art"><svg class="drawing" viewBox="0 0 360 262" role="img" aria-label="A cloud with a lock on a provider’s server"><use href="../kit/draw/drawings.svg#cloud-lock"/></svg></div>
+        <ul class="dock">
+          <li><div class="app-tile is-rented"><span class="app-key"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="../kit/draw/drawings.svg#lock"/></svg></span><b>Atlassian Statuspage</b><span>Subscription</span></div></li>
+          <li><div class="app-tile is-rented"><span class="app-key"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="../kit/draw/drawings.svg#lock"/></svg></span><b>Ironclad</b><span>Subscription</span></div></li>
+          <li><div class="app-tile is-rented"><span class="app-key"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="../kit/draw/drawings.svg#lock"/></svg></span><b>TalentLMS</b><span>Subscription</span></div></li>
+        </ul>
+        <ul class="own-rent-facts">
+          <li>The provider holds the code and your data.</li>
+          <li>The provider runs it in its cloud and sets the price.</li>
+          <li>Your access lasts as long as you pay.</li>
+        </ul>
+      </div>
+    </figure>
   </section>
 
-  <nav class="section is-aside" aria-label="On this page">
+  <section class="section" id="leaving-plate" aria-labelledby="plate-leaving">
     <div class="section-head">
-      <p class="eyebrow">On this page</p>
+      <p class="eyebrow">Of leaving</p>
+      <h2 class="h2" id="plate-leaving">You can leave at any time.</h2>
     </div>
-    <div class="section-body">
-      <ul class="cols-2 bullets">
-        <li><a class="link" href="#licence">The licence</a></li>
-        <li><a class="link" href="#yours">What is yours</a></li>
-        <li><a class="link" href="#leaving">Leaving, plan by plan</a></li>
-        <li><a class="link" href="#ways-out">Three ways out</a></li>
-        <li><a class="link" href="#built-for-you">Work built for you</a></li>
-        <li><a class="link" href="#run-edit-run">Run. Edit. Run again.</a></li>
-        <li><a class="link" href="#updates">Updates that keep your changes</a></li>
-        <li><a class="link" href="#creators">Creators</a></li>
-      </ul>
-    </div>
-  </nav>
+    <figure class="sequence wash" aria-label="When you leave Assisted, management stops; your tools keep running in your Cloudflare account and your source stays in your GitHub">
+      <ol class="sequence-steps">
+        <li class="sequence-step is-later"><span class="sequence-art"><svg class="drawing" viewBox="0 0 290 156" aria-hidden="true"><use href="../kit/draw/drawings.svg#server"/></svg></span><b>Management stops</b><span>Our agents stop their passes.</span></li>
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>Your tools keep running</b><span>In your Cloudflare account, with your records.</span></li>
+        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#github"/></svg></span><b>Your source stays</b><span>In your GitHub, to change and keep.</span></li>
+      </ol>
+    </figure>
+    <p class="measure own-leave-note">Assisted keeps running without us. On Managed, your tools go offline at once and your databases, files and stored keys and values are kept for 30 days for you to take, then deleted. Every plan has three ways out: keep running it yourself, hand it to someone else, or leave with your source and your data. <a class="link" href="#leaving">Plan by plan, in full</a>.</p>
+  </section>
 
   <section class="section is-ruled" id="licence" aria-labelledby="licence-h">
     <div class="section-head">
@@ -134,12 +160,12 @@
         <h3 class="h3" id="managed-line-h">Managed, on one line</h3>
       </div>
       <div class="section-body">
-        <ol class="steps">
+        <ol class="steps is-row own-managed-steps">
           <li class="step"><span class="step-n" aria-hidden="true">1</span><h4 class="h3">At once</h4><p class="measure">Your tools go offline. Their running resources are deleted.</p></li>
           <li class="step"><span class="step-n" aria-hidden="true">2</span><h4 class="h3">After 30 days</h4><p class="measure">Databases, files and stored keys and values are deleted. The source has been archived read-only for these 30 days.</p></li>
           <li class="step"><span class="step-n" aria-hidden="true">3</span><h4 class="h3">30 days after that</h4><p class="measure">The repository may be deleted.</p></li>
         </ol>
-        <p class="small">The same lines as the Managed column above, drawn in time order.</p>
+        <p class="small">The same lines as the Managed column above, set out in time order.</p>
       </div>
     </section>
   </section>
@@ -165,57 +191,52 @@
     </div>
   </section>
 
-  <section class="section is-ruled" id="built-for-you" aria-labelledby="built-for-you-h">
+  <section class="section is-aside is-ruled" id="built-for-you" aria-labelledby="built-for-you-h">
     <div class="section-head">
       <h2 class="h2" id="built-for-you-h">Work we build for you alone</h2>
     </div>
-    <p class="measure">Anything we build only for your company is assigned to you. Your hosting accounts are your own.</p>
+    <div class="section-body"><p class="measure">Anything we build only for your company is assigned to you. Your hosting accounts are your own.</p></div>
   </section>
 
-  <section class="section is-aside is-ruled" id="run-edit-run" aria-labelledby="run-edit-run-h">
+  <section class="section is-ruled" id="run-edit-run" aria-labelledby="run-edit-run-h">
     <div class="section-head">
       <p class="eyebrow">Open source, in practice</p>
       <h2 class="h2" id="run-edit-run-h">Run. Edit. Run again.</h2>
     </div>
-    <div class="section-body">
-      <ol class="steps">
-        <li class="step">
-          <span class="step-n" aria-hidden="true">1</span>
-          <h3 class="h3">Run</h3>
-          <p class="measure">Start any tool on your own computer with one command. It clones the code, installs it and starts it with you as the owner. It deploys nothing. Try Uptime, for example.</p>
-          <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-uptime</code><button type="button" data-copy>Copy</button></div>
-          <p class="cmd-note">Needs Node 22 and Git.</p>
-        </li>
-        <li class="step">
-          <span class="step-n" aria-hidden="true">2</span>
-          <h3 class="h3">Edit</h3>
-          <p class="measure">Ask your agent, or ours, to change any part of it: the screens, the core logic, the data model, the infrastructure. Each change is written down, in the tool's own record of how your copy differs and in its requirements, so it is never a silent fork.</p>
-        </li>
-        <li class="step">
-          <span class="step-n" aria-hidden="true">3</span>
-          <h3 class="h3">Run again</h3>
-          <p class="measure">When we improve a tool, the improvement is carried into your version and then checked against what you asked for. A clean merge is not enough: the update is accepted only when your own changes demonstrably still do what you wanted.</p>
-        </li>
-      </ol>
-    </div>
+    <ol class="steps is-row own-steps-3">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3 class="h3">Run</h3>
+        <p>Start any tool on your own computer with one command. It clones the code, installs it and starts it with you as the owner. It deploys nothing.</p>
+        <p><a class="link-more" href="../open-source/#run">Pick a tool and copy its command</a></p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3 class="h3">Edit</h3>
+        <p>Ask your agent, or ours, to change any part of it: the screens, the core logic, the data model, the infrastructure. Each change is written down, in the tool's own record of how your copy differs and in its requirements, so it is never a silent fork.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3 class="h3">Run again</h3>
+        <p>When we improve a tool, the improvement is carried into your version and then checked against what you asked for. A clean merge is not enough: the update is accepted only when your own changes demonstrably still do what you wanted.</p>
+      </li>
+    </ol>
   </section>
 
-  <section class="section is-aside is-ruled" id="updates" aria-labelledby="updates-h">
+  <section class="section is-ruled" id="updates" aria-labelledby="updates-h">
     <div class="section-head">
       <h2 class="h2" id="updates-h">Updates that keep your changes</h2>
       <p class="small">In order, from a new release to the undo.</p>
     </div>
-    <div class="section-body">
-      <ol class="steps">
-        <li class="step"><span class="step-n" aria-hidden="true">1</span><p class="measure">A new signed release of the tool is published.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">2</span><p class="measure">Before anything changes, a restore point is made.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">3</span><p class="measure">The update is merged into your version.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">4</span><p class="measure">Your recorded changes are checked against your own requirements.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">5</span><p class="measure">If anything you asked for no longer holds, the update is not accepted, and you are told what conflicted.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">6</span><p class="measure">The undo is ready throughout.</p></li>
-      </ol>
-      <div class="callout"><p>Every update is checked against your changes before it is accepted.</p></div>
-    </div>
+    <ol class="steps is-row own-steps-3">
+      <li class="step"><span class="step-n" aria-hidden="true">1</span><p>A new signed release of the tool is published.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2</span><p>Before anything changes, a restore point is made.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3</span><p>The update is merged into your version.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">4</span><p>Your recorded changes are checked against your own requirements.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">5</span><p>If anything you asked for no longer holds, the update is not accepted, and you are told what conflicted.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">6</span><p>The undo is ready throughout.</p></li>
+    </ol>
+    <div class="callout own-updates-note"><p>Every update is checked against your changes before it is accepted.</p></div>
   </section>
 
   <section class="section is-aside is-ruled" id="creators" aria-labelledby="creators-h">
@@ -231,8 +252,10 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">The code was yours before you paid us.</h2>
+      <p>You choose the tool. Your agents set it up in your own Cloudflare account and run it.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
     </div>
-    <div class="btn-row"><a class="btn btn-ink" href="../plans/">See plans</a><a class="btn" href="../terms/">Read the terms</a></div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

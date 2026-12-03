@@ -53,7 +53,16 @@ const main = `  <header class="page-head">
     <div class="gloss-body">${sections}
       <p class="filter-empty measure" id="gloss-empty" hidden>No term matches that. Tell us the word and we will add it: <a class="link" href="../contact/">Contact</a>.</p>
     </div>
-  </div>`;
+  </div>
+
+  <section class="cta is-compact" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">Your agents can start today.</h2>
+      <p>Sign up, choose a tool, grant access. Agents do the rest.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 300 216" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk"/></svg>
+  </section>`;
 
 const file = path.join(here, 'index.html');
 let h = fs.readFileSync(file, 'utf8');

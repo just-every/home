@@ -1,56 +1,88 @@
-.results-stats {
+/* Results: the figures are the page. One big numeral, then a ruled list with a numeral beside each entry. */
+
+.result-means {
+  margin-top: var(--s7);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.released-list {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: var(--s7);
-}
-
-.results-index .link-row {
-  list-style: none;
-}
-
-.results-index,
-.result-entry {
-  margin-top: var(--s7);
-}
-
-.result-featured > .cols-2 {
-  margin-top: var(--s6);
-}
-
-.result-close {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-@media (max-width: 1100px) {
-  .results-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .result-close {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .result-close .btn-row {
-    justify-content: start;
-  }
+  gap: var(--s2) var(--s6);
 }
 
 @media (max-width: 760px) {
-  .results-stats {
-    column-gap: var(--s4);
-  }
-}
-
-@media (max-width: 480px) {
-  .result-close .btn-row {
-    display: grid;
+  .released-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 360px) {
-  .results-stats {
+.results {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--s5) var(--s7);
+  align-items: start;
+  padding: var(--s7) 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: var(--s5);
+}
+
+.result .numeral {
+  align-self: center;
+}
+
+.result .numeral-art svg {
+  width: 100%;
+  max-width: 15rem;
+  max-height: 7rem;
+}
+
+.result-date {
+  align-self: center;
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: 650;
+  letter-spacing: -.026em;
+  line-height: 1.3;
+}
+
+.result-body > .h3 {
+  margin-top: var(--s2);
+}
+
+.result-body > .cols-2 {
+  margin-top: var(--s5);
+  gap: var(--s5) var(--s6);
+}
+
+.result-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.result-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s6);
+  margin-top: var(--s6);
+}
+
+@media (max-width: 900px) {
+  .result {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .result .numeral {
+    align-self: start;
+  }
+
+  .result .numeral-art svg {
+    max-height: 5rem;
+    width: auto;
+  }
 }
+

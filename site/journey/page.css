@@ -4,3 +4,6 @@
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+/* three real tiles under the sentence that names them */
+.journey-dock { max-width: 24rem; margin: var(--s5) 0; border: 1px solid var(--line); border-radius: var(--radius-field); }

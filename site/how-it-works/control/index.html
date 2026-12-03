@@ -30,29 +30,35 @@
     <p class="lede">For each kind of action, your company decides what agents do alone, what a person reviews, what waits for approval and what is never done. Every agent acts for a named person, and every act is recorded.</p>
   </header>
 
-  <section class="section stack-lg" id="map" aria-labelledby="read-h">
-    <div class="split">
-      <div class="stack measure">
-        <h2 class="h2" id="read-h">Two layers keep agents in check</h2>
-        <p>The first is a short set of rules written into the harness every agent works from: your spending cap, Pause, old tools left alone, and a record of every act. The second is the policy you set: a level for every kind of action, in every tool. It is coming to each tool, and it is set out in full below.</p>
-        <nav class="stack" aria-label="Control layers">
-          <p><a class="link" href="#layer-one">Layer one</a><br>Rules in the harness every agent works from</p>
-          <p><a class="link" href="#layer-two">Layer two</a><br>The policy layer: a level for every kind of action</p>
-        </nav>
-      </div>
-      <div id="plate-control">
-        <div class="figure" data-figure="control"></div>
-      </div>
+  <section class="section" id="map" aria-labelledby="read-h">
+    <div class="stack measure">
+      <h2 class="h2" id="read-h">Two layers keep agents in check</h2>
+      <p>The first is a short set of rules written into the harness every agent works from: your spending cap, Pause, old tools left alone, and a record of every act. The second is the policy you set: a level for every kind of action, in every tool. It is coming to each tool, and it is set out in full below.</p>
+      <nav class="stack" aria-label="Control layers">
+        <p><a class="link" href="#layer-one">Layer one</a><br>Rules in the harness every agent works from</p>
+        <p><a class="link" href="#layer-two">Layer two</a><br>The policy layer: a level for every kind of action</p>
+      </nav>
     </div>
-    <ul class="checklist is-2">
-      <li><b>Alone:</b> the agent does it</li>
-      <li><b>Review:</b> done, then shown in a review feed</li>
-      <li><b>Approval:</b> saved and held until a named person approves</li>
-      <li><b>Blocked:</b> the action is refused</li>
-      <li><b>Pause:</b> one press stops all agent work. A paused Business refuses agent work until you resume it.</li>
-      <li><b>A spending cap</b> agents cannot pass</li>
-      <li><b>A record:</b> a row for every agent action. And each session's report.</li>
-    </ul>
+    <figure class="flow wash is-paper control-fig" id="fig-control" aria-label="Your policy decides, for each class of action, what agents do alone, what you review, what waits for approval and what is blocked">
+      <figcaption class="flow-head"><span class="flow-title">Your policy for each action</span><span class="flow-note">Pause all agents at any time</span></figcaption>
+      <div class="flow-body">
+        <div class="flow-map" style="--now:100">
+          <div class="flow-lane"><p class="flow-lane-name">Alone</p><ol class="flow-items">
+            <li class="flow-item" style="--at:30"><img src="../../marks/happytohelp.svg" alt=""><span><small>Runs</small>Reply to a refund question</span></li></ol></div>
+          <div class="flow-lane"><p class="flow-lane-name">Review</p><ol class="flow-items">
+            <li class="flow-item" style="--at:45"><img src="../../marks/orbit.svg" alt=""><span><small>Runs, then in your review feed</small>Follow-up sent</span></li></ol></div>
+          <div class="flow-lane has-say" style="--say-at:58"><p class="flow-lane-name">Approval</p><ol class="flow-items">
+            <li class="flow-item is-later" style="--at:30"><img src="../../marks/purse.svg" alt=""><span><small>Saved, waiting</small>Parts order</span></li></ol></div>
+          <div class="flow-lane"><p class="flow-lane-name">Blocked</p><ol class="flow-items">
+            <li class="flow-item is-later" style="--at:30"><img src="../../marks/willow.svg" alt=""><span><small>Refused</small>Delete a record</span></li></ol></div>
+        </div>
+        <div class="flow-desk">
+          <svg class="drawing" viewBox="0 0 266 170" aria-hidden="true"><use href="../../kit/draw/drawings.svg#approval"/></svg>
+          <p class="flow-desk-name">Your say</p>
+          <div class="flow-item is-say"><img src="../../marks/purse.svg" alt=""><span><small>Purse · needs you</small>Approve the parts order</span></div>
+        </div>
+      </div>
+    </figure>
   </section>
 
   <section class="section is-ruled" id="layer-one" aria-labelledby="one-h">
@@ -169,15 +175,16 @@
     </ul>
   </section>
 
-  <section class="section is-ruled cols-2" id="doors" aria-labelledby="doors-h">
-    <div class="stack measure">
-      <h2 class="h2" id="doors-h">Agents use the same doors as your staff</h2>
-      <p>Every job a person can do in a tool is also open to agents, with the same permissions and the same record. There is no hidden side door for agents.</p>
-    </div>
-    <div class="callout is-say" id="pause">
-      <h2 class="h3">Pause</h2>
-      <p>One press stops all agent work in your Business. While paused, the Business refuses agent work. Resume when you are ready; nothing is lost.</p>
-      <p class="small">Pause all agents</p>
+  <section class="section is-ruled" id="doors" aria-labelledby="doors-h">
+    <div class="cols-2">
+      <div class="stack measure">
+        <h2 class="h2" id="doors-h">Agents use the same doors as your staff</h2>
+        <p>Every job a person can do in a tool is also open to agents, with the same permissions and the same record. There is no hidden side door for agents.</p>
+      </div>
+      <div class="callout is-say" id="pause">
+        <h2 class="h3">Pause</h2>
+        <p>One press stops all agent work in your Business. While paused, the Business refuses agent work. Resume when you are ready; nothing is lost.</p>
+      </div>
     </div>
   </section>
 
@@ -196,15 +203,17 @@
         <li>Agents keep a log in your own repository, so the record is yours as well as ours.</li>
         <li>Every tool keeps the full six-field record, and the Business shows it across all your tools.</li>
       </ul>
+      <p class="link-row"><a class="link-more" href="../../keys/questions/">Read the questions</a><a class="link-more" href="../../proof/">See the results</a></p>
     </div>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">Read the rules before agents start.</h2>
-      <p>A careful company should be able to read the rules before it lets an agent work in its business. Every rule on this page is written down, and the harness is public.</p>
+      <p>Every rule on this page is written down, and the harness is public.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
     </div>
-    <div class="btn-row"><a class="btn btn-say" href="https://app.runeditrun.com/">Start</a><a class="btn" href="../../keys/questions/">Read the questions</a><a class="btn" href="../../proof/">See the results</a></div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
 </main>
 <!-- shell:foot -->

@@ -13,13 +13,23 @@
   }
 }
 
+/* the facts on the Your business screen, as a row of tags */
 .business-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s3) var(--s6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
 }
 
-@media (max-width: 760px) {
-  .business-fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.section-more {
+  margin-top: var(--s6);
+}
+
+/* software that is not ours: the words, and the way to send a project */
+.not-ours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s5) var(--s7);
 }

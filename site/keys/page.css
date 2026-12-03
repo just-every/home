@@ -1,7 +1,8 @@
 /* Keys page layout: spacing between related kit components. */
 .access-table { margin-top: var(--s5); }
-.lifetime-intro > .section-head { margin-bottom: 0; }
+.keys-index { margin-top: var(--s6); }
 .lifetime-facts { margin-top: var(--s6); }
 .access-details { margin-top: var(--s7); }
 .where-processing { margin-top: var(--s7); }
 .owner-decisions { margin-block: var(--s5); }
+.keys-problem { margin-top: var(--s6); max-width: 44rem; }

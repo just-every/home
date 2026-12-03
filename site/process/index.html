@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
-<link rel="icon" type="image/svg+xml" href="../kit/logo.svg">
 </head>
 <body data-focus="ink">
 <div class="page">
@@ -65,12 +64,18 @@
         <p>Code can change all day. A promise changes only when someone decides it should, and writes down why.</p>
         <p>Lamp used to promise that a scheduled update goes live within 60 seconds of its time. Then we stress-tested it: forty scheduled updates and maintenance windows, all due in the same minute, on a busy page. The last one went live 238.5 seconds late.</p>
         <p>We could have called that an edge case and moved on. Instead, <a class="link" href="https://github.com/just-every/run-lamp/tree/v1.4.0">Lamp 1.4.0</a> promises 240 seconds. Its release record keeps the old promise, the new one and the measurement behind it, including the plain admission that this was one run on one machine. And Lamp’s release check turns away any changed promise that arrives without a record like that.</p>
-        <aside class="callout">
-          <p class="callout-title">Scheduled publish.</p>
-          <p>“An update given a future publish time publishes within <del>60</del> <ins>240</ins> seconds of that time…”</p>
-          <blockquote><p>“…the latest became publicly visible 238.5 seconds after its due time.”</p><cite class="small">Lamp 1.4.0, release record</cite></blockquote>
-          <p>Lamp 1.4.0 changed a promise, and kept the reason.</p>
-        </aside>
+        <figure class="promise wash is-still" style="--tool:#f4c25c;--tool-pastel:#fbde9c" aria-label="Lamp’s scheduled-publish promise changed from 60 to 240 seconds, after a stress test where the last update went live 238.5 seconds late">
+          <figcaption class="promise-head"><img class="tool-mark" src="../marks/lamp.svg" alt="" width="40" height="40"><span><b>Lamp</b> Scheduled publish</span><span class="promise-tag">Lamp 1.4.0 changed this promise</span></figcaption>
+          <p class="promise-text">“An update given a future publish time publishes within <span class="promise-change"><del>60</del> <ins>240</ins></span> seconds of that time…”</p>
+          <div class="promise-scale" aria-hidden="true">
+            <span class="promise-track"></span>
+            <span class="promise-mark is-due" style="--at:0"><small>Due time</small></span>
+            <span class="promise-mark is-old" style="--at:24"><b>60 s</b><small>The old promise</small></span>
+            <span class="promise-mark is-measured" style="--at:95.4"><b>238.5 s</b><small>The last update, measured</small></span>
+            <span class="promise-mark is-new" style="--at:96"><b>240 s</b><small>The new promise</small></span>
+          </div>
+          <p class="promise-source">Forty scheduled updates and maintenance windows, all due in the same minute, on a busy page. The release record keeps the old promise, the new one and the measurement behind it.</p>
+        </figure>
         <p>We would rather promise four minutes we’ve watched than sixty we haven’t.</p>
       </div>
     </section>
@@ -117,7 +122,7 @@
 
     <aside class="section reading-chapter callout" aria-labelledby="since-h">
       <h2 class="h3" id="since-h">Since then</h2>
-      <p>The <button type="button" class="term" data-term="Business harness">business harness</button> is built on this essay. Each tool’s written <button type="button" class="term" data-term="Contract">contract</button> is now what an agent checks before it calls a tool done, and the idea that a fork need not fall behind became <button type="button" class="term" data-term="Run. Edit. Run again">Run. Edit. Run again.</button>: your changes are carried into each update and checked against what you asked for. That last part has been run once so far, and we say so on the proof page. The way Lamp’s promise moved from 60 to 240 seconds, openly, is how this site treats every claim: when something changes, it is dated and stated.</p>
+      <p>The <button type="button" class="term" data-term="Business harness">business harness</button> is built on this essay. Each tool’s written <button type="button" class="term" data-term="Contract">contract</button> is now what an agent checks before it calls a tool done, and the idea that a fork need not fall behind became <button type="button" class="term" data-term="Run. Edit. Run again">Run. Edit. Run again.</button>: your changes are carried into each update and checked against what you asked for.</p>
       <div class="link-row">
         <a class="link-more" href="../ownership/#updates">How updates keep your changes</a>
         <a class="link-more" href="../proof/">Results</a>
@@ -137,6 +142,15 @@
       </div>
     </nav>
   </article>
+
+  <section class="cta" aria-labelledby="close-h">
+    <div>
+      <h2 class="h2" id="close-h">Software that keeps its word.</h2>
+      <p>You choose the tools. Your agents set them up and run them.</p>
+      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
+  </section>
 </main>
 <!-- shell:foot -->
 <footer class="site-foot">
