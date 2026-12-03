@@ -1,8 +1,7 @@
 /**
  * --apply: the mechanical updates the detectors planned. Marks and stills go
  * to public/seeds/<slug>/, facts to the data modules (by text edits that
- * keep their comments), then Prettier, the favicon generator when colours
- * moved, and the state file. Copy (summary, does, promises) is never
+ * keep their comments), then Prettier and the state file. Copy (summary, does, promises) is never
  * touched.
  */
 import { execFileSync } from 'node:child_process';
@@ -77,7 +76,6 @@ export async function applyPlans(root, results) {
   );
   const written = new Set();
   const applied = [];
-  let coloursMoved = false;
 
   for (const result of results) {
     if (result.status !== 'ok') continue;
@@ -111,7 +109,6 @@ export async function applyPlans(root, results) {
       }
       if (plan.colours) {
         texts[file] = applyColours(texts[file], seed, plan.colours);
-        coloursMoved = true;
       }
       if (plan.homepage) {
         const { url, shot } = plan.homepage;
@@ -188,12 +185,7 @@ export async function applyPlans(root, results) {
       ['--write', ...sources],
       { cwd: root, stdio: 'ignore' }
     );
-  if (coloursMoved)
-    execFileSync('npm', ['run', '--silent', 'favicons'], {
-      cwd: root,
-      stdio: 'inherit',
-    });
-  return { applied, written: [...written], favicons: coloursMoved };
+  return { applied, written: [...written] };
 }
 
 /** Merges this run's records into the state and writes it, Prettier-formatted. */

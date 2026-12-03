@@ -1,6 +1,3 @@
-import { collection } from '@/content/landing';
-import { numberWord } from '@/lib/number-word';
-
 /**
  * Seeds in the works: public repository, no release tag yet, so not in the
  * collection. They are listed apart from `seeds.ts` and shown quietly (no
@@ -285,14 +282,3 @@ export const upcoming: UpcomingSeed[] = [
     mark: mark('vane'),
   },
 ];
-
-/** The words around the block, with the card's shared phrasing. */
-export const comingSoon = {
-  id: 'soon',
-  heading: 'Coming soon.',
-  line: `${numberWord(upcoming.length, true)} more in the works. Source is already public.`,
-  /** Over the seeds in the works that the collection's search finds. */
-  label: 'Coming soon',
-  alternativeTo: collection.alternativeTo,
-  githubLabel: collection.githubLabel,
-} as const;

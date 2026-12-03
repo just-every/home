@@ -26,7 +26,7 @@ before/after images to `~/.orchestrator/evidence/home/seeds-sync/<timestamp>/`.
 |     | Check                      | Source                                                                                                                            | Applied by `--apply`                                                                                                               |
 | --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | a   | Mark changed               | the repo's designed mark (`sources.json`, default `public/brand/mark.svg`), drawn beside `public/seeds/<slug>/mark.svg`           | `mark.svg` verbatim; `mark-light.svg` (dark-scheme rules removed) where the site keeps one or the new mark adapts to a dark scheme |
-| b   | Brand colours changed      | `src/branding.json`, the `--rer-*` colours of `public/rer-theme.css`, the live homepage's background, headline and button colours | accent, ink, paper; pastel re-derived; favicons regenerated                                                                        |
+| b   | Brand colours changed      | `src/branding.json`, the `--rer-*` colours of `public/rer-theme.css`, the live homepage's background, headline and button colours | accent, ink, paper; pastel re-derived                                                                                              |
 | c   | Homepage changed           | headline, the "alternative to" line, the page's look                                                                              | `headline` (where the site shows one), `replaces` / `primaryReplace`, a fresh still                                                |
 | d   | Homepage now live, or gone | the live URL (`homepage`, else `run-<slug>.com`)                                                                                  | `homepage` and a still; a gone homepage is only reported                                                                           |
 | e   | Newer release tag          | `git ls-remote --tags`                                                                                                            | `version` in `src/data/seed-pages.ts`                                                                                              |
@@ -53,7 +53,7 @@ all published wording. Copy changes remain findings for an agent's review.
   move by more than 64/255 in a channel. A mark that looks like Base's
   placeholder tile (one dark rounded square over the whole canvas with one
   light glyph) is reported and not imported. A seed whose mark is redrawn by
-  hand in its ink (`mark-ink.svg`, `public/landing/marks/<slug>.svg`) waits for
+  hand in its ink (`mark-ink.svg`) waits for
   that redraw; it is reported, not imported. When the pastel's comment names a
   colour of the old mark that the new one no longer has, re-picking it is
   reported.
@@ -85,11 +85,11 @@ all published wording. Copy changes remain findings for an agent's review.
   becomes a pastel: that is reported for a hand.
 - **Unreadable**: a seed whose repo or live homepage cannot be read is
   reported and left unchanged.
-- **Hero and share image**: the hero's "JustEvery Stack" card is built from
-  the data. The share image (`public/og-image.png`, `scripts/og-image.mjs`)
-  shows the first eight hero rows; when a mark, pastel, ink or primary
-  incumbent it shows changes, the report says it needs regenerating. The sync
-  never regenerates it.
+- **The site**: the pages in `site/` show each tool's version and mark from
+  the files this sync writes; `npm run build:cloudflare` carries them into
+  every page (`scripts/site/listings.mjs`). A tool added, released or
+  withdrawn stops that build until the site is regenerated
+  (`CLAUDE.md`, "Keeping the site current").
 
 ## Files
 

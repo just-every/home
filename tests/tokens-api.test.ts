@@ -1,6 +1,6 @@
 /**
- * GET /api/tokens, the footer's "Made with N tokens", through its route
- * handler against a real local D1 (wrangler's platform proxy, in memory, with
+ * GET /api/tokens, the footer's "Made with N tokens", through the Worker's
+ * fetch handler against a real local D1 (wrangler's platform proxy, in memory, with
  * migrations/ applied).
  *
  *   npm test
@@ -11,7 +11,7 @@ import { after, before, test } from 'node:test';
 
 import { getPlatformProxy } from 'wrangler';
 
-import { GET as tokens } from '../src/app/api/tokens/route';
+import worker from '../src/worker/index';
 
 type Proxy = Awaited<ReturnType<typeof getPlatformProxy<CloudflareEnv>>>;
 let proxy: Proxy;
@@ -26,15 +26,7 @@ before(async () => {
       .filter(Boolean);
     await proxy.env.DB.batch(statements.map(sql => proxy.env.DB.prepare(sql)));
   }
-  // The route reads its bindings from OpenNext's global context and caches
-  // through the Workers Cache API.
-  (globalThis as Record<symbol, unknown>)[
-    Symbol.for('__cloudflare-context__')
-  ] = {
-    env: proxy.env,
-    cf: proxy.cf,
-    ctx: proxy.ctx,
-  };
+  // The route caches through the Workers Cache API.
   (globalThis as Record<string, unknown>).caches = proxy.caches;
 });
 
@@ -42,7 +34,12 @@ after(async () => {
   await proxy.dispose();
 });
 
-const get = () => tokens(new Request('http://localhost/api/tokens'));
+const get = () =>
+  worker.fetch(
+    new Request('http://localhost/api/tokens'),
+    proxy.env,
+    proxy.ctx as unknown as ExecutionContext
+  );
 
 test('tokens: no count before the first measurement, then the newest one', async () => {
   const none = await get();

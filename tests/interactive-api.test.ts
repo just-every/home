@@ -1,5 +1,5 @@
 /**
- * The landing page's endpoints through their route handlers, against a
+ * The site's endpoints through the Worker's fetch handler, against a
  * real local D1 and rate limiter (wrangler's platform proxy, in memory, with
  * migrations/ applied). Only the Anthropic API is faked, at fetch.
  *
@@ -11,25 +11,22 @@ import { after, before, beforeEach, test } from 'node:test';
 
 import { getPlatformProxy } from 'wrangler';
 
-import { POST as contact } from '../src/app/api/contact/route';
-import { POST as events } from '../src/app/api/events/route';
-import { POST as match } from '../src/app/api/match/route';
-import { POST as suggest } from '../src/app/api/suggest/route';
+import worker from '../src/worker/index';
 
 type Proxy = Awaited<ReturnType<typeof getPlatformProxy<CloudflareEnv>>>;
 let proxy: Proxy;
-const contextKey = Symbol.for('__cloudflare-context__');
+let env: CloudflareEnv;
 const realFetch = globalThis.fetch;
 let modelCalls: unknown[] = [];
 
-/** The route handlers read their bindings from OpenNext's global context. */
-function useEnv(env: Partial<CloudflareEnv>) {
-  (globalThis as Record<symbol, unknown>)[contextKey] = {
-    env: { ...proxy.env, ...env },
-    cf: proxy.cf,
-    ctx: proxy.ctx,
-  };
+/** The bindings the Worker runs with: the local ones, plus any overrides. */
+function useEnv(overrides: Partial<CloudflareEnv>) {
+  env = { ...proxy.env, ...overrides };
 }
+
+const call = (request: Request) =>
+  worker.fetch(request, env, proxy.ctx as unknown as ExecutionContext);
+const [contact, events, match, suggest] = [call, call, call, call];
 
 /** Claude's structured output for every request, as the Messages API sends it. */
 function fakeClaude(output: object) {

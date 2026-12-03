@@ -12,6 +12,13 @@ export const heroCopy = {
     `Switch to free, open-source alternatives for the tools your team already uses. ${numberWord(released, true)} are out now, with ${numberWord(coming)} more on the way. MIT licensed, forever yours.`,
 } as const;
 
+/** The brand manifest's colours (public/brand.json, npm run brand). */
+export const brandColours = {
+  ink: '#17171d',
+  paper: '#fdfdff',
+  accent: '#6a6880',
+} as const;
+
 export const siteMeta = {
   name: 'Just Every',
   url: 'https://justevery.com',

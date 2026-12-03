@@ -1,5 +1,5 @@
 name = "justevery"
-main = ".open-next/worker.js"
+main = "src/worker/index.ts"
 compatibility_date = "2025-03-25"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = false
@@ -9,13 +9,20 @@ routes = [
   { pattern = "www.justevery.com/*", zone_name = "justevery.com" }
 ]
 
+# The site: static files assembled by `npm run build:cloudflare` (site/ plus
+# public/, with dist/_redirects and dist/_headers). Pages, redirects and the
+# 404 page are answered here without running the Worker; only /api/* reaches
+# src/worker/index.ts. Folders are pages: /tools answers 307 to /tools/.
 [assets]
-directory = ".open-next/assets"
+directory = "dist"
 binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
-# Search matches, the search log and product suggestions (migrations/).
-# Local dev and preview need nothing more: `npm run db:migrate:local` creates the
-# local database under .wrangler/state.
+# Search matches, the search log, product suggestions, contact messages, token
+# counts and the usage log (migrations/). Local preview needs nothing more:
+# `npm run db:migrate:local` creates the local database under .wrangler/state.
 [[d1_databases]]
 binding = "DB"
 database_name = "justevery"
