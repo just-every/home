@@ -4,6 +4,7 @@
 import { common } from './glsl-common.js';
 import { contours } from './contours.js';
 import { markGlsl } from './mark-glsl.js';
+import { RUN } from './colour-glsl.js';
 export { INK_LINES } from './ink-lines.js';
 
 export const inkFrag = /* glsl */ `
@@ -50,6 +51,7 @@ in float vAcross;
 ${contours}
 ${markGlsl}
 #define MARK_RULE (0.42 * uPitch)   // a mark's rules: the weight of the scene's own lines (about 1.5 px at DPR 1)
+const float DESK_WASH = ${RUN.wash.toFixed(2)};   // how far a lit desk's paper takes its mark's pastel (colour-glsl.js)
 
 // a soft ellipse round the copy's box (it covers the box's corners), feathered over 'feather' px
 float clearMask(vec2 p, vec4 r, float feather){
@@ -332,6 +334,8 @@ void main(){
   vec3 dInk = DINK[int(districtOf(dcol >= 0.0 ? dcol : vCol))];
   inkCol = mix(inkCol, dInk, 0.6 * tw);
   paper = mix(paper, mix(uPaper, dInk, 0.09), tw * fade * (vKind == 2 ? 0.0 : 1.0));
+  // a desk whose mark is lit takes a wash of its mark's colour in step with it, under its own ink lines
+  if ((vKind == 0 || vKind == 3) && !own && vLogoFlash.y > 0.0) paper = mix(paper, uWash[int(vMark)].rgb, DESK_WASH * vLogoFlash.y * (1.0 - clrAll));
 
   if (vKind == 5){
     // The mark stands as a cut-out of its own silhouette. At rest it is white paper, the sheet's white, ruled round

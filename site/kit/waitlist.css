@@ -1,0 +1,56 @@
+/* JustEvery kit · the waitlist form (form.waitlist + js/waitlist.js): work email, company, invite code and one
+   Join the waitlist button. The answer (.waitlist-done) takes the form's place. On paper by default; add .is-dark
+   inside the navy close. One per page. */
+
+.waitlist, .waitlist-done {
+  --wl-label: var(--ink); --wl-help: var(--muted); --wl-error: var(--vermilion-deep);
+  --wl-field: var(--paper-lift); --wl-field-line: var(--control-line); --wl-focus: var(--ink);
+  position: relative; display: grid; gap: var(--s4); max-width: 34rem; color: var(--wl-label);
+}
+.waitlist.is-dark, .waitlist-done.is-dark {
+  --wl-label: var(--paper); --wl-help: #c3cde2; --wl-error: #ffb59f;
+  --wl-field: #f8f4eb; --wl-field-line: #f8f4eb; --wl-focus: #ffffff;
+}
+
+/* fields: the email across, company and code side by side; one column on phones */
+.waitlist-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4) var(--s3); }
+.waitlist-fields .is-wide { grid-column: 1 / -1; }
+.waitlist label, .waitlist-done label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--wl-label); }
+.waitlist .opt { font-weight: 400; color: var(--wl-help); }
+.waitlist input, .waitlist-done input {
+  display: block; width: 100%; margin-top: .4rem; min-height: 3rem; padding: .7rem .9rem;
+  border: 1px solid var(--wl-field-line); border-radius: var(--radius-sm); background: var(--wl-field);
+  font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink);
+}
+.waitlist input:focus, .waitlist-done input:focus { outline: none; border-color: var(--wl-focus); box-shadow: 0 0 0 2px var(--wl-focus); }
+.waitlist input[aria-invalid="true"], .waitlist-done input[aria-invalid="true"] { border-color: var(--wl-error); box-shadow: 0 0 0 1px var(--wl-error); }
+.waitlist-help, .waitlist-error { display: block; margin-top: .4rem; font-size: var(--fs-small); line-height: 1.4; }
+.waitlist-help { font-weight: 400; color: var(--wl-help); }
+.waitlist-error, .waitlist-status { font-weight: 560; color: var(--wl-error); }
+/* empty messages stay in the accessibility tree (so they are announced when filled) but take no space */
+.waitlist-error:empty, .waitlist-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.waitlist-status { font-size: var(--fs-small); line-height: 1.45; }
+.waitlist .btn, .waitlist-done .btn { justify-self: start; min-height: 3rem; }
+.waitlist .btn[aria-busy="true"], .waitlist-done .btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.waitlist .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* honeypot */
+
+/* the answer */
+.waitlist-done { gap: var(--s3); }
+.waitlist-done:focus { outline: none; }
+.waitlist-title { font-size: var(--fs-h3); font-weight: 650; letter-spacing: -.026em; line-height: 1.25; }
+.waitlist-done p { max-width: 34rem; color: var(--wl-help); line-height: 1.55; }
+.waitlist-done .waitlist-front {
+  justify-self: start; padding: .3rem .8rem; border-radius: var(--radius-pill);
+  background: var(--vermilion); color: #fff; font-size: var(--fs-small); font-weight: 600;
+}
+/* an unrecognised code: correct it in place */
+.waitlist-retry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s2) var(--s3); margin-top: var(--s2); }
+.waitlist-retry .waitlist-error, .waitlist-retry .waitlist-status { grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+  .waitlist-fields, .waitlist-retry { grid-template-columns: minmax(0, 1fr); }
+  .waitlist .btn, .waitlist-done .btn { justify-self: stretch; }
+}
+@media print {
+  .waitlist, .waitlist-retry { display: none; }
+}

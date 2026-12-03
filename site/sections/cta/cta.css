@@ -44,6 +44,11 @@
   block-size: auto;
 }
 
+/* the waitlist form (kit/waitlist.css) under the line; its own text keeps the kit's sizes, not the close's lede */
+.home-signup .waitlist, .home-signup .waitlist-done { margin-block-start: var(--s5); }
+.home-signup .waitlist p, .home-signup .waitlist-done p { max-inline-size: none; margin-block-start: 0; font-size: 1rem; line-height: 1.55; }
+.home-signup .waitlist-done .waitlist-front, .home-signup .waitlist .waitlist-status { font-size: var(--fs-small); }
+
 @media (max-width: 900px) {
   .home-signup .home-signup-copy { padding-inline-start: var(--s6); }
 }

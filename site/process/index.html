@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quality, written down | JustEvery</title>
-<meta name="description" content="Agents write the code, so every tool ships its promises in plain English and the tests that check them. How a promise changes on purpose, and why a fork no longer has to fall behind.">
+<title>Quality, written down: how our tools keep promises | JustEvery</title>
+<meta name="description" content="Agents write the code, so every tool ships its promises in plain English and the tests that check them. How a promise changes on purpose.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/">Tools</a><a href="../plans/">Plans</a><a href="../keys/">Keys and data</a><a href="../open-source/" aria-current="location">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
@@ -63,7 +63,7 @@
       <div class="measure stack">
         <p>Code can change all day. A promise changes only when someone decides it should, and writes down why.</p>
         <p>Lamp used to promise that a scheduled update goes live within 60 seconds of its time. Then we stress-tested it: forty scheduled updates and maintenance windows, all due in the same minute, on a busy page. The last one went live 238.5 seconds late.</p>
-        <p>We could have called that an edge case and moved on. Instead, <a class="link" href="https://github.com/just-every/run-lamp/tree/v1.4.0">Lamp 1.4.0</a> promises 240 seconds. Its release record keeps the old promise, the new one and the measurement behind it, including the plain admission that this was one run on one machine. And Lamp’s release check turns away any changed promise that arrives without a record like that.</p>
+        <p>We could have called that an edge case and moved on. Instead, <a class="link" href="https://github.com/just-every/run-lamp/tree/v1.4.0">Lamp 1.4.0</a> promises 240 seconds. Its release record keeps the old promise, the new one and the measurement behind it. And Lamp’s release check turns away any changed promise that arrives without a record like that.</p>
         <figure class="promise wash is-still" style="--tool:#f4c25c;--tool-pastel:#fbde9c" aria-label="Lamp’s scheduled-publish promise changed from 60 to 240 seconds, after a stress test where the last update went live 238.5 seconds late">
           <figcaption class="promise-head"><img class="tool-mark" src="../marks/lamp.svg" alt="" width="40" height="40"><span><b>Lamp</b> Scheduled publish</span><span class="promise-tag">Lamp 1.4.0 changed this promise</span></figcaption>
           <p class="promise-text">“An update given a future publish time publishes within <span class="promise-change"><del>60</del> <ins>240</ins></span> seconds of that time…”</p>
@@ -86,7 +86,7 @@
       </div>
       <div class="measure stack">
         <p>This would be tidy bookkeeping if only we changed these products. It matters because of forks.</p>
-        <p>Every product here is open source under the MIT licence, so you can take one and make it yours: the screens, the way it stores data, even the framework underneath. Your copy is a fork; the original is upstream. The trouble with forks was never the first change. It was the hundredth update from upstream, merged in by hand, forever. A fork was a promise to fall behind.</p>
+        <p>Every product here is open source, so you can take one and make it yours: the screens, the way it stores data, even the framework underneath. Your copy is a fork; the original is upstream. The trouble with forks was never the first change. It was the hundredth update from upstream, merged in by hand, forever. A fork was a promise to fall behind.</p>
         <p>We stopped believing that because we’ve lived the other side of it. For more than a year we’ve run <a class="link" href="https://github.com/just-every/code">Every Code</a>, our fork of OpenAI’s Codex CLI (a coding agent that works in your terminal), with thousands of changes of our own on top. Between April and September 2026, our agents merged 5,306 of OpenAI’s changes into it, in 85 merges.</p>
         <p>A fork doesn’t have to dry up. Upstream keeps flowing in, and your side stays yours.</p>
         <p>It began as a job that woke every half hour and asked Every Code to merge in OpenAI’s latest work. The agent worked from a written list of what made the fork ours: which parts to keep, and which features must never break. Read it today and it’s plainly a list of promises, just an early, rougher one. It’s where this whole way of working started.</p>
@@ -146,8 +146,8 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">Software that keeps its word.</h2>
-      <p>You choose the tools. Your agents set them up and run them.</p>
-      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+      <p>Join the waitlist, and we bring your company in as places open. An invite code puts you at the front of the queue.</p>
+      <a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
     </div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
@@ -163,7 +163,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/" aria-current="page">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

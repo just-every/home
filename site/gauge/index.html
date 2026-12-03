@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gauge: Turn the week’s approved work into client invoices | JustEvery</title>
-<meta name="description" content="See what you can bill this week and who has room for the next job. Gauge ties time, expenses and staffing back to each client project.">
+<title>Gauge: agency time and billing, Kantata alternative | JustEvery</title>
+<meta name="description" content="Time approval, capacity and billing packets for owner-led agencies. Open source agency time and billing, an alternative to Kantata, Harvest and Scoro.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/" aria-current="location">Tools</a><a href="../plans/">Plans</a><a href="../keys/">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap tool-page">
@@ -32,14 +32,14 @@
       <h1 class="h1">Turn the week’s approved work into client invoices</h1>
       <p class="lede">Time approval, capacity and billing packets for owner-led agencies.</p>
       <div class="btn-row"><a class="btn btn-say" href="https://demo.run-gauge.com/">Try the demo</a><a class="btn" href="https://github.com/just-every/run-gauge">Code</a></div>
-      <ul class="meta"><li>Version v0.1.0</li><li>MIT</li></ul>
+      <ul class="meta"><li>Version v0.1.0</li><li>Open source</li></ul>
     </div>
     <figure class="showcase is-head">
       <div class="showcase-art">
         <img class="window-back" src="https://justevery.com/seeds/gauge/gallery/04-capacity.webp" width="1600" height="1000" alt="" decoding="async">
         <img class="window-back" src="https://justevery.com/seeds/gauge/gallery/03-time.webp" width="1600" height="1000" alt="" decoding="async">
         <div class="window"><p class="window-bar">Gauge</p><a class="window-glass" style="--crop:50% 0%" data-tool-screen href="https://justevery.com/seeds/gauge/gallery/01-review.webp" aria-label="Enlarge the Gauge screen"><img fetchpriority="high" src="https://justevery.com/seeds/gauge/gallery/01-review.webp" width="1600" height="1000" alt="Gauge: Week in review puts two staffing alternatives for the launch campaign beside a queue of missing time and decisions due." decoding="async"></a></div>
-        <span class="mark-tile"><img src="../marks/gauge.svg" alt=""></span>
+        <span class="mark-tile"><img src="../marks/gauge.svg" alt="" width="32" height="32" decoding="async"></span>
       </div>
     </figure>
   </header>
@@ -56,7 +56,7 @@
       <li class="feature"><h3 class="h3">Bill at the agreed rate.</h3><p>When time is approved, Gauge saves the rate that applied on the work date and the rounding rules from the project terms.</p></li>
       <li class="feature"><h3 class="h3">Find room for the next job.</h3><p>See remaining hours person by person, with leave accounted for and tentative bookings shown separately from committed work.</p></li>
       <li class="feature"><h3 class="h3">Hand billing to the bookkeeper.</h3><p>Group approved time, eligible expenses and milestones in a packet that finance can sign off and export without billing the same line twice.</p></li>
-      <li class="feature"><h3 class="h3">Create client invoices.</h3><p>Finance can turn an approved packet into a numbered invoice and download the PDF for the client.</p></li>
+      <li class="feature"><h3 class="h3">Create client invoices.</h3><p>Finance turns an approved packet into a numbered invoice and downloads the PDF for the client.</p></li>
     </ul>
     <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Gauge is for owners and operations leads at design, marketing and software agencies that bill for time, fixed-fee milestones or both. It fits when several client projects share the same team and end-of-week billing means chasing timesheets while working out who can take the next job.</p></div>
   </section>
@@ -83,7 +83,7 @@
         <div class="job-copy">
           <p class="job-id"><span class="job-tool"><img class="tool-mark" src="../marks/gauge.svg" alt="" width="56" height="56" decoding="async">Gauge</span><span class="job-area">Time</span></p>
           <h3 class="job-title" id="job-1">Draft the time entries.</h3>
-          <p class="job-work">Your agent drafts time entries from your project records, so staff approve drafts of their own time.</p>
+          <p class="job-work">Your agent drafts each person’s time entries from your project records, so nobody starts a timesheet from blank.</p>
           <p class="job-say">Staff approve the drafts of their own time.</p>
         </div>
         <figure class="job-visual"><a class="screen" href="https://justevery.com/seeds/gauge/gallery/03-time.webp" data-tool-screen aria-label="Enlarge: Recorded work lists submitted and approved time entries with controls to approve a revision, return it for correction or review its history."><span class="screen-crop" style="--ratio:16/10"><img src="https://justevery.com/seeds/gauge/gallery/03-time.webp" width="1600" height="1000" alt="Recorded work lists submitted and approved time entries with controls to approve a revision, return it for correction or review its history." loading="lazy" decoding="async"></span></a></figure>
@@ -108,7 +108,7 @@
   <section class="section" aria-labelledby="rent-h">
     <div class="section-head">
       <h2 class="h2" id="rent-h">Stop renting your time tracking.</h2>
-      <p class="lede">Gauge replaces Kantata, Harvest and Scoro. With Assisted, it runs in your own Cloudflare account, and the source is yours to change and keep.</p>
+      <p class="lede">Gauge replaces Kantata, Harvest and Scoro. Your agents run it in your own Cloudflare account, and every line of it is yours to change.</p>
     </div>
     <figure class="own-rent" aria-label="Gauge, yours in your own accounts, beside Kantata, Harvest and Scoro, rented in the provider’s cloud">
       <div class="wash">
@@ -117,10 +117,10 @@
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
-        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#ade1e5"><span class="app-key"><img src="../marks/gauge.svg" alt=""></span><b>Gauge</b><span>Agency time</span></span></li></ul>
+        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#ade1e5"><span class="app-key"><img src="../marks/gauge.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Gauge</b><span>Agency time</span></span></li></ul>
         <ul class="own-rent-facts">
-          <li>Gauge runs in your Cloudflare account, with your records.</li>
-          <li>The source is in your GitHub. Change any part to fit the way you work.</li>
+          <li>Gauge runs in your Cloudflare account, on your records.</li>
+          <li>The source sits in your GitHub. Change any part to fit the way you work.</li>
           <li>End management and Gauge keeps running.</li>
         </ul>
       </div>
@@ -140,17 +140,17 @@
   <section class="section" aria-labelledby="keep-h">
     <div class="section-head">
       <h2 class="h2" id="keep-h">Yours to keep</h2>
-      <p class="lede">Gauge is MIT. Run it yourself for free, or have agents run it for you in your own accounts.</p>
+      <p class="lede">Have agents run Gauge in your own accounts, or run it yourself for free. The code is yours either way.</p>
     </div>
     <div class="cols-2">
       <div class="card is-wash">
         <h3 class="h3">Have agents run it</h3>
-        <p>Gauge is set up for you and an agent is connected to prepare proposals from your project records. Staff approve drafts of their own time, project leads choose between staffing options, and finance signs off the finished billing packet before export.</p>
+        <p>JustEvery sets up Gauge and connects an agent that prepares proposals from your project records. Staff approve drafts of their own time, project leads choose between staffing options, and finance signs off the finished billing packet before export.</p>
         <div class="btn-row"><a class="btn btn-ink" href="../how-it-works/">How it works</a><a class="btn" href="../plans/">See plans</a></div>
       </div>
       <div class="card">
         <h3 class="h3">Run it yourself</h3>
-        <p>Start it on your computer with Node.js 22 and Git. It clones the code, installs it and starts it with you as the owner.</p>
+        <p>One command clones Gauge, installs it and starts it on your computer with you as the owner. You need Node.js 22 and Git.</p>
         <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-gauge</code><button type="button" data-copy>Copy</button></div>
       </div>
     </div>
@@ -166,16 +166,16 @@
   <section class="section" aria-labelledby="more-h">
     <div class="section-head"><h2 class="h2" id="more-h">More for people</h2></div>
     <ul class="tile-row">
-      <li><a class="app-tile is-large" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt=""></span><b>Beam</b><span>Training</span></a></li>
-      <li><a class="app-tile is-large" href="../lodge/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/lodge.svg" alt=""></span><b>Lodge</b><span>Hiring</span></a></li>
-      <li><a class="app-tile is-large" href="../willow/" style="--tool-pastel:#ffc4cf"><span class="app-key"><img src="../marks/willow.svg" alt=""></span><b>Willow</b><span>People register</span></a></li>
-      <li><a class="app-tile is-large" href="../lanyard/" style="--tool-pastel:#bbe2bf"><span class="app-key"><img src="../marks/lanyard.svg" alt=""></span><b>Lanyard</b><span>Rosters</span></a></li>
+      <li><a class="app-tile is-large" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Beam</b><span>Training</span></a></li>
+      <li><a class="app-tile is-large" href="../lodge/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/lodge.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lodge</b><span>Hiring</span></a></li>
+      <li><a class="app-tile is-large" href="../willow/" style="--tool-pastel:#ffc4cf"><span class="app-key"><img src="../marks/willow.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Willow</b><span>People register</span></a></li>
+      <li><a class="app-tile is-large" href="../lanyard/" style="--tool-pastel:#bbe2bf"><span class="app-key"><img src="../marks/lanyard.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lanyard</b><span>Rosters</span></a></li>
     </ul>
     <p class="tool-more-link"><a class="link-more" href="../tools/?c=people">Browse people</a></p>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
-    <div><h2 class="h2" id="close-h">Give your agents their first job.</h2><p>Choose Gauge. Your agents set it up and run it.</p><a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a></div>
+    <div><h2 class="h2" id="close-h">Get Gauge running first.</h2><p>Join the waitlist, and your agents set up Gauge as soon as your place comes up. An invite code puts you at the front of the queue.</p><a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a></div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
   <script type="application/json" id="tool-gallery">[{"url":"https://justevery.com/seeds/gauge/gallery/01-review.webp","caption":"Week in review puts two staffing alternatives for the launch campaign beside a queue of missing time and decisions due."},{"url":"https://justevery.com/seeds/gauge/gallery/03-time.webp","caption":"Recorded work lists submitted and approved time entries with controls to approve a revision, return it for correction or review its history."},{"url":"https://justevery.com/seeds/gauge/gallery/04-capacity.webp","caption":"Next-month capacity shows available, committed, tentative and remaining hours by person, with a capacity conflict flagged for Ella Patel."},{"url":"https://justevery.com/seeds/gauge/gallery/05-billing.webp","caption":"The billing screen lists eligible source lines and an A$370 draft packet for Harbour Coffee with an approval action."},{"url":"https://justevery.com/seeds/gauge/gallery/02-engagements.webp","caption":"Engagements and agreed work compares approved hours with estimates for three client projects above the client and team lists."}]</script>
@@ -191,7 +191,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

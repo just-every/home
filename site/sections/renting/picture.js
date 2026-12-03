@@ -1,7 +1,7 @@
 // The dock's rented product names, marks and selected screens come from the
 // eight catalogue entries in the markup. Only the nearby workspace loads the stills.
 const ownershipDetails = {
-  orbit: 'Change the way you track deals and keep your version. The MIT licence carries no fee.',
+  orbit: 'Change the way you track deals and keep your version.',
   happytohelp: 'Your support inbox, with email and website chat, runs in your Cloudflare account. The source is yours to change.',
   mango: 'Keep sending newsletters from your own account, even if you end management.',
   coaster: 'Your expense claims live in a database in your Cloudflare account.',

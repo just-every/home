@@ -1,12 +1,14 @@
 // The colour runs: a run lights one column's marks in their true colours one desk after the next, along the column
-// (RUN.away: from the front of the column, where its mark is biggest, racing away up it). Runs start every few
-// seconds, each in its own slot of uRuns, so usually two or three are alive at once in different columns. The schedule
+// (RUN.away: from the front of the column, where its mark is biggest, racing away up it). A run starts every half
+// second or so, each in its own slot of uRuns, so four to six stream at once in different columns. The schedule
 // is a pure function of the scene clock, so a still at a given time always shows the same moment; each run's column
-// is picked from those in sight as it starts and kept to its end. colour-glsl.js lights the marks.
+// is picked from those in sight as it starts and kept to its end. colour-glsl.js lights the marks and washes the desks.
+// In the district view every mark keeps its colours (uKeep follows the plates in), unless ?district-colour=off.
 import * as THREE from 'three';
 import { W, deskAnchor, phiOf, wrapS, markAtlas } from './world.js';
 import { COLUMN_MARK } from './district-data.js';
 import { RUN } from './colour-glsl.js';
+import { CHROMA_MIN } from './marks.js';
 
 // the columns that can carry a run: a logo on every desk (not the bare band where the floor turns into the wall, not
 // the shelf columns that carry no tier), how far up the wall it stands, and how big its mark is (shaders.js: 0.36 m on
@@ -21,11 +23,14 @@ for (let c = 0; c < W.COLS; c++){
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const startOf = (n) => RUN.first + n * RUN.gap + RUN.jitter * hash(n);
 const S = RUN.slots;
+// TEMPORARY, for the owner's decision: ?district-colour=off shows the plain district view (delete this line and the
+// uKeep line in update() to drop the switch; replace this line with `const KEEP = true` or `false` to settle it)
+const KEEP = new URLSearchParams(location.search).get('district-colour') !== 'off';
 
 export function setupColourRun(shared){
   const slots = shared.uRuns.value, cols = shared.uRunCols.value;
   slots.forEach((s) => s.set(-1, -1, 0, 0));
-  const keep = (k, r) => { cols.setComponent(k, r ? r.c : -9); };
+  const keep = (k, r) => { cols[k >> 2].setComponent(k & 3, r ? r.c : -9); };
   const have = new Array(S).fill(null);   // the run each slot holds
   const v = new THREE.Vector3();
   // where a mark lands: its size on screen (CSS px), or 0 when it is out of the frame, behind the eye or on the copy
@@ -45,7 +50,7 @@ export function setupColourRun(shared){
     const row0 = Math.max(0, Math.ceil((W.Z0 - camera.position.z) / W.SPZ));
     for (const { c, ph, wall, size } of COLS){
       // a mark drawn in greys and ink has no colour to run
-      if (markAtlas.chroma[COLUMN_MARK[c]] < 0.2) continue;
+      if (markAtlas.chroma[COLUMN_MARK[c]] < CHROMA_MIN) continue;
       // at the landing the shelves high round the headline stay quiet; the low ones by the floor may run
       if (landing && ph > 1.15) continue;
       // while the district plates show (districts.js), each stands over its district's centre column: not there
@@ -61,19 +66,21 @@ export function setupColourRun(shared){
     }
     return out;
   }
-  // run n's column: the columns in sight take turns in a shuffled order, a new shuffle each round, and no column
-  // carries two runs that are alive together (all judged on today's list, so the pick stays a function of the clock)
+  // run n's column: the columns in sight take turns in a shuffled order, a new shuffle each round, so the streams
+  // spread over the room rather than sweeping across it; a column that ended one round never opens the next (all
+  // judged on today's list, so the pick stays a function of the clock)
   function pick(list, n){
     const L = list.length;
-    if (L <= 2 * (S - 1)) return list[n % L];
+    if (L < 3) return list[n % L];
     const order = (k) => list.map((_, i) => i).sort((a, b) => hash(k * 31 + a * 7.13) - hash(k * 31 + b * 7.13));
     const cyc = Math.floor(n / L), o = order(cyc);
-    // the previous round's last S-1 columns may still be running: move them out of this round's first S-1 places
+    // the previous round's last few columns may still be running: move them out of this round's first places
     // (only those places ever move, so the previous round's tail is what it really was)
-    const tail = order(cyc - 1).slice(L - (S - 1));
-    for (let i = 0; i < S - 1; i++){
+    const P = Math.min(S - 1, Math.floor(L / 3));
+    const tail = order(cyc - 1).slice(L - P);
+    for (let i = 0; i < P; i++){
       if (!tail.includes(o[i])) continue;
-      for (let j = S - 1; j < L - (S - 1); j++){
+      for (let j = P; j < L - P; j++){
         if (!tail.includes(o[j])){ [o[i], o[j]] = [o[j], o[i]]; break; }
       }
     }
@@ -81,6 +88,7 @@ export function setupColourRun(shared){
   }
   return {
     update(camera, w, h, time, avoid, plates){
+      shared.uKeep.value = KEEP ? plates : 0;
       let n = Math.floor((time - RUN.first) / RUN.gap);
       if (n >= 0 && time < startOf(n)) n--;
       let list = null;
@@ -94,6 +102,12 @@ export function setupColourRun(shared){
         const r = list.length ? pick(list, m) : null;
         if (r) slots[k].set(r.c, startOf(m), r.near, r.far); else slots[k].set(-1, -1, 0, 0);
         keep(k, r);
+      }
+      // the rows any run covers, so every desk outside them is ruled out in one test
+      if (list){
+        let lo = 1e9, hi = -1e9;
+        for (const r of slots) if (r.y >= 0){ lo = Math.min(lo, r.z); hi = Math.max(hi, r.w); }
+        shared.uRunRows.value.set(lo, hi);
       }
     },
   };

@@ -58,7 +58,7 @@ export const GLOSSARY = {
  },
  "self-host": {
   "term": "Self-host",
-  "def": "Running a tool yourself from the MIT source, at no charge from us."
+  "def": "Running a tool yourself from its open-source code, at no charge from us."
  },
  "assisted": {
   "term": "Assisted",
@@ -74,7 +74,7 @@ export const GLOSSARY = {
  },
  "early access": {
   "term": "Early access",
-  "def": "Available by request, with hands-on onboarding."
+  "def": "Open through the waitlist, with hands-on onboarding."
  },
  "company manager": {
   "term": "Company manager",
@@ -154,7 +154,7 @@ export const GLOSSARY = {
  },
  "mit": {
   "term": "MIT",
-  "def": "The open-source licence every tool and the harness use, which lets anyone run and change the code."
+  "def": "The open-source licence every tool and the harness use, which lets anyone run, change and keep the code."
  },
  "run. edit. run again": {
   "term": "Run. Edit. Run again",

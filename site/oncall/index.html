@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oncall: Know who’s on call before you need them | JustEvery</title>
-<meta name="description" content="See who can respond now, who’s next and when they take over. Oncall keeps rotas, monitoring alerts and incident decisions together alongside your existing pager.">
+<title>Oncall: on-call scheduling, PagerDuty alternative | JustEvery</title>
+<meta name="description" content="Who's on now, who's next, and when they hand over. Open source on-call scheduling, an alternative to PagerDuty. Agents set it up and run it for you.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/" aria-current="location">Tools</a><a href="../plans/">Plans</a><a href="../keys/">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap tool-page">
@@ -32,14 +32,14 @@
       <h1 class="h1">Know who’s on call before you need them</h1>
       <p class="lede">Who's on now, who's next, and when they hand over.</p>
       <div class="btn-row"><a class="btn btn-say" href="https://demo.run-oncall.com/">Try the demo</a><a class="btn" href="https://github.com/just-every/run-oncall">Code</a></div>
-      <ul class="meta"><li>Version v0.5.22</li><li>MIT</li></ul>
+      <ul class="meta"><li>Version v0.5.22</li><li>Open source</li></ul>
     </div>
     <figure class="showcase is-head">
       <div class="showcase-art">
         <img class="window-back" src="https://justevery.com/seeds/oncall/gallery/03-incident-detail.webp" width="1600" height="1000" alt="" decoding="async">
         <img class="window-back" src="https://justevery.com/seeds/oncall/gallery/01-incident.webp" width="1600" height="1000" alt="" decoding="async">
         <div class="window"><p class="window-bar">Oncall</p><a class="window-glass" style="--crop:50% 0%" data-tool-screen href="https://justevery.com/seeds/oncall/gallery/02-schedules.webp" aria-label="Enlarge the Oncall screen"><img fetchpriority="high" src="https://justevery.com/seeds/oncall/gallery/02-schedules.webp" width="1600" height="1000" alt="Oncall: The Checkout on-call schedule shows primary and backup rotations alongside a preview of coverage assignments." decoding="async"></a></div>
-        <span class="mark-tile"><img src="../marks/oncall.svg" alt=""></span>
+        <span class="mark-tile"><img src="../marks/oncall.svg" alt="" width="32" height="32" decoding="async"></span>
       </div>
     </figure>
   </header>
@@ -57,7 +57,7 @@
       <li class="feature"><h3 class="h3">Keep the response in one place.</h3><p>Work through the service checklist and record decisions, evidence and recovery in a timeline that shows who did what.</p></li>
       <li class="feature"><h3 class="h3">Give follow-up work an owner.</h3><p>Assign a person and due date to each action and retain the evidence when they finish it.</p></li>
     </ul>
-    <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Oncall suits engineering and IT teams that share responsibility for a live service after hours. It becomes useful when a second team joins the rota or an incident lasts long enough for a new responder to take over.</p></div>
+    <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Oncall suits engineering and IT teams that share responsibility for a live service after hours. It pays off when a second team joins the rota or an incident lasts long enough for a new responder to take over.</p></div>
   </section>
 
   <section class="section" aria-labelledby="see-h">
@@ -87,7 +87,7 @@
           <p class="job-id"><span class="job-tool"><img class="tool-mark" src="../marks/oncall.svg" alt="" width="56" height="56" decoding="async">Oncall</span><span class="job-area">Coverage</span></p>
           <h3 class="job-title" id="job-1">Check the rota for gaps.</h3>
           <p class="job-work">Your agent checks the rota against your coverage rules and finds hours that still need a responder.</p>
-          <p class="job-say">If your policy reserves rota changes for you, you approve the proposed change.</p>
+          <p class="job-say">When your policy reserves rota changes for you, you approve the proposed change.</p>
         </div>
         <figure class="job-visual"><a class="screen" href="https://justevery.com/seeds/oncall/gallery/02-schedules.webp" data-tool-screen aria-label="Enlarge: The Checkout on-call schedule shows primary and backup rotations alongside a preview of coverage assignments."><span class="screen-crop" style="--ratio:16/10"><img src="https://justevery.com/seeds/oncall/gallery/02-schedules.webp" width="1600" height="1000" alt="The Checkout on-call schedule shows primary and backup rotations alongside a preview of coverage assignments." loading="lazy" decoding="async"></span></a></figure>
       </article>
@@ -100,7 +100,7 @@
       </article>
       <article class="job" aria-labelledby="job-3">
         <header class="job-head"><p class="job-id"><span class="job-tool"><img class="tool-mark" src="../marks/oncall.svg" alt="" width="36" height="36" decoding="async">Oncall</span><span class="job-area">Follow-ups</span></p>
-          <h3 class="job-title" id="job-3">Submit evidence a follow-up is done.</h3></header>
+          <h3 class="job-title" id="job-3">Prove the follow-up is done.</h3></header>
         <figure class="job-visual"><a class="screen" href="https://justevery.com/seeds/oncall/gallery/01-incident.webp" data-tool-screen aria-label="Enlarge: A critical checkout incident shows its evidence timeline, a partially completed runbook, and a form for assigning follow-up work."><span class="screen-crop" style="--ratio:16/10"><img src="https://justevery.com/seeds/oncall/gallery/01-incident.webp" width="1600" height="1000" alt="A critical checkout incident shows its evidence timeline, a partially completed runbook, and a form for assigning follow-up work." loading="lazy" decoding="async"></span></a></figure>
         <div class="job-copy"><p class="job-work">When an action from an incident is finished, your agent submits the evidence that shows it.</p>
           <p class="job-say">Anything that needs your say comes to your desk.</p></div>
@@ -111,7 +111,7 @@
   <section class="section" aria-labelledby="rent-h">
     <div class="section-head">
       <h2 class="h2" id="rent-h">Stop renting your on-call rota.</h2>
-      <p class="lede">Oncall replaces PagerDuty and Opsgenie. With Assisted, it runs in your own Cloudflare account, and the source is yours to change and keep.</p>
+      <p class="lede">Oncall replaces PagerDuty and Opsgenie. Your agents run it in your own Cloudflare account, and every line of it is yours to change.</p>
     </div>
     <figure class="own-rent" aria-label="Oncall, yours in your own accounts, beside PagerDuty and Opsgenie, rented in the provider’s cloud">
       <div class="wash">
@@ -120,10 +120,10 @@
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
-        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#bfd1ea"><span class="app-key"><img src="../marks/oncall.svg" alt=""></span><b>Oncall</b><span>On-call rota</span></span></li></ul>
+        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#bfd1ea"><span class="app-key"><img src="../marks/oncall.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Oncall</b><span>On-call rota</span></span></li></ul>
         <ul class="own-rent-facts">
-          <li>Oncall runs in your Cloudflare account, with your records.</li>
-          <li>The source is in your GitHub. Change any part to fit the way you work.</li>
+          <li>Oncall runs in your Cloudflare account, on your records.</li>
+          <li>The source sits in your GitHub. Change any part to fit the way you work.</li>
           <li>End management and Oncall keeps running.</li>
         </ul>
       </div>
@@ -143,17 +143,17 @@
   <section class="section" aria-labelledby="keep-h">
     <div class="section-head">
       <h2 class="h2" id="keep-h">Yours to keep</h2>
-      <p class="lede">Oncall is MIT. Run it yourself for free, or have agents run it for you in your own accounts.</p>
+      <p class="lede">Have agents run Oncall in your own accounts, or run it yourself for free. The code is yours either way.</p>
     </div>
     <div class="cols-2">
       <div class="card is-wash">
         <h3 class="h3">Have agents run it</h3>
-        <p>Agents set up Oncall and build rotas from your coverage rules. They check for gaps, update the incident timeline and submit evidence that a follow-up is complete. If your policy reserves rota changes for you, they come to your desk for approval.</p>
+        <p>Agents set up Oncall and build rotas from your coverage rules. They check for gaps, update the incident timeline and submit evidence that a follow-up is complete. Rota changes your policy reserves for you come to your desk for approval.</p>
         <div class="btn-row"><a class="btn btn-ink" href="../how-it-works/">How it works</a><a class="btn" href="../plans/">See plans</a></div>
       </div>
       <div class="card">
         <h3 class="h3">Run it yourself</h3>
-        <p>Start it on your computer with Node.js 22 and Git. It clones the code, installs it and starts it with you as the owner.</p>
+        <p>One command clones Oncall, installs it and starts it on your computer with you as the owner. You need Node.js 22 and Git.</p>
         <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-oncall</code><button type="button" data-copy>Copy</button></div>
       </div>
     </div>
@@ -169,17 +169,17 @@
   <section class="section" aria-labelledby="more-h">
     <div class="section-head"><h2 class="h2" id="more-h">More for engineering</h2></div>
     <ul class="tile-row">
-      <li><a class="app-tile is-large" href="../uptime/" style="--tool-pastel:#cfccf4"><span class="app-key"><img src="../marks/uptime.svg" alt=""></span><b>Uptime</b><span>Uptime alerts</span></a></li>
-      <li><a class="app-tile is-large" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt=""></span><b>Lamp</b><span>Status page</span></a></li>
-      <li><a class="app-tile is-large" href="../spool/" style="--tool-pastel:#f7e890"><span class="app-key"><img src="../marks/spool.svg" alt=""></span><b>Spool</b><span>Error tracking</span></a></li>
-      <li><a class="app-tile is-large" href="../auth/" style="--tool-pastel:#bcdbec"><span class="app-key"><img src="https://justevery.com/seeds/auth/mark.svg" alt=""></span><b>Auth</b><span class="tag-soon">Coming soon</span></a></li>
-      <li><a class="app-tile is-large" href="../crank/" style="--tool-pastel:#c7d7f3"><span class="app-key"><img src="https://justevery.com/seeds/crank/mark.svg" alt=""></span><b>Crank</b><span class="tag-soon">Coming soon</span></a></li>
+      <li><a class="app-tile is-large" href="../uptime/" style="--tool-pastel:#cfccf4"><span class="app-key"><img src="../marks/uptime.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Uptime</b><span>Uptime alerts</span></a></li>
+      <li><a class="app-tile is-large" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lamp</b><span>Status page</span></a></li>
+      <li><a class="app-tile is-large" href="../spool/" style="--tool-pastel:#f7e890"><span class="app-key"><img src="../marks/spool.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Spool</b><span>Error tracking</span></a></li>
+      <li><a class="app-tile is-large" href="../auth/" style="--tool-pastel:#bcdbec"><span class="app-key"><img src="https://justevery.com/seeds/auth/mark.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Auth</b><span class="tag-soon">Coming soon</span></a></li>
+      <li><a class="app-tile is-large" href="../crank/" style="--tool-pastel:#c7d7f3"><span class="app-key"><img src="https://justevery.com/seeds/crank/mark.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Crank</b><span class="tag-soon">Coming soon</span></a></li>
     </ul>
     <p class="tool-more-link"><a class="link-more" href="../tools/?c=engineering">Browse engineering</a></p>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
-    <div><h2 class="h2" id="close-h">Give your agents their first job.</h2><p>Choose Oncall. Your agents set it up and run it.</p><a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a></div>
+    <div><h2 class="h2" id="close-h">Get Oncall running first.</h2><p>Join the waitlist, and your agents set up Oncall as soon as your place comes up. An invite code puts you at the front of the queue.</p><a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a></div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
   <script type="application/json" id="tool-gallery">[{"url":"https://justevery.com/seeds/oncall/gallery/02-schedules.webp","caption":"The Checkout on-call schedule shows primary and backup rotations alongside a preview of coverage assignments."},{"url":"https://justevery.com/seeds/oncall/gallery/01-incident.webp","caption":"A critical checkout incident shows its evidence timeline, a partially completed runbook, and a form for assigning follow-up work."},{"url":"https://justevery.com/seeds/oncall/gallery/03-incident-detail.webp","caption":"A checkout latency incident shows recorded response decisions, a timeline note field, and a three-step runbook."}]</script>
@@ -195,7 +195,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

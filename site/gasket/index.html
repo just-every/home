@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gasket: Keep equipment ready for the next shift | JustEvery</title>
-<meta name="description" content="Know what needs servicing, who has the job and what they found. Gasket brings the equipment register, preventive schedules and work orders together.">
+<title>Gasket: maintenance management, UpKeep alternative | JustEvery</title>
+<meta name="description" content="Asset register, preventive schedules and work orders for your equipment. Open source maintenance management, an alternative to MaintainX, UpKeep and Fiix.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/" aria-current="location">Tools</a><a href="../plans/">Plans</a><a href="../keys/">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap tool-page">
@@ -32,14 +32,14 @@
       <h1 class="h1">Keep equipment ready for the next shift</h1>
       <p class="lede">Asset register, preventive schedules and work orders for your equipment.</p>
       <div class="btn-row"><a class="btn btn-say" href="https://demo.run-gasket.com/">Try the demo</a><a class="btn" href="https://github.com/just-every/run-gasket">Code</a></div>
-      <ul class="meta"><li>Version v0.1.0</li><li>MIT</li></ul>
+      <ul class="meta"><li>Version v0.1.0</li><li>Open source</li></ul>
     </div>
     <figure class="showcase is-head">
       <div class="showcase-art">
         <img class="window-back" src="https://justevery.com/seeds/gasket/gallery/03-assets.webp" width="1600" height="1000" alt="" decoding="async">
         <img class="window-back" src="https://justevery.com/seeds/gasket/gallery/01-work.webp" width="1600" height="1000" alt="" decoding="async">
         <div class="window"><p class="window-bar">Gasket</p><a class="window-glass" style="--crop:50% 0%" data-tool-screen href="https://justevery.com/seeds/gasket/gallery/02-work-order.webp" aria-label="Enlarge the Gasket screen"><img fetchpriority="high" src="https://justevery.com/seeds/gasket/gallery/02-work-order.webp" width="1600" height="1000" alt="Gasket: An in-progress combi oven service order shows two of three checklist items complete and a follow-up to replace a sticking drain valve." decoding="async"></a></div>
-        <span class="mark-tile"><img src="../marks/gasket.svg" alt=""></span>
+        <span class="mark-tile"><img src="../marks/gasket.svg" alt="" width="32" height="32" decoding="async"></span>
       </div>
     </figure>
   </header>
@@ -55,7 +55,7 @@
       <li class="feature"><h3 class="h3">Assign work.</h3><p>Give preventive jobs and repairs a due date and a technician responsible for the work.</p></li>
       <li class="feature"><h3 class="h3">Capture the inspection.</h3><p>The work order keeps the original checklist alongside the technician’s results, meter readings, photos and downtime.</p></li>
       <li class="feature"><h3 class="h3">Track spare parts.</h3><p>Record parts issued and returned against the job and see which stock has fallen below its minimum.</p></li>
-      <li class="feature"><h3 class="h3">Review before closing.</h3><p>A supervisor can approve completed work or return it with a reason.</p></li>
+      <li class="feature"><h3 class="h3">Review before closing.</h3><p>A supervisor approves completed work or returns it with a reason.</p></li>
       <li class="feature"><h3 class="h3">See what needs attention.</h3><p>One view shows overdue jobs, open follow-ups, equipment down now and downtime over the last 30 days.</p></li>
     </ul>
     <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Gasket suits small manufacturers and commercial kitchens with their own maintenance crews. It gives the next shift a record of the inspection when a technician finds a fault that someone else needs to fix.</p></div>
@@ -76,7 +76,7 @@
   <section class="section" aria-labelledby="jobs-h">
     <div class="section-head">
       <h2 class="h2" id="jobs-h">The jobs agents take off your desk</h2>
-      <p class="lede">JustEvery agents can set up the equipment register in your Cloudflare account and prepare preventive schedules.</p>
+      <p class="lede">JustEvery agents set up Gasket’s equipment register in your Cloudflare account and prepare preventive schedules.</p>
     </div>
     <div class="jobs">
       <article class="job is-featured" style="--mark:url(../marks/gasket.svg)" aria-labelledby="job-1">
@@ -107,7 +107,7 @@
   <section class="section" aria-labelledby="rent-h">
     <div class="section-head">
       <h2 class="h2" id="rent-h">Stop renting your maintenance software.</h2>
-      <p class="lede">Gasket replaces MaintainX, UpKeep and Fiix. With Assisted, it runs in your own Cloudflare account, and the source is yours to change and keep.</p>
+      <p class="lede">Gasket replaces MaintainX, UpKeep and Fiix. Your agents run it in your own Cloudflare account, and every line of it is yours to change.</p>
     </div>
     <figure class="own-rent" aria-label="Gasket, yours in your own accounts, beside MaintainX, UpKeep and Fiix, rented in the provider’s cloud">
       <div class="wash">
@@ -116,10 +116,10 @@
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
-        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#c3d6ff"><span class="app-key"><img src="../marks/gasket.svg" alt=""></span><b>Gasket</b><span>Equipment upkeep</span></span></li></ul>
+        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#c3d6ff"><span class="app-key"><img src="../marks/gasket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Gasket</b><span>Equipment upkeep</span></span></li></ul>
         <ul class="own-rent-facts">
-          <li>Gasket runs in your Cloudflare account, with your records.</li>
-          <li>The source is in your GitHub. Change any part to fit the way you work.</li>
+          <li>Gasket runs in your Cloudflare account, on your records.</li>
+          <li>The source sits in your GitHub. Change any part to fit the way you work.</li>
           <li>End management and Gasket keeps running.</li>
         </ul>
       </div>
@@ -139,7 +139,7 @@
   <section class="section" aria-labelledby="keep-h">
     <div class="section-head">
       <h2 class="h2" id="keep-h">Yours to keep</h2>
-      <p class="lede">Gasket is MIT. Run it yourself for free, or have agents run it for you in your own accounts.</p>
+      <p class="lede">Have agents run Gasket in your own accounts, or run it yourself for free. The code is yours either way.</p>
     </div>
     <div class="cols-2">
       <div class="card is-wash">
@@ -149,7 +149,7 @@
       </div>
       <div class="card">
         <h3 class="h3">Run it yourself</h3>
-        <p>Start it on your computer with Node.js 22 and Git. It clones the code, installs it and starts it with you as the owner.</p>
+        <p>One command clones Gasket, installs it and starts it on your computer with you as the owner. You need Node.js 22 and Git.</p>
         <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-gasket</code><button type="button" data-copy>Copy</button></div>
       </div>
     </div>
@@ -165,18 +165,18 @@
   <section class="section" aria-labelledby="more-h">
     <div class="section-head"><h2 class="h2" id="more-h">More for operations</h2></div>
     <ul class="tile-row">
-      <li><a class="app-tile is-large" href="../balm/" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt=""></span><b>Balm</b><span>Clinical practices</span></a></li>
-      <li><a class="app-tile is-large" href="../cabin/" style="--tool-pastel:#bedfd1"><span class="app-key"><img src="../marks/cabin.svg" alt=""></span><b>Cabin</b><span>Short-stay rentals</span></a></li>
-      <li><a class="app-tile is-large" href="../glove/" style="--tool-pastel:#ffc7b7"><span class="app-key"><img src="../marks/glove.svg" alt=""></span><b>Glove</b><span>Field service</span></a></li>
-      <li><a class="app-tile is-large" href="../larder/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/larder.svg" alt=""></span><b>Larder</b><span>Makers' stock</span></a></li>
-      <li><a class="app-tile is-large" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt=""></span><b>Locket</b><span>Contracts</span></a></li>
-      <li><a class="app-tile is-large" href="../pier/" style="--tool-pastel:#c2d6fe"><span class="app-key"><img src="../marks/pier.svg" alt=""></span><b>Pier</b><span>Stock and orders</span></a></li>
+      <li><a class="app-tile is-large" href="../balm/" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Balm</b><span>Clinical practices</span></a></li>
+      <li><a class="app-tile is-large" href="../cabin/" style="--tool-pastel:#bedfd1"><span class="app-key"><img src="../marks/cabin.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Cabin</b><span>Short-stay rentals</span></a></li>
+      <li><a class="app-tile is-large" href="../glove/" style="--tool-pastel:#ffc7b7"><span class="app-key"><img src="../marks/glove.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Glove</b><span>Field service</span></a></li>
+      <li><a class="app-tile is-large" href="../larder/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/larder.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Larder</b><span>Makers' stock</span></a></li>
+      <li><a class="app-tile is-large" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Locket</b><span>Contracts</span></a></li>
+      <li><a class="app-tile is-large" href="../pier/" style="--tool-pastel:#c2d6fe"><span class="app-key"><img src="../marks/pier.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Pier</b><span>Stock and orders</span></a></li>
     </ul>
     <p class="tool-more-link"><a class="link-more" href="../tools/?c=operations">Browse operations</a></p>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
-    <div><h2 class="h2" id="close-h">Give your agents their first job.</h2><p>Choose Gasket. Your agents set it up and run it.</p><a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a></div>
+    <div><h2 class="h2" id="close-h">Get Gasket running first.</h2><p>Join the waitlist, and your agents set up Gasket as soon as your place comes up. An invite code puts you at the front of the queue.</p><a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a></div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
   <script type="application/json" id="tool-gallery">[{"url":"https://justevery.com/seeds/gasket/gallery/02-work-order.webp","caption":"An in-progress combi oven service order shows two of three checklist items complete and a follow-up to replace a sticking drain valve."},{"url":"https://justevery.com/seeds/gasket/gallery/01-work.webp","caption":"The Work queue lists open maintenance orders by equipment, due date, assignee and status, including an overdue blast chiller inspection."},{"url":"https://justevery.com/seeds/gasket/gallery/03-assets.webp","caption":"The asset register shows equipment locations, custodians, criticality and service status, with the pass-through dishwasher marked Down."},{"url":"https://justevery.com/seeds/gasket/gallery/04-overdue.webp","caption":"Overdue and downtime brings overdue work, items waiting for review, open follow-ups and recent downtime into one view."},{"url":"https://justevery.com/seeds/gasket/gallery/05-proposals.webp","caption":"Proposals shows a pending rinse-aid parts count with approval and rejection controls, followed by a pending preventive schedule for the cooler compressor."}]</script>
@@ -192,7 +192,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

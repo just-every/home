@@ -1,5 +1,5 @@
 // GLSL shared by every vertex and fragment stage: drum constants, hashing, twist, lamp-pool amplitude.
-import { DISTRICTS, MARK_START, MARK_COLS, MARK_ROWS, MARK_CELL, COLUMN_MARK } from './district-data.js';
+import { DISTRICTS, MARK_START, MARK_COLS, MARK_ROWS, MARK_CELL, COLUMN_MARK, MARKS } from './district-data.js';
 const f = (x) => x.toFixed(1);
 // shared by vertex and fragment stages
 export const common = /* glsl */ `
@@ -112,6 +112,8 @@ const float MBOX = ${(104 / MARK_CELL / 2).toFixed(5)};   // half a mark's box, 
 // which tool's mark a desk carries: one tool per column (district-data.js), the same all the way down it
 const float COLMARK[45] = float[45](${COLUMN_MARK.map(f).join(', ')});
 float markFor(float col, float row){ return COLMARK[int(mod(floor(col + 0.5), 45.0))]; }
+// each mark's own colour as a pastel, the wash its desk takes as it lights; w: 1 when the mark carries colour (marks.js)
+uniform vec4 uWash[${MARKS.length}];
 // each district's own rhythm of sheet traffic: a base rate, and a pulse (0 = steady, >0 = move then pause)
 const float DRATE[9] = float[9](1.0, 0.7, 1.5, 0.55, 1.2, 0.5, 0.9, 0.8, 1.3);
 const float DSTEP[9] = float[9](0.0, 0.0, 1.0, 0.0, 0.5, 1.0, 0.0, 0.0, 0.0);

@@ -40,7 +40,7 @@ a { color: inherit; text-decoration: none; }
 .links a { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
 .signin {
   display: inline-flex; align-items: center; justify-content: center;
-  width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px);
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
   border: 1px solid var(--ink-line); border-radius: 999px;
   font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61;
   background: rgba(242, 236, 223, 0.55);

@@ -110,19 +110,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-}
-
-.desk-job__screen picture {
-  display: block;
-}
-
-.desk-job__screen img {
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(11, 38, 96, .22);
-  border-radius: var(--radius-sm);
-  background: var(--paper-lift);
-  box-shadow: var(--shadow);
+  max-width: 25rem;
 }
 
 .desk-job--featured {
@@ -157,6 +145,10 @@
   margin-top: var(--s3);
 }
 
+.desk-job--featured .desk-job__screen {
+  max-width: 33rem;
+}
+
 .desk-job--featured .desk-job__visual {
   align-self: stretch;
   padding: var(--s7) clamp(var(--s5), 4vw, var(--s7)) var(--s7) var(--s4);
@@ -167,9 +159,9 @@
 .desk-job--featured .desk-job__screen::after {
   position: absolute;
   z-index: -1;
-  inset: 7px -7px -7px 7px;
+  inset: 9px -9px -9px 9px;
   border: 1px solid rgba(11, 38, 96, .3);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: repeating-linear-gradient(132deg, transparent 0 3px, rgba(11, 38, 96, .28) 3px 4px);
   content: '';
 }
@@ -193,10 +185,6 @@
   --job-field: #d5e9e5;
 }
 
-.desk-job[data-department="support"] .desk-job__screen {
-  max-width: 24rem;
-}
-
 .desk-job[data-department="operations"] {
   --job-field: #eedbd1;
 }
@@ -214,10 +202,6 @@
   content: '';
 }
 
-.desk-job[data-department="finance"] .desk-job__screen {
-  max-width: 28.75rem;
-}
-
 .desk-job[data-department="people"] {
   --job-field: #e2e6d7;
 }
@@ -226,9 +210,6 @@
   --job-field: #d6e0ed;
 }
 
-.desk-job[data-department="engineering"] .desk-job__screen {
-  max-width: 22rem;
-}
 
 @media (min-width: 761px) {
   .desk-jobs__spread {
@@ -269,7 +250,7 @@
   }
 
   .desk-job__visual {
-    padding: var(--s2);
+    padding: var(--s3) var(--s4) var(--s4) var(--s3);
   }
 
   .desk-job--featured .desk-job__visual {

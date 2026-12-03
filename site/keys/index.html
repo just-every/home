@@ -4,7 +4,7 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keys, data and recovery | JustEvery</title>
+<title>Keys, data and recovery: who holds what | JustEvery</title>
 <meta name="description" content="Agents never hold a standing key to your accounts. How every grant works, where your data lives, what stays your decision, and how backups and undo work.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/">Tools</a><a href="../plans/">Plans</a><a href="../keys/" aria-current="page">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
@@ -84,7 +84,7 @@
       <div class="feature">
         <h3 class="h3">What is never requested</h3>
         <ul class="bullets">
-          <li>Your DNS records. You add the one record that proves your domain, and the rest stay as they are. A way to allow DNS changes with your approval is coming.</li>
+          <li>Your DNS records. You add the one record that proves your domain, and the rest stay as they are.</li>
           <li>Your Cloudflare billing or members.</li>
           <li>Passwords. Sign-in is by emailed link or GitHub.</li>
           <li>Access you have not approved on the provider's own page.</li>
@@ -114,13 +114,12 @@
         <ul class="bullets" id="plate-where">
           <li><b>Your tools run in your own Cloudflare account</b> on Self-host and Assisted, and in ours on Managed.</li>
           <li><b>Their code sits in your GitHub</b> on Self-host and Assisted, and in a private repository on Managed.</li>
-          <li><b>The Business.</b> Your company's details and the handover agents read. Your tools' records are not here: they live in your tools.</li>
+          <li><b>The Business.</b> Your company's details and the handover agents read.</li>
           <li><b>Mail.</b> A relay sender per tool that sends only to you.</li>
           <li><b>Nowhere else.</b> Your records stay in your tools and in your own backups. They are not copied into the Business.</li>
         </ul>
-        <div class="where-processing">
+        <div class="where-processing stack">
           <h3 class="h3">Where requests are processed</h3>
-          <p class="small">Where your tools run, and where a management or AI request is processed, are two separate things.</p>
           <ul class="bullets">
             <li><b>Management and AI requests</b> made by us are processed by our providers in Australia and the United States.</li>
             <li><b>If you use your own agent,</b> its AI requests go to your own provider, not through us.</li>
@@ -133,7 +132,7 @@
   <section class="section is-aside is-ruled" id="store" aria-labelledby="store-h">
     <div class="section-head">
       <h2 class="h2" id="store-h">What we store</h2>
-      <p class="small">Three things, and your tools' records are not among them.</p>
+      <p class="small">Three things. Your records are not among them.</p>
     </div>
     <div class="section-body">
       <div class="measure stack">
@@ -190,7 +189,7 @@
         <li><b>Point-in-time recovery.</b> Each tool's database keeps Cloudflare's own <button type="button" class="term" data-term="Point-in-time recovery">point-in-time</button> history: 30 days on Workers Paid, 7 days on the free plan.</li>
         <li><b>Exports to your storage.</b> Backups are exported to your own R2 storage.</li>
         <li><b>A <button type="button" class="term" data-term="Restore point">restore point</button> before every change.</b> Nothing is updated without one.</li>
-        <li><b>A test restore every month,</b> to prove the backup can actually be used.</li>
+        <li><b>A test restore every month,</b> to prove the backup restores.</li>
         <li><b>Your call when a restore would lose records.</b> If going back would lose anything, the agent asks you first.</li>
       </ul>
     </div>
@@ -204,7 +203,7 @@
       <p class="measure">Each live tool has a manager agent. Its passes run at least daily: watch the tool's health, version, your way in and anything about to expire; respond to incidents; take updates; test backups; and keep an eye on costs.</p>
       <dl class="defs">
         <div><dt>A check every five minutes.</dt><dd><p>A watch that uses no AI model reads each tool's health every five minutes, looks for new signed releases every hour, and wakes the manager when something changes.</p></dd></div>
-        <div><dt>A written incident skill.</dt><dd><p>The manager follows it step by step. It is public in the harness repository, so you can read exactly what it says before you rely on it.</p></dd></div>
+        <div><dt>A written incident skill.</dt><dd><p>The manager follows it step by step. It is public in the harness repository, so you can read every step.</p></dd></div>
         <div><dt>Agreed response, when you want it.</dt><dd><p>Incident response and a service level can be part of your plan's agreed scope. <a class="link" href="../contact/?topic=Question">Talk to us</a>.</p></dd></div>
       </dl>
     </div>
@@ -242,8 +241,8 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">Keys that last minutes. Decisions that stay yours.</h2>
-      <p>You choose the tool and grant the access. Your agents do the rest.</p>
-      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+      <p>Join the waitlist. When your place comes up, you grant the access and your agents do the rest. An invite code puts you at the front of the queue.</p>
+      <a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
     </div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
@@ -259,7 +258,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

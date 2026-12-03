@@ -29,7 +29,7 @@ export const markAtlas = buildMarkAtlas();
 
 export function makeUniforms(){
   return {
-    uMarks: { value: markAtlas.texture }, uOutline: { value: markAtlas.outlines },
+    uMarks: { value: markAtlas.texture }, uOutline: { value: markAtlas.outlines }, uWash: { value: markAtlas.wash },
     uTime: { value: 0 }, uF: { value: W.F }, uRw: { value: W.RW }, uPer: { value: W.PER }, uSOff: { value: W.SOFF },
     uCols: { value: W.COLS }, uSpZ: { value: W.SPZ },
     uZ0: { value: W.Z0 }, uRows: { value: W.ROWS }, uTwist: { value: 0 }, uSpS: { value: W.SPS },
@@ -49,7 +49,9 @@ export function makeUniforms(){
     uVP: { value: new THREE.Vector2(0, 0) }, uFocal: { value: 1000 },
     uFocus: { value: new THREE.Vector2(-9, 0) },   // ?tool=<slug>: (column, amount), set by focus.js; 0 = off
     uRuns: { value: Array.from({ length: RUN.slots }, () => new THREE.Vector4(-1, -1, 0, 0)) },   // the colour runs (colour-run.js)
-    uRunCols: { value: new THREE.Vector4(-9, -9, -9, -9) },
+    uRunCols: { value: Array.from({ length: Math.ceil(RUN.slots / 4) }, () => new THREE.Vector4(-9, -9, -9, -9)) },
+    uRunRows: { value: new THREE.Vector2(1e9, -1e9) },   // the nearest and furthest row any run covers (colour-run.js)
+    uKeep: { value: 0 },   // the district view: every mark keeps its colours (colour-run.js)
   };
 }
 

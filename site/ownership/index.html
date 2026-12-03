@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is yours, and how to leave | JustEvery</title>
-<meta name="description" content="Every tool is MIT. What is yours on each plan, exactly what happens when you leave Self-host, Assisted or Managed, and how updates keep your changes.">
+<title>What is yours on each plan, and how to leave | JustEvery</title>
+<meta name="description" content="What is yours on each plan, exactly what happens when you leave Self-host, Assisted or Managed, and how updates keep your changes.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,14 +20,14 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/">Tools</a><a href="../plans/">Plans</a><a href="../keys/" aria-current="location">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
   <header class="page-head">
     <p class="eyebrow">For careful companies</p>
     <h1 class="h1">What is yours, and how to leave.</h1>
-    <p class="lede">Every tool is open source under the MIT licence. Paying us buys a service. It never buys permission to keep using the code, because you already have that.</p>
+    <p class="lede">Every tool is open source, and the code is yours to keep. Paying us buys a service, never permission to use what you already own.</p>
     <nav class="link-row own-index" aria-label="On this page">
       <a class="link-more" href="#licence">The licence</a>
       <a class="link-more" href="#yours">What is yours</a>
@@ -51,9 +51,9 @@
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
         <ul class="dock">
-          <li><a class="app-tile" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt=""></span><b>Lamp</b><span>Status page</span></a></li>
-          <li><a class="app-tile" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt=""></span><b>Locket</b><span>Contracts</span></a></li>
-          <li><a class="app-tile" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt=""></span><b>Beam</b><span>Training</span></a></li>
+          <li><a class="app-tile" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt="" width="32" height="32" decoding="async"></span><b>Lamp</b><span>Status page</span></a></li>
+          <li><a class="app-tile" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt="" width="32" height="32" decoding="async"></span><b>Locket</b><span>Contracts</span></a></li>
+          <li><a class="app-tile" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt="" width="32" height="32" decoding="async"></span><b>Beam</b><span>Training</span></a></li>
         </ul>
         <ul class="own-rent-facts">
           <li>The source is in your GitHub. Change any part to fit the way you work.</li>
@@ -90,7 +90,7 @@
         <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#github"/></svg></span><b>Your source stays</b><span>In your GitHub, to change and keep.</span></li>
       </ol>
     </figure>
-    <p class="measure own-leave-note">Assisted keeps running without us. On Managed, your tools go offline at once and your databases, files and stored keys and values are kept for 30 days for you to take, then deleted. Every plan has three ways out: keep running it yourself, hand it to someone else, or leave with your source and your data. <a class="link" href="#leaving">Plan by plan, in full</a>.</p>
+    <p class="measure own-leave-note">On Assisted, your tools keep running without us. Every plan has three ways out: keep running it yourself, hand it to someone else, or leave with your source and your data. <a class="link" href="#leaving">Plan by plan, in full</a>.</p>
   </section>
 
   <section class="section is-ruled" id="licence" aria-labelledby="licence-h">
@@ -98,7 +98,7 @@
       <h2 class="h2" id="licence-h">MIT, for every tool</h2>
     </div>
     <div class="stack">
-      <p class="measure">Every tool's source is public on GitHub under the MIT licence. You can run it, change it, sell services on it or stop using us, at no charge and with no permission needed. The harness agents work from is MIT too.</p>
+      <p class="measure">Every tool's source is public on GitHub under the MIT licence, and yours to keep. Run it, change it, sell services on it or stop using us, at no charge and with no permission needed. The harness agents work from is MIT too.</p>
       <dl class="defs">
         <div><dt>Tools</dt><dd><p><code>github.com/just-every/run-&lt;tool&gt;</code></p></dd></div>
         <div><dt>Harness</dt><dd><p><code>github.com/runeditrun/agent-harness</code></p></dd></div>
@@ -128,14 +128,12 @@
         <tr><th scope="row">Work we build for you alone</th><td data-label="Self-host" data-plan="self-host"><span aria-hidden="true">&mdash;</span><span class="sr-only">Nothing</span></td><td data-label="Assisted" data-plan="assisted">Assigned to you</td><td data-label="Managed" data-plan="managed">Assigned to you</td></tr>
       </tbody>
     </table>
-    <p class="small">A dash means nothing on that plan.</p>
   </section>
 
   <section class="section is-ruled" id="leaving" aria-labelledby="leaving-h">
     <div class="section-head">
       <p class="eyebrow">What happens when you leave</p>
       <h2 class="h2" id="leaving-h">Leaving, plan by plan</h2>
-      <p class="lede">Read down a column for one plan, or across a row to compare what happens to the same thing.</p>
     </div>
     <table class="ruled stack ownership-compare">
       <caption class="sr-only">What happens to each thing when you leave each plan</caption>
@@ -165,7 +163,6 @@
           <li class="step"><span class="step-n" aria-hidden="true">2</span><h4 class="h3">After 30 days</h4><p class="measure">Databases, files and stored keys and values are deleted. The source has been archived read-only for these 30 days.</p></li>
           <li class="step"><span class="step-n" aria-hidden="true">3</span><h4 class="h3">30 days after that</h4><p class="measure">The repository may be deleted.</p></li>
         </ol>
-        <p class="small">The same lines as the Managed column above, set out in time order.</p>
       </div>
     </section>
   </section>
@@ -226,7 +223,6 @@
   <section class="section is-ruled" id="updates" aria-labelledby="updates-h">
     <div class="section-head">
       <h2 class="h2" id="updates-h">Updates that keep your changes</h2>
-      <p class="small">In order, from a new release to the undo.</p>
     </div>
     <ol class="steps is-row own-steps-3">
       <li class="step"><span class="step-n" aria-hidden="true">1</span><p>A new signed release of the tool is published.</p></li>
@@ -252,8 +248,8 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">The code was yours before you paid us.</h2>
-      <p>You choose the tool. Your agents set it up in your own Cloudflare account and run it.</p>
-      <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+      <p>Join the waitlist, and your agents set up tools in your own Cloudflare account as soon as your place comes up. An invite code puts you at the front of the queue.</p>
+      <a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
     </div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
@@ -269,7 +265,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

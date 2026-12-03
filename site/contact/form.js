@@ -5,7 +5,6 @@ const SUPPORT = 'support@runeditrun.com';
 
 const TOPICS = {
   question: { label: 'A question', api: 'general', placeholder: 'What would you like to know?' },
-  access: { label: 'Access to the Business', api: 'general', placeholder: 'What does your company do, and what do you need running?' },
   made: { label: 'Something I made', api: 'maker', placeholder: 'What did you make, and where can we see it?' },
   project: { label: 'Bring your project', api: 'general', placeholder: 'Where is the code, and what does it do?' },
 };

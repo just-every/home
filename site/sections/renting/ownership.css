@@ -39,7 +39,7 @@
 .move-frame::after {
   content: '';
   position: absolute; inset: 18% 0 var(--dock-height);
-  background: url(surface.svg) center bottom / 100% 100% no-repeat;
+  background: url(../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat;
   pointer-events: none;
 }
 .move-world-headings {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JustEvery: everything you need to run your business with AI</title>
-<meta name="description" content="Agents set up and run your company's software. You see what they do, and anything that needs your say comes to your desk.">
+<meta name="description" content="Agents set up and run your company's open-source software. You see what they do, and anything that needs your say comes to your desk.">
 <link rel="icon" type="image/svg+xml" href="kit/favicon.svg">
 <link rel="preload" href="kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -22,6 +22,7 @@ html, body { margin: 0; background: #f2ecdf; }
 <link rel="stylesheet" href="sections/today/workday.css">
 <link rel="stylesheet" href="sections/today/lanes.css">
 <link rel="stylesheet" href="sections/desk/desk.css">
+<link rel="stylesheet" href="sections/desk/window.css">
 <link rel="stylesheet" href="sections/renting/ownership.css">
 <link rel="stylesheet" href="sections/renting/workspace.css">
 <link rel="stylesheet" href="sections/numeral/numeral.css">
@@ -57,7 +58,7 @@ html, body { margin: 0; background: #f2ecdf; }
           <a href="open-source/">Open source</a>
         </nav>
       </details>
-      <a class="signin" href="https://app.runeditrun.com/">Sign in</a>
+      <a class="signin" href="waitlist/">Join the waitlist</a>
     </header>
 
     <div class="decide" id="decide" role="group" aria-label="The page waiting on your desk">
@@ -72,10 +73,9 @@ html, body { margin: 0; background: #f2ecdf; }
         <h1>Everything you need to run<br class="br-wide"> your business with AI</h1>
         <p class="sub">Agents set up your company's software and look after it every day.<br class="br-wide"> You see what they do, and anything that needs your say comes to your desk.</p>
         <div class="actions">
-          <a class="btn-primary" href="https://app.runeditrun.com/">Start</a>
+          <a class="btn-primary" href="#join">Join the waitlist</a>
           <a class="hlink" href="how-it-works/">See how it works</a>
         </div>
-        <p class="fine">Every tool is open source under MIT. Requesting access does not start a subscription.</p>
       </div>
     </section>
 
@@ -102,10 +102,10 @@ html, body { margin: 0; background: #f2ecdf; }
 
     <section class="copy copy-beat copy-close" data-beat="4">
       <div class="clear-box" data-clear="0.85" data-lift="0.95">
-        <h2>Set it up once. Then it runs.</h2>
-        <p>Your account, your tools, your agents and your decisions in one place, on accounts that are yours, with the code yours to keep.</p>
+        <h2><span class="nb">All this work.</span> <span class="nb">Only a few decisions.</span></h2>
+        <p>Your agents run the work across the business. You make the few calls that need a person, and the accounts and code stay yours.</p>
         <div class="actions">
-          <a class="btn-primary" href="https://app.runeditrun.com/">Start</a>
+          <a class="btn-primary" href="#join">Join the waitlist</a>
           <a class="hlink" href="proof/">See the results</a>
         </div>
       </div>
@@ -164,7 +164,7 @@ html, body { margin: 0; background: #f2ecdf; }
         <g class="workday-packet" visibility="hidden"><rect x="-17" y="-13" width="34" height="27" rx="5" fill="#f8f4eb" stroke="#d34225"/><image x="-10" y="-10" width="20" height="20"/></g>
       </svg>
           <aside class="workday-desk" aria-label="Your desk">
-            <img class="workday-desk-drawing" src="sections/today/desk.svg" alt="" width="260" height="185" loading="lazy">
+            <svg class="drawing workday-desk-drawing" viewBox="0 0 300 216" aria-hidden="true" focusable="false"><use href="kit/draw/drawings.svg#desk"/></svg>
             <h3>Your desk</h3>
             <button type="button" class="workday-card workday-desk-card" style="--workday-at:58.500%" data-workday-minute="831" data-workday-tool="Purse" data-workday-title="Approve the parts order?" data-workday-detail="The agent compared quotes for replacement parts. The supplier, price and line items are on your desk for approval." data-workday-status="owner" aria-pressed="true" aria-controls="workday-note">
           <img src="marks/purse.svg" alt="" width="36" height="36" loading="lazy"><span class="workday-card-words"><span class="workday-card-tool">Purse</span><span class="workday-card-job">Parts order</span></span><span class="workday-desk-open" aria-hidden="true">↓</span><span data-workday-desk-state>On your desk</span></button>
@@ -187,7 +187,7 @@ html, body { margin: 0; background: #f2ecdf; }
   <section class="desk-jobs wrap" aria-labelledby="desk-jobs-heading">
     <header class="desk-jobs__head">
       <h2 class="h1" id="desk-jobs-heading">Off your desk.</h2>
-      <p class="lede">Six examples of work you can hand over, from the follow-up after a demo to the missing receipt at month-end.</p>
+      <p class="lede">Six jobs you can hand over, from the follow-up after a demo to the missing receipt at month-end.</p>
     </header>
 
     <div class="desk-jobs__spread">
@@ -205,11 +205,16 @@ html, body { margin: 0; background: #f2ecdf; }
           <p class="desk-job__decision">You choose the start date and approve the reply.</p>
         </div>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <picture>
-              <source media="(max-width: 600px)" srcset="sections/desk/screens/sales-mobile.webp" width="487" height="243">
-              <img src="sections/desk/screens/sales.webp" alt="Orbit flags a buyer’s reply asking about a November start and a demo with no next step logged." width="711" height="372" loading="lazy" decoding="async">
-            </picture>
+          <div class="desk-job__screen" role="img" aria-label="Orbit shows Maya’s reply asking to start in November, flags that the demo has no next step, and holds a drafted follow-up for your approval.">
+            <div class="desk-win is-large" style="--tool:#e85b1e;--tool-pastel:#febba9" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/orbit.svg" alt="" width="28" height="28" loading="lazy"></span>Orbit<span class="win-view">Now</span></p>
+              <div class="win-body">
+                <div class="win-head"><span><span class="win-title">Studio plan</span><span class="win-meta">Demo done</span></span><span class="win-chip is-open">No next step</span></div>
+                <div class="win-msg"><span class="win-face">M</span><p class="win-bubble"><span class="win-label">Maya · team inbox</span>Could we start in November?</p></div>
+                <p class="win-bubble is-draft"><span class="win-label">Draft follow-up</span>Hi Maya, November works. Which date suits you?</p>
+                <p class="win-say">Pick the date and send the reply<b>Approve</b></p>
+              </div>
+            </div>
           </div>
         </figure>
       </article>
@@ -226,8 +231,16 @@ html, body { margin: 0; background: #f2ecdf; }
           <h3 class="desk-job__title" id="desk-support">Fix the bug behind the ticket.</h3>
         </header>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <img src="sections/desk/screens/support.webp" alt="A HappyToHelp conversation where Olivia confirms her checkout coupon works after a fix." width="519" height="360" loading="lazy" decoding="async">
+          <div class="desk-job__screen" role="img" aria-label="HappyToHelp shows Olivia’s message about a rejected coupon, the cause the agent found and tested, and a drafted reply, with the checkout change waiting for your approval.">
+            <div class="desk-win" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/happytohelp.svg" alt="" width="28" height="28" loading="lazy"></span>HappyToHelp<span class="win-view">Inbox</span></p>
+              <div class="win-body">
+                <div class="win-msg"><span class="win-face">O</span><p class="win-bubble"><span class="win-label">Olivia · website chat</span>My coupon code won’t work at checkout.</p></div>
+                <div class="win-head"><span><span class="win-title">Found the cause</span><span class="win-meta">Codes typed in lower case were refused</span></span><span class="win-chip is-done">Fix tested</span></div>
+                <p class="win-bubble is-draft"><span class="win-label">Draft reply</span>Fixed, Olivia. Please try your code again.</p>
+                <p class="win-say">Checkout change<b>Approve</b></p>
+              </div>
+            </div>
           </div>
         </figure>
         <div class="desk-job__copy">
@@ -248,11 +261,19 @@ html, body { margin: 0; background: #f2ecdf; }
           <h3 class="desk-job__title" id="desk-operations">Restock before orders stall.</h3>
         </header>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <picture>
-              <source media="(max-width: 600px)" srcset="sections/desk/screens/operations-mobile.webp" width="405" height="186">
-              <img src="sections/desk/screens/operations.webp" alt="Larder’s draft purchase order to replenish stock for confirmed orders, with Approve and Review actions." width="646" height="323" loading="lazy" decoding="async">
-            </picture>
+          <div class="desk-job__screen" role="img" aria-label="Larder compares stock with confirmed orders, shows two items running short and one covered, and holds a drafted purchase order for your approval.">
+            <div class="desk-win" style="--tool:#e5261f;--tool-pastel:#ffc6bd" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/larder.svg" alt="" width="28" height="28" loading="lazy"></span>Larder<span class="win-view">Stock</span></p>
+              <div class="win-body">
+                <div class="win-head"><span class="win-title">Stock for confirmed orders</span><span class="win-chip">3 orders</span></div>
+                <ul class="win-list">
+                  <li><span>Linen aprons<span class="win-meta">12 in stock · 40 needed</span></span><span class="win-meter" style="--v:30%"><i></i></span></li>
+                  <li><span>Tote bags<span class="win-meta">5 in stock · 20 needed</span></span><span class="win-meter" style="--v:25%"><i></i></span></li>
+                  <li><span>Mugs<span class="win-meta">24 in stock · 24 needed</span></span><span class="win-chip is-done">Covered</span></li>
+                </ul>
+                <p class="win-say">Purchase order · $600<b>Approve</b></p>
+              </div>
+            </div>
           </div>
         </figure>
         <div class="desk-job__copy">
@@ -277,8 +298,20 @@ html, body { margin: 0; background: #f2ecdf; }
           <p class="desk-job__decision">You sign off on the entries and decide when to close the books.</p>
         </div>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <img src="sections/desk/screens/finance.webp" alt="Pantry’s month-end checklist shows three checks passed and a bill still missing its source document." width="414" height="234" loading="lazy" decoding="async">
+          <div class="desk-job__screen" role="img" aria-label="Pantry’s month-end checklist shows three checks passed and one bill missing its receipt, with closing the month waiting for your sign-off.">
+            <div class="desk-win is-large" style="--tool:#101a33;--tool-pastel:#c9d6f1" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/pantry.svg" alt="" width="28" height="28" loading="lazy"></span>Pantry<span class="win-view">Month-end</span></p>
+              <div class="win-body">
+                <div class="win-head"><span><span class="win-title">October close</span><span class="win-meta">3 of 4 checks passed</span></span><span class="win-meter" style="--v:75%"><i></i></span></div>
+                <ul class="win-list">
+                  <li>Bank and card accounts reconciled<span class="win-chip is-done">Passed</span></li>
+                  <li>Payments matched to invoices<span class="win-chip is-done">Passed</span></li>
+                  <li>Trial balance balances<span class="win-chip is-done">Passed</span></li>
+                  <li><span>Bills have receipts<span class="win-meta">Office supplies · $120 · no receipt</span></span><span class="win-chip is-open">1 missing</span></li>
+                </ul>
+                <p class="win-say">Sign off and close October<b>Close month</b></p>
+              </div>
+            </div>
           </div>
         </figure>
       </article>
@@ -295,11 +328,20 @@ html, body { margin: 0; background: #f2ecdf; }
           <h3 class="desk-job__title" id="desk-people">Draft the job posting.</h3>
         </header>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <picture>
-              <source media="(max-width: 600px)" srcset="sections/desk/screens/people-mobile.webp" width="342" height="106">
-              <img src="sections/desk/screens/people.webp" alt="Lodge’s proposed vacancy with the pay range, headcount and hiring manager listed." width="600" height="284" loading="lazy" decoding="async">
-            </picture>
+          <div class="desk-job__screen" role="img" aria-label="Lodge shows a drafted job posting with its pay range, headcount, hiring manager and interview stages, with pay and headcount waiting for your sign-off.">
+            <div class="desk-win" style="--tool:#e02a21;--tool-pastel:#ffc6bd" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/lodge.svg" alt="" width="28" height="28" loading="lazy"></span>Lodge<span class="win-view">Vacancies</span></p>
+              <div class="win-body">
+                <div class="win-head"><span><span class="win-title">Operations coordinator</span><span class="win-meta">Full time</span></span><span class="win-chip">Draft posting</span></div>
+                <ul class="win-list">
+                  <li><span class="win-meta">Pay</span>$60,000–$75,000</li>
+                  <li><span class="win-meta">Headcount</span>1</li>
+                  <li><span class="win-meta">Hiring manager</span>Sam</li>
+                </ul>
+                <ol class="win-steps"><li><span class="win-chip">Apply</span></li><li><span class="win-chip">Screen</span></li><li><span class="win-chip">Interview</span></li><li><span class="win-chip">Offer</span></li></ol>
+                <p class="win-say">Pay and headcount<b>Sign off</b></p>
+              </div>
+            </div>
           </div>
         </figure>
         <div class="desk-job__copy">
@@ -320,8 +362,19 @@ html, body { margin: 0; background: #f2ecdf; }
           <h3 class="desk-job__title" id="desk-engineering">Cover next week’s on-call shifts.</h3>
         </header>
         <figure class="desk-job__visual">
-          <div class="desk-job__screen">
-            <img src="sections/desk/screens/engineering.webp" alt="Oncall’s coverage preview shows the primary and backup responders assigned for the selected date." width="358" height="266" loading="lazy" decoding="async">
+          <div class="desk-job__screen" role="img" aria-label="Oncall shows next week’s primary and backup shifts with one open backup shift on Saturday, and Tom proposed to cover it, waiting for your approval.">
+            <div class="desk-win" style="--tool:#d48f7f;--tool-pastel:#bfd1ea" aria-hidden="true">
+              <p class="win-bar"><span class="win-tile"><img src="marks/oncall.svg" alt="" width="28" height="28" loading="lazy"></span>Oncall<span class="win-view">Rota</span></p>
+              <div class="win-body">
+                <div class="win-head"><span><span class="win-title">Next week</span><span class="win-meta">Primary and backup cover</span></span><span class="win-chip is-open">1 gap</span></div>
+                <div class="win-week">
+                  <i></i><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                  <b>Primary</b><span class="win-face">P</span><span class="win-face">P</span><span class="win-face">P</span><span class="win-face">T</span><span class="win-face">T</span><span class="win-face">A</span><span class="win-face">A</span>
+                  <b>Backup</b><span class="win-face">T</span><span class="win-face">T</span><span class="win-face">T</span><span class="win-face">P</span><span class="win-face">P</span><span class="win-face is-open">?</span><span class="win-face">P</span>
+                </div>
+                <p class="win-say">Tom covers Saturday backup<b>Approve</b></p>
+              </div>
+            </div>
           </div>
         </figure>
         <div class="desk-job__copy">
@@ -446,7 +499,7 @@ html, body { margin: 0; background: #f2ecdf; }
           <button class="btn btn-say move-take-all" type="button"><span>Own them all</span><svg aria-hidden="true" viewBox="0 0 24 24"><path class="move-all-arrow" d="M4 12h15m-6-6 6 6-6 6"/><path class="move-replay-arrow" d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></svg></button>
         </div>
       </figcaption>
-      <p class="move-instruction" id="move-help">Example workspace · Drag the line or use the arrows.</p>
+      <p class="move-instruction" id="move-help">Drag the line or use the arrows.</p>
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     </figure>
   </section>
@@ -495,14 +548,34 @@ html, body { margin: 0; background: #f2ecdf; }
     </div>
   </section>
 
-  <section class="home-signup wrap" aria-labelledby="home-signup-title">
+  <section class="home-signup wrap" id="join" aria-labelledby="home-signup-title">
     <div class="home-signup-panel">
       <div class="home-signup-copy">
-        <h2 id="home-signup-title">Give your agents their first job.</h2>
-        <p>You choose the tool. Your agents set it up and run it.</p>
-        <a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a>
+        <h2 id="home-signup-title">Get your agents to work first.</h2>
+        <p>Join the waitlist and we bring your company in as places open. An invite code puts you at the front of the queue.</p>
+        <form class="waitlist is-dark" id="home-waitlist" novalidate aria-labelledby="home-signup-title">
+          <div class="waitlist-fields">
+            <div class="is-wide">
+              <label for="home-waitlist-email">Work email</label>
+              <input id="home-waitlist-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="home-waitlist-email-error">
+              <span class="waitlist-error" id="home-waitlist-email-error"></span>
+            </div>
+            <div>
+              <label for="home-waitlist-company">Company <span class="opt">(optional)</span></label>
+              <input id="home-waitlist-company" name="company" autocomplete="organization" maxlength="120">
+            </div>
+            <div>
+              <label for="home-waitlist-code">Invite code <span class="opt">(optional)</span></label>
+              <input id="home-waitlist-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" aria-describedby="home-waitlist-code-help">
+              <span class="waitlist-help" id="home-waitlist-code-help">Puts you at the front of the queue.</span>
+            </div>
+          </div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-say" type="submit">Join the waitlist</button>
+          <p class="waitlist-status" role="alert"></p>
+        </form>
       </div>
-      <img class="home-signup-art no-print" src="sections/cta/desk.svg" alt="" width="600" height="360" loading="lazy" decoding="async">
+      <svg class="drawing cta-art home-signup-art no-print" viewBox="0 0 420 300" aria-hidden="true" focusable="false" style="--d-ink:#e8edf6;--d-line:#c9d4e8;--d-soft:#8fa2c6;--d-hatch:#9fb1d3;--d-paper:#34508c;--d-mist:#284277;--d-shade:#1f3769;--d-deep:#182f5e;--d-tint:#c9d4e8;--d-sheet:#f2ecdf"><use href="kit/draw/drawings.svg#desk-inbox"/></svg>
     </div>
   </section>
 </div>
@@ -522,7 +595,7 @@ html, body { margin: 0; background: #f2ecdf; }
     <div><h2>Open source</h2><ul><li><a href="open-source/">Open source</a></li><li><a href="process/">Quality, written down</a></li><li><a href="journey/">The long way round</a></li><li><a href="creators/">Creators</a></li><li><a href="bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li><li><a href="glossary/">Terms we use</a></li><li><a href="terms/">Terms</a></li><li><a href="privacy/">Privacy</a></li><li><a href="security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 <script type="module" src="home/main.js"></script>

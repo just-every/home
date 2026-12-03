@@ -64,9 +64,7 @@ export const deskVert = /* glsl */ `
 ${common}
 ${varyings}
 ${deskFrame}
-#ifdef MARK_FLAT
 ${colourGlsl}
-#endif
 uniform float uRowBase;
 void main(){
   float id = float(gl_InstanceID) + uRowBase * uCols;
@@ -106,9 +104,8 @@ void main(){
   vShelf = k;
   vMark = markFor(col, row);
   vKind = lamp ? 3 : 0;
-#ifdef MARK_FLAT
-  vLogoFlash = vec2(own ? 0.0 : markColour(col, row, distance(F.C, cameraPosition)), 0.0);
-#endif
+  // how much of its true colours the desk's mark shows, and how much of its mark's pastel the desk takes (colour-glsl.js)
+  vLogoFlash = own ? vec2(0.0) : markColour(col, row, distance(F.C, cameraPosition));
   // flat marks print on one face only: the top, the z face or the x face, whichever looks most squarely at
   // the camera from this desk, cross-faded over a few degrees so the choice never pops as the camera moves
   vec3 vc = normalize(cameraPosition - deskPoint(F, vec3(0.0, 0.5 * F.sc, 0.0)));
@@ -156,7 +153,7 @@ void main(){
   vec3 wp = deskPoint(F, p) + F.N * (0.45 * waveAt(col, row));
   vec4 clip = projectionMatrix * viewMatrix * vec4(wp, 1.0);
   // how much of its true colours the mark shows (colour-glsl.js), and the ?tool= focused column's own colour
-  vLogoFlash = vec2(markColour(col, row, distance(wp, cameraPosition)), uFocus.y * step(abs(col - uFocus.x), 0.5));
+  vLogoFlash = vec2(markColour(col, row, distance(wp, cameraPosition)).x, uFocus.y * step(abs(col - uFocus.x), 0.5));
   vNormalL = vec3(0.0, 0.0, 1.0);
   vLocal = vec3(F.U.y < -0.2 ? -1.0 : 1.0, 0.0, 0.0);
   vWorld = wp;
@@ -449,6 +446,8 @@ void main(){
   vDrum = vec2(wp.z, wp.x - uSOff);
   vCol = -1.0;
   vShelf = 0.0;
+  vMark = 0.0;
+  vLogoFlash = vec2(0.0);   // nothing on your desk takes a run's colour
   vKind = uIsSheet > 0.5 ? 2 : 0;
   gl_Position = clip;
 }

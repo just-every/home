@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balm: Take a therapy visit from booking to payment | JustEvery</title>
-<meta name="description" content="See which patients have completed intake, which visits still need a signed note and which invoices are waiting for payment. Balm keeps reception, therapists and billing staff working from the same visit.">
+<title>Balm: clinic management, WebPT alternative | JustEvery</title>
+<meta name="description" content="Schedule, intake, notes and reminders, with insurance and patient billing through to paid. Open source clinic management, an alternative to WebPT.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -20,7 +20,7 @@
 <header class="site-nav">
   <a class="logo" href="../" aria-label="JustEvery, home"><svg class="logo-mark" viewBox="0 0 800 151" role="img" aria-label="JustEvery" focusable="false"><use href="#je-logo"/></svg></a>
   <nav class="links" aria-label="Main"><a href="../how-it-works/">How it works</a><a href="../tools/" aria-current="location">Tools</a><a href="../plans/">Plans</a><a href="../keys/">Keys and data</a><a href="../open-source/">Open source</a></nav>
-  <a class="btn btn-sm btn-quiet signin" href="https://app.runeditrun.com/">Sign in</a>
+  <a class="btn btn-sm btn-ink signin" href="../waitlist/">Join the waitlist</a>
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap tool-page">
@@ -32,14 +32,14 @@
       <h1 class="h1">Take a therapy visit from booking to payment</h1>
       <p class="lede">Schedule, intake, notes and reminders, with insurance and patient billing through to paid.</p>
       <div class="btn-row"><a class="btn btn-say" href="https://demo.run-balm.com/">Try the demo</a><a class="btn" href="https://github.com/just-every/run-balm">Code</a></div>
-      <ul class="meta"><li>Version v0.1.4</li><li>MIT</li></ul>
+      <ul class="meta"><li>Version v0.1.4</li><li>Open source</li></ul>
     </div>
     <figure class="showcase is-head">
       <div class="showcase-art">
         <img class="window-back" src="https://justevery.com/seeds/balm/gallery/01-schedule.webp" width="1600" height="1000" alt="" decoding="async">
         <img class="window-back" src="https://justevery.com/seeds/balm/gallery/04-invoices.webp" width="1600" height="1000" alt="" decoding="async">
         <div class="window"><p class="window-bar">Balm</p><a class="window-glass" style="--crop:50% 0%" data-tool-screen href="https://justevery.com/seeds/balm/gallery/02-week.webp" aria-label="Enlarge the Balm screen"><img fetchpriority="high" src="https://justevery.com/seeds/balm/gallery/02-week.webp" width="1600" height="1000" alt="Balm: A practitioner’s week view plots appointments by day and time and shows attendance and whether notes were signed." decoding="async"></a></div>
-        <span class="mark-tile"><img src="../marks/balm.svg" alt=""></span>
+        <span class="mark-tile"><img src="../marks/balm.svg" alt="" width="32" height="32" decoding="async"></span>
       </div>
     </figure>
   </header>
@@ -57,7 +57,7 @@
       <li class="feature"><h3 class="h3">Patient invoices and payments.</h3><p>Turn attended visits into approved, numbered invoices and collect balances through private pay links with your clinic’s Stripe account.</p></li>
       <li class="feature"><h3 class="h3">Insurance billing.</h3><p>Export checked claim files for submission and import payer remittances to post payments and adjustments to the visit invoice.</p></li>
     </ul>
-    <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Balm suits small US physical, occupational and speech therapy practices where the front desk hands each attended visit to a biller. The clinic can try that workflow with sample patients during its privacy review.</p></div>
+    <div class="callout tool-suits"><p class="callout-title">Who it suits</p><p>Balm suits small US physical, occupational and speech therapy practices where the front desk hands each attended visit to a biller.</p></div>
   </section>
 
   <section class="section" aria-labelledby="see-h">
@@ -74,7 +74,7 @@
   <section class="section" aria-labelledby="jobs-h">
     <div class="section-head">
       <h2 class="h2" id="jobs-h">The jobs agents take off your desk</h2>
-      <p class="lede">JustEvery agents can set up your services, fees and treatment rooms, prepare intake updates and use a clinic-issued key to draft invoices for attended visits.</p>
+      <p class="lede">JustEvery agents set up Balm with your services, fees and treatment rooms, prepare intake updates and use a clinic-issued key to draft invoices for attended visits.</p>
     </div>
     <div class="jobs">
       <article class="job" aria-labelledby="job-1">
@@ -88,7 +88,7 @@
         <header class="job-head"><p class="job-id"><span class="job-tool"><img class="tool-mark" src="../marks/balm.svg" alt="" width="36" height="36" decoding="async">Balm</span><span class="job-area">Intake</span></p>
           <h3 class="job-title" id="job-2">Prepare intake updates.</h3></header>
         <figure class="job-visual"><a class="screen" href="https://justevery.com/seeds/balm/gallery/03-client.webp" data-tool-screen aria-label="Enlarge: Ruth Abernathy’s client page shows contact details and booked appointments with intake received and reminder controls."><span class="screen-crop" style="--ratio:16/10"><img src="https://justevery.com/seeds/balm/gallery/03-client.webp" width="1600" height="1000" alt="Ruth Abernathy’s client page shows contact details and booked appointments with intake received and reminder controls." loading="lazy" decoding="async"></span></a></figure>
-        <div class="job-copy"><p class="job-work">Your agent prepares intake updates for upcoming visits, so the front desk can see what’s on file.</p>
+        <div class="job-copy"><p class="job-work">Your agent prepares intake updates for upcoming visits, so the front desk sees what’s on file before the patient arrives.</p>
           <p class="job-say">Anything that needs your say comes to your desk.</p></div>
       </article>
     </div>
@@ -97,7 +97,7 @@
   <section class="section" aria-labelledby="rent-h">
     <div class="section-head">
       <h2 class="h2" id="rent-h">Stop renting your practice software.</h2>
-      <p class="lede">Balm replaces WebPT, SimplePractice and Jane. With Assisted, it runs in your own Cloudflare account, and the source is yours to change and keep.</p>
+      <p class="lede">Balm replaces WebPT, SimplePractice and Jane. Your agents run it in your own Cloudflare account, and every line of it is yours to change.</p>
     </div>
     <figure class="own-rent" aria-label="Balm, yours in your own accounts, beside WebPT, SimplePractice and Jane, rented in the provider’s cloud">
       <div class="wash">
@@ -106,10 +106,10 @@
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
           <svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         </div>
-        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt=""></span><b>Balm</b><span>Clinical practices</span></span></li></ul>
+        <ul class="dock"><li><span class="app-tile" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Balm</b><span>Clinical practices</span></span></li></ul>
         <ul class="own-rent-facts">
-          <li>Balm runs in your Cloudflare account, with your records.</li>
-          <li>The source is in your GitHub. Change any part to fit the way you work.</li>
+          <li>Balm runs in your Cloudflare account, on your records.</li>
+          <li>The source sits in your GitHub. Change any part to fit the way you work.</li>
           <li>End management and Balm keeps running.</li>
         </ul>
       </div>
@@ -129,7 +129,7 @@
   <section class="section" aria-labelledby="keep-h">
     <div class="section-head">
       <h2 class="h2" id="keep-h">Yours to keep</h2>
-      <p class="lede">Balm is MIT. Run it yourself for free, or have agents run it for you in your own accounts.</p>
+      <p class="lede">Have agents run Balm in your own accounts, or run it yourself for free. The code is yours either way.</p>
     </div>
     <div class="cols-2">
       <div class="card is-wash">
@@ -139,7 +139,7 @@
       </div>
       <div class="card">
         <h3 class="h3">Run it yourself</h3>
-        <p>Start it on your computer with Node.js 22 and Git. It clones the code, installs it and starts it with you as the owner.</p>
+        <p>One command clones Balm, installs it and starts it on your computer with you as the owner. You need Node.js 22 and Git.</p>
         <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-balm</code><button type="button" data-copy>Copy</button></div>
       </div>
     </div>
@@ -155,18 +155,18 @@
   <section class="section" aria-labelledby="more-h">
     <div class="section-head"><h2 class="h2" id="more-h">More for operations</h2></div>
     <ul class="tile-row">
-      <li><a class="app-tile is-large" href="../cabin/" style="--tool-pastel:#bedfd1"><span class="app-key"><img src="../marks/cabin.svg" alt=""></span><b>Cabin</b><span>Short-stay rentals</span></a></li>
-      <li><a class="app-tile is-large" href="../gasket/" style="--tool-pastel:#c3d6ff"><span class="app-key"><img src="../marks/gasket.svg" alt=""></span><b>Gasket</b><span>Equipment upkeep</span></a></li>
-      <li><a class="app-tile is-large" href="../glove/" style="--tool-pastel:#ffc7b7"><span class="app-key"><img src="../marks/glove.svg" alt=""></span><b>Glove</b><span>Field service</span></a></li>
-      <li><a class="app-tile is-large" href="../larder/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/larder.svg" alt=""></span><b>Larder</b><span>Makers' stock</span></a></li>
-      <li><a class="app-tile is-large" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt=""></span><b>Locket</b><span>Contracts</span></a></li>
-      <li><a class="app-tile is-large" href="../pier/" style="--tool-pastel:#c2d6fe"><span class="app-key"><img src="../marks/pier.svg" alt=""></span><b>Pier</b><span>Stock and orders</span></a></li>
+      <li><a class="app-tile is-large" href="../cabin/" style="--tool-pastel:#bedfd1"><span class="app-key"><img src="../marks/cabin.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Cabin</b><span>Short-stay rentals</span></a></li>
+      <li><a class="app-tile is-large" href="../gasket/" style="--tool-pastel:#c3d6ff"><span class="app-key"><img src="../marks/gasket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Gasket</b><span>Equipment upkeep</span></a></li>
+      <li><a class="app-tile is-large" href="../glove/" style="--tool-pastel:#ffc7b7"><span class="app-key"><img src="../marks/glove.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Glove</b><span>Field service</span></a></li>
+      <li><a class="app-tile is-large" href="../larder/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/larder.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Larder</b><span>Makers' stock</span></a></li>
+      <li><a class="app-tile is-large" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Locket</b><span>Contracts</span></a></li>
+      <li><a class="app-tile is-large" href="../pier/" style="--tool-pastel:#c2d6fe"><span class="app-key"><img src="../marks/pier.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Pier</b><span>Stock and orders</span></a></li>
     </ul>
     <p class="tool-more-link"><a class="link-more" href="../tools/?c=operations">Browse operations</a></p>
   </section>
 
   <section class="cta" aria-labelledby="close-h">
-    <div><h2 class="h2" id="close-h">Give your agents their first job.</h2><p>Choose Balm. Your agents set it up and run it.</p><a class="btn btn-say" href="https://app.runeditrun.com/">Sign up <span aria-hidden="true">→</span></a></div>
+    <div><h2 class="h2" id="close-h">Get Balm running first.</h2><p>Join the waitlist, and your agents set up Balm as soon as your place comes up. An invite code puts you at the front of the queue.</p><a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a></div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
   </section>
   <script type="application/json" id="tool-gallery">[{"url":"https://justevery.com/seeds/balm/gallery/02-week.webp","caption":"A practitioner’s week view plots appointments by day and time and shows attendance and whether notes were signed."},{"url":"https://justevery.com/seeds/balm/gallery/04-invoices.webp","caption":"The Invoices and reminders screen shows draft invoices awaiting approval, paid invoices, and a prepared appointment reminder."},{"url":"https://justevery.com/seeds/balm/gallery/01-schedule.webp","caption":"The clinic schedule lists six attended visits with unsigned notes above the day and practitioner controls."},{"url":"https://justevery.com/seeds/balm/gallery/03-client.webp","caption":"Ruth Abernathy’s client page shows contact details and booked appointments with intake received and reminder controls."}]</script>
@@ -182,7 +182,7 @@
     <div><h2>Open source</h2><ul><li><a href="../open-source/">Open source</a></li><li><a href="../process/">Quality, written down</a></li><li><a href="../journey/">The long way round</a></li><li><a href="../creators/">Creators</a></li><li><a href="../bring-your-project/">Bring your project</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../glossary/">Terms we use</a></li><li><a href="../terms/">Terms</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../security/">Security</a></li></ul></div>
   </div>
-  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p>Every tool is MIT. <a class="link" href="https://github.com/just-every">Code on GitHub</a></p></div>
+  <div class="colophon"><p data-tokens-foot data-counted="2026-11-04">Made with care and <span class="tokens-n">651,565,464,063</span> tokens. <span class="small">Counted to <span class="tokens-date">4 November 2026</span>.</span></p><p><a class="link" href="https://github.com/just-every">Code on GitHub</a></p><p class="legal">© 2026 JustEvery · Peter Industries Pty Ltd ATF Peter Family Trust · ABN 13 588 984 088</p></div>
 </footer>
 <!-- /shell:foot -->
 </div>

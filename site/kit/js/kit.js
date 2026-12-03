@@ -6,6 +6,7 @@ import { initTerms } from './terms.js';
 import { initFootTokens } from './tokens.js';
 import { initNumerals } from './numeral.js';
 import { initFlows } from './flow.js';
+import { initWaitlists } from './waitlist.js';
 
 initCopy();
 initTerms();
@@ -13,3 +14,4 @@ initGalleries();
 initFootTokens();
 initNumerals();
 initFlows();
+initWaitlists();

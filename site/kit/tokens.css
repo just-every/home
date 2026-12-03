@@ -9,6 +9,16 @@
   font-display: swap;
 }
 
+/* What shows until Inter arrives: Arial scaled to Inter's metrics, so the swap moves no line (no layout shift). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* paper */
   --paper: #f2ecdf;          /* the page */
@@ -39,7 +49,7 @@
   --focus-wash: #dfe4ee;
 
   /* type: root is 16px, 17px from 1024px wide; it never grows with the window */
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-h1: clamp(2.25rem, 1.45rem + 2.3vw, 3.4rem);
   --fs-h2: clamp(1.65rem, 1.2rem + 1.15vw, 2.2rem);

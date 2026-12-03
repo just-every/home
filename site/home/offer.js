@@ -23,6 +23,7 @@ const hit = (a, r, pad) => a.x < r.right + pad && a.x + a.w > r.left - pad && a.
 export function setupOffer({ canvas, inter, decideEl }){
   const el = document.createElement('a');
   el.className = 'plate-offer';
+  el.href = 'tools/';                   // a real address before a desk is picked
   el.innerHTML = '<b class="po-name"></b><span class="po-go">View tool</span>';
   canvas.after(el);                     // right after the canvas: the next stop for Tab
   const nameEl = el.firstChild;

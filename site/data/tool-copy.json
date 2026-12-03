@@ -1,7 +1,7 @@
 {
   "uptime": {
     "headline": "Catch website outages and missed jobs",
-    "subhead": "Get a failure alert when checks confirm an outage. Your on-call team can see which response failed and when scheduled checks showed the service had recovered.",
+    "subhead": "Get a failure alert when checks confirm an outage. Your on-call team sees which response failed and when scheduled checks showed the service had recovered.",
     "capabilities": [
       {
         "lead": "Start with one URL.",
@@ -29,7 +29,7 @@
       }
     ],
     "suits": "Uptime suits teams responsible for a customer-facing website, checkout or API. Put checks in place before a launch or when an overnight job becomes important enough that someone needs to know if it misses a run.",
-    "agents": "JustEvery agents can set up Uptime in your Cloudflare account, configure your website checks and connect a runner for job heartbeats. They review check history, follow confirmed incidents and flag gaps in coverage. If company policy requires approval to change who receives outage alerts, the agent brings the proposed change to your desk before applying it.",
+    "agents": "JustEvery agents set up Uptime in your Cloudflare account, configure your website checks and connect a runner for job heartbeats. They review check history, follow confirmed incidents and flag gaps in coverage. If company policy requires approval to change who receives outage alerts, the agent brings the proposed change to your desk before applying it.",
     "command": "npx -y @runeditrun/rer dev just-every/run-uptime",
     "screens": [
       {
@@ -73,7 +73,7 @@
   },
   "happytohelp": {
     "headline": "Fix the problem behind the support ticket",
-    "subhead": "Give customers a fix and a reply that explains what changed. Codex or Claude can investigate on a computer you control, make an approved change and bring the evidence back to the ticket.",
+    "subhead": "Give customers a fix and a reply that explains what changed. Codex or Claude investigates on a computer you control, makes the change you approve and brings the evidence back to the ticket.",
     "capabilities": [
       {
         "lead": "Work from one inbox.",
@@ -100,7 +100,7 @@
         "text": "Review conversations, contacts and help articles from an export before importing them."
       }
     ],
-    "suits": "HappyToHelp suits software companies and online shops where a support question can turn into a job for a developer. When a customer reports a broken checkout, the team can work on the fix and follow up in the same conversation.",
+    "suits": "HappyToHelp suits software companies and online shops where a support question can turn into a job for a developer. When a customer reports a broken checkout, the team works on the fix and follows up in the same conversation.",
     "agents": "JustEvery agents set up your support desk and prepare the chat widget for your site. They can assign incoming tickets and draft replies, and you can send a problem to a local agent on a computer you’ve paired. You approve the proposed fix before it runs, and your team reviews and sends the reply.",
     "command": "npx -y @runeditrun/rer dev just-every/run-happytohelp",
     "screens": [
@@ -191,7 +191,7 @@
   },
   "lamp": {
     "headline": "Keep customers informed through outages and maintenance",
-    "subhead": "Customers can check your public status page to see what’s affected, what still works and when they’ll hear from you again. Your team writes one update for the page and the subscribers who follow the affected service.",
+    "subhead": "Customers check your public status page to see what’s affected, what still works and when they’ll hear from you again. Your team writes one update for the page and the subscribers who follow the affected service.",
     "capabilities": [
       {
         "lead": "A branded status page",
@@ -223,7 +223,7 @@
       }
     ],
     "suits": "Lamp suits companies that run a customer-facing app, online checkout or API. It’s especially useful when a service issue sends the same questions to support and engineering.",
-    "agents": "Agents set up the page in your Cloudflare account, add the services you want to show and connect your monitoring and notification channels with the access you grant. They review incoming alerts, draft customer updates, track when the next update is due and schedule maintenance notices. You decide which updates agents can publish and which wait for your approval.",
+    "agents": "JustEvery agents set up Lamp in your Cloudflare account, add the services you want to show and connect your monitoring and notification channels with the access you grant. They review incoming alerts, draft customer updates, track when the next update is due and schedule maintenance notices. You decide which updates agents can publish and which wait for your approval.",
     "command": "npx -y @runeditrun/rer dev just-every/run-lamp",
     "screens": [
       {
@@ -367,7 +367,7 @@
       }
     ],
     "suits": "Vector suits product and engineering teams handling customer-reported bugs alongside planned delivery work. It fits when reports arrive faster than the team can agree on what to take on, who should own it and what can wait.",
-    "agents": "JustEvery agents can set up Vector in your Cloudflare account and use the access you grant to file reports with evidence, update issues and add internal comments. If you reserve triage decisions for yourself, the agent brings you the evidence, a proposed assignee and the reason to take the issue on.",
+    "agents": "JustEvery agents set up Vector in your Cloudflare account and use the access you grant to file reports with evidence, update issues and add internal comments. If you reserve triage decisions for yourself, the agent brings you the evidence, a proposed assignee and the reason to take the issue on.",
     "command": "npx -y @runeditrun/rer dev just-every/run-vector",
     "screens": [
       {
@@ -438,8 +438,8 @@
         "text": "Bring pages into the wiki from a workspace export, a .docx document or a Markdown file."
       }
     ],
-    "suits": "Slate suits growing teams that need to teach a job across shifts or offices. When a new hire asks how to open the warehouse, a colleague can point them to the checklist and supplier contacts on the same page.",
-    "agents": "JustEvery agents set up the wiki in your Cloudflare account. Working with a teammate’s permissions, an agent can find an onboarding guide or read the opening checklist to answer a question about the next shift. You choose whether those reads need your approval and can pause agent access from the wiki.",
+    "suits": "Slate suits growing teams that need to teach a job across shifts or offices. When a new hire asks how to open the warehouse, a colleague points them to the checklist and supplier contacts on the same page.",
+    "agents": "JustEvery agents set up Slate in your Cloudflare account. Working with a teammate’s permissions, an agent can find an onboarding guide or read the opening checklist to answer a question about the next shift. You choose whether those reads need your approval and can pause agent access from the wiki.",
     "command": "npx -y @runeditrun/rer dev just-every/run-slate",
     "screens": [
       {
@@ -601,7 +601,7 @@
     "gallery": [
       {
         "url": "https://justevery.com/seeds/orbit/gallery/04-sources.webp",
-        "caption": "Signal sources lists enabled calendar and website form connections with no accepted events and no replies awaiting review."
+        "caption": "Signal sources lists the calendar and website form connections that feed Orbit."
       },
       {
         "url": "https://justevery.com/seeds/orbit/gallery/02-brief.webp",
@@ -650,8 +650,8 @@
         "text": "See which messages your provider accepted or confirmed as delivered, along with recorded bounces and complaints."
       }
     ],
-    "suits": "Mango suits publishers and shops with a regular newsletter. When you bring over a mailing list, you can see which readers have given permission before the first issue goes out.",
-    "agents": "JustEvery agents set up Mango in your account and can check that you’ve claimed it and saved a sender profile. They can prepare newsletter copy for your team and bring a proposed promotion to your desk. An authorized operator reviews the audience and approves the saved issue in Mango before it goes out.",
+    "suits": "Mango suits publishers and shops with a regular newsletter. When you bring over a mailing list, you see which readers have given permission before the first issue goes out.",
+    "agents": "JustEvery agents set up Mango in your account and check that you’ve claimed it and saved a sender profile. They can prepare newsletter copy for your team and bring a proposed promotion to your desk. An authorized operator reviews the audience and approves the saved issue in Mango before it goes out.",
     "command": "npx -y @runeditrun/rer dev just-every/run-mango",
     "screens": [
       {
@@ -698,11 +698,11 @@
       },
       {
         "lead": "Make time zones clear.",
-        "text": "Customers can see available slots in their own time zone."
+        "text": "Customers see available slots in their own time zone."
       },
       {
         "lead": "Take requests for other times.",
-        "text": "When you enable requests, customers can suggest windows and you can review them in both time zones."
+        "text": "Turn on requests, and customers suggest windows that you review in both time zones."
       },
       {
         "lead": "Let customers change a booking.",
@@ -766,7 +766,7 @@
     "capabilities": [
       {
         "lead": "Give customers a place to ask.",
-        "text": "Customers can submit requests, vote on existing ideas, discuss them and follow their progress on a public feedback board."
+        "text": "Customers submit requests, vote on existing ideas, discuss them and follow their progress on a public feedback board."
       },
       {
         "lead": "Review feedback before it goes live.",
@@ -828,7 +828,7 @@
       },
       {
         "url": "https://justevery.com/seeds/penny/gallery/02-roadmap.webp",
-        "caption": "The public roadmap shows SCIM provisioning under Planned, with Under review, In progress and Shipped empty."
+        "caption": "The public roadmap groups plans by stage, with SCIM provisioning under Planned."
       },
       {
         "url": "https://justevery.com/seeds/penny/gallery/03-operator-overview.webp",
@@ -865,7 +865,7 @@
         "text": "Assign a person and due date to each action and retain the evidence when they finish it."
       }
     ],
-    "suits": "Oncall suits engineering and IT teams that share responsibility for a live service after hours. It becomes useful when a second team joins the rota or an incident lasts long enough for a new responder to take over.",
+    "suits": "Oncall suits engineering and IT teams that share responsibility for a live service after hours. It pays off when a second team joins the rota or an incident lasts long enough for a new responder to take over.",
     "agents": "JustEvery agents set up Oncall and build rotas from your coverage rules. They can check for gaps, update the incident timeline and submit evidence that a follow-up is complete. If your policy reserves rota changes for you, the proposed change comes to your desk for approval.",
     "command": "npx -y @runeditrun/rer dev just-every/run-oncall",
     "screens": [
@@ -938,7 +938,7 @@
       }
     ],
     "suits": "Spool suits teams that sell, take bookings or serve customers through a JavaScript site or app. It’s especially useful when you ship often and a report like “checkout won’t load” leaves your developers guessing what changed.",
-    "agents": "Agents can set up Spool in your Cloudflare account, connect your app’s error reporting and check that a test error from the app maps to the original source. They review new and returning errors, collect stack traces for developers and propose grouping related reports. You can require agents to bring a grouping change to your desk with the affected reports before it takes effect.",
+    "agents": "JustEvery agents set up Spool in your Cloudflare account, connect your app’s error reporting and check that a test error from the app maps to the original source. They review new and returning errors, collect stack traces for developers and propose grouping related reports. You can require agents to bring a grouping change to your desk with the affected reports before it takes effect.",
     "command": "npx -y @runeditrun/rer dev just-every/run-spool",
     "screens": [
       {
@@ -1005,8 +1005,8 @@
         "text": "Export checked claim files for submission and import payer remittances to post payments and adjustments to the visit invoice."
       }
     ],
-    "suits": "Balm suits small US physical, occupational and speech therapy practices where the front desk hands each attended visit to a biller. The clinic can try that workflow with sample patients during its privacy review.",
-    "agents": "JustEvery agents can set up your services, fees and treatment rooms, prepare intake updates and use a clinic-issued key to draft invoices for attended visits. If your policy calls for approval, a change to your initial evaluation fee goes to your desk before it takes effect. A person at the clinic approves each invoice, and the treating clinician signs the note.",
+    "suits": "Balm suits small US physical, occupational and speech therapy practices where the front desk hands each attended visit to a biller.",
+    "agents": "JustEvery agents set up Balm with your services, fees and treatment rooms, prepare intake updates and use a clinic-issued key to draft invoices for attended visits. If your policy calls for approval, a change to your initial evaluation fee goes to your desk before it takes effect. A person at the clinic approves each invoice, and the treating clinician signs the note.",
     "command": "npx -y @runeditrun/rer dev just-every/run-balm",
     "screens": [
       {
@@ -1081,7 +1081,7 @@
         "text": "Filter the training report by course, team and status, then download the results as a CSV."
       }
     ],
-    "suits": "It suits operations and people teams that onboard staff regularly and need to show who finished required training. Bring it in when a new location or hiring wave makes it hard to track onboarding and refresher training by hand.",
+    "suits": "Beam suits operations and people teams that onboard staff regularly and need to show who finished required training. Bring it in when a new location or hiring wave makes it hard to track onboarding and refresher training by hand.",
     "agents": "JustEvery agents set up Beam in your Cloudflare account and draft lessons from the procedures you provide. They check for overdue training and prepare reminders. If you handle reminder approvals, the recipients and proposed wording come to your desk for a decision before the reminders reach staff.",
     "command": "npx -y @runeditrun/rer dev just-every/run-beam",
     "screens": [
@@ -1466,7 +1466,7 @@
       }
     ],
     "suits": "Easel suits companies where finance and department heads share responsibility for the budget. It’s a fit when a proposed hire or a change in sales means reconciling several copies of the forecast before anyone can say what it does to cash.",
-    "agents": "JustEvery agents can set up Easel in your Cloudflare account with your fiscal year, departments and planning lines. With the access you grant, they can compare scenarios, read closed-month variances and draft explanations that cite the accepted ledger rows. If hiring changes need your approval, the agent brings the proposed start date and its effect on cash to your desk before finance updates the plan.",
+    "agents": "JustEvery agents set up Easel in your Cloudflare account with your fiscal year, departments and planning lines. With the access you grant, they can compare scenarios, read closed-month variances and draft explanations that cite the accepted ledger rows. If hiring changes need your approval, the agent brings the proposed start date and its effect on cash to your desk before finance updates the plan.",
     "command": "npx -y @runeditrun/rer dev just-every/run-easel",
     "screens": [
       {
@@ -1534,7 +1534,7 @@
       },
       {
         "lead": "Review before closing.",
-        "text": "A supervisor can approve completed work or return it with a reason."
+        "text": "A supervisor approves completed work or returns it with a reason."
       },
       {
         "lead": "See what needs attention.",
@@ -1542,7 +1542,7 @@
       }
     ],
     "suits": "Gasket suits small manufacturers and commercial kitchens with their own maintenance crews. It gives the next shift a record of the inspection when a technician finds a fault that someone else needs to fix.",
-    "agents": "JustEvery agents can set up the equipment register in your Cloudflare account and prepare preventive schedules. During the week they can check overdue jobs, assign repairs and propose a new service interval with the reason for the change. You or your maintenance lead review the proposed schedule before it takes effect.",
+    "agents": "JustEvery agents set up Gasket’s equipment register in your Cloudflare account and prepare preventive schedules. During the week they can check overdue jobs, assign repairs and propose a new service interval with the reason for the change. You or your maintenance lead review the proposed schedule before it takes effect.",
     "command": "npx -y @runeditrun/rer dev just-every/run-gasket",
     "screens": [
       {
@@ -1618,7 +1618,7 @@
       },
       {
         "lead": "Create client invoices.",
-        "text": "Finance can turn an approved packet into a numbered invoice and download the PDF for the client."
+        "text": "Finance turns an approved packet into a numbered invoice and downloads the PDF for the client."
       }
     ],
     "suits": "Gauge is for owners and operations leads at design, marketing and software agencies that bill for time, fixed-fee milestones or both. It fits when several client projects share the same team and end-of-week billing means chasing timesheets while working out who can take the next job.",
@@ -1930,7 +1930,7 @@
       }
     ],
     "suits": "Lodge suits companies where one recruiter or operations lead coordinates hiring for several managers. When two roles reach interviews in the same week, the team can see who still owes feedback and which offer needs a decision.",
-    "agents": "JustEvery’s agents can set up Lodge in your Cloudflare account and draft vacancies from your hiring brief. With the access your policy allows, they can propose interview arrangements, draft candidate updates and prepare debriefs from released scorecards. You or your designated approver decide which proposals to apply and sign off on the exact vacancy and offer terms.",
+    "agents": "JustEvery’s agents set up Lodge in your Cloudflare account and draft vacancies from your hiring brief. With the access your policy allows, they can propose interview arrangements, draft candidate updates and prepare debriefs from released scorecards. You or your designated approver decide which proposals to apply and sign off on the exact vacancy and offer terms.",
     "command": "npx -y @runeditrun/rer dev just-every/run-lodge",
     "screens": [
       {
@@ -2099,12 +2099,12 @@
     ],
     "hero": {
       "url": "https://justevery.com/seeds/pantry/gallery/03-close.webp",
-      "caption": "The September 2026 close shows five checks to resolve, the disabled period lock and an empty approval history."
+      "caption": "The September 2026 close lists the five checks to resolve before the month is locked."
     },
     "gallery": [
       {
         "url": "https://justevery.com/seeds/pantry/gallery/03-close.webp",
-        "caption": "The September 2026 close shows five checks to resolve, the disabled period lock and an empty approval history."
+        "caption": "The September 2026 close lists the five checks to resolve before the month is locked."
       },
       {
         "url": "https://justevery.com/seeds/pantry/gallery/02-bank.webp",
@@ -2234,7 +2234,7 @@
       }
     ],
     "suits": "Purse suits companies where several teams buy from known suppliers and finance needs a consistent approval process. It’s a fit when someone has to piece together emails and spreadsheets to tell whether a purchase was approved, ordered or received.",
-    "agents": "JustEvery agents can set up Purse in your Cloudflare account with your supplier records, purchasing roles and approval limits. With the access you grant, they can draft requests, compare quotes and check what’s still due on open orders. If your company requires owner approval before an order is issued, the agent brings the supplier, amount and line items to your desk for a decision.",
+    "agents": "JustEvery agents set up Purse in your Cloudflare account with your supplier records, purchasing roles and approval limits. With the access you grant, they can draft requests, compare quotes and check what’s still due on open orders. If your company requires owner approval before an order is issued, the agent brings the supplier, amount and line items to your desk for a decision.",
     "command": "npx -y @runeditrun/rer dev just-every/run-purse",
     "screens": [
       {
@@ -2442,7 +2442,7 @@
       },
       {
         "lead": "Resolve missed punches.",
-        "text": "A manager can enter missed time with a reason or correct an approved timesheet while keeping the original record."
+        "text": "A manager enters missed time with a reason or corrects an approved timesheet, and the original record is kept."
       },
       {
         "lead": "Hand off approved hours.",
@@ -2529,7 +2529,7 @@
         "text": "Preview a tenancy CSV and approve the rows before they become live records."
       }
     ],
-    "suits": "Independent landlords can see who’s behind on rent and which leases are coming up for renewal. Small property managers can keep inspection evidence and repair approvals with each tenancy while taking payments through their existing system.",
+    "suits": "Independent landlords see who’s behind on rent and which leases are coming up for renewal. Small property managers keep inspection evidence and repair approvals with each tenancy while taking payments through their existing system.",
     "agents": "JustEvery agents set up Terrace in your Cloudflare account and prepare your tenancy list for import. With the access you grant, they can check for expiring leases and draft arrears follow-ups or maintenance proposals. If your policy calls for your approval on repairs above a set amount, the agent brings the scope, estimate and due date to your desk.",
     "command": "npx -y @runeditrun/rer dev just-every/run-terrace",
     "screens": [
