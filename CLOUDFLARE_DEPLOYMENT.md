@@ -6,9 +6,9 @@ This project is automatically deployed to Cloudflare Workers via GitHub Actions 
 
 ## Architecture
 
-- **Application**: Hosted on Cloudflare Workers at `justevery.com`
-- **Static Assets**: Served from Cloudflare R2 at `assets.justevery.com`
-- **Videos**: Automatically excluded from Worker deployment (served from R2)
+- **Site**: `dist/` (built by `npm run build:cloudflare`) served as Workers static assets at `justevery.com`, with `_redirects` and `_headers`
+- **API**: the Worker (`src/worker/index.ts`) answers `/api/*` only
+- **Reels**: served from Cloudflare R2 at `assets.justevery.com`; never part of `dist/`
 
 ## Automatic Deployment
 
@@ -18,8 +18,8 @@ When you push to `main`, GitHub Actions will:
 
 1. Check for changed assets in `public/video/`, `public/images/`, or `public/docs/`
 2. Upload any changed assets to R2
-3. Build the Next.js application
-4. Deploy to Cloudflare Workers
+3. Build the site and the Worker (`npm run build:cloudflare`)
+4. Deploy to Cloudflare Workers and purge the zone cache
 
 ### Manual Deployment
 
@@ -35,13 +35,10 @@ You can trigger a deployment manually:
 # Install dependencies
 npm install
 
-# Run development server
-npm run dev
-
-# Build for Cloudflare (local test)
+# Build dist/ and dry-run the Worker bundle
 npm run build:cloudflare
 
-# Preview locally
+# Preview locally (wrangler dev with local D1)
 npm run preview
 ```
 
@@ -55,19 +52,8 @@ npm run preview
 
 ### How It Works
 
-The `VideoPlayer` component automatically:
-
-- Uses local files in development
-- Uses R2 URLs in production (via `NEXT_PUBLIC_R2_PUBLIC_URL` env var)
-
-## Environment Variables
-
-### Production (set automatically)
-
-```
-NEXT_PUBLIC_R2_PUBLIC_URL=https://assets.justevery.com
-NEXT_PUBLIC_R2_BUCKET_NAME=justevery-assets
-```
+Pages reference reels at `https://assets.justevery.com/video/<slug>-720.mp4`
+and posters at `/video/<slug>-poster.webp` (from `public/video/`).
 
 ### GitHub Secrets Required
 
