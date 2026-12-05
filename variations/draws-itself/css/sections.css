@@ -1,0 +1,85 @@
+/* The set pieces under the hero. Each sits on paper over the fixed canvas, except "It never stops drawing", which
+   is open, so the hall shows through it. Pictures are driven from scroll position inside sticky stages. */
+.sp { position: relative; z-index: 2; background: #f2ecdf; }
+.sp-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sp-words { position: relative; z-index: 2; padding: calc(6.2 * var(--u) + 40px) var(--hpad) 0; max-width: calc(826px + 2 * var(--hpad)); }
+.sp h2 { margin: 0; font-weight: 690; font-size: clamp(34px, calc(4.4 * var(--u)), 64px); line-height: 1.02; letter-spacing: -.045em; color: #06265c; text-wrap: balance; }
+.sp-words p { margin: 14px 0 0; max-width: 36em; font-size: clamp(16px, calc(1.3 * var(--u)), 20px); line-height: 1.4; color: #203c70; text-wrap: balance; }
+
+/* the pens that ride the section drawings */
+.stage-pen { z-index: 3; pointer-events: none; }
+.stage-pen .pen-svg { transform: scale(.78); transform-origin: 0 0; }
+
+/* Start with a line */
+.sp-line { height: 300vh; }
+.line-stage { position: absolute; inset: 0; }
+.line-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line-ask-text { font: 600 clamp(20px, calc(2 * var(--u)), 28px) 'Inter', system-ui, sans-serif; letter-spacing: -.02em; fill: #06265c; }
+.line-rule { stroke: var(--verm); stroke-width: 2; stroke-linecap: round; }
+/* the under-drawing: pencil, lighter than the construction the desk is drawn with */
+.line-pencil { stroke: #7ea3db; stroke-width: 1; opacity: .6; }
+.line-pencil.is-faint { opacity: .32; }
+.line-vp { stroke: #7ea3db; stroke-width: 1.2; fill: none; opacity: .8; }
+.sp-line .sp-words { pointer-events: none; }
+
+/* Every tool, drawn to fit you */
+.sp-tools { height: 330vh; }
+.sp-tools .sp-words { padding-top: calc(4 * var(--u) + 64px); }
+.tabs { margin-top: 20px; }
+.screen-stage { position: relative; }
+.sp-tools .screen-stage { position: absolute; left: max(0px, calc(var(--hpad) - 90px)); right: -60px; top: calc(4 * var(--u) + 244px); bottom: -10px; }
+.drawn-screen { display: block; width: 100%; height: 100%; overflow: visible; font-family: 'Inter', system-ui, sans-serif; }
+
+/* Change anything */
+.sp-change { overflow: hidden; padding: calc(4 * var(--u) + 30px) 0 calc(5 * var(--u) + 30px); }
+.sp-change .sp-words { padding-top: 0; }
+.sp-change .screen-stage { margin: 24px auto 0; width: min(1180px, calc(100vw - 2 * var(--hpad) + 120px)); aspect-ratio: 1580 / 970; touch-action: pan-y; }
+
+/* You keep the decisions, the code and the keys: three drawings that draw themselves (js/keep.js) */
+.sp-keep { padding: calc(2 * var(--u) + 20px) 0 calc(2 * var(--u) + 28px); }
+.sp-keep .sp-words { padding-top: 0; }
+.keep-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(2.4 * var(--u)); padding: calc(2.4 * var(--u)) var(--hpad) 0; }
+.keep-fig { margin: 0; }
+.keep-art { aspect-ratio: 360 / 270; }
+.keep-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.keep-fig figcaption { padding: 6px 4px 0; }
+.keep-fig h3 { margin: 0; font-weight: 680; font-size: clamp(19px, calc(1.6 * var(--u)), 24px); letter-spacing: -.025em; color: #06265c; }
+.keep-fig p { margin: 6px 0 0; max-width: 24em; font-size: clamp(15px, calc(1.15 * var(--u)), 18px); line-height: 1.42; color: #203c70; text-wrap: pretty; }
+.keep-pen { position: absolute; }
+
+/* It never stops drawing: open to the hall */
+.sp-never { height: 230vh; background: transparent; }
+.sp-never .sp-stick { pointer-events: none; top: var(--scrim); height: calc(100vh - var(--scrim)); height: calc(100svh - var(--scrim)); }
+/* where the hall meets the close it fades into the paper, rather than being cut through its desks */
+.sp-never::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), #f2ecdf);
+}
+/* its stage holds just under the header, so its words come close behind the keep beat's and land where they did */
+.sp-never .sp-words { padding-top: calc(3.05 * var(--u) - 6px); }
+.sp-never .sp-stick::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 40%;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, .97) 0, rgba(242, 236, 223, .9) 55%, rgba(242, 236, 223, 0));
+}
+
+/* the site's footer (kit shell.css), on paper over the fixed canvas */
+.site-foot-wrap { position: relative; z-index: 2; background: #f2ecdf; padding-bottom: 24px; }
+.site-foot { margin-top: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--body); }
+.site-foot a:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; border-radius: 3px; }
+
+@media (max-width: 760px) {
+  .sp-words { padding: 96px 20px 0; }
+  .sp h2 { font-size: clamp(32px, 9vw, 40px); }
+  /* the phone: one column of the product, square on, as wide as the screen and readable */
+  .sp-tools .sp-stick { display: flex; flex-direction: column; }
+  .sp-tools .sp-words { padding-top: 92px; }
+  .sp-tools .sp-words p { margin-top: 10px; }
+  .tabs { gap: 8px; margin-top: 16px; }
+  .sp-tools .screen-stage { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; margin: 4px 4px 14px; }
+  .sp-change .screen-stage { width: calc(100vw - 8px); aspect-ratio: 412 / 618; margin: 18px auto 0; }
+  .sp-change { padding-top: 40px; }
+  .sp-keep { padding: 20px 0 36px; }
+  .sp-never .sp-words { padding-top: 26px; }
+  .keep-row { grid-template-columns: 1fr; gap: 28px; padding: 18px 20px 0; }
+  .keep-art { margin: 0 -6px; }
+}

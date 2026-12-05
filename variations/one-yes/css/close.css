@@ -1,0 +1,6 @@
+.close .pin { display: grid; align-items: center; justify-items: center; padding-top: 70px; }
+.close-panel { width: min(36rem, 100%); background: var(--paper-lift); border: 1.5px solid var(--ink); border-radius: 18px; padding: clamp(1.4rem, 3vw, 2.4rem); box-shadow: 0 8px 0 rgba(20, 48, 106, .9); }
+.close-panel .big { font-size: var(--h2); }
+.close-panel .lede { font-size: 1.05rem; margin-bottom: 1.4rem; }
+.close-panel .waitlist { max-width: none; }
+.close-panel .say { min-height: 3.4rem; padding: 0 2rem; font-size: 1.1rem; font-weight: 700; }

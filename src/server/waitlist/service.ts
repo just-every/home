@@ -13,6 +13,25 @@ import { takeRateLimit } from '../rate-limit';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** The ad parameters public/js/ab.js carries from the landing address (gclid, gbraid, wbraid: Google Ads clicks). */
+const AD_FIELDS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'gclid',
+  'gbraid',
+  'wbraid',
+] as const;
+const AD_FIELD_MAX = 200;
+
+/** An ad parameter as stored: trimmed text cut to its limit, or null. Never refuses: an ad field cannot cost a sign-up. */
+function adField(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  return value.trim().slice(0, AD_FIELD_MAX) || null;
+}
+
 /** Trimmed text, or null when absent or empty; refuses non-text and too long. */
 function text(value: unknown, max: number, label: string): string | null {
   if (value === undefined || value === null) return null;
@@ -68,30 +87,41 @@ export function readWaitlistEntry(body: Record<string, unknown>) {
   text(body.code, WAITLIST_CODE_MAX, 'The invite code');
   const code =
     typeof body.code === 'string' && body.code.trim() ? body.code : null;
+  const ad = AD_FIELDS.map(field => adField(body[field]));
   return {
     email: email.toLowerCase(),
     company,
     code,
     page: sitePath(body.page),
+    ad,
   };
+}
+
+/** The homepage A/B test's part in a sign-up: the browser's arm, and whether its session was forced by ?v=. */
+export interface SignupAttribution {
+  arm: string | null;
+  forced: boolean;
 }
 
 /**
  * POST /api/waitlist: refuse filled honeypots, validate, rate limit, then add
  * the address or update its row. A recognised code puts it at the front of
  * the queue; a later join never takes that away, and keeps the code that gave
- * it. Rows hold only what the visitor typed, the page and when.
+ * it. Rows hold what the visitor typed, the page, when, the homepage A/B
+ * test's arm and whether the session was forced, and the ad parameters of
+ * the landing address, all kept from the address's first join.
  */
 export async function joinWaitlist(
   env: CloudflareEnv,
   body: Record<string, unknown>,
-  address: string
+  address: string,
+  { arm, forced }: SignupAttribution
 ): Promise<WaitlistResponse> {
   const trap = body[HONEYPOT_FIELD];
   if (typeof trap === 'string' && trap.trim()) {
     throw new ApiError('rejected', 'That did not look like a person.');
   }
-  const { email, company, code, page } = readWaitlistEntry(body);
+  const { email, company, code, page, ad } = readWaitlistEntry(body);
   await takeRateLimit(env, 'waitlist', address);
 
   const accepted = code
@@ -99,8 +129,11 @@ export async function joinWaitlist(
     : false;
   const row = await requireDb(env)
     .prepare(
-      `INSERT INTO waitlist (email, company, invite_code, priority, page)
-       VALUES (?1, ?2, ?3, ?4, ?5)
+      `INSERT INTO waitlist (email, company, invite_code, priority, page, arm,
+         ab_forced, utm_source, utm_medium, utm_campaign, utm_content,
+         utm_term, gclid, gbraid, wbraid)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14,
+         ?15)
        ON CONFLICT (email) DO UPDATE SET
          company = COALESCE(excluded.company, waitlist.company),
          invite_code = IIF(waitlist.priority = 1 AND excluded.priority = 0,
@@ -112,7 +145,16 @@ export async function joinWaitlist(
          updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
        RETURNING priority, joins`
     )
-    .bind(email, company, code, accepted ? 1 : 0, page)
+    .bind(
+      email,
+      company,
+      code,
+      accepted ? 1 : 0,
+      page,
+      arm,
+      forced ? 1 : 0,
+      ...ad
+    )
     .first<{ priority: number; joins: number }>();
   if (!row) throw new ApiError('unavailable', 'The waitlist did not save.');
 

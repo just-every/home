@@ -1,0 +1,74 @@
+/* Homepage overlays. */
+.home-menu { display: none; }
+
+.copy[data-beat="3"] .clear-box,
+.copy-close .clear-box {
+  position: relative;
+  isolation: isolate;
+}
+.copy[data-beat="3"] .clear-box::before,
+.copy-close .clear-box::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  max-width: 34rem;
+  z-index: -1;
+  background: var(--paper);
+  opacity: .85;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.btn-primary { background: var(--vermilion); }
+.btn-primary:hover { background: var(--vermilion-deep); }
+
+.after, .site-foot {
+  font-size: var(--fs-body); line-height: var(--lh-body); color: var(--body);
+  font-feature-settings: 'ss01', 'cv11'; text-rendering: optimizeLegibility;
+}
+.after { position: relative; background: var(--paper); }
+/* the scene's last frame melts into the paper: the foot of the sticky stage is covered as the page ends, so the
+   hand-over is a rising edge of paper, never a cut */
+.after::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -14vh; height: 14vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), var(--paper));
+}
+
+@media (max-width: 760px) {
+  .home-menu {
+    display: block;
+    position: relative;
+    margin-inline: auto var(--s2);
+  }
+  .home-menu > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s3);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 550;
+    list-style: none;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: var(--paper-lift); }
+  .home-menu nav {
+    position: absolute;
+    top: calc(100% + var(--s2));
+    right: 0;
+    min-width: max-content;
+    padding: var(--s2);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper-lift);
+    box-shadow: var(--shadow);
+  }
+  .home-menu nav a {
+    display: block;
+    padding: var(--s3) var(--s4);
+    font-size: var(--fs-small);
+    font-weight: 550;
+  }
+  .home-menu nav a:hover { background: var(--paper-shade); }
+}

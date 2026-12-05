@@ -1,0 +1,50 @@
+/* The close: "Send it." beside the one sheet. The sheet itself is the paper world's (the company's own sheet, opened
+   flat once more); .letter-paper is the place it settles, beside the form (above it on a narrow screen). The form appears once the sheet is in
+   place, fades while the sheet folds into a plane, and the answer takes its place after the flight. */
+.beat-close {
+  height: auto; min-height: 100vh; min-height: 100lvh; box-sizing: border-box; padding: 96px 20px 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+/* one composition: the sheet, landed, beside what you put on it (the sheet you just folded is the thing you send) */
+.letter {
+  position: relative; width: min(1120px, 94vw); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+  align-items: center; gap: clamp(32px, 4.5vw, 72px);
+}
+.letter-paper { position: relative; width: 100%; aspect-ratio: 6.4 / 3.3; pointer-events: none; }
+.letter-say { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.beat-close h2 {
+  margin: 0; font-size: clamp(40px, 4.6vw, 68px); font-weight: 720; letter-spacing: -.035em; line-height: 1;
+}
+.letter-line { margin: 0 0 6px; max-width: 24em; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.45; color: #1f3b68; }
+.letter .waitlist {
+  position: relative; width: 100%; max-width: 30rem; gap: 14px; text-align: left;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.letter .waitlist-fields { gap: 12px; }
+.letter .waitlist input { background: rgba(255, 255, 255, .7); }
+.letter .waitlist .btn { justify-self: stretch; height: 3.2rem; font-size: 1.05rem; }
+.beat-close.is-ready .waitlist { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.beat-close.is-sending .waitlist { opacity: 0; transition: opacity .2s ease; }
+.letter .waitlist-done { position: relative; width: 100%; text-align: left; justify-items: start; opacity: 0; transition: opacity .35s ease; }
+.beat-close.is-sent .waitlist-done { opacity: 1; }
+.beat-close.is-sending .waitlist-done { opacity: 0; }
+
+/* no WebGL: the sheet is drawn by the page */
+.no-webgl .letter-paper { background: #f8f4eb; border: 1px solid #d6d0c2; border-radius: 4px; box-shadow: 0 18px 40px rgba(11, 38, 96, .12); }
+.no-webgl .letter .waitlist { opacity: 1; visibility: visible; }
+
+/* a narrower window: the sheet above, the words and the form under it, all in one view */
+@media (max-width: 900px) {
+  .beat-close { padding: 84px 16px 28px; align-items: center; }
+  .letter { width: min(560px, 100%); grid-template-columns: 1fr; gap: 18px; }
+  .letter-say { align-items: stretch; text-align: center; gap: 10px; }
+  .letter-line { margin: 0 auto 4px; }
+  .letter .waitlist-done { text-align: center; justify-items: center; }
+}
+@media (max-width: 700px) {
+  .beat-close h2 { font-size: clamp(32px, 9vw, 40px); }
+  .letter .waitlist { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter .waitlist, .letter .waitlist-done { transition: none; }
+}

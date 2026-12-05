@@ -22,9 +22,97 @@ API keeps; R2 (`assets.justevery.com`) serves the product reels.
   `sitemap.xml`, `robots.txt` and `404.html`; then it checks that every file a
   page points at is present, and bundles the Worker (dry run).
 - Cloudflare serves `dist/` directly (`wrangler.toml` `[assets]`): pages,
-  redirects and the 404 page never run code. Only `/api/*` reaches the Worker,
-  `src/worker/index.ts`, which routes to `src/worker/routes/` and the services
-  in `src/server/`.
+  redirects and the 404 page never run code. Only `/api/*` and `/` reach the
+  Worker, `src/worker/index.ts`, which routes to `src/worker/routes/` and the
+  services in `src/server/`.
+
+## The homepage A/B test
+
+Each new visitor to `/` is given one of the homepages in `src/ab/arms.json`
+(`weights`) at random by weight (`control`, the desk scene in
+`site/index.html`, and the twelve variations), served at `/` itself and kept
+for 90 days in the `je_arm` cookie, which holds only the arm id. A stored arm
+sticks whatever its weight: weight decides new assignments only, so an arm set
+to 0 gets no new visitors and keeps the ones it has. `/` is
+`Cache-Control: private, no-store`.
+
+One rule keeps the counts clean: a browser has a counted `assigned` if and
+only if it holds a plain `je_arm=<id>` cookie. A cookie is set only on a GET
+whose count is admitted (prefetch and prerender included); a HEAD, or a first
+visit over the assignment rate limit (10 a minute per address), gets the page
+and no cookie, and its next visit is assigned. An unknown or malformed value
+is no cookie.
+
+`/?v=<id>` shows that arm (an unknown id is ignored), outside the experiment:
+
+- A browser with no arm is stored `je_arm=f.<id>` and is forced from then on:
+  everything it does, in any tab, counts only as `forced` and
+  `forced_signup` (the Worker reads the cookie), and its sign-ups are stored
+  with `ab_forced = 1`. An ad landing on `?v=` gets the same page on every
+  visit. An `f.` cookie never becomes a plain one.
+- A browser already in the experiment keeps its cookie and its arm. Only that
+  tab is forced (sessionStorage): it sends no measures, and a sign-up from it
+  is forced on the arm the tab showed.
+
+Crawlers and link previewers (named crawlers and tools, never a phone model
+such as CUBOT) are served like anyone else, an arm at random, but get no
+cookie and are never counted. Every arm's finished head is control's (title,
+description, canonical `/`, robots, every Open Graph and X tag, structured
+data): the build checks it tag by tag and fails on any difference or repeat.
+At `/` the Worker drops the asset layer's `X-Robots-Tag`, validators and cache
+status; `/h/<id>/` stays `noindex` by header.
+
+- `npm run ab:sync` brings the variations in from the design folder
+  (`AB_SOURCE`, default the harness site project's `lab/round9/`) as
+  `variations/<id>/`, served at `/h/<id>/`: their own addresses made absolute
+  (import maps too), control's head tags, and the site's three.js in place of
+  a copy at the same revision. Run it whenever the pages change. The build
+  checks every arm has its page, and writes `src/ab/sections.json` from the
+  pages' `data-ab-section` marks.
+- `public/js/ab.js`, on every page: on the homepage, once it is visible, one
+  page view; the first use of the hero control (`data-ab-hero`: a click or
+  tap, typing or choosing in it, Enter or Space on it, or a mouse or pen drag
+  of 12px from it; a touch scroll never counts); the first click on a way to
+  the waitlist (`data-ab-cta`); and once, as late as the browser allows, the
+  deepest section reached (Chrome holds it with `fetchLater` and sends it when
+  the page is left or closed or after a minute hidden; other browsers send it
+  the first time the page is hidden). At most four counts per view. It keeps
+  the landing address's `utm_*`, `gclid`, `gbraid` and `wbraid`, and a `?v=`
+  tab's forced flag, in sessionStorage and adds them to a waitlist sign-up.
+- D1 keeps counts only (`ab_counts`: day, arm, measure, count; one row write
+  per count), and each waitlist row its arm, forced flag and ad parameters
+  (migration 0007). Counting never fails a page or a sign-up: it happens after
+  the answer; an ad parameter that is not text is dropped and a long one cut.
+- `npm run ab:report [-- --remote] [-- --json]` prints, over all days and per
+  arm, visitors, views, hero and call-to-action rates, how far down views got,
+  sign-ups and the sign-up rate with its interval, and the forced visitors and
+  sign-ups apart. There is no verdict until every active arm has
+  `plan.visitorsPerArm` visitors (`src/ab/arms.json`, default 4400: enough to
+  tell 3.0% from 4.5%, with 80% power, two-sided, Bonferroni-corrected over
+  twelve arms); until then the verdict column reads "not yet: N of M
+  visitors". The verdict is then judged once, on the counts up to the day the
+  plan was reached, and intervals are printed at the test's corrected level.
+  The best-looking arm's lift is biased upward: re-test it against control
+  before trusting its size. `-- --days 14` adds a table of each day's
+  activity.
+
+### Going live
+
+1. Run the migrations on production first: `npm run db:migrate:remote`
+   (0006, the waitlist, and 0007, the A/B counts and the waitlist's new
+   columns).
+2. Set the waitlist's invite codes: `npx wrangler secret put
+WAITLIST_INVITE_CODES` (comma separated; the command replaces the whole
+   list, so type every code that should keep working). The talk page
+   `/sydney/` (unlisted: noindex, not in the sitemap, `UNLISTED` in
+   `scripts/site/paths.mjs`) sends the code in its hidden field; without that
+   code in the secret its sign-ups join the ordinary queue.
+3. Then merge to `main`, which deploys.
+
+With the merge before the migrations, every waitlist sign-up answers 500 until the migrations
+run: the Worker writes columns that do not exist yet. The homepage itself
+keeps working (its counts are written after the answer and only logged when
+they fail).
 
 ## Run it
 
@@ -85,7 +173,8 @@ LFS files; `.husky/pre-push` runs `git lfs pre-push`. Production secrets:
 `npx wrangler secret put ANTHROPIC_API_KEY` and
 `npx wrangler secret put WAITLIST_INVITE_CODES` (the waitlist's invite codes,
 comma separated; without it no code is recognised); D1 migrations:
-`npm run db:migrate:remote`.
+`npm run db:migrate:remote` (before the A/B test's first deploy: see "Going
+live" above).
 
 ## Public manifests
 

@@ -1,0 +1,113 @@
+/* The page: a sticky stage over one long track. Copy sits over the canvas as ordinary markup; main.js writes its
+   opacity from the scroll, and clears the scene behind whichever words are showing. The close is an ordinary section
+   after the track. */
+:root { --ink: #06265c; --ink-2: #203c70; --butter: #f7dc9c; --halo: 0 0 .5em #f2ecdf, 0 0 .25em #f2ecdf, 0 0 1em #f2ecdf; }
+.track { position: relative; height: 580vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: #f2ecdf; border: 0; border-radius: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.scene-on #scene { opacity: 1; }
+.scene-on #scene.is-day { cursor: pointer; }
+
+.wk-copy { position: absolute; z-index: 4; left: var(--hpad); top: max(14vh, 108px); max-width: min(46vw, 640px); will-change: opacity, transform; }
+.wk-hero h1 { margin: 0; font-weight: 680; font-size: clamp(40px, calc(5.1 * var(--u)), 104px); line-height: 1.02; letter-spacing: -0.05em; color: var(--ink); text-wrap: balance; }
+.wk-hero h1, .wk-hero .sub, .wk-cue { text-shadow: var(--halo); }
+.wk-hero .sub { margin: calc(1.6 * var(--u)) 0 0; font-size: clamp(17px, calc(1.45 * var(--u)), 30px); line-height: 1.38; font-weight: 450; color: var(--ink); max-width: 25em; text-wrap: pretty; }
+.wk-cue { display: inline-flex; align-items: center; gap: .65em; margin: calc(1.6 * var(--u)) 0 0; font-weight: 650; font-size: clamp(15px, calc(1.2 * var(--u)), 26px); color: var(--ink); }
+.wk-cue-dot { width: .62em; height: .62em; border-radius: 50%; background: var(--verm); animation: wk-pulse 1.6s ease-in-out infinite; }
+@keyframes wk-pulse { 50% { transform: scale(1.6); opacity: .5; } }
+.wk-beat h2 { margin: 0; font-weight: 680; font-size: clamp(34px, calc(5.4 * var(--u)), 112px); line-height: 1.02; letter-spacing: -0.052em; color: var(--ink); text-wrap: balance; }
+.wk-beat p { text-wrap: balance; margin: calc(1.2 * var(--u)) 0 0; font-size: clamp(17px, calc(1.45 * var(--u)), 30px); line-height: 1.38; font-weight: 450; color: var(--ink); max-width: 24em; }
+.wk-beat h2, .wk-beat p { text-shadow: var(--halo); }
+
+/* the day heads: seven pressable tabs laid on the far end of the week by main.js */
+.wk-heads { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.wk-heads button {
+  position: absolute; left: 0; top: 0; width: var(--w, 36px); height: 2em; padding: 0; display: grid; place-items: center;
+  font: 700 var(--fs, 13px) / 1 Inter, system-ui, sans-serif; letter-spacing: -.01em; color: var(--ink);
+  background: #fffcf4; border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: 0 2px 0 var(--ink); cursor: pointer; pointer-events: auto;
+  transition: background .18s ease, box-shadow .18s ease, color .18s ease, opacity .25s ease; will-change: transform;
+}
+.wk-heads button:hover, .wk-heads button.is-hot { background: var(--butter); box-shadow: 0 4px 0 var(--ink); }
+.wk-heads button:active { box-shadow: 0 1px 0 var(--ink); }
+.wk-heads button:focus-visible { outline: 3px solid var(--verm); outline-offset: 3px; }
+.wk-heads button.is-gone { opacity: .45; box-shadow: none; }
+
+/* the turn: the empty week fills the stage; the typed words are one enormous booked event */
+.wk-turn { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.wk-turn-head { position: absolute; left: var(--hpad); top: max(11vh, 84px); visibility: hidden; will-change: opacity, transform; }
+.wk-turn-title { margin: 0; font-weight: 680; font-size: clamp(34px, calc(5.4 * var(--u)), 112px); line-height: 1.02; letter-spacing: -0.052em; color: var(--ink); text-shadow: var(--halo); }
+.wk-turn-ask { margin: calc(.9 * var(--u)) 0 0; font-weight: 520; font-size: clamp(18px, calc(1.8 * var(--u)), 38px); line-height: 1.2; letter-spacing: -.02em; color: var(--ink); text-shadow: var(--halo); }
+.wk-booked { visibility: hidden; position: absolute; left: var(--wk-x0, 3%); right: var(--wk-x1, 3%); top: var(--wk-body0, 37%); bottom: var(--wk-body1, 5%); pointer-events: auto; }
+.wk-plan { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text; z-index: 2; border: 0; margin: 0; padding: 0; }
+.wk-event { position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; pointer-events: none; font-size: clamp(88px, 21vh, 210px); line-height: .92; }
+/* empty: a giant caret in the white week, and what it is for */
+.wk-event:not(.has-text) { display: flex; align-items: center; gap: .16em; padding: .1em 0 0 .16em; }
+.wk-hint { padding: .12em .55em .16em; border-radius: 999px; background: rgba(255, 253, 246, .94); text-shadow: none; font-size: clamp(19px, calc(2.1 * var(--u)), 34px); font-weight: 560; letter-spacing: -.02em; color: #3d5384; }
+.wk-event.has-text .wk-hint { display: none; }
+/* typed: one butter event across the whole week, as large as the words allow */
+.wk-event.has-text { padding: .06em .28em .13em .2em; background: var(--butter); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink); animation: wk-book .34s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes wk-book { from { transform: scale(.96) translateY(12px); opacity: .5; } }
+.wk-plan:focus-visible ~ .wk-event.has-text { outline: 3px solid rgba(224, 72, 43, .55); outline-offset: 7px; }
+.wk-booked:has(.wk-plan:focus-visible) .wk-event:not(.has-text) { outline: 3px solid rgba(224, 72, 43, .55); outline-offset: 4px; border-radius: 14px; }
+.wk-text { font-weight: 800; letter-spacing: -0.058em; line-height: .92; color: var(--ink); text-wrap: balance; }
+.wk-caret { display: inline-block; flex: none; width: .1em; height: .86em; margin-left: .07em; vertical-align: -.1em; background: var(--verm); border-radius: .03em; animation: wk-blink 1.05s steps(1) infinite; }
+.wk-event:not(.has-text) .wk-caret { width: .085em; height: .78em; margin: 0; }
+@keyframes wk-blink { 50% { opacity: 0; } }
+
+.no-webgl #scene { display: none; }
+.no-webgl .stage { background: url('fallback.jpg') center / cover no-repeat; }
+.no-webgl .track { height: 100svh; }
+.no-webgl .wk-hero { visibility: visible; }
+.no-webgl .wk-turn, .no-webgl .wk-cue, .no-webgl .wk-heads { display: none; }
+.no-webgl .nav { clip-path: none; width: auto; height: auto; overflow: visible; }
+
+/* the header: fixed, so it is in reach from the first screen to the footer; the dock is the paper bar behind it that
+   rises once the pinned scenes have ended and the close and the footer pass underneath */
+.nav { position: fixed; z-index: 20; }
+.nav-dock {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 19; pointer-events: none; opacity: 0;
+  height: calc(calc(1.95 * var(--u)) + 120px);
+  background: linear-gradient(to bottom, #f2ecdf 0, #f2ecdf 62%, rgba(242, 236, 223, 0));
+}
+@media (max-width: 760px) { .nav-dock { height: 110px; } }
+
+/* the close */
+.wk-close { position: relative; background: #f2ecdf; padding: clamp(72px, 14vh, 150px) var(--hpad) clamp(48px, 8vh, 90px); }
+.wk-close-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: auto auto auto; gap: 0 5vw; align-content: center; align-items: center; padding: clamp(28px, 4.4vw, 72px); border-radius: 12px; background: #1f3a73; color: #f2ecdf; overflow: hidden; }
+.wk-close h2 { grid-column: 1; margin: 0; font-weight: 680; font-size: clamp(56px, calc(10.5 * var(--u)), 200px); line-height: .94; letter-spacing: -0.06em; color: #fffcf4; }
+.wk-close-sub { grid-column: 1; margin: clamp(14px, 1.6vw, 26px) 0 clamp(22px, 2.6vw, 40px); max-width: 24em; font-size: clamp(17px, calc(1.45 * var(--u)), 28px); line-height: 1.38; color: #f2ecdf; text-wrap: pretty; }
+.wk-mini { grid-column: 1; color: #f2ecdf; max-width: 660px; }
+.wk-mini-days { display: grid; grid-template-columns: repeat(7, 1fr); font-weight: 650; font-size: clamp(12px, calc(1 * var(--u)), 17px); text-align: center; padding-bottom: .5rem; }
+.wk-mini-grid { position: relative; height: clamp(150px, 15vw, 230px); border: 1px solid rgba(242, 236, 223, .5); border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 7 - 1px), rgba(242, 236, 223, .3) calc(100% / 7 - 1px) calc(100% / 7)), repeating-linear-gradient(180deg, transparent 0 calc(100% / 8 - 1px), rgba(242, 236, 223, .13) calc(100% / 8 - 1px) calc(100% / 8)); }
+.wk-mini-event { position: absolute; inset: 7% 1.5%; display: none; align-items: center; padding: 0 2.5%; background: var(--butter); border: 2px solid #0c2152; border-radius: 8px; box-shadow: 0 3px 0 #0c2152; color: var(--ink); font-weight: 800; letter-spacing: -.05em; line-height: .92; text-wrap: balance; overflow: hidden; }
+.wk-mini-event.on { display: flex; }
+.wk-close .waitlist { grid-column: 2; grid-row: 1 / span 3; max-width: none; align-self: center; }
+/* the button names what you will do, and under it what you booked */
+.wk-book { justify-self: stretch !important; min-height: 4.4rem !important; height: auto !important; padding-block: .7rem; flex-direction: column; gap: .15em; font-size: clamp(19px, calc(1.6 * var(--u)), 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; max-width: 100%; white-space: normal; text-align: center; }
+.wk-book-do { display: block; }
+.wk-book-plan { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; font-size: 1.12em; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.wk-book-plan:empty { display: none; }
+.wk-book.has-plan .wk-book-do { font-size: .6em; font-weight: 600; letter-spacing: 0; opacity: .9; }
+
+@media (max-width: 760px) {
+  .wk-copy { left: 18px; right: 18px; max-width: none; top: 84px; }
+  .wk-hero h1 { font-size: clamp(36px, 11vw, 48px); }
+  .wk-hero .sub { font-size: 16px; margin-top: 12px; max-width: 22em; }
+  .wk-cue { margin-top: 12px; font-size: 15px; }
+  .wk-beat h2, .wk-turn-title { font-size: clamp(34px, 10vw, 46px); }
+  .wk-beat p { font-size: 16px; }
+  .wk-turn-head { left: 18px; top: 84px; }
+  .wk-turn-ask { font-size: 19px; margin-top: 8px; }
+  .wk-event { font-size: clamp(64px, 17vw, 110px); }
+  .wk-hint { font-size: 16px; }
+  .wk-close-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wk-close h2, .wk-close-sub, .wk-mini, .wk-close .waitlist { grid-column: 1; grid-row: auto; }
+  .wk-close h2 { font-size: clamp(60px, 22vw, 100px); }
+  .wk-close .waitlist { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .wk-cue-dot, .wk-caret { animation: none; } }
+.links a { white-space: nowrap; }
+/* the footer sits on the same column as the close */
+.site-foot { max-width: none; margin-top: 0; padding-inline: var(--hpad); }
+/* the invite code's help does not strand a word on its second line */
+.wk-close .waitlist-help { text-wrap: balance; }

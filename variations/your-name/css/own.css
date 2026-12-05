@@ -1,0 +1,183 @@
+/* {Name} owns every line of it: the headline, one line and the register of tools on the left; on the right an editor
+   panel whose source runs up through a press line that signs each line with the company's name; then the deed
+   engraving itself over the code (--e: 0..1, own.js). */
+.own { position: relative; height: 230vh; }
+.own-stage { --e: 0; --code-w: min(calc(50vw - var(--hpad)), 820px); position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: hidden; }
+
+.own-side {
+  position: absolute; z-index: 2; left: var(--hpad); top: 0; bottom: 0; width: calc(46vw - var(--hpad) - 24px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.own-title {
+  margin: 0; font-weight: 700; font-size: clamp(38px, calc(4.9 * var(--u)), 106px); line-height: 0.98; letter-spacing: -0.045em;
+  color: #06265c; text-wrap: balance; overflow-wrap: anywhere;
+}
+.own-sub { margin: calc(1.6 * var(--u)) 0 0; max-width: 30em; font-size: clamp(16px, calc(1.3 * var(--u)), 26px); line-height: 1.42; font-weight: 500; color: #1c3868; text-wrap: pretty; }
+
+/* the register: each tool signed over to the company as its file goes through the press line */
+.own-reg { list-style: none; margin: calc(2.6 * var(--u)) 0 0; padding: 0; border-top: 1.5px solid rgba(11, 38, 96, .2); max-width: 560px; }
+.own-reg li {
+  display: grid; grid-template-columns: 34px 8.2em 6.4em 1fr 24px; align-items: center; gap: 12px; min-height: clamp(40px, calc(3.2 * var(--u)), 56px); padding: 4px 0; box-sizing: border-box;
+  border-bottom: 1px solid rgba(11, 38, 96, .14); font-size: clamp(14px, calc(1.08 * var(--u)), 19px); color: #0b2660;
+}
+.own-reg img { width: 30px; height: 30px; padding: 3px; border-radius: 8px; background: #fffcf4; box-shadow: inset 0 0 0 1px rgba(11, 38, 96, .14); }
+.rg-tool { font-weight: 650; }
+.rg-dept { color: #50688e; }
+.rg-who { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; color: rgba(11, 38, 96, .34); transition: color .3s ease; }
+.rg-who b { font-weight: 650; color: inherit; }
+.rg-tick { position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(11, 38, 96, .28); transition: background .2s ease, box-shadow .2s ease; }
+.rg-tick::after { content: ''; position: absolute; left: 8px; top: 4.5px; width: 5px; height: 10px; border: solid #fffcf4; border-width: 0 2.2px 2.2px 0; rotate: 45deg; scale: 0; transition: scale .35s cubic-bezier(.3, 1.7, .5, 1); }
+.own-reg li.signed .rg-who { color: #0b2660; }
+.own-reg li.signed .rg-tick { background: var(--verm); box-shadow: 0 0 0 4px rgba(224, 72, 43, .14); }
+.own-reg li.signed .rg-tick::after { scale: 1; }
+
+/* the editor panel */
+.own-code {
+  position: absolute; top: 8vh; bottom: 8vh; right: var(--hpad); width: var(--code-w); overflow: hidden;
+  border: 1.5px solid #0b2660; border-radius: 16px; background: #fffcf4;
+  box-shadow: inset 0 1.5px 0 #fff, 0 3px 0 #0b2660, 12px 16px 0 -3px rgba(11, 38, 96, .1), 0 40px 70px -40px rgba(11, 38, 96, .55);
+  opacity: calc(1 - 0.7 * var(--e, 0)); scale: calc(1 - 0.03 * var(--e, 0));
+}
+.own-bar {
+  position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; height: 50px; padding: 0 14px 0 12px;
+  background: #ebe4d3; border-bottom: 1.5px solid #0b2660;
+}
+.own-tab {
+  min-width: 0; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 38px; margin-bottom: -1.5px; padding: 0 16px 0 12px;
+  border: 1.5px solid #0b2660; border-bottom-color: #fffcf4; border-radius: 10px 10px 0 0; background: #fffcf4;
+  font-size: 14px; font-weight: 600; color: #0b2660; white-space: nowrap;
+}
+.own-tab img { flex: none; width: 18px; height: 18px; }
+.own-tab-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* the path gives way, never the name */
+.own-owner { flex: none; align-self: center; max-width: 62%; margin-left: 12px; padding: 5px 12px; border-radius: 14px; background: #0b2660; color: #fffcf4; font-size: 14px; line-height: 1.2; font-weight: 500; text-align: right; text-wrap: balance; }
+.own-owner b { font-weight: 700; color: inherit; }
+.own-view {
+  position: absolute; left: 0; right: 0; top: 51.5px; bottom: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+}
+/* the press line: a vermilion rule across the panel, 55% down, with its label at the right end */
+.own-press { position: absolute; z-index: 2; left: 0; right: 0; top: 55%; height: 2px; margin-top: -1px; background: var(--verm); box-shadow: 0 0 0 5px rgba(224, 72, 43, .12); }
+.own-press > span {
+  position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: max-content; max-width: min(62%, 21em); padding: 4px 11px; border-radius: 14px; background: var(--verm);
+  color: #fff; font-size: 14px; line-height: 1.25; font-weight: 600; text-align: right; text-wrap: balance; box-shadow: 0 4px 10px -4px rgba(176, 52, 28, .6);
+}
+.own-press b { color: inherit; font-weight: 750; }
+.own-lines { will-change: transform; }
+.ln { display: grid; grid-template-columns: 10.6em 3.4em 1fr; align-items: center; height: 31px; padding-right: 16px; white-space: pre; font-size: 14.5px; font-feature-settings: 'tnum'; color: #2b4472; }
+.ln-file { display: flex; align-items: center; gap: 8px; padding-left: calc(14em + 8px); font-size: 14px; color: #50688e; background: linear-gradient(to bottom, transparent 6px, rgba(11, 38, 96, .045) 6px); }
+.ln-file img { width: 18px; height: 18px; }
+.ln-file b { font-weight: 700; color: #0b2660; }
+.ln-who {
+  display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 10px 0 12px; overflow: hidden; white-space: nowrap;
+  font-weight: 650; font-size: 14px; color: transparent; background: rgba(11, 38, 96, .04); transition: color .2s ease, background .2s ease;
+}
+.ln-who i {
+  flex: none; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 5px; font-style: normal; font-size: 11px; font-weight: 750;
+  background: transparent; color: transparent; transition: background .2s ease, color .2s ease;
+}
+.ln-who span { overflow: hidden; }
+/* a name too long for the owner column leaves the column to its monogram (own.js), never cut short */
+.own-lines.mono-only .ln-who span { display: none; }
+.own-lines.mono-only .ln { grid-template-columns: 44px 3.4em 1fr; }
+.own-lines.mono-only .ln-file { padding-left: calc(44px + 3.4em + 8px); }
+.ln-no { text-align: right; padding-right: 16px; color: rgba(11, 38, 96, .36); }
+.ln-code { overflow: hidden; text-overflow: ellipsis; }
+.ln.mine .ln-who { color: #fffcf4; background: #0b2660; box-shadow: inset 4px 0 0 var(--verm); }
+.ln.mine .ln-who i { background: #fffcf4; color: #0b2660; }
+/* the code, coloured as an editor colours it, in the site's own inks */
+.tk-k { color: #b23b22; font-weight: 600; }
+.tk-f { color: #0b2660; font-weight: 650; }
+.tk-t { color: #6a4bb0; }
+.tk-s { color: #1f7a55; }
+.tk-n { color: #a8641a; }
+.tk-p { color: #6c7fa0; }
+.tk-c { color: #50688e; font-style: italic; }
+
+/* the deed */
+.deed {
+  position: absolute; z-index: 3; right: calc(var(--hpad) + var(--code-w) / 2); top: 50%;
+  width: min(calc(var(--code-w) + 28px), 720px); padding: clamp(28px, calc(3.4 * var(--u)), 54px);
+  translate: 50% -50%; scale: calc(0.94 + 0.06 * min(1, var(--e) * 4));
+  border-radius: 6px; color: #06265c; visibility: visible; opacity: min(1, calc(var(--e) * 5));
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 110%, rgba(224, 72, 43, .05), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(11, 38, 96, .028) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(-45deg, rgba(11, 38, 96, .028) 0 1px, transparent 1px 8px),
+    #fffcf4;
+  box-shadow: 0 0 0 1px rgba(11, 38, 96, .2), 0 2px 0 rgba(11, 38, 96, .25), 0 44px 90px -40px rgba(11, 38, 96, .62);
+}
+/* the frame engraves itself: top, right, bottom, left, one after the other; a hairline runs inside it */
+.deed-rule { position: absolute; inset: 12px; pointer-events: none; }
+.deed-rule::after { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(11, 38, 96, .35); border-radius: 2px; opacity: clamp(0, (var(--e) - 0.36) * 6, 1); }
+.deed-rule i { position: absolute; background: #0b2660; }
+.deed-rule i:nth-child(1) { left: 0; right: 0; top: 0; height: 2px; transform-origin: 0 0; transform: scaleX(clamp(0, var(--e) * 10, 1)); }
+.deed-rule i:nth-child(2) { top: 0; bottom: 0; right: 0; width: 2px; transform-origin: 0 0; transform: scaleY(clamp(0, (var(--e) - 0.1) * 10, 1)); }
+.deed-rule i:nth-child(3) { left: 0; right: 0; bottom: 0; height: 2px; transform-origin: 100% 0; transform: scaleX(clamp(0, (var(--e) - 0.2) * 10, 1)); }
+.deed-rule i:nth-child(4) { top: 0; bottom: 0; left: 0; width: 2px; transform-origin: 0 100%; transform: scaleY(clamp(0, (var(--e) - 0.3) * 10, 1)); }
+.deed-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; }
+.deed-kicker { font-size: 14px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--verm); }
+.deed-date { font-size: 14px; font-weight: 500; color: #50688e; white-space: nowrap; }
+.deed-name {
+  margin: 10px 0 0; font-weight: 750; font-size: clamp(44px, calc(6.2 * var(--u)), 116px); line-height: 1; letter-spacing: -0.05em;
+  overflow-wrap: anywhere; text-wrap: balance; clip-path: inset(-10% calc((1 - clamp(0, (var(--e) - 0.12) * 3.2, 1)) * 100%) -10% 0);
+}
+.deed-rows { margin: clamp(18px, calc(2.2 * var(--u)), 32px) 0 0; display: grid; gap: 0; }
+.deed-rows > div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 11px 0; border-top: 1.5px solid rgba(11, 38, 96, .2); font-size: clamp(16px, calc(1.3 * var(--u)), 23px); }
+.deed-rows dt { font-weight: 500; color: #50688e; }
+.deed-rows dd { margin: 0; font-weight: 650; text-wrap: balance; }
+.deed-rows > div:nth-child(1) dd { clip-path: inset(0 calc((1 - clamp(0, (var(--e) - 0.42) * 6, 1)) * 100%) 0 0); }
+.deed-rows > div:nth-child(2) dd { clip-path: inset(0 calc((1 - clamp(0, (var(--e) - 0.52) * 6, 1)) * 100%) 0 0); }
+.deed-rows > div:nth-child(3) dd { clip-path: inset(0 calc((1 - clamp(0, (var(--e) - 0.62) * 6, 1)) * 100%) 0 0); }
+.deed-rows > div:nth-child(4) dd { clip-path: inset(0 calc((1 - clamp(0, (var(--e) - 0.72) * 6, 1)) * 100%) 0 0); color: var(--verm); }
+/* the schedule of tools: their marks print in last */
+.deed-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 14px 140px 0 0; border-top: 1.5px solid rgba(11, 38, 96, .2);
+  font-size: 14px; font-weight: 500; color: #50688e; opacity: clamp(0, (var(--e) - 0.8) * 8, 1);
+}
+.deed-tools img { width: 30px; height: 30px; padding: 3px; border-radius: 8px; background: #fffcf4; box-shadow: inset 0 0 0 1px rgba(11, 38, 96, .16); }
+.deed-tools span { margin-left: 4px; }
+/* the seal, pressed at the very end */
+.deed-seal {
+  --k: clamp(0, (var(--e) - 0.88) * 9, 1);
+  position: absolute; right: clamp(20px, calc(2.6 * var(--u)), 40px); bottom: clamp(18px, calc(2.2 * var(--u)), 34px); width: clamp(96px, calc(8.4 * var(--u)), 128px); height: auto;
+  rotate: -12deg; opacity: var(--k); scale: calc(1.7 - 0.7 * var(--k)); mix-blend-mode: multiply; overflow: visible;
+}
+.deed-seal circle { fill: none; stroke: var(--verm); }
+.sl-o { stroke-width: 3; }
+.sl-i { stroke-width: 1.2; }
+.sl-t { font: 700 10.5px 'Inter', system-ui, sans-serif; letter-spacing: .08em; fill: var(--verm); }
+.sl-m { font: 800 34px 'Inter', system-ui, sans-serif; fill: var(--verm); letter-spacing: -0.04em; }
+
+@media (max-width: 760px) {
+  /* the phone stacks the copy over the panel, the panel taking what the copy leaves, however the name wraps */
+  .own-stage { display: flex; flex-direction: column; padding: 10px 12px 3vh; box-sizing: border-box; }
+  .own-side { position: relative; inset: auto; padding: 0 4px; width: auto; justify-content: flex-start; }
+  .own-title { font-size: clamp(32px, 9vw, 44px); }
+  .own-sub { margin-top: 10px; font-size: 15px; }
+  .own-reg { display: none; }
+  .own-code { position: relative; inset: auto; flex: 1; min-height: 0; width: auto; margin-top: 14px; border-radius: 14px; }
+  .own-bar { height: 44px; padding: 0 10px 0 8px; }
+  .own-tab { height: 34px; font-size: 14px; padding: 0 12px 0 9px; gap: 6px; }
+  .own-tab img { width: 16px; height: 16px; }
+  .own-owner { display: none; }
+  .own-view { top: 45.5px; }
+  .deed { right: 50%; width: calc(100vw - 24px); top: 60%; }
+  .deed-top { flex-direction: column; gap: 2px; }
+  .deed-kicker, .deed-date { font-size: 14px; }
+  /* the phone's owner column keeps only the company's monogram */
+  /* the phone keeps code at a readable size and drops the line numbers to make room for it */
+  .ln, .own-lines.mono-only .ln { grid-template-columns: 34px 0 1fr; column-gap: 10px; font-size: 14px; height: 28px; padding-right: 10px; }
+  .ln-no { visibility: hidden; }
+  .ln-who { gap: 0; padding: 0 0 0 9px; }
+  .ln-who span { display: none; }
+  .ln-who i { width: 16px; height: 16px; font-size: 9.5px; border-radius: 4px; }
+  .ln-file, .own-lines.mono-only .ln-file { padding-left: 54px; font-size: 14px; gap: 6px; }
+  .ln-file img { width: 15px; height: 15px; }
+  .own-press > span { font-size: 14px; padding: 3px 10px; }
+  .deed-rows > div { grid-template-columns: 7em 1fr; }
+  .deed-tools { padding-right: 96px; gap: 6px; }
+  .deed-tools img { width: 26px; height: 26px; }
+  .deed-tools span { display: none; }
+  .deed-seal { width: 84px; right: 16px; bottom: 16px; }
+}

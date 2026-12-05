@@ -7,9 +7,11 @@ site is built, served and kept current; read it first.
 
 justevery.com is a static site (`site/`, synced from the harness site project
 with `npm run site:sync`, never edited here) plus this repository's own files
-(`public/`), assembled into `dist/` by `npm run build:cloudflare`
-(`scripts/site/`). Cloudflare serves `dist/` as static assets; the Worker
-(`src/worker/`, services in `src/server/`) answers only `/api/*`. The seed
+(`public/`) and the homepage A/B test's arm pages (`variations/`, brought in
+with `npm run ab:sync`, never edited here), assembled into `dist/` by
+`npm run build:cloudflare` (`scripts/site/`). Cloudflare serves `dist/` as
+static assets; the Worker (`src/worker/`, services in `src/server/`) answers
+`/api/*` and `/` (the visitor's arm of the A/B test, `src/ab/arms.json`). The seed
 data in `src/data/` feeds the listings, the brand manifest, the match
 catalogue and the seed sync.
 

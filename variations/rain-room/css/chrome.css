@@ -1,0 +1,35 @@
+/* The shared furniture: the site's header over the rain, the site's footer, and the quiet Review pill. */
+.nav::before { content: ''; position: absolute; inset: 0 0 -22px; background: linear-gradient(var(--paper) 74%, rgba(242, 236, 223, 0)); pointer-events: none; z-index: -1; }
+.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); z-index: 5; pointer-events: none; }
+.nav > * { pointer-events: auto; }
+.logo { display: block; width: 156px; height: 29.5px; background: var(--ink); -webkit-mask: url(/kit/logo.svg) left center / contain no-repeat; mask: url(/kit/logo.svg) left center / contain no-repeat; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: clamp(1.4rem, 2.6vw, 2.6rem); }
+.links a { font-size: .95rem; font-weight: 500; color: #102d61; text-decoration: none; transition: color .2s ease; }
+.links a:hover, .links a:focus-visible { color: var(--vermilion); }
+.signin { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 1.2em; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: .95rem; font-weight: 500; color: #102d61; text-decoration: none; background: rgba(242, 236, 223, .6); transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.signin:hover, .signin:focus-visible { color: var(--vermilion); border-color: var(--vermilion); }
+.logo:focus-visible, .links a:focus-visible, .signin:focus-visible, .home-menu summary:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; border-radius: 6px; }
+.home-menu { display: none; }
+@media (max-width: 1060px) { .links { gap: 1.3rem; } .links a { font-size: .88rem; } }
+@media (max-width: 900px) { .links { display: none; } .home-menu { display: block; position: relative; margin-inline: auto .5rem; } }
+.home-menu > summary { display: flex; align-items: center; min-height: 40px; padding: 0 .9rem; border-radius: 999px; cursor: pointer; font-size: .88rem; font-weight: 550; color: #102d61; list-style: none; }
+.home-menu > summary::-webkit-details-marker { display: none; }
+.home-menu[open] > summary { background: var(--paper-lift); }
+.home-menu nav { position: absolute; top: calc(100% + .5rem); right: 0; min-width: max-content; padding: .5rem; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--paper-lift); box-shadow: 0 10px 30px -12px rgba(11, 38, 96, .35); }
+.home-menu nav a { display: block; padding: .7rem 1rem; font-size: .92rem; font-weight: 550; color: var(--ink); text-decoration: none; border-radius: 8px; }
+.home-menu nav a:hover { background: var(--paper-shade); }
+@media (max-width: 760px) { .logo { width: 128px; height: 24px; } .signin { height: 38px; font-size: .86rem; } }
+
+/* the site's footer, on paper, over the canvas */
+.foot-band { position: relative; z-index: 2; background: var(--paper); }
+.foot-band::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 56px; background: linear-gradient(rgba(242, 236, 223, 0), var(--paper)); pointer-events: none; }
+.foot-band .site-foot { margin-top: 0; padding-top: var(--s7, 4rem); padding-bottom: 4.5rem; }
+
+/* Review: one quiet pill, a tab until you reach for it */
+.review { position: fixed; left: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 999px; background: rgba(242, 236, 223, .78); font: 500 11px/1 var(--font); color: var(--muted); opacity: .6; transition: opacity .25s ease, background .25s ease; }
+.review[hidden] { display: none; }
+.review:hover, .review:focus-within { opacity: 1; background: var(--paper-lift); }
+.review-tab { padding: 6px 10px; border-radius: 999px; cursor: default; }
+.review button { display: none; padding: 6px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.review:hover button, .review:focus-within button { display: block; }
+.review button:hover, .review button:focus-visible { background: var(--ink); color: var(--paper); outline: none; }

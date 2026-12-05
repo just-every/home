@@ -33,7 +33,7 @@ html, body { margin: 0; background: #f2ecdf; }
 </head>
 <body>
 <main id="main">
-<div class="track">
+<div class="track" data-ab-section="hero">
   <div class="stage">
     <canvas id="scene" aria-label="An endless drum of desks drawn in blue ink, districts of the business running their own lanes of paper, and your desk at the front, where one sheet with a red tab waits for you to approve or reject it."></canvas>
     <div id="labels" aria-hidden="true"></div>
@@ -58,10 +58,10 @@ html, body { margin: 0; background: #f2ecdf; }
           <a href="open-source/">Open source</a>
         </nav>
       </details>
-      <a class="signin" href="waitlist/">Join the waitlist</a>
+      <a class="signin" href="waitlist/" data-ab-cta>Join the waitlist</a>
     </header>
 
-    <div class="decide" id="decide" role="group" aria-label="The page waiting on your desk">
+    <div class="decide" id="decide" data-ab-hero role="group" aria-label="The page waiting on your desk">
       <p class="decide-from"><span class="swatch" aria-hidden="true"></span>Refund from Billing</p>
       <button class="btn-approve" type="button" data-decide="approve">Approve</button>
       <button class="btn-reject" type="button" data-decide="reject">Reject</button>
@@ -73,7 +73,7 @@ html, body { margin: 0; background: #f2ecdf; }
         <h1>Everything you need to run<br class="br-wide"> your business with AI</h1>
         <p class="sub">Agents set up your company's software and look after it every day.<br class="br-wide"> You see what they do, and anything that needs your say comes to your desk.</p>
         <div class="actions">
-          <a class="btn-primary" href="#join">Join the waitlist</a>
+          <a class="btn-primary" href="#join" data-ab-cta>Join the waitlist</a>
           <a class="hlink" href="how-it-works/">See how it works</a>
         </div>
       </div>
@@ -105,7 +105,7 @@ html, body { margin: 0; background: #f2ecdf; }
         <h2><span class="nb">All this work.</span> <span class="nb">Only a few decisions.</span></h2>
         <p>Your agents run the work across the business. You make the few calls that need a person, and the accounts and code stay yours.</p>
         <div class="actions">
-          <a class="btn-primary" href="#join">Join the waitlist</a>
+          <a class="btn-primary" href="#join" data-ab-cta>Join the waitlist</a>
           <a class="hlink" href="proof/">See the results</a>
         </div>
       </div>
@@ -114,7 +114,7 @@ html, body { margin: 0; background: #f2ecdf; }
   </div>
 </div>
 <div class="after" id="sections">
-  <section class="workday" data-workday data-workday-playing="false" aria-labelledby="workday-title">
+  <section class="workday" data-workday data-workday-playing="false" data-ab-section="workday" aria-labelledby="workday-title">
     <div class="wrap">
       <header class="workday-intro">
         <h2 id="workday-title">What got done today.</h2>
@@ -184,7 +184,7 @@ html, body { margin: 0; background: #f2ecdf; }
     </div>
   </section>
 
-  <section class="desk-jobs wrap" aria-labelledby="desk-jobs-heading">
+  <section class="desk-jobs wrap" data-ab-section="desk-jobs" aria-labelledby="desk-jobs-heading">
     <header class="desk-jobs__head">
       <h2 class="h1" id="desk-jobs-heading">Off your desk.</h2>
       <p class="lede">Six jobs you can hand over, from the follow-up after a demo to the missing receipt at month-end.</p>
@@ -385,7 +385,7 @@ html, body { margin: 0; background: #f2ecdf; }
     </div>
   </section>
 
-  <section class="move-section wrap" aria-labelledby="move-title">
+  <section class="move-section wrap" data-ab-section="own-it" aria-labelledby="move-title">
     <header class="move-intro">
       <h2 class="h1" id="move-title">Stop renting<br> your software.</h2>
       <p class="lede">A subscription buys access. With Assisted, your tools run in your own Cloudflare account. You get the source code to change and keep.</p>
@@ -504,7 +504,7 @@ html, body { margin: 0; background: #f2ecdf; }
     </figure>
   </section>
 
-  <section class="numeral-statement wrap" aria-label="JustEvery tools">
+  <section class="numeral-statement wrap" data-ab-section="tools" aria-label="JustEvery tools">
     <div class="statement-tabs" role="tablist" aria-label="About the tools">
       <button type="button" id="numeral-tab-tools" role="tab" aria-controls="numeral-tools" aria-selected="true">Available tools</button>
       <button type="button" id="numeral-tab-requirements" role="tab" aria-controls="numeral-requirements" aria-selected="false" tabindex="-1">Tool requirements</button>
@@ -548,7 +548,7 @@ html, body { margin: 0; background: #f2ecdf; }
     </div>
   </section>
 
-  <section class="home-signup wrap" id="join" aria-labelledby="home-signup-title">
+  <section class="home-signup wrap" id="join" data-ab-section="close" aria-labelledby="home-signup-title">
     <div class="home-signup-panel">
       <div class="home-signup-copy">
         <h2 id="home-signup-title">Get your agents to work first.</h2>

@@ -1,0 +1,33 @@
+.hero { position: relative; min-height: 100vh; min-height: 100svh; overflow-x: clip; }
+.hero-copy { position: absolute; left: 0; right: 0; top: clamp(76px, 11vh, 130px); text-align: center; padding: 0 var(--pad); pointer-events: none; }
+.hero h1 { font-size: clamp(2.5rem, 1.1rem + 5.3vw, 5.3rem); line-height: .98; font-weight: 720; letter-spacing: -.052em; max-width: 14.5em; margin: 0 auto; }
+.hero .sub { margin: clamp(1rem, 2vh, 1.5rem) auto 0; max-width: 36rem; font-size: clamp(1.05rem, .92rem + .5vw, 1.35rem); line-height: 1.42; color: var(--body); font-weight: 500; text-wrap: balance; }
+
+/* the yes sits in its own housing: a paper plate with the page's ink outline and ledge, the waitlist link seated in its lip */
+.approve-wrap { --plate: clamp(9px, .9vw, 13px); position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%); display: grid; justify-items: center; gap: .35rem; z-index: 3;
+  padding: var(--plate) var(--plate) .45rem; border-radius: calc(clamp(72px, 8.6vw, 120px) / 2 + var(--plate)); background: var(--paper-lift); border: 1.5px solid rgba(11, 38, 96, .82);
+  box-shadow: 0 6px 0 rgba(11, 38, 96, .85), 0 18px 30px rgba(11, 38, 96, .16); }
+.approve { position: relative; z-index: 1; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 720; letter-spacing: -.03em; font-size: clamp(1.7rem, 1.1rem + 2vw, 3rem);
+  min-width: clamp(250px, 32vw, 430px); height: clamp(72px, 8.6vw, 120px); border-radius: 999px; background: linear-gradient(#e24a2c, #d34225);
+  box-shadow: 0 .14em 0 #a52f17, 0 .3em .5em rgba(120, 40, 20, .22); transition: transform .12s cubic-bezier(.3, .9, .3, 1), box-shadow .12s, background .15s; touch-action: manipulation; }
+.approve:hover { background: linear-gradient(#e85234, #d84628); transform: translateY(-.03em); }
+.approve:active, .approve.is-down { transform: translateY(.1em); box-shadow: 0 .04em 0 #a52f17, 0 .1em .2em rgba(120, 40, 20, .2); }
+.approve:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.approve-ring { position: absolute; left: 50%; top: var(--plate); width: calc(100% - 2 * var(--plate)); height: clamp(72px, 8.6vw, 120px); border-radius: 999px; border: 3px solid #d34225; transform: translateX(-50%) scale(1); opacity: 0; pointer-events: none; }
+.approve-ring.go { animation: ring .9s cubic-bezier(.1,.7,.2,1) forwards; }
+@keyframes ring { 0% { opacity: .75; transform: translateX(-50%) scale(1); } 100% { opacity: 0; transform: translateX(-50%) scale(2.6, 3.2); } }
+
+/* the waitlist action, seated in the plate's lip */
+.hero-join { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.3rem; padding: 0 1.1rem; border-radius: 999px; color: var(--ink); font-weight: 600; font-size: .95rem; transition: background .15s ease, color .15s ease, transform .12s ease; }
+.hero-join::after { content: '→'; transition: transform .18s ease; }
+.hero-join:hover { background: rgba(11, 38, 96, .07); }
+.hero-join:hover::after { transform: translateX(3px); }
+.hero-join:active { transform: translateY(1px); }
+.hero-join:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .hero-copy { top: 74px; }
+  .hero h1 { font-size: clamp(2.3rem, 11.4vw, 3rem); }
+  .approve-wrap { border-radius: calc(36px + var(--plate)); }
+  .approve { min-width: min(76vw, 320px); height: 72px; }
+  .approve-ring { height: 72px; }
+}

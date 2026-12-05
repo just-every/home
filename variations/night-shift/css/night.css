@@ -1,0 +1,89 @@
+/* The night: one tall track with a sticky stage. The clock on the wall is the biggest thing on screen; the line under
+   it changes with the beat. Two copies of the wall: the base in the colour outside the sweep, the other clipped to the
+   sweep (page.js) in the colour inside it, so the numerals split exactly where the paper turns to ink. */
+.night { position: relative; height: 1000vh; }
+.night-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.wall {
+  position: absolute; inset: 0; padding: clamp(96px, 15vh, 160px) var(--hpad) 0; pointer-events: none;
+  color: var(--day-ink); --wall-shadow: rgba(242, 236, 223, .7);
+}
+.wall.is-ink { color: var(--cream); --wall-shadow: rgba(14, 24, 50, .75); }
+.wall[data-layer="over"] { visibility: hidden; }
+.wall .lines, .wall .line { pointer-events: auto; }
+.clock {
+  font-size: clamp(96px, 19vw, 300px); font-weight: 760; letter-spacing: -.06em; line-height: .8;
+  font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1, 'cv11' 1; text-shadow: 0 0 50px var(--wall-shadow);
+}
+.lines { position: relative; margin-top: clamp(14px, 3vh, 30px); min-height: 3em; }
+.line {
+  position: absolute; left: 0; top: 0; margin: 0; max-width: 17ch; opacity: 0; visibility: hidden;
+  font-size: clamp(34px, calc(4.2 * var(--u)), 64px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em;
+  text-shadow: 0 0 34px var(--wall-shadow); text-wrap: balance;
+}
+
+/* 3:00: the incident tag over the on-call desk */
+.incident {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 8px;
+  border-radius: 999px; background: rgba(14, 24, 50, .9); border: 1.5px solid #ff5a3c; color: var(--cream);
+  font-size: 16px; white-space: nowrap; opacity: 0; transition: border-color .4s; box-shadow: 0 0 30px rgba(255, 70, 40, .45);
+}
+.incident img { border-radius: 6px; background: #fff; padding: 2px; }
+.incident b { font-weight: 650; margin-right: 4px; color: var(--cream); }
+.incident-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5a3c; box-shadow: 0 0 12px #ff5a3c; animation: blink .5s steps(2) infinite; }
+.incident.fixed { border-color: #63d68a; box-shadow: 0 0 30px rgba(99, 214, 138, .4); }
+.incident.fixed .incident-dot { background: #63d68a; box-shadow: 0 0 12px #63d68a; animation: none; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* 7:00: three sheets on your desk */
+.sheets {
+  position: absolute; left: 50%; bottom: clamp(24px, 6vh, 70px); display: flex; gap: 18px; align-items: flex-end;
+  transform: translateX(-50%); opacity: 0; visibility: hidden;
+}
+.sheet {
+  /* a sheet of the desk's own paper: a fine inner rule like the pad's double rule, a lifted edge and a soft shadow */
+  width: 250px; padding: 16px 16px 14px; border-radius: 6px; background: linear-gradient(170deg, #fffdf8, #fbf5e7); color: #10265a;
+  border: 1.5px solid #0b2660;
+  box-shadow: inset 0 0 0 4px #fffcf4, inset 0 0 0 5px rgba(11, 38, 96, .13), 0 2px 0 #0b2660, 0 6px 10px rgba(11, 38, 96, .12), 0 22px 44px rgba(11, 38, 96, .2);
+  transition: transform .45s cubic-bezier(.4, 0, .2, 1), opacity .45s; position: relative;
+}
+.sheet:nth-child(1) { transform: rotate(-3deg); }
+.sheet:nth-child(2) { transform: translateY(-14px) rotate(1deg); }
+.sheet:nth-child(3) { transform: rotate(3.5deg); }
+.sheet::after {
+  /* the vermilion tab: this one needs you */
+  content: ''; position: absolute; top: -1.5px; right: 22px; width: 16px; height: 22px; background: var(--verm);
+}
+.sheet header {
+  display: flex; align-items: center; gap: 9px; padding-bottom: 9px; border-bottom: 1px solid rgba(11, 38, 96, .14);
+  font-size: 13px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase; color: #4a5f86;
+}
+.sheet header img { border-radius: 7px; }
+.sheet p { margin: 10px 0 14px; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; text-wrap: pretty; }
+.sheet-actions { display: flex; gap: 8px; }
+.sheet button {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid #0b2660; background: transparent; color: #0b2660;
+  transition: background .18s, color .18s, transform .28s cubic-bezier(.3, 1.6, .5, 1);
+}
+.sheet button.ok { background: #0b2660; color: #fff; }
+.sheet button:hover { transform: translateY(-1px); background: rgba(11, 38, 96, .08); }
+.sheet button.ok:hover { background: #17418f; }
+.sheet button:active { transform: translateY(1px) scale(.97); transition-duration: .08s; }
+.sheet button:focus-visible { outline: 2.5px solid var(--verm); outline-offset: 3px; }
+.sheet.answered { opacity: 0; transform: translateY(-120px) rotate(-8deg) scale(.9) !important; pointer-events: none; }
+.sheet.answered.no { transform: translateY(80px) rotate(6deg) scale(.9) !important; }
+.sheets-done {
+  position: absolute; left: 50%; bottom: 40px; margin: 0; transform: translateX(-50%); white-space: nowrap;
+  font-size: clamp(22px, 2.4vw, 34px); font-weight: 700; letter-spacing: -.03em; color: #0b2660;
+}
+
+@media (max-width: 760px) {
+  .wall { padding-top: 92px; }
+  .clock { font-size: clamp(88px, 30vw, 140px); }
+  .line { font-size: clamp(30px, 8.6vw, 40px); max-width: 13ch; }
+  .line .nb { white-space: normal; }
+  .sheets { flex-direction: column; align-items: center; gap: 10px; bottom: 40px; }
+  .sheet { width: min(330px, 86vw); padding: 11px 13px; }
+  .sheet:nth-child(n) { transform: none; }
+  .sheet p { margin: 6px 0 9px; font-size: 15px; }
+}

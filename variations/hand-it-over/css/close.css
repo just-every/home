@@ -1,0 +1,33 @@
+/* the close: "Your job now: say yes." on navy, the waitlist form, and a Yes stamp when you join */
+/* the stamp may fly past the close's top and bottom while it slams in (never its sides) */
+.close { position: relative; z-index: 2; overflow-x: clip; overflow-y: visible; padding: clamp(72px, 9vw, 130px) 0; background: #0b2660; color: var(--paper); }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(30px, 6vw, 100px); align-items: center; }
+.close h2 { color: var(--paper); max-width: 8em; }
+.say-yes { color: #ff7a59; }
+.close .waitlist { max-width: 32rem; }
+.close .waitlist label { font-size: 15px; }
+.close .waitlist input { min-height: 3.25rem; font-size: 17px; }
+/* the page's strongest call to action: the whole width of the form, big, with the hero's weight */
+.close .waitlist .btn-say {
+  justify-self: stretch; min-height: 60px; margin-top: 6px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em;
+  background: #e0482b; border: 2.5px solid #fffcf4; box-shadow: 0 6px 0 #071a45; transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+}
+.close .waitlist .btn-say:hover { background: #ee5a3b; transform: translateY(-2px); box-shadow: 0 8px 0 #071a45; }
+.close .waitlist .btn-say:active { transform: translateY(4px); box-shadow: 0 2px 0 #071a45; }
+.close .waitlist .btn-say:focus-visible { outline: 3px solid #fffcf4; outline-offset: 4px; }
+.yes-stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.yes-stamp span {
+  padding: .05em .35em .12em; border: .08em solid var(--vermilion); border-radius: .14em; color: var(--vermilion); background: #fffcf4; box-shadow: 0 .06em 0 #071a45;
+  font-weight: 850; font-size: clamp(72px, 15vw, 220px); letter-spacing: -0.05em; line-height: 1; opacity: 0; transform: scale(1.8) rotate(-24deg);
+}
+.yes-stamp.play span { animation: stamp 2.6s cubic-bezier(.4, 0, .6, 1) forwards; }
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(1.8) rotate(-24deg); }
+  12% { opacity: 1; transform: scale(.92) rotate(-11deg); }
+  16% { transform: scale(1.04) rotate(-12deg); }
+  20%, 80% { opacity: 1; transform: scale(1) rotate(-12deg); }
+  100% { opacity: 0; transform: scale(1) rotate(-12deg); }
+}
+.close.shake { animation: shake .35s ease .3s; }
+@keyframes shake { 25% { transform: translate(4px, 3px); } 50% { transform: translate(-3px, -2px); } 75% { transform: translate(2px, -1px); } }
+@media (max-width: 860px) { .close-grid { grid-template-columns: 1fr; } }

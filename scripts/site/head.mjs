@@ -1,11 +1,16 @@
 // What every page of justevery.com carries that the synced pages leave out: its canonical address, robots
 // directive, share cards (Open Graph and X, with an image and its alt text), structured data (structured.mjs),
-// early-fetch hints (preload.mjs) and the usage log script. Also points the pages' absolute justevery.com file
-// addresses (seed marks, screens, reel posters) at the same deployment, so a preview serves its own.
+// early-fetch hints (preload.mjs), the usage log script and the A/B test's script (public/js/ab.js; on the
+// homepage's arms also the arm's name, <meta name="ab-arm">). An arm's page (/h/<id>/) is also served at / by the
+// Worker, so its head is control's: canonical /, the same robots directive, share tags and structured data
+// (scripts/site/arms.mjs checks it tag by tag). At /h/<id>/ itself the X-Robots-Tag: noindex header (headers.mjs)
+// keeps it out of search, the stricter directive winning; the Worker drops that header at /. Also points the pages'
+// absolute justevery.com file addresses (seed marks, screens, reel posters) at the same deployment, so a preview
+// serves its own.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { DIST, ORIGIN, PUBLIC } from './paths.mjs';
+import { ARM_PAGES, CONTROL, DIST, ORIGIN, PUBLIC, UNLISTED } from './paths.mjs';
 import { deferScene, preloads } from './preload.mjs';
 import { structuredData } from './structured.mjs';
 
@@ -28,6 +33,13 @@ const decode = text =>
     return whole;
   });
 const attr = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+/** The A/B test's arm a page is, or null: control is the homepage, every other arm its /h/<id>/ page. */
+export function armOf(page) {
+  if (page === '') return CONTROL;
+  const match = page.match(new RegExp(`^${ARM_PAGES}/([^/]+)/$`));
+  return match ? match[1] : null;
+}
 
 export function localiseFiles(files) {
   let changed = 0;
@@ -72,13 +84,15 @@ function headTags(page, html, tool, listing) {
   if (!title) throw new Error(`${page || '/'} has no <title>`);
   const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/)?.[0];
   const heading = h1 ? textOf(h1).replace(/\.$/, '') : title;
-  const meta = { title, description, heading, url: `${ORIGIN}/${page}` };
+  const arm = armOf(page);
+  const meta = { title, description, heading, url: `${ORIGIN}/${arm ? '' : page}` };
   const image = tool ? toolImage(tool.slug) : SITE_IMAGE;
   const imageAlt = tool ? `${tool.name}, one of JustEvery's open-source tools` : SITE_IMAGE.alt;
   const tags = [
     `<link rel="canonical" href="${meta.url}">`,
     '<link rel="apple-touch-icon" href="/img/favicon-192x192.png">',
-    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    `<meta name="robots" content="${UNLISTED.has(page) ? 'noindex' : 'index,follow,max-image-preview:large'}">`,
+    arm && `<meta name="ab-arm" content="${attr(arm)}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="JustEvery">',
     `<meta property="og:title" content="${attr(title)}">`,
@@ -94,7 +108,7 @@ function headTags(page, html, tool, listing) {
     `<meta name="twitter:image" content="${ORIGIN}${image.path}">`,
     `<meta name="twitter:image:alt" content="${attr(imageAlt)}">`,
   ];
-  const data = structuredData(page, html, meta, tool, listing, image);
+  const data = structuredData(arm ? '' : page, html, meta, tool, listing, image);
   if (data) {
     tags.push(
       `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
@@ -109,7 +123,7 @@ function insertBefore(html, marker, text, page) {
   return `${html.slice(0, at)}${text}\n${html.slice(at)}`;
 }
 
-/** Adds the head tags and the usage script to every page. */
+/** Adds the head tags, the usage script and the A/B test's script to every page. */
 export function decoratePages(pages, tools, listings) {
   const toolBySlug = new Map(tools.map(tool => [`${tool.slug}/`, tool]));
   const listingBySlug = new Map(listings.map(listing => [listing.slug, listing]));
@@ -123,7 +137,12 @@ export function decoratePages(pages, tools, listings) {
     const tags = [headTags(page, html, tool, tool && listingBySlug.get(tool.slug)), ...preloads(html, page)].join('\n');
     html = deferScene(html, page);
     html = insertBefore(html, '</head>', `<!-- justevery.com (scripts/site/head.mjs) -->\n${tags}`, page);
-    html = insertBefore(html, '</body>', '<script type="module" src="/js/usage.js"></script>', page);
+    html = insertBefore(
+      html,
+      '</body>',
+      '<script type="module" src="/js/usage.js"></script>\n<script type="module" src="/js/ab.js"></script>',
+      page
+    );
     writeFileSync(path, html);
   }
 }

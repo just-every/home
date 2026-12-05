@@ -1,0 +1,40 @@
+/* The shared furniture: the phone menu (as final/index.html), the site footer (the kit's shell.css lays it out) and the
+   Review pill. */
+.home-menu { display: none; }
+@media (max-width: 760px) {
+  .home-menu { display: block; position: relative; margin-inline: auto 8px; }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 44px; padding-inline: 14px; border-radius: 999px; cursor: pointer;
+    font-size: 14px; font-weight: 550; color: #102d61; list-style: none;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: #fffdf6; }
+  .home-menu nav {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: max-content; padding: 8px; z-index: 6;
+    border: 1px solid rgba(23, 45, 99, .25); border-radius: 12px; background: #fffdf6; box-shadow: 0 12px 30px -12px rgba(23, 45, 99, .35);
+  }
+  .home-menu nav a { display: block; padding: 12px 16px; font-size: 15px; font-weight: 550; color: #102d61; border-radius: 8px; }
+  .home-menu nav a:hover { background: #f2ecdf; }
+}
+
+.site-foot {
+  position: relative; background: var(--paper, #f2ecdf); margin-top: 0; padding-bottom: 72px;
+  font-size: var(--fs-body); line-height: var(--lh-body); color: var(--body);
+  font-feature-settings: 'ss01', 'cv11'; text-rendering: optimizeLegibility;
+}
+
+/* the Review pill: outside the design, replays only; quiet until hovered or focused */
+.review {
+  position: fixed; left: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 3px;
+  max-width: calc(100vw - 24px); flex-wrap: wrap;
+  border: 1px solid rgba(23, 45, 99, .22); border-radius: 999px; background: rgba(242, 236, 223, .78);
+  font: 500 11px/1 'Inter', system-ui, sans-serif; color: #50688e; opacity: .55; transition: opacity .25s ease, background .25s ease;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.review[hidden] { display: none; }
+.review:hover, .review:focus-within { opacity: 1; background: #fffdf6; border-radius: 16px; }
+.review-tab { padding: 6px 10px; border-radius: 999px; cursor: default; outline: none; }
+.review-tab:focus-visible { box-shadow: 0 0 0 2px #e0482b; }
+.review button { display: none; padding: 6px 10px; border: 0; border-radius: 999px; background: transparent; color: #0b2660; font: inherit; cursor: pointer; }
+.review:hover button, .review:focus-within button { display: block; }
+.review button:hover, .review button:focus-visible { background: #0b2660; color: #f2ecdf; outline: none; }

@@ -6,11 +6,12 @@
 // the deploy's cache purge (and the next load) makes a release visible at once. A Cache-Control set here replaces
 // that default for the matching files (checked under `wrangler dev`). Images and posters change rarely and are only
 // ever replaced by a deploy: a day, then revalidated in the background for a week. The one font is never edited in
-// place: a year.
+// place: a year. The A/B test's arm pages (/h/<id>/) are noindex: each is also the homepage for the visitors
+// assigned to it (served at / by the Worker, which drops this header), and search engines see control there.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { DIST } from './paths.mjs';
+import { ARM_PAGES, DIST, UNLISTED } from './paths.mjs';
 
 /**
  * 'unsafe-inline' scripts: the homepage's import map and the search forms'
@@ -48,6 +49,9 @@ export function writeHeaders() {
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()',
     '/404',
     '  X-Robots-Tag: noindex',
+    `/${ARM_PAGES}/*`,
+    '  X-Robots-Tag: noindex',
+    ...[...UNLISTED].flatMap(page => [`/${page}*`, '  X-Robots-Tag: noindex']),
     '/kit/fonts/*',
     `  Cache-Control: ${FONT_CACHE}`,
     ...IMAGE_FOLDERS.flatMap(folder => [`${folder}/*`, `  Cache-Control: ${IMAGE_CACHE}`]),

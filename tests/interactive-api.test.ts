@@ -6,15 +6,13 @@
  *   npm test
  */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
 import { after, before, beforeEach, test } from 'node:test';
-
-import { getPlatformProxy } from 'wrangler';
 
 import worker from '../src/worker/index';
 
-type Proxy = Awaited<ReturnType<typeof getPlatformProxy<CloudflareEnv>>>;
-let proxy: Proxy;
+import { startPlatform, type Platform } from './platform';
+
+let proxy: Platform;
 let env: CloudflareEnv;
 const realFetch = globalThis.fetch;
 let modelCalls: unknown[] = [];
@@ -62,15 +60,7 @@ const post = (path: string, body: object, ip = '203.0.113.7') =>
   });
 
 before(async () => {
-  proxy = await getPlatformProxy<CloudflareEnv>({ persist: false });
-  for (const file of readdirSync('migrations').sort()) {
-    const statements = readFileSync(`migrations/${file}`, 'utf8')
-      .replace(/--.*$/gm, '')
-      .split(';')
-      .map(statement => statement.trim())
-      .filter(Boolean);
-    await proxy.env.DB.batch(statements.map(sql => proxy.env.DB.prepare(sql)));
-  }
+  proxy = await startPlatform();
 });
 
 after(async () => {

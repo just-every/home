@@ -1,0 +1,195 @@
+/* The hero: bare paper, the words, and the hall drawing itself on the canvas fixed behind the page. */
+:root {
+  --verm: #e0482b;
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+  /* the header's paper scrim reaches this far down */
+  --scrim: calc(1.95 * var(--u) + 62px);
+}
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; color: #06265c; background: #f2ecdf; }
+
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; opacity: 0; transition: opacity .25s; }
+.scene-on #scene { opacity: 1; }
+.scene-still { display: none; }
+.no-webgl .scene-still { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 0; }
+.no-webgl #scene { display: none; }
+
+#pen-layer { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; transition: opacity .2s; }
+.hero-off #pen-layer { opacity: 0; }
+.pen { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .25s; will-change: transform; }
+.pen.is-on { opacity: 1; }
+.pen-svg { display: block; overflow: visible; filter: drop-shadow(6px 10px 0 rgba(23, 45, 99, .08)); }
+.pen-glow { animation: glow 1.1s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+@media (max-width: 760px) { .pen-svg { transform: scale(.68); transform-origin: 0 0; } }
+
+/* the chips' tags over their districts */
+.district-tag {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; padding: 7px 13px 7px 8px;
+  background: #fffdf4; border: 1.5px solid #172d63; border-radius: 12px; box-shadow: 0 3px 0 #172d63;
+  opacity: 0; transition: opacity .3s ease; white-space: nowrap;
+}
+.district-tag.is-on { opacity: 1; }
+.district-tag img { width: 28px; height: 28px; }
+.district-tag span { display: grid; line-height: 1.15; }
+.district-tag::after {
+  content: ''; position: absolute; left: 50%; bottom: -9px; width: 2px; height: 8px; margin-left: -1px; background: var(--verm);
+}
+.district-tag b { font-weight: 650; font-size: 15px; letter-spacing: -.01em; color: #06265c; }
+.district-tag i { font-style: normal; font-size: 13px; color: #33507f; }
+
+/* nav: as the Desk World's, held in view the whole way down. Once the page has scrolled a paper scrim comes up
+   behind it, solid to just below the header and ruled off with a hairline, so no drawing reads through */
+html { scroll-padding-top: calc(1.95 * var(--u) + 80px); }
+.nav {
+  position: fixed; top: calc(1.95 * var(--u)); left: var(--hpad); right: var(--hpad); z-index: 31;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-scrim {
+  position: fixed; left: 0; right: 0; top: 0; height: var(--scrim); z-index: 30; pointer-events: none;
+  background: #f2ecdf; border-bottom: 1px solid rgba(23, 45, 99, .14);
+  opacity: 0; transition: opacity .25s ease;
+}
+/* on at once as the page moves, so no word ever shows under the header; it fades only on the way back to the top */
+.is-scrolled .nav-scrim { opacity: 1; transition: none; }
+.logo { display: inline-flex; color: #09285d; }
+.logo .logo-mark { display: block; height: clamp(20px, calc(1.85 * var(--u)), 28px); width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); white-space: nowrap; }
+@media (max-width: 1100px) { .links { gap: max(16px, calc(2.1 * var(--u))); } }
+.links a, .signin { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 17px); color: #102d61; text-decoration: none; }
+.signin {
+  display: inline-flex; align-items: center; justify-content: center; height: clamp(38px, calc(3 * var(--u)), 46px); padding: 0 1.2em;
+  border: 1px solid #50688e; border-radius: 999px; background: rgba(242, 236, 223, .6); white-space: nowrap;
+}
+.links a:hover, .signin:hover { color: var(--verm); }
+
+/* the words, top left on bare paper; the horizon is laid just under them */
+.hero { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; pointer-events: none; }
+.hero-words { position: absolute; left: calc(var(--hpad) + 4 * var(--u)); top: max(calc(9.4 * var(--u)), 15vh); max-width: 860px; pointer-events: auto; }
+.hero h1 {
+  margin: 0; font-weight: 680; font-size: clamp(42px, calc(5.6 * var(--u)), 84px); line-height: 1.02; letter-spacing: -.045em; color: #06265c;
+}
+.hero .sub { margin: calc(1.5 * var(--u)) 0 0; max-width: 38em; font-size: clamp(16px, calc(1.32 * var(--u)), 20px); line-height: 1.4; color: #203c70; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+/* the requests: one line of them across the page, more than fit, drifting slowly by (js/rail.js); the edges fade
+   into the paper. The track's 6px inset leaves room for a focus ring; the row sits 6px out so the first request
+   lines up with the words, and runs to the page's right margin */
+.asks-row { position: relative; width: calc(100vw - 2 * var(--hpad) - 4 * var(--u) + 6px); margin: calc(1.8 * var(--u) - 6px) 0 0 -6px; }
+/* on touch, and in still frames, an arrow chip at the rail's end steps it on */
+.asks-next {
+  position: absolute; right: 2px; top: 8px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  border: 1.5px solid #172d63; border-radius: 999px; background: #fffdf4; box-shadow: 0 3px 0 #172d63; cursor: pointer;
+  transition: opacity .2s ease, transform .15s ease;
+}
+.asks-next[hidden] { display: none; }
+.has-next .asks {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - 130px), transparent calc(100% - 50px));
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - 130px), transparent calc(100% - 50px));
+}
+.asks-next:active { transform: translateY(2px); box-shadow: 0 1px 0 #172d63; }
+.asks-next.is-end { opacity: 0; pointer-events: none; }
+.asks-next:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+.asks {
+  position: relative; width: 100%; overflow: hidden; padding: 6px 0 9px;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  --fade-l: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - 64px), transparent);
+  transition: --fade-l .6s ease;
+}
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.asks.is-moving { --fade-l: 30px; }
+.asks.is-dragging { cursor: grabbing; }
+.asks.is-still { overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: none; overscroll-behavior-x: contain; }
+.asks.is-still::-webkit-scrollbar { display: none; }
+.asks-track { display: flex; gap: 10px; width: max-content; padding: 0 6px; will-change: transform; }
+.asks-track .ask { flex: none; }
+.asks img, .asks svg { -webkit-user-drag: none; pointer-events: none; }
+/* the open request: a chip still in construction line, dashed, that draws a different tool each time */
+.ask-more { border-style: dashed; background: rgba(255, 253, 244, .7); box-shadow: 0 3px 0 rgba(23, 45, 99, .35); }
+.ask-more:hover { box-shadow: 0 5px 0 rgba(23, 45, 99, .45); }
+.ask-more[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 0 rgba(23, 45, 99, .45); }
+/* the asks are the first thing to try: solid, raised buttons that press down and fill with their tool's colour */
+.ask {
+  display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 12px; border-radius: 999px;
+  border: 1.5px solid #172d63; background: #fffdf4; color: #0c2a5e; cursor: pointer; box-shadow: 0 3px 0 #172d63;
+  font: 560 15px/1 'Inter', system-ui, sans-serif; letter-spacing: -.01em;
+  transition: background .18s ease, transform .18s cubic-bezier(.3, 1.4, .5, 1), box-shadow .18s ease;
+}
+.ask img { width: 22px; height: 22px; }
+.ask:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #172d63; background: #fff; }
+.ask:active { transform: translateY(2px); box-shadow: 0 1px 0 #172d63; transition-duration: .06s; }
+.ask[aria-pressed="true"], .ask[aria-selected="true"] { transform: translateY(2px); box-shadow: 0 1px 0 #172d63; }
+/* a pressed request fills with its own tool's colour */
+.ask[aria-pressed="true"] { background: color-mix(in srgb, var(--tint, #fffdf4) 78%, #fff); }
+[data-tool="support"][aria-selected="true"] { background: #c8eef4; }
+[data-tool="invoices"][aria-selected="true"] { background: #ffd5cf; }
+[data-tool="hiring"][aria-selected="true"] { background: #ffdcc8; }
+.ask:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.5em; margin-top: calc(1.6 * var(--u));
+  border-radius: 999px; background: var(--verm); color: #fff; font-weight: 550; font-size: 16px; text-decoration: none; transition: background .2s, transform .2s;
+}
+.btn-primary:hover { background: #ee5a3b; transform: translateY(-1px); }
+.btn-primary:focus-visible { outline: 2px solid #172d63; outline-offset: 3px; }
+
+/* the visitor's pointer is the pen over the hall */
+.pen-live .hero, .pen-live body { cursor: none; }
+.pen-live .hero a, .pen-live .hero button { cursor: pointer; }
+
+@media (max-width: 760px) {
+  .nav { top: 16px; }
+  :root { --scrim: 68px; }
+  html { scroll-padding-top: 80px; }
+  .links { display: none; }
+  .hero-words { left: 20px; right: 20px; top: 92px; }
+  .hero h1 { font-size: clamp(34px, 9.4vw, 44px); }
+  .hero .sub { font-size: 16px; margin-top: 14px; }
+  .asks-row { margin-top: 12px; width: calc(100% + 26px); }
+  .asks-next { right: 12px; top: 6px; }
+  .asks-track { gap: 8px; }
+  .ask { height: 40px; font-size: 14px; padding: 0 14px 0 9px; gap: 7px; }
+  .btn-primary { margin-top: 16px; height: 46px; }
+  .district-tag { padding: 5px 10px 5px 6px; }
+  .district-tag img { width: 22px; height: 22px; }
+  .district-tag b { font-size: 13px; }
+  .district-tag i { font-size: 11.5px; }
+}
+
+/* the review strip: outside the design, replays only, and only for reviewers (?review=1, js/page.js). A quiet pill,
+   bottom left, that opens on hover or focus. */
+.review { display: none; }
+.is-review .review {
+  position: fixed; left: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; height: 28px; padding: 0 3px 0 0;
+  border-radius: 999px; background: rgba(250, 246, 236, .86); border: 1px solid rgba(11, 38, 96, .14);
+  font: 500 12px/1 'Inter', system-ui, sans-serif; color: rgba(11, 38, 96, .62); opacity: .8; transition: opacity .2s ease;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.review > span { padding: 0 11px; outline: none; }
+.review button {
+  font: inherit; color: #0b2660; background: transparent; border: 0; border-radius: 999px; height: 22px; cursor: pointer;
+  max-width: 0; padding: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  transition: max-width .3s ease, padding .3s ease, opacity .2s ease, background .15s ease;
+}
+.review:hover, .review:focus-within { opacity: 1; }
+.review.is-tucked:not(:focus-within) { opacity: 0; pointer-events: none; }
+.review:hover button, .review:focus-within button { max-width: 140px; padding: 0 9px; opacity: 1; }
+.review button:hover { background: rgba(11, 38, 96, .08); }
+.review button:focus-visible { outline: 2px solid var(--verm); outline-offset: 1px; }
+
+/* the header's menu on the phone, as on the site's own home */
+.home-menu { display: none; }
+@media (max-width: 760px) {
+  .home-menu { display: block; position: relative; margin-left: auto; margin-right: 8px; }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+    font-size: 14px; font-weight: 550; color: #102d61; list-style: none;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: #fbf8f0; }
+  .home-menu nav {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: max-content; padding: 8px; border: 1px solid #c8cfdb;
+    border-radius: 12px; background: #fbf8f0; box-shadow: 0 10px 30px rgba(11, 38, 96, .12);
+  }
+  .home-menu nav a { display: block; padding: 10px 14px; font-size: 14px; font-weight: 550; color: #102d61; text-decoration: none; }
+}

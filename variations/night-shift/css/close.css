@@ -1,0 +1,21 @@
+/* The close: the night city behind, the line and the waitlist form. */
+.close { position: relative; min-height: 120vh; display: flex; align-items: center; justify-content: center; padding: 120px var(--hpad) 80px; }
+.close-panel {
+  width: min(720px, 100%); padding: clamp(28px, 4vw, 52px); border-radius: 18px;
+  background: rgba(14, 24, 50, .72); border: 1px solid rgba(247, 235, 211, .16); backdrop-filter: blur(10px);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .5);
+}
+.close h2 {
+  margin: 0 0 clamp(22px, 3vw, 34px); color: var(--cream); font-size: clamp(40px, calc(4.9 * var(--u)), 76px); font-weight: 720;
+  line-height: .98; letter-spacing: -.045em;
+}
+.close .waitlist { max-width: none; }
+/* the page's strongest call to action */
+.close .btn-say {
+  min-height: 54px; padding: 0 1.7em; font-size: 17px; font-weight: 600; box-shadow: 0 12px 36px rgba(224, 72, 43, .38);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.close .btn-say:hover { transform: translateY(-1px); box-shadow: 0 16px 44px rgba(224, 72, 43, .5); }
+.close .btn-say:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
+.close .btn-say:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+@media (max-width: 760px) { .close h2 { font-size: clamp(34px, 9.6vw, 44px); } .close { padding: 100px 16px 60px; } }

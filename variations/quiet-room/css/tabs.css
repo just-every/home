@@ -1,0 +1,56 @@
+/* "Close all thirty-five tabs.": a browser, a field of desks, and cards falling between them */
+.tabs { position: relative; z-index: 2; height: 320vh; background: var(--paper); }
+.pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: clamp(84px, calc(8.4 * var(--u)), 130px) var(--hpad) 2.2vh; overflow: hidden; }
+.sec-head { text-align: center; }
+.sec-head p { margin-left: auto; margin-right: auto; }
+.stagebox { position: relative; flex: 1; min-height: 0; margin-top: 2vh; }
+
+/* the window keeps clear of the list card at its right (list.css); below 1280 the card folds to a pill */
+.browser { position: relative; width: min(100%, 940px, 100vw - 2 * (var(--lcw) + 44px)); margin: 0 auto; border: 1.8px solid #243c60; border-radius: 12px 12px 0 0; background: #fffdf4; box-shadow: 0 4px 0 rgba(36, 60, 96, .8); }
+.chrome { display: flex; align-items: flex-end; gap: 0; padding: 9px 12px 0; border-radius: 10px 10px 0 0; background: #e6e8e6; border-bottom: 1.8px solid #243c60; }
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.4px solid #243c60; margin: 0 3px 8px 0; }
+.d1 { background: #f08f7a; } .d2 { background: #f1d27a; } .d3 { background: #9fd3a5; margin-right: 10px; }
+.tabstrip { flex: 1; display: flex; min-width: 0; height: 28px; align-items: flex-end; }
+.tab { position: relative; flex: 1 1 0; min-width: 0; height: 26px; border: 1.4px solid #243c60; border-bottom: 0; border-radius: 6px 6px 0 0; background: #f4f2ec; overflow: hidden; transition: background .12s ease; }
+.tab img { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -7px 0 0 -6.5px; }
+.tab em { display: none; }
+.tab.press { background: var(--c); }
+.tab[hidden] { display: none; }
+.toolbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; height: 38px; }
+.nav-glyph { font-size: 14px; color: #6d7d98; }
+.url { flex: 1; height: 22px; border: 1.3px solid #9aa6ba; border-radius: 999px; background: #f6f2e8; }
+.browser::after { content: ''; display: block; height: min(8vh, 72px); }
+
+.field { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 100%; }
+.browser { transform-origin: 50% 0; }
+.desk { position: absolute; aspect-ratio: 160 / 132; --l: 0; --lb: 0; }
+.desk svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* an empty desk is drawn in ink on bare paper; it takes its tool's colour, its things and its mark as the tab lands */
+.desk .top, .desk .face, .desk .ped, .desk .leg { fill: color-mix(in srgb, var(--c) calc(var(--l) * 100%), #f8f3e6); }
+.desk .hat { fill: url(#qr-hatch); }
+.desk .body { opacity: calc(.62 + .38 * var(--l)); }
+.desk .floor, .desk .under { opacity: calc(.35 + .65 * var(--l)); }
+.desk .prop, .desk .sheet, .desk .wear { opacity: var(--l); }
+.desk .prop { transform-origin: 105px 64px; transform: translateY(calc((1 - var(--lb)) * -6px)); }
+.desk .mk { transform-box: view-box; transform-origin: 50px 64px; transform: translateY(calc((1 - var(--lb)) * -22px)) scale(calc(.4 + .6 * var(--lb))); opacity: var(--l); }
+.field.working .desk .mk { animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -170ms); }
+.field.working .desk .sheet { animation: shuffle 3.1s ease-in-out infinite; animation-delay: calc(var(--i) * -230ms); }
+@keyframes bob { 50% { transform: translateY(-2.5px); } }
+@keyframes shuffle { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+.fall { position: absolute; inset: 0; pointer-events: none; }
+.chip { position: absolute; left: -19px; top: -12px; width: 38px; height: 24px; opacity: 0; will-change: transform; --mix: 0; }
+.chip u { position: absolute; inset: 0; border: 1.5px solid #243c60; border-radius: 7px 7px 3px 3px; background: #f4f2ec; box-shadow: 0 2px 0 rgba(36, 60, 96, .75), 0 6px 10px -4px rgba(36, 60, 96, .35); }
+.chip img { position: absolute; left: 6px; top: 50%; margin-top: -6px; width: 12px; height: 12px; }
+.chip u::after { content: ''; position: absolute; inset: 0; border-radius: 6px 6px 2px 2px; background: var(--c); opacity: var(--mix); }
+.chip b { position: absolute; right: 5px; top: 50%; margin-top: -6px; font-size: 12px; font-weight: 600; line-height: 1; color: #243c60; }
+.chip::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tl, 0px); height: 12px; margin-top: -6px; transform-origin: 0 50%; transform: rotate(calc(var(--ta, 0rad) + 3.14159rad)); background: linear-gradient(90deg, var(--c), transparent); filter: saturate(1.9); opacity: .8; border-radius: 6px; }
+
+@media (max-width: 640px) {
+  .tabs { height: 280vh; }
+  .pin { padding-top: 104px; }
+  .tab img { display: none; }
+  .tab { height: 22px; background: var(--c); border-width: 1.2px; }
+  .desk .hat { fill: url(#qr-hatch-lg); }
+}
+@media (max-width: 1279px) { .browser { width: min(100%, 940px); } }

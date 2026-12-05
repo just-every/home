@@ -1,0 +1,123 @@
+/* "This is what {Name} pays." / "Shred it.": one sticky stage. The bill unrolls from a printer at the top of the screen;
+   a shredder rises under it; scrolling feeds it through, and the strips land as desks of the tools the company now owns
+   (shred.js, shred-draw.js; adapted from the stop-paying-rent page). Positions come from shred.js as custom properties. */
+.rent { position: relative; height: 350vh; }
+.rent-stage { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: clip; background: var(--paper, #f2ecdf); }
+.rent-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the floor of desks settles into the paper at the stage's foot, so the stage never ends on a cut through a desk */
+.rent-stage::after {
+  content: ''; position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), var(--paper, #f2ecdf));
+}
+
+.rent-copy {
+  position: absolute; z-index: 5; left: var(--hpad); top: 0; bottom: 0; width: min(40vw, 640px); pointer-events: none;
+  --out: 0;   /* 0 the first headline shown, 1 gone */
+  --in: 0;    /* 0 "Shred it." not yet, 1 arrived */
+}
+.rent-pay .nb { white-space: nowrap; }
+.rent-copy h2 { margin: 0; color: #06265c; font-weight: 700; }
+/* first: the bill, set large and centred on the left while it unrolls beside it */
+.rent-pay {
+  position: absolute; left: 0; right: 0; top: 50%; overflow-wrap: anywhere;
+  font-size: clamp(34px, calc(5.1 * var(--u)), 92px); line-height: 1.0; letter-spacing: -0.045em; text-wrap: balance;
+  opacity: calc(1 - var(--out)); transform: translateY(calc(-50% - var(--out) * 36px));
+}
+/* then: the bill again, small, over the order */
+.rent-then {
+  position: absolute; left: 0; right: 0; top: max(17vh, 110px);
+  opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 28px));
+}
+.rent-kicker {
+  margin: 0 0 calc(0.6 * var(--u)); max-width: 26em; color: #06265c; font-weight: 650; text-wrap: balance; overflow-wrap: anywhere;
+  font-size: clamp(16px, calc(1.7 * var(--u)), 30px); line-height: 1.2; letter-spacing: -0.02em;
+}
+.rent-shred {
+  margin-left: -0.04em !important; font-size: clamp(76px, calc(12 * var(--u)), 230px); line-height: 0.9; letter-spacing: -0.06em; white-space: nowrap;
+}
+
+.rent-machine { position: absolute; inset: 0; --cx: 66%; --rw: 400px; --top: 0px; --slot: 120vh; --feed: 0px; }
+/* the window the roll shows through (it runs from the printer's mouth to the shredder's slot); wide enough for the
+   paper's shadow */
+.receipt-window {
+  position: absolute; z-index: 2; top: var(--top); left: calc(var(--cx) - var(--rw) / 2 - 40px); width: calc(var(--rw) + 80px);
+  height: max(0px, calc(var(--slot) - var(--top))); overflow: hidden;
+}
+.receipt {
+  position: absolute; left: 40px; top: 0; width: var(--rw); box-sizing: border-box; padding: 30px 32px 40px;
+  transform: translateY(calc(var(--feed) - var(--top))); will-change: transform;
+  background: linear-gradient(90deg, #f3eee2, #fffdf6 7%, #fffdf6 93%, #f3eee2); color: #172d63;
+  font: 500 15px/1.5 'Inter', system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 1px rgba(23, 45, 99, 0.18), 0 24px 40px -10px rgba(23, 45, 99, 0.22);
+}
+.receipt::after {
+  /* the torn top edge of the roll's end */
+  content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 10px;
+  background: linear-gradient(135deg, transparent 50%, #fbf8ef 50%) 0 0 / 14px 10px repeat-x,
+              linear-gradient(225deg, transparent 50%, #fbf8ef 50%) 7px 0 / 14px 10px repeat-x;
+}
+.r-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 14px; font-weight: 600; color: #50688e; }
+.r-title { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; color: #06265c; }
+/* who the bill is addressed to: the company, by name */
+.r-to { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 20px; padding-bottom: 14px; border-bottom: 2px solid #172d63; font-size: 14px; color: #50688e; }
+.r-to span { flex: none; white-space: nowrap; }
+.r-to b { min-width: 0; font-size: 17px; font-weight: 750; color: #06265c; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.r-acct { margin: 4px 0 0; padding: 0 0 12px; border-bottom: 0; }
+.r-month { padding: 2px 0 16px; border-bottom: 1.5px dashed #b4bccb; margin-bottom: 16px; }
+.r-month h3 { margin: 0 0 8px; font-size: 14px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: #06265c; }
+.r-month ul { list-style: none; margin: 0; padding: 0; }
+.r-month li, .r-due { display: flex; align-items: flex-end; gap: 12px; margin: 0; padding: 1px 0; }
+.r-month li span, .r-due span { flex: none; }
+.r-month li i, .r-due i { flex: 1; height: 0; margin-bottom: 6px; border-bottom: 2px dotted #a3adbf; min-width: 40px; margin-left: auto; }
+.r-due { margin-top: 8px; font-weight: 750; }
+.r-due i { border-bottom: 2px solid #172d63; }
+.r-foot { margin: 8px 0 0; text-align: center; font-weight: 700; letter-spacing: 0.02em; color: #e0482b; }
+
+.printer {
+  position: absolute; z-index: 3; top: calc(var(--top) - 16px); left: calc(var(--cx) - var(--rw) / 2 - 30px); width: calc(var(--rw) + 60px);
+  height: 30px; border-radius: 0 0 16px 16px; background: #fffdf6; border: 2px solid #172d63; border-top: 0;
+  box-shadow: 0 3px 0 #172d63, 0 14px 24px -12px rgba(23, 45, 99, 0.35);
+}
+.printer::after { content: ''; position: absolute; left: 34px; right: 34px; bottom: 7px; height: 5px; border-radius: 3px; background: #172d63; }
+/* the printer's two screw heads either side of its mouth */
+.printer::before {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 8px;
+  background: radial-gradient(circle at 4px 4px, #ebe5d6 2.6px, #172d63 2.7px 4px, transparent 4.1px) left / 8px 8px no-repeat,
+              radial-gradient(circle at 4px 4px, #ebe5d6 2.6px, #172d63 2.7px 4px, transparent 4.1px) right / 8px 8px no-repeat;
+}
+
+.shredder {
+  position: absolute; z-index: 4; left: calc(var(--cx) - var(--sw) / 2); width: var(--sw); height: auto;
+  top: calc(var(--slot) - var(--sw) * 0.0846); --sw: calc(var(--rw) + 150px); overflow: visible;
+  filter: drop-shadow(0 16px 18px rgba(23, 45, 99, 0.16));
+}
+.sh-back { fill: #172d63; }
+.sh-body { fill: #fffdf6; stroke: #172d63; stroke-width: 2.4; }
+.sh-edge { stroke: #172d63; stroke-width: 1.4; opacity: .45; }
+.sh-shade { fill: #ece5d4; }
+.sh-lip { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .9; }
+.sh-foot { fill: #172d63; }
+.sh-vents rect { fill: #e9e2d0; stroke: #172d63; stroke-width: 1.4; }
+.sh-switch { fill: #fffdf6; stroke: #172d63; stroke-width: 2; }
+.sh-rocker { stroke: #172d63; stroke-width: 2.4; stroke-linecap: round; transform-origin: 417px 94px; transition: transform .25s ease; transform: rotate(-12deg); }
+.rent[data-feeding="true"] .sh-rocker { transform: rotate(12deg); }
+.sh-slot { fill: #0c2152; }
+.sh-teeth rect { fill: #e0482b; }
+.sh-led { fill: #e0482b; stroke: #172d63; stroke-width: 2; transition: fill .25s ease; }
+.rent[data-feeding="true"] .sh-led { fill: #3fbf6a; filter: drop-shadow(0 0 5px rgba(63, 191, 106, .8)); }
+
+@media (max-width: 760px) {
+  /* the copy sits on its own band at the top; the printer hangs under it */
+  .rent-copy { left: 18px; right: 18px; width: auto; bottom: auto; top: 0; height: 156px; }
+  .rent-pay { top: 12px; font-size: 30px; transform: translateY(calc(var(--out) * -24px)); }
+  .rent-then { top: 6px; }
+  .rent-kicker { font-size: 15px; margin-bottom: 4px; }
+  .rent-shred { font-size: 76px; }
+  .rent-machine { --cx: 50%; --rw: 250px; --top: 160px; }
+  .receipt { padding: 22px 18px 28px; font-size: 14px; }
+  .r-title { font-size: 18px; }
+  .r-head, .r-to { font-size: 14px; }
+  .r-to b { font-size: 15px; }
+  .r-month h3 { font-size: 14px; }
+  .shredder { --sw: calc(var(--rw) + 96px); }
+}

@@ -1,0 +1,16 @@
+/* The request that drifts into the clearing. JS moves and tilts it (position: fixed, the clearing's coordinates);
+   --open runs 0 to 1 as the slip unfolds into a card. */
+.rest { position: fixed; left: 0; top: 0; z-index: 4; width: 17.5rem; min-height: 6.9rem; padding: .95rem 1.05rem 1rem; --open: 0;
+  background: color-mix(in srgb, var(--slip, #ffc6c0), #fffdf4 calc(var(--open) * 100%)); border: 1.5px solid #243c60; border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(36, 60, 96, .2), 0 22px 22px -22px rgba(11, 38, 96, .6); transform-origin: 50% 50%; will-change: transform; }
+.rest::before { content: ''; position: absolute; left: 11%; right: 38%; top: 34%; height: 2px; background: #243c60; opacity: calc(.4 * (1 - var(--open) * 1.6)); box-shadow: 0 9px 0 #243c60; }
+.rest[hidden] { display: none; }
+.rest-swatch { position: absolute; left: .85rem; top: -.5rem; width: 1.4rem; height: .9rem; border: 1.5px solid #243c60; border-radius: 3px; opacity: var(--open); }
+.rest-body { opacity: clamp(0, calc(var(--open) * 1.7 - .55), 1); }
+.rest-title { font-size: 1.12rem; line-height: 1.28; font-weight: 640; letter-spacing: -.02em; color: var(--ink); }
+.rest-title span { font-weight: 500; color: var(--muted); }
+.rest-actions { display: flex; gap: .55rem; margin-top: .8rem; }
+.rest-actions .btn { min-height: 2.1rem; padding: 0 1.05rem; background-color: transparent; }
+.rest-actions .btn-say { background: var(--vermilion); }
+.rest[data-state="fall"] .rest-actions, .rest[data-state="unfold"] .rest-actions { pointer-events: none; }
+@media (max-width: 760px) { .rest { width: 15.5rem; } }

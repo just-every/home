@@ -1,7 +1,15 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist/', 'site/', '.wrangler/', 'cloudflare-env.d.ts'] },
+  {
+    ignores: [
+      'dist/',
+      'site/',
+      'variations/',
+      '.wrangler/',
+      'cloudflare-env.d.ts',
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     rules: {

@@ -1,0 +1,47 @@
+/* The lights: the hall of lamps round you and one master switch. */
+.lights { position: relative; height: 260vh; margin-top: -100vh; pointer-events: none; }   /* starts as the night stage unpins: nothing of it scrolls up under the nav */
+/* it overlaps the night's last screen, where the 7:00 sheets are answered: only its own switch takes the pointer */
+.master-switch { pointer-events: auto; }
+.lights-stage {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: clamp(110px, 17vh, 180px) var(--hpad) clamp(60px, 11vh, 120px); text-align: center; opacity: 0; visibility: hidden;
+}
+.lights h2 {
+  /* over the brightest picture on the page the cream is lifted a step and held off the lamps by a close dark halo,
+     so it reads as bright as the hero's headline does over the night sky */
+  margin: 0; max-width: 16ch; color: #fff7e6; font-size: clamp(40px, calc(5.6 * var(--u)), 86px); font-weight: 720;
+  line-height: 1; letter-spacing: -.045em; text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(14, 24, 50, .55), 0 2px 22px rgba(14, 24, 50, .95), 0 0 64px rgba(14, 24, 50, .8);
+}
+.master { display: grid; justify-items: center; gap: 30px; }
+.master-switch { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22px; }
+.master-switch:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
+.master-switch:hover .master-plate { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 20px 60px rgba(0, 0, 0, .55), 0 0 0 4px rgba(247, 235, 211, .35), 0 0 80px rgba(255, 190, 110, .35); }
+.master-switch:active .master-plate { transform: translateY(1px); }
+.master-plate {
+  position: relative; display: block; width: 96px; height: 150px; border-radius: 20px;
+  background: linear-gradient(160deg, #f8ecd2, #dccaa4 70%, #c9b48a); border: 2px solid #6d5e43;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 20px 60px rgba(0, 0, 0, .55), 0 0 80px rgba(255, 190, 110, .25);
+}
+.master-plate::before {
+  content: ''; position: absolute; left: 50%; top: 30px; bottom: 30px; width: 20px; margin-left: -10px; border-radius: 10px;
+  background: #1b2240; box-shadow: inset 0 3px 6px rgba(0, 0, 0, .6);
+}
+.master-lever {
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 62px; margin: -62px 0 0 -8px; border-radius: 8px;
+  background: linear-gradient(90deg, #8a8f9e, #e6e8ee 45%, #9aa0ae); transform-origin: 50% 100%; transform: rotate(-12deg);
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.master-lever::after {
+  content: ''; position: absolute; left: 50%; top: -16px; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a6a, var(--verm) 55%, #a92b14); box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+}
+.master-switch[aria-checked="false"] .master-lever { transform: rotate(192deg); }
+.master-label {
+  display: flex; gap: 16px; padding: 7px 16px 7px 18px; border-radius: 999px; background: rgba(14, 24, 50, .92); border: 1px solid rgba(247, 235, 211, .2);
+  font-size: 15px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: rgba(247, 235, 211, .5); box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.master-switch[aria-checked="true"] + .master-label .on, .master-switch[aria-checked="false"] + .master-label .off { color: var(--cream); }
+@media (max-width: 760px) {
+  .master-plate { width: 80px; height: 124px; }
+}

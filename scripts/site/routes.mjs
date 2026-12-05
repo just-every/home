@@ -2,12 +2,14 @@
 // dist/_redirects (applied by Cloudflare before any file is served),
 // dist/sitemap.xml and dist/robots.txt. Every page folder also answers its
 // address without the trailing slash with a 301, so the old site's links
-// (/uptime, /contact) keep their search ranking.
+// (/uptime, /contact) keep their search ranking. The A/B test's arm pages
+// (/h/<id>/, noindex) and the unlisted pages (paths.mjs) are left out of the
+// sitemap.
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { lastModified } from './lastmod.mjs';
-import { DIST, ORIGIN } from './paths.mjs';
+import { ARM_PAGES, DIST, ORIGIN, UNLISTED } from './paths.mjs';
 
 /**
  * Old addresses with no page of the same name. From the live sitemap (3 Dec
@@ -83,8 +85,9 @@ export function writeRoutes(pages) {
   const rules = redirectRules(pages);
   writeFileSync(join(DIST, '_redirects'), `${rules.join('\n')}\n`);
 
-  const days = lastModified(pages);
-  const urls = pages
+  const listed = pages.filter(page => !page.startsWith(`${ARM_PAGES}/`) && !UNLISTED.has(page));
+  const days = lastModified(listed);
+  const urls = listed
     .map(page => `  <url><loc>${ORIGIN}/${page}</loc><lastmod>${days.get(page)}</lastmod></url>`)
     .join('\n');
   writeFileSync(
@@ -95,5 +98,5 @@ export function writeRoutes(pages) {
     join(DIST, 'robots.txt'),
     `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`
   );
-  return { redirects: rules.length, sitemap: pages.length };
+  return { redirects: rules.length, sitemap: listed.length };
 }

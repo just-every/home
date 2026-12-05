@@ -1,0 +1,10 @@
+/* The sections under the hero: paper, Inter, the kit's column. */
+.after { position: relative; background: var(--paper, #f2ecdf); color: #172d63; font-feature-settings: 'ss01', 'cv11'; }
+.after h2, .after h3 { font-family: 'Inter', system-ui, sans-serif; }
+.after .wrap { width: min(100% - 2 * var(--hpad), 1290px); margin-inline: auto; padding: 0; }
+.nb { white-space: nowrap; }
+/* the hero's last frame melts into the paper as the sections rise over it: a rising edge of paper, never a cut */
+.after::before {
+  content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: -16vh; height: 16vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), var(--paper, #f2ecdf));
+}

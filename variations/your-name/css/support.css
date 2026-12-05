@@ -1,0 +1,160 @@
+/* {Name}'s support desk: the headline and the big conversation card on the left; on the right a wall of tickets
+   (CSS 3D) that runs away into the distance and keeps sliding toward you past a green answering line (support.js). */
+.after { position: relative; background: var(--paper); font-family: 'Inter', system-ui, sans-serif; }
+.after::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -14vh; height: 14vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), var(--paper));
+}
+.support { position: relative; height: 230vh; }
+.sp-stage { --side: min(540px, 38vw); position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: hidden; }
+
+/* the left column: headline over the big card, centred on the stage */
+.sp-side {
+  position: absolute; z-index: 3; left: var(--hpad); top: 0; bottom: 0; width: var(--side);
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(26px, calc(2.8 * var(--u)), 48px);
+}
+.sp-title {
+  margin: 0; font-weight: 700; font-size: clamp(34px, calc(4.4 * var(--u)), 96px); line-height: 1.02;
+  letter-spacing: -0.04em; color: #06265c; text-wrap: balance; overflow-wrap: anywhere;
+}
+
+/* the wall, in perspective; its floor and the answering line live in its plane */
+.sp-world {
+  position: absolute; inset: 0; perspective: 1400px; perspective-origin: 56% 46%;
+  /* the queue's near end slides away under the paper beside the headline */
+  -webkit-mask-image: linear-gradient(to right, transparent calc(var(--hpad) + var(--side)), #000 calc(var(--hpad) + var(--side) + 90px));
+  mask-image: linear-gradient(to right, transparent calc(var(--hpad) + var(--side)), #000 calc(var(--hpad) + var(--side) + 90px));
+}
+.sp-wall {
+  position: absolute; left: calc(var(--hpad) + var(--side) + clamp(30px, calc(4.2 * var(--u)), 80px)); top: calc(50% - var(--wall-h, 600px) / 2);
+  width: 0; height: var(--wall-h, 600px); transform-origin: 0 50%; transform: rotateY(32deg); transform-style: preserve-3d;
+}
+/* the floor the wall stands on: ruled paper running toward you, darkened where it meets the wall */
+.sp-floor {
+  position: absolute; left: -600px; top: calc(var(--wall-h, 600px) + 30px); width: calc(var(--wall-w, 1400px) + 1000px); height: 900px;
+  transform-origin: 50% 0; transform: rotateX(90deg);
+  background:
+    linear-gradient(to bottom, rgba(11, 38, 96, .16), rgba(11, 38, 96, 0) 90px),
+    linear-gradient(rgba(11, 38, 96, .16) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(11, 38, 96, .16) 1.5px, transparent 1.5px) 0 0 / 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 52% 70% at 50% 0, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 70% at 50% 0, #000 30%, transparent 100%);
+}
+.sp-line {
+  position: absolute; z-index: 2; left: var(--line-x, 600px); top: -58px; width: 4px; height: calc(var(--wall-h, 600px) + 96px); margin-left: -2px;
+  transform: translateZ(-2px); border-radius: 2px; pointer-events: none;
+  background: linear-gradient(to bottom, #1f9a6a 0, #1f9a6a 82%, rgba(31, 154, 106, 0));
+  box-shadow: 0 0 0 5px rgba(31, 154, 106, .14), 0 0 26px 6px rgba(31, 154, 106, .22);
+}
+.sp-line-tag {
+  position: absolute; left: 50%; bottom: 100%; translate: -50% -10px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 7px 14px 7px 8px; border: 1.5px solid #145c43; border-radius: 999px; background: #fffcf4;
+  box-shadow: 0 6px 14px -8px rgba(11, 38, 96, .45); font-size: 17px; font-weight: 650; color: #145c43;
+}
+.sp-line-tag img { width: 24px; height: 24px; }
+.sp-line-tag::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1f9a6a; animation: sp-pulse 1.6s ease-in-out infinite; }
+@keyframes sp-pulse { 50% { opacity: .25; } }
+
+/* one ticket: who wrote and from where, the question, and under it the reply (or that it is still waiting) */
+.sp-t {
+  position: absolute; left: 0; top: 0; width: var(--cw, 320px); height: var(--ch, 190px); padding: 14px 16px 14px;
+  border: 1.5px solid #0b2660; border-radius: 14px; background: #fffcf4; color: #0b2660; visibility: hidden;
+  box-shadow: inset 0 1.5px 0 #fff, 0 2px 0 rgba(11, 38, 96, .22), 4px 8px 0 -2px rgba(11, 38, 96, .1), 0 18px 30px -22px rgba(11, 38, 96, .5);
+  will-change: transform, opacity; transition: border-color .3s ease; cursor: default; overflow: hidden;
+}
+.sp-t-head { display: flex; align-items: center; gap: 10px; margin: 0; }
+.sp-t-face { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(11, 38, 96, .55); font-size: 14px; font-weight: 700; }
+.sp-t-who { flex: 1; min-width: 0; display: grid; gap: 1px; line-height: 1.15; }
+.sp-t-who b { font-size: 15px; font-weight: 650; }
+.sp-t-ch { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 500; color: #50688e; white-space: nowrap; }
+.sp-t-ch i { display: block; width: 15px; height: 15px; }
+.sp-t-ch svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+/* the state in the corner: a vermilion dot while waiting, a green tick once answered */
+.sp-t-state { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; }
+.sp-t-state::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--verm); box-shadow: 0 0 0 4px rgba(224, 72, 43, .16); transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), opacity .2s ease; }
+.sp-t-state::after { content: ''; position: absolute; left: 8px; top: 4.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.2px 2.2px 0; rotate: 45deg; opacity: 0; }
+.sp-t-q { margin: 11px 0 0; font-size: 18px; font-weight: 650; line-height: 1.22; letter-spacing: -0.012em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.sp-t-a { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 70px; border-radius: 10px; }
+.sp-t-wait {
+  position: absolute; inset: 0; display: flex; align-items: center; margin: 0; padding: 0 12px; border-radius: 10px;
+  background: repeating-linear-gradient(-45deg, rgba(11, 38, 96, .035) 0 6px, transparent 6px 12px), rgba(11, 38, 96, .045);
+  box-shadow: inset 0 0 0 1px rgba(11, 38, 96, .1); font-size: 14px; font-weight: 550; color: #b23b22; transition: opacity .2s ease;
+}
+.sp-t-reply {
+  position: absolute; inset: 0; padding: 8px 12px; border-radius: 10px; background: #dcf2e5; box-shadow: inset 0 0 0 1.5px #86c9a8;
+  clip-path: inset(0 100% 0 0 round 10px); transition: clip-path .5s cubic-bezier(.3, .8, .2, 1);
+}
+.sp-t-by { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; line-height: 1.2; font-weight: 600; color: #145c43; }
+.sp-t-by b { font-weight: 750; min-width: 0; }   /* a long name wraps, never cut */
+.sp-t-ok { flex: none; position: relative; width: 15px; height: 15px; border-radius: 50%; background: #1f9a6a; }
+.sp-t-ok::after { content: ''; position: absolute; left: 4.6px; top: 2.2px; width: 3.6px; height: 7.5px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
+.sp-t-text { margin: 3px 0 0; font-size: 14px; line-height: 1.22; color: #183a35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.sp-t.on { border-color: #145c43; }
+.sp-t.on .sp-t-reply { clip-path: inset(0 0 0 0 round 10px); }
+.sp-t.on .sp-t-wait { opacity: 0; transition-delay: .25s; }
+.sp-t.on .sp-t-state { background: #1f9a6a; }
+.sp-t.on .sp-t-state::before { scale: 0; opacity: 0; }
+.sp-t.on .sp-t-state::after { opacity: 1; transition: opacity .2s ease .15s; }
+.sp-t:not(.on):hover { border-color: #1f9a6a; }
+/* the moment the line reaches a card: a green breath round it */
+.sp-t.flash { animation: sp-flash .7s cubic-bezier(.2, .7, .2, 1); }
+@keyframes sp-flash { 0% { box-shadow: 0 0 0 0 rgba(31, 154, 106, .55), 0 18px 30px -22px rgba(11, 38, 96, .5); } 100% { box-shadow: 0 0 0 14px rgba(31, 154, 106, 0), 0 18px 30px -22px rgba(11, 38, 96, .5); } }
+
+/* the big card: the conversation being answered right now */
+.sp-card {
+  position: relative; width: 100%; padding: 22px;
+  border: 2px solid #0b2660; border-radius: 20px; background: #fffcf4; color: #0b2660;
+  box-shadow: inset 0 2px 0 #fff, 0 3px 0 #0b2660, 10px 14px 0 -2px rgba(11, 38, 96, .12), 0 34px 60px -30px rgba(11, 38, 96, .55);
+}
+.sp-q { display: flex; gap: 12px; margin: 0; padding: 14px 16px; border-radius: 14px; background: #ece6f7; box-shadow: inset 0 0 0 1px rgba(91, 70, 160, .14); font-size: clamp(18px, calc(1.45 * var(--u)), 26px); font-weight: 650; line-height: 1.25; letter-spacing: -0.012em; }
+.sp-face { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #c9bde9; box-shadow: inset 0 0 0 1.5px rgba(11, 38, 96, .55); font-size: 18px; font-weight: 700; }
+.sp-from { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #50688e; }
+.sp-a { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(11, 38, 96, .04); box-shadow: inset 0 0 0 1px rgba(11, 38, 96, .08); transition: background .3s ease, box-shadow .3s ease; }
+.sp-card.writing .sp-a, .sp-card.answered .sp-a { background: #dff3e8; box-shadow: inset 0 0 0 1.5px #8ccfb0; }
+.sp-a-head { position: relative; display: flex; align-items: center; gap: 8px; min-height: 28px; margin: 0; font-size: 14px; font-weight: 650; }
+.sp-a-head img { width: 28px; height: 28px; }
+.sp-a-state { margin-left: auto; font-size: 14px; font-weight: 600; color: #1f7a55; opacity: 0; transition: opacity .2s ease; }
+.sp-card.writing .sp-a-state { opacity: 1; }
+.sp-tick { position: absolute; right: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: #1f9a6a; scale: 0; transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.sp-tick::after { content: ''; position: absolute; left: 9px; top: 5px; width: 6px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.sp-card.answered .sp-tick { scale: 1; }
+.sp-reply { min-height: 3.9em; margin: 10px 0 0; font-size: clamp(17px, calc(1.32 * var(--u)), 23px); line-height: 1.3; color: #12302c; }
+.sp-caret { display: inline-block; width: .5em; height: .09em; margin-left: 2px; background: var(--verm); vertical-align: baseline; animation: blink 1.06s steps(1) infinite; }
+.sp-card.answered .sp-caret { display: none; }
+.sp-sign { margin: 8px 0 0; font-size: clamp(15px, calc(1.15 * var(--u)), 20px); font-weight: 700; color: #145c43; opacity: 0; transition: opacity .3s ease; overflow-wrap: anywhere; }
+.sp-card.answered .sp-sign { opacity: 1; }
+
+@media (max-width: 760px) {
+  .sp-side { left: 12px; right: 12px; width: auto; justify-content: space-between; padding: 14px 0 32px; gap: 0; }
+  .sp-title { text-align: center; font-size: clamp(28px, 8.2vw, 38px); }
+  /* the queue's near end slips off the left edge under a short fade, so no half-gone card stands at the edge */
+  .sp-world { perspective: 760px; perspective-origin: 30% 46%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 44px); mask-image: linear-gradient(to right, transparent 0, #000 44px); }
+  .sp-wall { left: 10px; top: calc(50% - var(--wall-h, 316px) / 2 - 44px); transform: rotateY(34deg); }
+  .sp-line { top: -40px; height: calc(var(--wall-h, 316px) + 70px); }
+  .sp-line-tag { font-size: 14px; padding: 5px 11px 5px 6px; gap: 6px; translate: -50% -6px; }
+  .sp-line-tag img { width: 20px; height: 20px; }
+  .sp-t { padding: 10px 11px; border-radius: 12px; }
+  .sp-t-head { gap: 8px; }
+  .sp-t-face { width: 28px; height: 28px; font-size: 14px; }
+  .sp-t-who b { font-size: 14px; }
+  .sp-t-ch { font-size: 14px; }
+  .sp-t-ch i { width: 13px; height: 13px; }
+  .sp-t-state { width: 18px; height: 18px; }
+  .sp-t-state::before { inset: 5px; }
+  .sp-t-state::after { left: 6.5px; top: 3.5px; width: 4px; height: 8px; border-width: 0 2px 2px 0; }
+  .sp-t-q { margin-top: 8px; font-size: 15.5px; }
+  .sp-t-a { left: 9px; right: 9px; bottom: 9px; height: 70px; }
+  .sp-t-wait { font-size: 14px; padding: 0 9px; }
+  .sp-t-reply { padding: 6px 9px; }
+  .sp-t-by { font-size: 14px; gap: 5px; }
+  .sp-t-ok { width: 13px; height: 13px; }
+  .sp-t-ok::after { left: 3.9px; top: 1.7px; width: 3.2px; height: 6.5px; }
+  .sp-t-text { font-size: 14px; margin-top: 1px; }
+  .sp-card { padding: 12px; border-radius: 16px; }
+  .sp-q { gap: 10px; padding: 9px 11px; font-size: 15px; border-radius: 11px; }
+  .sp-from { font-size: 14px; margin-bottom: 2px; }
+  .sp-face { width: 30px; height: 30px; font-size: 14px; }
+  .sp-a { margin-top: 10px; padding: 10px 12px; border-radius: 11px; }
+  .sp-reply { min-height: 3.9em; margin-top: 6px; font-size: 15px; }
+  .sp-sign { font-size: 14px; margin-top: 4px; }
+}

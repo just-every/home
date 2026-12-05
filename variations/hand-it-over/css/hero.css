@@ -1,0 +1,64 @@
+/* the hero: the unlit world, the dare, and the lever across its foot */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--paper); }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s ease; touch-action: pan-y; }
+.scene-on #scene { opacity: 1; }
+/* the no-WebGL picture is the unlit hall itself (check/fallback.mjs), warm paper as drawn */
+.hero-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.no-webgl .hero-still { display: block; }
+
+.hero-copy { position: absolute; left: 0; right: 0; top: clamp(96px, 15vh, 150px); z-index: 4; text-align: center; pointer-events: none; }
+.hero-copy .clear-box { display: inline-block; max-width: min(1240px, 92vw); pointer-events: auto; }
+.hero h1 {
+  position: relative; z-index: 1; display: grid; place-items: center; font-weight: 750; font-size: clamp(44px, 6.6vw, 112px); line-height: 1;
+  letter-spacing: -0.05em; color: #06265c;
+}
+/* the dare and "Good." share one cell: "Good." lands twice the old size and the copy under it makes room */
+.hero h1 span { grid-area: 1 / 1; display: block; }
+.hero h1 .h-dare { transition: opacity .1s ease, transform .2s ease; }
+.hero h1 .h-good {
+  font-size: 1em; line-height: .95; letter-spacing: -0.065em; opacity: 0; transform: scale(.4) rotate(-6deg); color: #06265c;
+  transition: opacity .12s ease, transform .3s ease, font-size .32s cubic-bezier(.3, 1.3, .5, 1);
+}
+.hero.is-all h1 .h-dare { opacity: 0; transform: scale(.9); }
+.hero.is-all h1 .h-good { font-size: min(2.9em, 34vw); opacity: 1; transform: rotate(-2deg); animation: good-lands .62s cubic-bezier(.2, .9, .3, 1) both; }
+/* dropped from above the page and slammed down, a short squash on impact */
+@keyframes good-lands {
+  0% { opacity: 0; transform: translateY(-30%) scale(1.9) rotate(-9deg); }
+  38% { opacity: 1; transform: translateY(2%) scale(.9, .84) rotate(-1deg); }
+  56% { transform: translateY(-1%) scale(1.05, 1.07) rotate(-2.5deg); }
+  100% { transform: rotate(-2deg); }
+}
+.hero.is-all .hero-copy { animation: impact .42s ease .2s; }
+@keyframes impact { 20% { transform: translate(5px, 6px); } 45% { transform: translate(-4px, -3px); } 70% { transform: translate(2px, 2px); } }
+/* the line under the headline and the button: once the whole hall is alight (and the hit has passed), a soft
+   clearing of paper settles behind them so every word reads over the colour */
+.hero-act { position: relative; isolation: isolate; }
+.hero-act::before {
+  content: ''; position: absolute; z-index: -1; inset: -14px -56px -18px; border-radius: 48px; background: var(--paper);
+  filter: blur(20px); opacity: 0; transition: opacity .5s ease; pointer-events: none;
+}
+.hero.is-all .hero-act::before { opacity: .93; transition: opacity .7s ease .75s; }
+/* and a band of paper under the header, as on the home page past its landing */
+.hero::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 140px; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, .95) 0, rgba(242, 236, 223, .85) 50%, rgba(242, 236, 223, 0));
+  opacity: 0; transition: opacity .5s ease;
+}
+.hero.is-all::after { opacity: 1; transition: opacity .7s ease .75s; }
+.br-narrow { display: none; }
+.hero .sub { margin: 22px auto 0; max-width: 36em; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.4; color: #203c70; text-wrap: balance; }
+.hero .btn-primary { margin-top: 26px; }
+.hero.is-all .btn-primary { animation: beckon 1.6s ease-in-out .6s infinite; }
+@keyframes beckon { 0%, 100% { transform: none; } 50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(224, 72, 43, .18); } }
+
+@media (max-width: 760px) {
+  .br-wide { display: none; }
+  .br-narrow { display: inline; }
+  .hero h1 { font-size: clamp(34px, 10.4vw, 44px); line-height: 1.02; }
+  .hero::after { height: 96px; }
+}
+@media (max-width: 860px) {
+  .hero-copy { top: 84px; }
+  .hero .sub { font-size: 16px; margin-top: 14px; max-width: 22em; }
+  .hero .btn-primary { margin-top: 18px; height: 48px; }
+}

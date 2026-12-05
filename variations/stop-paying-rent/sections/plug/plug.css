@@ -1,0 +1,103 @@
+/* "Pull the plug. Watch nothing go dark." (plug.js): eight lanes of running work on a board in a drawn room, beside a
+   wall socket marked Subscription with the plug in it. Pulled, the room dims for a moment and the work runs on. */
+.plug { overflow-x: clip; padding: clamp(70px, 8vw, 130px) 0 clamp(80px, 9vw, 150px); }
+.plug-head h2 {
+  margin: 0 0 clamp(18px, 1.8vw, 28px); max-width: 11em; color: #06265c; font-weight: 700;
+  font-size: clamp(40px, calc(5.4 * var(--u)), 104px); line-height: 0.96; letter-spacing: -0.052em; text-wrap: balance;
+}
+.plug-lede {
+  margin: calc(-0.6 * var(--u)) 0 clamp(28px, 3vw, 48px); max-width: 34em;
+  font-size: clamp(17px, calc(1.32 * var(--u)), 24px); line-height: 1.45; color: #1c3466; text-wrap: pretty;
+}
+.plug-scene {
+  --pad: clamp(22px, 2.6vw, 40px);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 40%, 540px); align-items: center; gap: clamp(8px, 1.4vw, 24px);
+  min-height: clamp(420px, 34vw, 540px); border-radius: 18px; padding: var(--pad);
+  /* a drawn room: a pale wall, a ruled skirting and a floor band along its foot */
+  background:
+    linear-gradient(to bottom, transparent calc(100% - 46px), #172d63 calc(100% - 46px), #172d63 calc(100% - 44px), transparent calc(100% - 44px)),
+    repeating-linear-gradient(90deg, rgba(23, 45, 99, .07) 0 1px, transparent 1px 22px) bottom / 100% 44px no-repeat,
+    linear-gradient(#fbf7ec, #f6f0e2);
+  box-shadow: 0 0 0 1.6px #172d63, 0 4px 0 1.6px #172d63;
+}
+/* the scare: the whole room dims for a moment when the plug comes out, and comes straight back */
+.plug-scene::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(120% 120% at 85% 50%, rgba(8, 22, 60, .62), rgba(8, 22, 60, .38)); opacity: 0;
+}
+.plug.is-tested .plug-scene::after { animation: pl-dim 1.5s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pl-dim { 0% { opacity: 0; } 22% { opacity: 1; } 48% { opacity: .9; } 100% { opacity: 0; } }
+.plug-board {
+  position: relative; display: grid; gap: clamp(7px, .8vw, 12px); padding: clamp(12px, 1.4vw, 20px); border-radius: 14px; background: #fffdf6;
+  box-shadow: 0 0 0 1.6px #172d63, 0 4px 0 1.6px #172d63, 0 26px 40px -18px rgba(23, 45, 99, .35); overflow: hidden; z-index: 3;
+}
+.pl-lane {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 7.5em) 1fr auto; align-items: center; gap: 12px;
+  padding: 7px 12px 7px 8px; border-radius: 10px; background: color-mix(in srgb, var(--pastel) 62%, #fffdf4);
+  box-shadow: 0 0 0 1.2px #172d63;
+}
+.pl-tile { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 24%; background: #fffdf4; box-shadow: 0 0 0 1.2px #172d63; }
+.pl-tile img { width: 72%; height: 72%; object-fit: contain; }
+.pl-name { font-weight: 650; font-size: 15px; letter-spacing: -0.015em; color: #06265c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-track { position: relative; display: flex; gap: 10px; overflow: hidden; height: 31px; padding: 0 2px; white-space: nowrap; }
+.pl-card { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; height: 28px; margin-top: 1px; padding: 0 12px; border-radius: 7px; background: #fffdf6; box-shadow: 0 0 0 1.2px #172d63, 0 2px 0 #172d63; font-size: 13px; font-weight: 550; color: #172d63; }
+.pl-card::before { content: ''; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #3fbf6a; box-shadow: 0 0 0 1px #172d63; }
+.pl-lamp { width: 14px; height: 14px; border-radius: 50%; background: #ffd75e; box-shadow: 0 0 0 1.4px #172d63, 0 0 12px 3px rgba(255, 190, 60, .65); }
+.pl-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(5, 12, 36, .9), rgba(5, 12, 36, .7) 60%, rgba(5, 12, 36, 0)); transform: translateX(105%); }
+
+/* the wall: the inked socket and plug (plug-art.svg), reaching the room's right wall so the cable always leaves
+   through it; an invisible button sits on the plug's body and travels with it (plug-pull.js) */
+.plug-wall { position: relative; z-index: 4; align-self: center; margin-right: calc(-1 * var(--pad) + 1.6px); }
+.plug-art svg { display: block; width: 100%; height: auto; }
+.plug-art #spark { opacity: 0; }
+.plug-wall.is-sparked #spark { animation: pl-spark .7s cubic-bezier(.2, .8, .4, 1) both; }
+@keyframes pl-spark { 0% { opacity: 0; } 12% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.plug-art .socket-name { font: 750 6.4px 'Inter', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; fill: #e0482b; transition: fill .4s ease; }
+.plug.is-pulled .plug-art .socket-name { fill: #9aa3b5; }
+.plug-grab {
+  position: absolute; left: 26%; top: 19%; width: 31%; height: 40%; padding: 0; border: 0; border-radius: 22%;
+  background: none; cursor: grab; touch-action: none;
+}
+.plug-grab:active { cursor: grabbing; }
+.plug-grab:focus-visible { outline: 2px solid #e0482b; outline-offset: 4px; }
+.plug.is-pulled .plug-grab { cursor: default; }
+/* while it waits, the plug gives a small tug of its own along its axis */
+.plug:not(.is-pulled) .plug-art #plug { animation: plug-tug 2.8s ease-in-out infinite; }
+@keyframes plug-tug { 0%, 76%, 100% { translate: 0 0; } 83% { translate: 7px 3.9px; } 90% { translate: 2px 1.1px; } }
+/* the one cue: what to do with the plug, along its pull, gone once it is out */
+.plug-cue {
+  position: absolute; left: 60%; top: 27%; white-space: nowrap;
+  font-size: 14px; font-weight: 650; letter-spacing: -0.01em; color: #e0482b; transition: opacity .3s ease;
+}
+.plug-cue::after { content: '\00a0\2198'; }
+.plug.is-pulled .plug-cue { opacity: 0; }
+
+
+.plug-after {
+  position: absolute; z-index: 4; left: 50%; bottom: 0; transform: translate(-50%, calc(50% + 12px)); margin: 0;
+  padding: 10px 24px; border-radius: 999px; background: #fffdf6; color: #06265c; box-shadow: 0 0 0 1.6px #172d63, 0 3px 0 1.6px #172d63;
+  font-weight: 700; font-size: clamp(20px, 2.2vw, 34px); letter-spacing: -0.02em; white-space: nowrap;
+  opacity: 0; transition: opacity .35s ease, transform .35s ease;
+}
+.plug.is-tested .plug-after, .plug.is-done .plug-after { opacity: 1; transform: translate(-50%, 50%); transition-delay: 1.15s; }
+.plug.is-done .plug-after { transition-delay: 0s; }
+/* the scare: a shadow starts across the lanes from the plug's side, stalls, and falls back */
+.plug.is-tested .pl-shade { animation: pl-scare 1.4s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pl-scare { 0% { transform: translateX(105%); } 38% { transform: translateX(62%); } 52% { transform: translateX(64%); } 100% { transform: translateX(105%); } }
+/* and the answer: every lane flares and runs on faster */
+.plug.is-tested .pl-lane { animation: pl-flare .7s ease-out both; animation-delay: calc(.75s + var(--i) * 60ms); }
+@keyframes pl-flare { 0% { box-shadow: 0 0 0 1px rgba(23,45,99,.35); } 35% { box-shadow: 0 0 0 3px #172d63, 0 0 26px 6px color-mix(in srgb, var(--pastel) 90%, #fff); } 100% { box-shadow: 0 0 0 1px rgba(23,45,99,.35); } }
+.plug.is-tested .pl-lamp { animation: pl-lamp 1.5s ease both; }
+@keyframes pl-lamp { 0%, 100% { box-shadow: 0 0 0 1.4px #172d63, 0 0 12px 3px rgba(255, 190, 60, .65); } 35% { box-shadow: 0 0 0 1.4px #172d63, 0 0 26px 10px rgba(255, 200, 70, .95); } }
+
+@media (max-width: 760px) {
+  .plug-scene { --pad: 12px; grid-template-columns: 1fr; grid-template-rows: auto auto; padding: 12px 12px 26px; }
+  .plug-wall { margin: 4px -10.4px 0 -12px; }
+  .plug-cue { left: 58%; top: 24%; }
+  .plug-lede { font-size: 16px; margin-top: 0; }
+  .pl-lane { grid-template-columns: auto 1fr auto; gap: 8px; padding: 6px 8px; }
+  .pl-name { display: none; }
+  .pl-tile { width: 28px; height: 28px; }
+  .pl-card { font-size: 12px; padding: 0 9px; }
+  .plug-after { font-size: 17px; }
+}

@@ -1,0 +1,54 @@
+/* sticky stages: the section is tall, its pin stays on screen while the canvas behind changes with the scroll */
+.stage-section { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 0 var(--hpad); }
+.touch { height: 210vh; }
+.touch .pin { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(74px, 10vh, 120px); }
+.touch .lede { margin-inline: auto; }
+.chain { height: 220vh; }
+.chain-copy { position: absolute; left: var(--hpad); top: clamp(80px, 11.5vh, 130px); max-width: min(40rem, 62vw); z-index: 2; }
+.chain-copy .lede { margin-top: .6rem; }
+.push { position: absolute; right: var(--hpad); top: clamp(104px, 15vh, 160px); z-index: 3; min-height: clamp(3.4rem, 6vw, 5rem); min-width: clamp(8rem, 14vw, 12rem); border-radius: 999px; font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 720; letter-spacing: -.03em; box-shadow: 0 .14em 0 #a52f17; }
+.push[disabled] { opacity: .8; }
+.only-phone { display: none; }
+.push:active { transform: translateY(.1em); box-shadow: 0 .04em 0 #a52f17; }
+.lane-names { position: absolute; inset: 0; pointer-events: none; }
+.lane-names span { --row: 0; --step: 22px; position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity .25s; }
+.lane-names span::before { content: ''; position: absolute; left: -.5px; top: 0; width: 1px; height: calc(10px + var(--row) * var(--step)); background: rgba(11, 38, 96, .3); }
+.lane-names .n { position: absolute; left: 0; top: calc(10px + var(--row) * var(--step)); transform: translateX(-50%); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+  padding: 1px 7px 2px; border-radius: 999px; background: rgba(248, 244, 235, .92); font-size: 13px; line-height: 16px; font-weight: 650; letter-spacing: -.005em; color: var(--ink); }
+.lane-names .n::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); flex: none; }
+.lane-names { opacity: 0; transition: opacity .3s; }
+.lane-names.on { opacity: 1; }
+.wait { height: 210vh; }
+.wait .pin { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(80px, 12vh, 140px); }
+.wait .big { max-width: 14em; }
+.wait .lede { margin-inline: auto; }
+.asks { position: absolute; inset: 0; pointer-events: none; }
+.ask { position: absolute; left: 0; top: 0; width: min(16.5rem, 40vw); transform: translate(-50%, -100%); pointer-events: auto; background: var(--paper-lift); border: 1.5px solid var(--ink); border-radius: 16px; padding: .85rem .95rem .95rem; text-align: left; filter: drop-shadow(0 5px 0 rgba(11, 38, 96, .88)) drop-shadow(0 14px 14px rgba(11, 38, 96, .12)); transition: opacity .3s; }
+.ask::after { content: ''; position: absolute; left: 50%; bottom: -9.5px; width: 16px; height: 16px; background: var(--paper-lift); border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: translateX(-50%) rotate(45deg); border-radius: 0 0 4px 0; }
+.ask-tool { display: flex; align-items: center; gap: .5rem; }
+.ask-tool img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+.ask small { font-size: .82rem; font-weight: 650; color: var(--muted); }
+.ask b { display: block; font-size: 1.1rem; line-height: 1.22; color: var(--ink); letter-spacing: -.02em; margin: .5rem 0 .75rem; text-wrap: balance; }
+.ask button { width: 100%; min-height: 2.75rem; font-size: 1rem; font-weight: 650; box-shadow: 0 3px 0 #a52f17; transition: transform .1s ease, box-shadow .1s ease, background .15s ease; }
+.ask button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #a52f17; }
+.ask button:active { transform: translateY(2px); box-shadow: 0 1px 0 #a52f17; }
+.ask button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ask.done, .asks.away .ask { opacity: 0; pointer-events: none; }
+.close { height: 140vh; }
+@media (max-width: 760px) {
+  .big { font-size: clamp(2.2rem, 10.4vw, 3rem); }
+  .chain .pin { display: flex; flex-direction: column; align-items: flex-start; padding-top: 72px; }
+  .chain-copy { position: static; max-width: 100%; }
+  .only-phone { display: inline; }
+  .push { position: relative; top: auto; right: auto; margin-top: 1rem; min-height: 3.2rem; min-width: 9rem; font-size: 1.3rem; }
+  .asks { inset: auto 0 58px 0; display: grid; gap: .6rem; justify-items: center; }
+  .ask { position: static; transform: none; width: min(21rem, 90vw); padding: .6rem .8rem; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .8rem; }
+  .ask::after { display: none; }
+  .ask-tool { grid-column: 1; } .ask b { grid-column: 1; margin: .1rem 0 0; font-size: 1rem; } .ask button { grid-column: 2; grid-row: 1 / 3; width: auto; padding: 0 1.2rem; }
+}
+
+/* the headline sits on a veil of paper so the tiles never fight it (over the quilt it is thin at its top edge, so the
+   field reads straight on from the lanes above) */
+.wait .pin::before, .chain .pin::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 46%; pointer-events: none; background: linear-gradient(#f2ecdf 0, rgba(242, 236, 223, .94) 52%, rgba(242, 236, 223, 0)); }
+.wait .pin::before { background: linear-gradient(rgba(242, 236, 223, .35) 0, rgba(242, 236, 223, .9) 30%, rgba(242, 236, 223, .9) 52%, rgba(242, 236, 223, 0)); }

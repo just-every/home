@@ -11,6 +11,8 @@
     "type-check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "site:sync": "node scripts/site/sync.mjs",
+    "ab:sync": "node scripts/site/variations.mjs",
+    "ab:report": "node scripts/ab-report.mjs",
     "build:cloudflare": "node scripts/site/build.mjs && wrangler deploy --dry-run --outdir .wrangler/bundle",
     "preview": "npm run build:cloudflare && npm run db:migrate:local && wrangler dev",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",

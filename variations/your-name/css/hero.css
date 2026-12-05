@@ -1,0 +1,149 @@
+/* The hero: the ask, the giant name field with the wordmark's underscore as its caret, the named state after Enter,
+   the name plates over the districts, and the "never closes" beat further down the track. */
+#plates { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.plate { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; opacity: 0; will-change: transform; }
+.plate-card {
+  position: relative; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 9px 18px 9px 12px; border: 2px solid #0b2660; border-radius: 6px;
+  background: #fffcf4; box-shadow: 0 0 0 4px #fffcf4, 0 0 0 5.5px #0b2660, 0 10px 18px -12px rgba(11, 38, 96, .55);
+  font: 600 24px/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; color: #0b2660;
+}
+.plate-card::before, .plate-card::after { content: ''; position: absolute; bottom: 100%; width: 2px; height: 46px; margin-bottom: 6px; background: #0b2660; }
+.plate-card::before { left: 22px; }
+.plate-card::after { right: 22px; }
+.plate-card img { width: 30px; height: 30px; padding: 3px; border-radius: 6px; background: color-mix(in srgb, var(--pl-ink) 22%, #fffcf4); }
+.plate-card b { white-space: nowrap; }
+/* a long name: the name over its district, beside the mark */
+.plate.stacked .plate-card { display: grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 5px; padding-top: 10px; padding-bottom: 10px; }
+.plate.stacked .plate-card img { grid-row: 1 / span 2; width: 40px; height: 40px; padding: 5px; }
+.plate.stacked .plate-card b { max-width: 13em; white-space: normal; text-wrap: balance; line-height: 1.12; }   /* a long name wraps, never cut */
+.plate.stacked .plate-card i { display: none; }
+.plate.stacked .plate-card span { font-size: .74em; }
+.plate.chained .plate-card::before, .plate.chained .plate-card::after { height: 18px; }
+.plate-card i { font-style: normal; color: var(--pl-ink); font-weight: 700; }
+.plate-card span { color: color-mix(in srgb, var(--pl-ink) 70%, #0b2660); }
+
+/* the ask and the field */
+.copy { position: absolute; z-index: 4; will-change: opacity, transform; }
+.copy-hero { left: 0; right: 0; top: max(calc(9.2 * var(--u)), 13.5vh); text-align: center; padding: 0 var(--hpad); }
+.hero-inner { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.ask { width: fit-content; max-width: 100%; margin-inline: auto; transition: opacity .3s ease; }
+.copy-hero h1 {
+  margin: 0; font-weight: 700; font-size: clamp(32px, calc(4.3 * var(--u)), 104px); line-height: 1.06;
+  letter-spacing: -0.035em; color: #06265c;
+}
+.h1-line { display: block; text-wrap: balance; }
+.copy-hero .sub {
+  margin: calc(1.1 * var(--u)) auto 0; max-width: 46em; font-size: clamp(15px, calc(1.25 * var(--u)), 28px); line-height: 1.4;
+  font-weight: 500; color: #1c3868; text-wrap: balance;
+}
+
+.name-form { position: relative; width: min(100%, calc(66 * var(--u)), 1040px); margin: calc(2.6 * var(--u)) auto 0; }
+.name-field {
+  position: relative; display: flex; align-items: center; height: clamp(84px, calc(9.4 * var(--u)), 190px);
+  padding: 0 clamp(26px, calc(3.6 * var(--u)), 72px); border: 2px solid #0b2660; border-radius: 999px;
+  background: rgba(255, 252, 244, .94); box-shadow: 0 24px 60px -34px rgba(11, 38, 96, .55);
+  transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.typing .name-field { box-shadow: 0 0 0 6px rgba(224, 72, 43, .14), 0 24px 60px -34px rgba(11, 38, 96, .55); }
+.name-field input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  padding-left: clamp(26px, calc(3.6 * var(--u)), 72px); padding-right: clamp(26px, calc(3.6 * var(--u)), 72px);
+  border: 0; border-radius: 999px; background: transparent; outline: none; caret-color: transparent;
+  font: 750 var(--fs, 96px)/1 'Inter', system-ui, sans-serif; letter-spacing: -0.045em; color: #06265c;
+}
+.has-text .name-field input { padding-right: calc(var(--go-w, 220px) + clamp(24px, calc(2.6 * var(--u)), 48px)); }
+.name-field input::placeholder { color: rgba(11, 38, 96, .3); opacity: 1; }
+.name-measure {
+  position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre;
+  font: 750 clamp(42px, calc(6.6 * var(--u)), 132px)/1 'Inter', system-ui, sans-serif; letter-spacing: -0.045em;
+}
+.name-caret {
+  position: absolute; left: clamp(26px, calc(3.6 * var(--u)), 72px); bottom: 26%;
+  width: calc(var(--fs, 96px) * 0.52); height: calc(var(--fs, 96px) * 0.11); margin-left: 0.06em;
+  background: var(--verm); pointer-events: none; animation: blink 1.06s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.name-caret.hold { animation: none; }
+/* the button: a pill that says what it does, appearing with the first letter */
+.name-go {
+  position: absolute; right: clamp(12px, calc(1.3 * var(--u)), 24px); top: 50%; translate: 0 -50%;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  height: clamp(54px, calc(5.6 * var(--u)), 104px); padding: 0 1.15em 0 1.35em; border: 0; border-radius: 999px;
+  font: 650 clamp(16px, calc(1.45 * var(--u)), 28px)/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap;
+  background: var(--verm); color: #fff; cursor: pointer; opacity: 0; scale: .7; pointer-events: none;
+  box-shadow: 0 10px 22px -12px rgba(224, 72, 43, .9);
+  transition: opacity .2s ease, scale .3s cubic-bezier(.3, 1.5, .5, 1), background .15s ease, box-shadow .15s ease;
+}
+.name-go svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s ease; }
+.has-text .name-go { opacity: 1; scale: 1; pointer-events: auto; }
+.name-go:hover { background: #c93a1f; }
+.name-go:hover svg { translate: 3px 0; }
+.name-go:active { scale: .96; }
+.name-go:focus-visible { outline: 3px solid #0b2660; outline-offset: 3px; }
+.name-field.nudge { animation: nudge .4s ease; }
+@keyframes nudge { 25% { translate: -10px 0; } 50% { translate: 8px 0; } 75% { translate: -4px 0; } }
+
+.name-hint { margin: calc(1.3 * var(--u)) 0 0; font-size: clamp(14px, calc(1.05 * var(--u)), 22px); font-weight: 500; color: #2a4478; }
+.name-hint kbd {
+  display: inline-block; padding: 1px 8px 2px; border: 1px solid #50688e; border-bottom-width: 2px; border-radius: 5px;
+  font: inherit; font-size: .9em; font-weight: 600; background: #fffcf4; color: #0b2660;
+}
+.hint-enter { display: none; }
+.has-text .hint-start { display: none; }
+.has-text .hint-enter { display: inline; }
+
+/* named: the ask gives way, the name becomes the headline (wrapping if it must), the hall lifts */
+.named { display: none; }
+.is-named .ask { opacity: 0; pointer-events: none; }
+.is-named .hero-inner { transform: translateY(calc(-1 * var(--ask-h, 0px) + 7vh)); }
+.is-named .name-field, .is-named .name-hint { display: none; }
+.is-named .named { display: block; width: fit-content; max-width: 100%; margin-inline: auto; animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+.named-line { margin: 0; color: #06265c; }
+.named-name {
+  display: block; font-weight: 750; font-size: var(--nfs, 96px); line-height: 1.02; letter-spacing: -0.045em;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.named-tail { display: block; margin-top: calc(0.5 * var(--u)); font-weight: 700; font-size: clamp(30px, calc(4.3 * var(--u)), 96px); line-height: 1.02; letter-spacing: -0.04em; }
+.named-sub { margin: calc(1.2 * var(--u)) auto 0; max-width: 40em; font-size: clamp(15px, calc(1.25 * var(--u)), 28px); line-height: 1.4; font-weight: 500; color: #1c3868; text-wrap: balance; }
+.named-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: calc(1.8 * var(--u)) 0 0; }
+/* the two small actions: outline pills, the header's button style */
+.pill {
+  display: inline-flex; align-items: center; height: clamp(38px, calc(3 * var(--u)), 60px); padding: 0 1.15em;
+  font: 500 clamp(14px, calc(1.05 * var(--u)), 22px)/1 'Inter', system-ui, sans-serif; color: #102f63; white-space: nowrap;
+  background: rgba(255, 252, 244, .86); border: 1px solid var(--ink-line); border-radius: 999px; cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.pill:hover { color: var(--verm); border-color: var(--verm); background: #fffcf4; }
+.pill:active { translate: 0 1px; }
+.pill:focus-visible, .signin:focus-visible, .links a:focus-visible, .logo:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* {Name} never closes */
+.copy-never { left: var(--hpad); bottom: 11vh; max-width: min(calc(60 * var(--u)), 900px); }
+.never-clock { margin: 0; font: 700 clamp(64px, calc(10.5 * var(--u)), 220px)/0.9 'Inter', system-ui, sans-serif; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--verm); }
+.copy-never h2 { margin: calc(0.8 * var(--u)) 0 0; font-weight: 700; font-size: clamp(34px, calc(5 * var(--u)), 110px); line-height: 1; letter-spacing: -0.04em; color: #06265c; text-wrap: balance; }
+
+@media (max-width: 760px) {
+  .copy-hero { top: 80px; padding: 0 16px; }
+  .copy-hero h1 { font-size: clamp(28px, 8.2vw, 38px); line-height: 1.04; }
+  .copy-hero .sub { font-size: 15px; margin-top: 10px; }
+  .name-form { width: 100%; margin-top: 20px; }
+  .name-field { height: 72px; padding: 0 22px; }
+  .name-field input { padding-left: 22px; padding-right: 22px; }
+  .has-text .name-field input { padding-right: 68px; }
+  .name-measure { font-size: 40px; }
+  .name-caret { left: 22px; }
+  .name-go { width: 52px; height: 52px; padding: 0; right: 10px; }
+  .name-go .go-label { display: none; }
+  .name-go svg { width: 24px; height: 24px; }
+  .name-hint { font-size: 14px; margin-top: 12px; }
+  .is-named .hero-inner { transform: translateY(calc(-1 * var(--ask-h, 0px) + 13vh)); }
+  .named-tail { margin-top: 4px; }
+  .named-sub { margin-top: 12px; }
+  .named-actions { margin-top: 18px; gap: 10px; }
+  .copy-never { left: 16px; right: 16px; bottom: 9vh; }
+  .plate-card { font-size: 20px; }
+  .plate-card b { max-width: 7.5em; }
+  .plate.stacked .plate-card b { max-width: 13em; white-space: normal; text-wrap: balance; line-height: 1.12; }   /* a long name wraps, never cut */
+}

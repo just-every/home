@@ -1,0 +1,28 @@
+/* Set piece 1: the tower folds into one desk (sections/tower.js). A tall track; the stage sticks while it folds. */
+.after { background: var(--paper); color: var(--ink); overflow-x: clip; }
+.after h2 { margin: 0; font-weight: 680; letter-spacing: -0.045em; line-height: 1.02; color: #06265c; text-wrap: balance; }
+
+.tower { position: relative; height: 250vh; }
+.tower-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: calc(2 * var(--u));
+  padding: 0 var(--hpad);
+}
+.tower-copy h2 { font-size: clamp(36px, calc(5 * var(--u)), 96px); }
+.tower-sub {
+  margin: calc(1.6 * var(--u)) 0 0; font-size: clamp(20px, calc(2.1 * var(--u)), 40px); font-weight: 600; letter-spacing: -0.025em;
+  color: #203c70; opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease;
+}
+.tower-sub.on { opacity: 1; transform: none; }
+.tower-art { width: 100%; height: min(92vh, 100%); max-height: 900px; display: block; font-family: 'Inter', system-ui, sans-serif; }
+
+.is-still .tower { height: auto; }
+.is-still .tower-stage { position: relative; height: auto; min-height: 100vh; }
+
+@media (max-width: 760px) {
+  .tower { height: 220vh; }
+  .tower-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding: 84px 18px 56px; gap: 8px; }
+  .tower-copy h2 { font-size: clamp(32px, 9.4vw, 42px); }
+  .tower-sub { font-size: 20px; margin-top: 10px; }
+  .tower-art { width: calc(100% + 12px); margin-left: -6px; height: 100%; max-height: none; align-self: center; }
+}

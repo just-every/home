@@ -1,0 +1,172 @@
+/* The fold: one sticky stage (the paper world) under the page's words. The words are ordinary sections that
+   scroll over it; each beat's line stays pinned near the top while its picture plays. */
+:root {
+  --ink: #0b2660; --verm: #d34225; --paper: #f2ecdf;
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; font-size: 16px; line-height: 1.4; }
+a { color: inherit; text-decoration: none; }
+
+/* header: the live page's (the wordmark, the five links, one outline button; a menu on the phone), fixed over the
+   paper with a soft paper fade behind it so nothing in the scene crosses it */
+.nav {
+  position: fixed; z-index: 10; top: calc(1.95 * var(--u)); left: var(--hpad); right: var(--hpad);
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.nav::before {
+  content: ''; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: calc(1.95 * var(--u) + 74px); pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, .92) 0, rgba(242, 236, 223, .8) 55%, rgba(242, 236, 223, 0));
+}
+.nav > * { pointer-events: auto; }
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+.nav .logo-mark { display: block; height: 0.94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.links a { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
+.signin {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
+  border: 1px solid #50688e; border-radius: 999px; background: rgba(242, 236, 223, .55);
+  font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61;
+}
+.links a:hover, .signin:hover { color: var(--verm); }
+.links a:focus-visible, .signin:focus-visible, .logo:focus-visible, .home-menu summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.signin:focus-visible { border-radius: 999px; }
+.home-menu { display: none; }
+
+/* the stage and the beats over it */
+.track { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: none; isolation: auto; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; transition: opacity .35s ease; }
+/* (the paper world fades out under the header, so paper scrolling up under it, the close's sheet or the question riding
+   up on the leaflet, dissolves like the page's words do there instead of being cut off by it) */
+#scene {
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(1.95 * var(--u) + 24px), #000 calc(1.95 * var(--u) + 86px));
+  mask-image: linear-gradient(to bottom, transparent calc(1.95 * var(--u) + 24px), #000 calc(1.95 * var(--u) + 86px));
+}
+.scene-on #scene { opacity: 1; }
+.still { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.beats { position: relative; margin-top: -100vh; margin-top: -100lvh; pointer-events: none; }
+.beat { position: relative; height: var(--h, 100vh); }
+.beat a, .beat button, .beat input, .beat form, .beat label { pointer-events: auto; }
+
+.hero-copy, .cap {
+  text-align: center; padding: 0 20px;
+  text-shadow: 0 0 22px var(--paper), 0 0 10px var(--paper), 0 0 3px var(--paper);
+}
+.hero-copy { padding-top: clamp(96px, 13vh, 150px); }
+.hero-copy h1 {
+  margin: 0; font-size: clamp(38px, 5.2vw, 78px); font-weight: 720; letter-spacing: -.038em; line-height: 1.02; color: var(--ink);
+}
+.hero-copy .sub { margin: 18px auto 0; max-width: 33em; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.45; color: #1f3b68; text-wrap: balance; }
+.btn-primary {
+  display: inline-flex; align-items: center; margin-top: 24px; height: 52px; padding: 0 28px; border-radius: 999px;
+  background: var(--verm); color: #fff; font-weight: 600; font-size: 17px; text-shadow: none;
+  box-shadow: 0 6px 18px rgba(211, 66, 37, .22);
+}
+.btn-primary:hover { background: #c43c1f; }
+.btn-primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn-primary:active { transform: translateY(1px); }
+
+.hero-copy, .cap { transition: opacity .3s ease; }
+.scene-on .is-off .cap, .scene-on .is-off .hero-copy { opacity: 0; }
+/* (the negative margin lets a caption stay pinned to the end of its section, until it fades, instead of riding up under the header) */
+.cap { position: sticky; top: clamp(84px, 11vh, 120px); margin-bottom: -260px; }
+.cap h2 { margin: 0; font-size: clamp(32px, 4.4vw, 64px); font-weight: 720; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.cap p { margin: 12px 0 0; font-size: clamp(15px, 1.3vw, 19px); color: #1f3b68; }
+
+/* controls laid on the paper */
+.approve-live {
+  position: absolute; left: 0; top: 0; z-index: 3; border: 0; border-radius: 999px; padding: 0;
+  background: var(--verm); color: #fff; font: 600 16px 'Inter', sans-serif; cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(211, 66, 37, .45); animation: ask 1.8s ease-out infinite;
+}
+/* (the printed pill is small on a phone: the button's touch area reaches past it) */
+.approve-live::before { content: ''; position: absolute; inset: -14px -10px; }
+.approve-live:hover { background: #c43c1f; }
+.approve-live:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@keyframes ask { 0% { box-shadow: 0 0 0 0 rgba(211, 66, 37, .45); } 100% { box-shadow: 0 0 0 18px rgba(211, 66, 37, 0); } }
+/* the crease grips: a vermilion handle on each movable crease (arrows both ways), and the crease drawn along the paper */
+.creases { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.creases line { stroke: var(--verm); stroke-width: 2.5; stroke-dasharray: 8 7; stroke-linecap: round; opacity: .75; transition: opacity .2s ease, stroke-width .2s ease; }
+.creases line.is-on { stroke-width: 4; stroke-dasharray: none; opacity: 1; }
+.grip {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 58px; height: 38px; margin: -19px 0 0 -29px; padding: 0;
+  border: 2.5px solid #fff; border-radius: 999px; background: var(--verm); cursor: ew-resize; touch-action: none;
+  box-shadow: 0 6px 16px rgba(11, 38, 96, .32), 0 0 0 0 rgba(211, 66, 37, .4);
+  animation: grip-ask 2s ease-out infinite;
+}
+.grip span { position: absolute; inset: 0; }
+.grip span::before, .grip span::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent;
+  transition: transform .2s ease;
+}
+.grip span::before { left: 7px; border-right: 9px solid #fff; }
+.grip span::after { right: 7px; border-left: 9px solid #fff; }
+.grip:hover span::before, .grip.is-drag span::before { transform: translateX(-2px); }
+.grip:hover span::after, .grip.is-drag span::after { transform: translateX(2px); }
+.grip:hover, .grip.is-drag { background: #c43c1f; animation: none; }
+.grip.is-drag { box-shadow: 0 10px 24px rgba(11, 38, 96, .38); }
+.grip:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@keyframes grip-ask { 0% { box-shadow: 0 6px 16px rgba(11, 38, 96, .32), 0 0 0 0 rgba(211, 66, 37, .4); } 100% { box-shadow: 0 6px 16px rgba(11, 38, 96, .32), 0 0 0 14px rgba(211, 66, 37, 0); } }
+
+/* the footer: the live page's (kit shell.css lays it out), on the page's paper */
+.site-foot { position: relative; background: var(--paper); margin-top: 0; padding-top: 40px; padding-bottom: 64px; border-top: 1px solid rgba(11, 38, 96, .12); }
+
+/* the review strip: replays of the one-shot moments, outside the design, shown only with ?review=1 (main.js). A small
+   quiet pill until hovered or focused */
+.review { display: none; }
+.show-review .review {
+  position: fixed; left: 12px; bottom: 12px; z-index: 20; display: flex; gap: 4px; align-items: center;
+  padding: 4px 10px; border-radius: 999px; background: rgba(242, 236, 223, .9); border: 1px solid rgba(11, 38, 96, .16);
+  font: 500 11px/1 'Inter', system-ui, sans-serif; color: rgba(11, 38, 96, .55); opacity: .7;
+  transition: opacity .2s ease, padding .2s ease;
+}
+.review span { padding: 3px 0; }
+.review button {
+  font: inherit; color: var(--ink); max-width: 0; padding: 4px 0; overflow: hidden; white-space: nowrap; opacity: 0;
+  border: 0; border-radius: 999px; background: none; cursor: pointer;
+  transition: max-width .25s ease, opacity .2s ease, padding .25s ease;
+}
+.review:hover, .review:focus-within { opacity: 1; padding: 4px 6px 4px 10px; }
+.review:hover button, .review:focus-within button { max-width: 90px; padding: 4px 8px; opacity: 1; }
+.review button:hover { background: rgba(11, 38, 96, .08); }
+.review button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* no WebGL: the still picture, and the words over it */
+.no-webgl #scene { display: none; }
+.no-webgl .still { display: block; top: 34vh; height: 66vh; object-position: 50% 30%; }
+
+@media (max-width: 760px) {
+  .links { display: none; }
+  .home-menu { display: block; position: relative; margin-inline: auto 8px; }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 999px; cursor: pointer;
+    font-size: 14px; font-weight: 550; list-style: none; color: #102d61;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: #f8f4eb; }
+  .home-menu nav {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: max-content; padding: 8px;
+    border: 1px solid rgba(11, 38, 96, .2); border-radius: 12px; background: #f8f4eb; box-shadow: 0 12px 30px rgba(11, 38, 96, .14);
+  }
+  .home-menu nav a { display: block; padding: 12px 16px; font-size: 15px; font-weight: 550; border-radius: 8px; }
+  .home-menu nav a:hover { background: #efe8da; }
+}
+@media (max-width: 700px) {
+  .nav { top: 14px; left: 16px; right: 16px; }
+  .nav::before { height: 84px; }
+  #scene { -webkit-mask-image: linear-gradient(to bottom, transparent 44px, #000 96px); mask-image: linear-gradient(to bottom, transparent 44px, #000 96px); }
+  .logo { font-size: 20px; }
+  .hero-copy { padding-top: 84px; }
+  .hero-copy h1 { font-size: clamp(28px, 8.6vw, 40px); }
+  .cap { top: 76px; }
+  .cap h2 { font-size: clamp(28px, 8.4vw, 38px); }
+  .cap h2 br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene { transition: none; }
+  .approve-live, .grip { animation: none; }
+}

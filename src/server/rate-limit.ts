@@ -16,12 +16,13 @@ async function hashedKey(scope: string, address: string): Promise<string> {
  * counted separately per scope (wrangler.toml): the forms and search get 10 a
  * minute; the usage beacons (a page view or a click each) get
  * EVENTS_RATE_LIMITER's 120, and the waitlist WAITLIST_RATE_LIMITER's 60 (a
- * room of people on one network may join at once). Throws `rate_limited`
- * when the visitor is over the limit.
+ * room of people on one network may join at once). The A/B test's
+ * assignment count (not the page) gets RATE_LIMITER's 10, so a script cannot
+ * pad an arm. Throws `rate_limited` when the visitor is over the limit.
  */
 export async function takeRateLimit(
   env: CloudflareEnv,
-  scope: 'match' | 'suggest' | 'contact' | 'events' | 'waitlist',
+  scope: 'match' | 'suggest' | 'contact' | 'events' | 'waitlist' | 'assign',
   address: string
 ): Promise<void> {
   const limiter =

@@ -1,0 +1,86 @@
+/* "Close all thirty-five of {Name}'s tabs.": a browser, a field of desks, and cards falling between them (tabs.js; the
+   quiet-room page's effect, with the company's plate on every desk and its name over the field at the close) */
+.tabs { position: relative; z-index: 2; height: 320vh; background: var(--paper); }
+.tb-pin { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); box-sizing: border-box; display: flex; flex-direction: column; padding: clamp(20px, calc(2.4 * var(--u)), 44px) var(--hpad) 2.2vh; overflow: hidden; }
+.tb-head { text-align: center; }
+.tb-head h2 {
+  margin: 0; font-weight: 700; font-size: clamp(34px, calc(4.4 * var(--u)), 80px); line-height: 1.04; letter-spacing: -0.045em; color: #06265c;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.tb-head h2 .nb { white-space: nowrap; }
+.tb-head p { margin: max(calc(1.1 * var(--u)), 10px) auto 0; max-width: 34em; font-size: clamp(16px, calc(1.3 * var(--u)), 28px); line-height: 1.4; color: #203c70; text-wrap: balance; }
+.tb-stage { position: relative; flex: 1; min-height: 0; margin-top: 2vh; }
+
+.tb-browser { position: relative; width: min(100%, 940px); margin: 0 auto; border: 1.8px solid #243c60; border-radius: 12px 12px 0 0; background: #fffdf4; box-shadow: 0 4px 0 rgba(36, 60, 96, .8); transform-origin: 50% 0; }
+.tb-chrome { display: flex; align-items: flex-end; gap: 0; padding: 9px 12px 0; border-radius: 10px 10px 0 0; background: #e6e8e6; border-bottom: 1.8px solid #243c60; }
+.tb-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.4px solid #243c60; margin: 0 3px 8px 0; }
+.tb-d1 { background: #f08f7a; } .tb-d2 { background: #f1d27a; } .tb-d3 { background: #9fd3a5; margin-right: 10px; }
+.tb-strip { flex: 1; display: flex; min-width: 0; height: 28px; align-items: flex-end; }
+.tb-tab { position: relative; flex: 1 1 0; min-width: 0; height: 26px; border: 1.4px solid #243c60; border-bottom: 0; border-radius: 6px 6px 0 0; background: #f4f2ec; overflow: hidden; transition: background .12s ease; }
+.tb-tab img { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -7px 0 0 -6.5px; }
+.tb-tab.press { background: var(--c); }
+.tb-tab[hidden] { display: none; }
+.tb-toolbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; height: 38px; box-sizing: border-box; }
+.tb-glyph { font-size: 14px; color: #6d7d98; }
+.tb-url { flex: 1; height: 22px; border: 1.3px solid #9aa6ba; border-radius: 999px; background: #f6f2e8; }
+.tb-browser::after { content: ''; display: block; height: min(8vh, 72px); }
+
+.tb-field { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 100%; }
+.tb-desk { position: absolute; aspect-ratio: 160 / 132; --l: 0; --lb: 0; }
+.tb-desk svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* an empty desk is drawn in ink on bare paper; it takes its tool's colour, its things and its mark as the tab lands */
+.tb-desk .top, .tb-desk .face, .tb-desk .ped, .tb-desk .leg { fill: color-mix(in srgb, var(--c) calc(var(--l) * 100%), #f8f3e6); }
+.tb-desk .hat { fill: url(#qr-hatch); }
+.tb-desk .body { opacity: calc(.62 + .38 * var(--l)); }
+.tb-desk .floor, .tb-desk .under { opacity: calc(.35 + .65 * var(--l)); }
+.tb-desk .prop, .tb-desk .sheet, .tb-desk .wear { opacity: var(--l); }
+.tb-desk .prop { transform-origin: 105px 64px; transform: translateY(calc((1 - var(--lb)) * -6px)); }
+.tb-desk .mk { transform-box: view-box; transform-origin: 50px 64px; transform: translateY(calc((1 - var(--lb)) * -22px)) scale(calc(.4 + .6 * var(--lb))); opacity: var(--l); }
+.tb-field.working .tb-desk .mk { animation: tb-bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -170ms); }
+.tb-field.working .tb-desk .sheet { animation: tb-shuffle 3.1s ease-in-out infinite; animation-delay: calc(var(--i) * -230ms); }
+@keyframes tb-bob { 50% { transform: translateY(-2.5px); } }
+@keyframes tb-shuffle { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+/* the company's plate on the desk's front edge (the face runs 72-80 of the desk's 132), stamped on as it lands */
+.tb-mono {
+  position: absolute; left: 30%; top: 53.6%; width: 16%; height: 7.4%; display: grid; place-items: center; box-sizing: border-box;
+  border: max(1px, calc(var(--dw) * .008)) solid #243c60; border-radius: max(2px, calc(var(--dw) * .015)); background: #fffcf4;
+  font: 750 calc(var(--dw) * .07) / 1 'Inter', system-ui, sans-serif; font-style: normal; color: #0b2660;
+  opacity: var(--l); transform: scale(calc(.6 + .4 * var(--lb)));
+}
+
+.tb-fall { position: absolute; inset: 0; pointer-events: none; }
+.tb-chip { position: absolute; left: -19px; top: -12px; width: 38px; height: 24px; opacity: 0; will-change: transform; --mix: 0; }
+.tb-chip u { position: absolute; inset: 0; border: 1.5px solid #243c60; border-radius: 7px 7px 3px 3px; background: #f4f2ec; box-shadow: 0 2px 0 rgba(36, 60, 96, .75), 0 6px 10px -4px rgba(36, 60, 96, .35); }
+.tb-chip img { position: absolute; left: 6px; top: 50%; margin-top: -6px; width: 12px; height: 12px; }
+.tb-chip u::after { content: ''; position: absolute; inset: 0; border-radius: 6px 6px 2px 2px; background: var(--c); opacity: var(--mix); }
+.tb-chip b { position: absolute; right: 5px; top: 50%; margin-top: -6px; font-size: 12px; font-weight: 600; line-height: 1; color: #243c60; }
+.tb-chip::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tl, 0px); height: 12px; margin-top: -6px; transform-origin: 0 50%; transform: rotate(calc(var(--ta, 0rad) + 3.14159rad)); background: linear-gradient(90deg, var(--c), transparent); filter: saturate(1.9); opacity: .8; border-radius: 6px; }
+
+/* the company's name, hung over the field where the browser was, once the window has closed */
+.tb-plate {
+  --k: 0;
+  position: absolute; z-index: 300; left: 50%; top: 46px; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px 10px 12px; border: 2px solid #0b2660; border-radius: 6px; background: #fffcf4; white-space: nowrap;
+  box-shadow: 0 0 0 4px #fffcf4, 0 0 0 5.5px #0b2660, 0 12px 20px -12px rgba(11, 38, 96, .55);
+  font: 600 clamp(20px, calc(1.9 * var(--u)), 30px) / 1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; color: #0b2660;
+  opacity: var(--k); translate: -50% calc((1 - var(--k)) * -70px); pointer-events: none;
+}
+.tb-plate::before, .tb-plate::after { content: ''; position: absolute; bottom: 100%; width: 2px; height: 40px; margin-bottom: 6px; background: #0b2660; }
+.tb-plate::before { left: 24px; }
+.tb-plate::after { right: 24px; }
+.tb-plate b { min-width: 0; white-space: normal; text-wrap: balance; line-height: 1.1; font-weight: 700; }
+.tb-plate i { font-style: normal; color: #50688e; }
+.tb-plate span { color: #50688e; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .tabs { height: 280vh; }
+  .tb-pin { padding-top: 24px; }
+  .tb-tab img { display: none; }
+  .tb-tab { height: 22px; background: var(--c); border-width: 1.2px; }
+  .tb-desk .hat { fill: url(#qr-hatch-lg); }
+  /* the phone hangs the name over its line, so a long name is never cut */
+  .tb-plate { top: 40px; flex-direction: column; align-items: center; gap: 4px; padding: 9px 16px; font-size: 18px; text-align: center; }
+  .tb-plate b { white-space: normal; overflow-wrap: anywhere; }
+  .tb-plate i { display: none; }
+  .tb-plate span { font-size: 15px; }
+}

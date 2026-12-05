@@ -1,5 +1,5 @@
 // Where the site build reads and writes, and the address it is served at.
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +8,21 @@ export const SITE = join(ROOT, 'site');
 export const PUBLIC = join(ROOT, 'public');
 export const DIST = join(ROOT, 'dist');
 export const ORIGIN = 'https://justevery.com';
+
+/**
+ * The homepage A/B test: its arms and their weights, and its planned visitors per arm (src/ab/arms.json, weights
+ * read by the Worker too), the variation pages `npm run ab:sync` brings in (variations/<id>/) and the address each is
+ * served at besides / (/h/<id>/).
+ */
+export const ARMS_FILE = join(ROOT, 'src/ab/arms.json');
+export const VARIATIONS = join(ROOT, 'variations');
+export const ARM_PAGES = 'h';
+export const CONTROL = 'control';
+
+/** Pages reached only by an address handed out in person (the talk's QR code): noindex, and not in the sitemap. */
+export const UNLISTED = new Set(['sydney/']);
+export const readAbConfig = () => JSON.parse(readFileSync(ARMS_FILE, 'utf8'));
+export const readArms = () => readAbConfig().weights;
 
 /** Every file under `dir`, as '/'-separated paths relative to it. */
 export function filesUnder(dir) {

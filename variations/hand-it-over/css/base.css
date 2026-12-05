@@ -1,0 +1,55 @@
+/* page base: paper, ink, Inter (tokens from /kit/tokens.css) */
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+.wrap { width: min(1240px, calc(100% - 2 * clamp(18px, 4vw, 56px))); margin: 0 auto; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the section headlines: few words, very large */
+section h2 {
+  font-weight: 700; font-size: clamp(40px, 5.6vw, 88px); line-height: 1; letter-spacing: -0.045em; color: var(--ink);
+  text-wrap: balance;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 1.6em;
+  border-radius: 999px; background: var(--vermilion); color: #fff; font-weight: 560; font-size: 17px;
+  transition: transform .2s ease, background .2s ease;
+}
+.btn-primary:hover { background: #ee5a3b; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:focus-visible, .desk-btns button:focus-visible, .rematch:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* the desk sheet: one question, two answers (inbox and books) */
+.desk-label { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--vermilion); margin-bottom: 8px; }
+.desk-sheet {
+  position: relative; padding: 18px 20px 18px; background: #fffcf4; border: 2px solid var(--ink); border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.desk-sheet::before, .desk-sheet::after { content: ''; position: absolute; top: -7px; right: 26px; width: 20px; height: 30px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); }
+/* a ribbon bookmark over the top edge: ink outline (before), vermilion body with a fold where it turns the edge (after) */
+.desk-sheet::before { right: 24px; width: 24px; height: 34px; top: -9px; background: var(--ink); }
+.desk-sheet::after { background: linear-gradient(#a92f16 0 7px, var(--vermilion) 7px 100%); }
+.desk-q { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
+.desk-btns { display: flex; gap: 10px; margin-top: 14px; }
+.desk-btns button {
+  height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 600; cursor: pointer;
+  transition: transform .12s ease;
+}
+.desk-btns button:hover { transform: translateY(-1px); }
+.desk-btns button:active { transform: translateY(2px); }
+.btn-approve { background: var(--ink); color: #fff; }
+.btn-reject { background: transparent; }
+.btn-approve:hover { background: var(--ink-deep); }
+.btn-reject:hover { background: #fff; }
+.desk-done { margin-top: 10px; font-weight: 560; color: var(--body); min-height: 1.45em; }
+.desk-done:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }

@@ -1,0 +1,49 @@
+/* Save {Name}'s place: the waitlist (kit form, unchanged) on navy, and the plate that stamps in on success. */
+.close { padding: clamp(60px, 10vh, 140px) var(--hpad) clamp(24px, 4vh, 56px); }
+.close-panel { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 40px; border-radius: 24px; background: #0c2152; color: #e1e7f1; padding: clamp(28px, calc(5 * var(--u)), 80px); overflow: hidden; }
+.close h2 { margin: 0; font-weight: 750; font-size: clamp(40px, calc(5.6 * var(--u)), 120px); line-height: .98; letter-spacing: -0.045em; color: #f2ecdf; text-wrap: balance; overflow-wrap: anywhere; }
+.close .waitlist, .close .waitlist-done { margin-top: clamp(22px, calc(2.4 * var(--u)), 40px); }
+.close-plate { position: relative; justify-self: center; display: grid; justify-items: center; gap: 22px; }
+.cp-card { position: relative; display: flex; align-items: center; gap: 14px; max-width: 100%; padding: 18px 28px 18px 18px; border: 3px solid #0b2660; border-radius: 10px; background: #fffcf4; box-shadow: 0 0 0 6px #fffcf4, 0 0 0 8px #0b2660; color: #0b2660; font-size: clamp(26px, calc(2.6 * var(--u)), 46px); letter-spacing: -0.03em; }
+.cp-card b { overflow-wrap: anywhere; color: inherit; }
+.cp-card::before, .cp-card::after { content: ''; position: absolute; bottom: calc(100% + 8px); width: 3px; height: 92px; border-radius: 2px; background: linear-gradient(to top, #f2ecdf, rgba(242, 236, 223, .35)); opacity: .7; }
+.cp-card::before { left: 30px; } .cp-card::after { right: 30px; }
+.cp-card img { width: 1.4em; height: 1.4em; }
+.cp-stamp { margin: 0; padding: 10px 22px; border: 3px solid var(--verm); border-radius: 8px; color: var(--verm); font-size: clamp(22px, calc(2.2 * var(--u)), 40px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; rotate: -6deg; opacity: 0; scale: 2.2; }
+.close-plate.saved .cp-card { animation: plate-drop .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.close-plate.saved .cp-stamp { animation: stamp .35s cubic-bezier(.2, .9, .3, 1.2) .55s both; }
+@keyframes plate-drop { from { translate: 0 -120px; opacity: 0; } }
+@keyframes stamp { from { opacity: 0; scale: 2.4; } to { opacity: 1; scale: 1; } }
+/* before the place is saved the plate already hangs there, swaying a little on its strings, waiting for its stamp */
+.cp-card { transform-origin: 50% -100px; }
+.close-plate:not(.saved) .cp-card { animation: plate-sway 5.5s ease-in-out infinite; }
+@keyframes plate-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .close-plate:not(.saved) .cp-card { animation: none; } }
+
+/* the site footer is the kit's (shell.css), set back on the page's paper */
+.site-foot { margin-top: 0; padding-bottom: 64px; }   /* the last line stays clear of the Review pill */
+
+/* the review strip: replays for the one-shot moments, outside the design. A small quiet pill that opens on hover or
+   focus; it never covers the page for long and never draws the eye. */
+.review {
+  position: fixed; left: 10px; bottom: 10px; z-index: 50; display: flex; align-items: center; gap: 6px; max-width: 64px; overflow: hidden;
+  padding: 4px 10px; border: 1px solid rgba(80, 104, 142, .5); border-radius: 999px; background: rgba(250, 246, 236, .9);
+  font: 500 11px/1 'Inter', system-ui, sans-serif; color: #50688e; white-space: nowrap; opacity: .7;
+  transition: max-width .3s cubic-bezier(.2, .7, .2, 1), opacity .2s ease, padding .2s ease;
+}
+.review[hidden] { display: none; }
+.review > span { padding: 3px 0; }
+.review button {
+  font: 600 11px/1 'Inter', system-ui, sans-serif; color: #0b2660; background: #fffcf4; border: 1px solid #0b2660; border-radius: 999px;
+  padding: 5px 10px; cursor: pointer; opacity: 0; transition: opacity .2s ease;
+}
+.review:hover, .review:focus-within { max-width: 480px; opacity: 1; padding-right: 5px; }
+.review:hover button, .review:focus-within button { opacity: 1; }
+.review button:hover { background: #0b2660; color: #fffcf4; }
+.review button:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .close { padding: 40px 12px; }
+  .close-panel { grid-template-columns: 1fr; padding: 28px 20px; }
+  .close-plate { margin-top: 70px; }
+}

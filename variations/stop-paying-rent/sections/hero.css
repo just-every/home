@@ -1,0 +1,93 @@
+/* The hero: the headline large on the left over the rented hall, one vermilion control under it. */
+.track { height: 230vh; }
+.is-still .track { height: 100vh; }
+.signin { background: rgba(242, 236, 223, 0.7); }
+
+.copy-hero {
+  left: var(--hpad); right: auto; top: max(calc(9.4 * var(--u)), 14vh);
+  text-align: left; max-width: min(calc(58 * var(--u)), 820px);
+}
+.copy-hero .clear-box { display: block; padding: 0; }
+.copy-hero h1 {
+  font-size: clamp(40px, calc(6.4 * var(--u)), 124px); line-height: 0.98; font-weight: 700;
+  letter-spacing: -0.048em; color: #06265c; text-wrap: balance; max-width: 9.6em;
+}
+.copy-hero .sub {
+  margin-top: calc(1.8 * var(--u)); max-width: 30em;
+  font-size: clamp(16px, calc(1.32 * var(--u)), 26px); line-height: 1.42; color: #1c3466; text-wrap: pretty;
+}
+.copy-hero .actions { justify-content: flex-start; margin-top: calc(2.4 * var(--u)); }
+
+.btn-take {
+  position: relative; display: inline-flex; align-items: center; gap: 0.55em;
+  height: clamp(54px, calc(4.5 * var(--u)), 86px); padding: 0 1.45em 0 1.15em; border: 0; border-radius: 999px;
+  font: 650 clamp(17px, calc(1.5 * var(--u)), 30px)/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em;
+  color: #fff; background: #e0482b; cursor: pointer;
+  box-shadow: 0 2px 0 #9f2a14;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn-take:hover { background: #ee5a3b; transform: translateY(-1px); }
+.btn-take:active { transform: translateY(1px); box-shadow: 0 1px 0 #9f2a14; }
+.btn-take:focus-visible { outline: 3px solid #0b2660; outline-offset: 3px; }
+/* waiting to be pressed: a ring keeps leaving the button */
+.btn-take::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #e0482b;
+  animation: take-ring 1.8s ease-out infinite; pointer-events: none;
+}
+@keyframes take-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35, 1.7); opacity: 0; } }
+.is-freed .btn-take::after { animation: none; opacity: 0; }
+.take-icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.take-icon .take-again { display: none; }
+.btn-take.is-again .take-again { display: inline; }
+.btn-take.is-again .take-open, .btn-take.is-again .take-body { display: none; }
+
+/* the risen hall: what just happened, named as it happens, and a switch to watch it change again from up here */
+.copy-rise { left: var(--hpad); bottom: max(9vh, 64px); }
+.copy-rise h2 {
+  margin: 0 0 calc(1.2 * var(--u)); color: #06265c; font-weight: 700;
+  font-size: clamp(30px, calc(3.4 * var(--u)), 66px); line-height: 1; letter-spacing: -0.045em;
+}
+.rise-rented { display: none; }
+html:not(.is-freed) .rise-yours { display: none; }
+html:not(.is-freed) .rise-rented { display: inline; }
+.hall-switch {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px;
+  background: #fffdf6; box-shadow: 0 0 0 1.6px #172d63, 0 3px 0 1.6px #172d63, 0 18px 30px -16px rgba(23, 45, 99, .45);
+}
+.hall-switch button {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: clamp(118px, calc(9 * var(--u)), 168px); height: clamp(44px, calc(3.3 * var(--u)), 60px); padding: 0 20px;
+  border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 650 clamp(16px, calc(1.2 * var(--u)), 22px)/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; color: #50688e;
+  transition: color .3s ease;
+}
+.hall-switch button svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hall-switch button:hover { color: #06265c; }
+.hall-switch button[aria-pressed="true"] { color: #06265c; }
+.hall-switch button[data-hall="rented"][aria-pressed="true"] { color: #fff; }
+.hall-switch button:focus-visible { outline: 3px solid #0b2660; outline-offset: 2px; }
+.hall-switch button:active { transform: translateY(1px); }
+/* the knob: vermilion under Rented, the hall's own pastels under Yours; it slides with a little overshoot */
+.hall-knob {
+  position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px;
+  background: #e0482b; box-shadow: 0 0 0 1.4px #172d63, 0 2px 0 1.4px #172d63;
+  transition: transform .5s cubic-bezier(.34, 1.45, .5, 1), background .35s ease;
+}
+.is-freed .hall-knob {
+  transform: translateX(100%);
+  background: linear-gradient(100deg, #febba9, #ffca9c 22%, #f7e890 40%, #b5e4b7 58%, #a9e5ed 76%, #c9bdf2);
+}
+
+@media (max-width: 760px) {
+  .copy-rise { left: 0; right: 0; bottom: max(5vh, 34px); padding: 0 18px; text-align: center; }
+  .copy-rise h2 { font-size: 30px; margin-bottom: 14px; }
+  .hall-switch button { min-width: 128px; height: 46px; font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  .copy-hero { left: 0; right: 0; top: 78px; padding: 0 18px; max-width: none; }
+  .copy-hero h1 { font-size: clamp(36px, 10.6vw, 46px); }
+  .copy-hero .sub { font-size: 15px; margin-top: 12px; }
+  .copy-hero .actions { margin-top: 18px; }
+  .btn-take { height: 52px; font-size: 17px; }
+}

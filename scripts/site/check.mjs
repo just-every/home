@@ -1,6 +1,6 @@
 // Every file the built site points at must be in dist: links, images,
-// posters, scripts and their imports, stylesheets and their url()s, and the
-// justevery.com addresses in share cards. A missing file fails the build.
+// posters, scripts and their imports, import maps, stylesheets and their
+// url()s, and the justevery.com addresses in share cards. A missing file fails the build.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -28,6 +28,12 @@ function references(file, text) {
     }
     for (const [, json] of text.matchAll(/<script type="application\/json"[^>]*>([^]*?)<\/script>/g)) {
       refs.push(...[...json.matchAll(/"(\/(?:seeds|video|img)\/[^"]+)"/g)].map(m => m[1]));
+    }
+    for (const [, json] of text.matchAll(/<script type="importmap"[^>]*>([^]*?)<\/script>/g)) {
+      // Prefix entries ("three/addons/") name folders, not files.
+      const map = JSON.parse(json);
+      const targets = [map.imports ?? {}, ...Object.values(map.scopes ?? {})].flatMap(Object.values);
+      refs.push(...targets.filter(ref => !ref.endsWith('/')));
     }
     for (const [, style] of text.matchAll(/<style[^>]*>([^]*?)<\/style>/g)) {
       refs.push(...[...style.matchAll(CSS_REF)].map(match => match[1]));
