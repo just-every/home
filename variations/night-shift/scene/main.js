@@ -52,7 +52,7 @@ export function createScene(canvas, { frozen }){
   }
 
   const vpPx = new THREE.Vector2();
-  // st: { pose, pointer: {x,y}, time, dt, clear: {rect, amt, hold: the wall's copy box during sweeps or null}, still, boost (how fast the lanes run, 1 = normal) }
+  // st: { pose, pointer: {x,y}, time, dt, clear: {rect, amt}, still, boost (how fast the lanes run, 1 = normal) }
   function frame(st){
     resize();
     const time = st.time;
@@ -74,16 +74,6 @@ export function createScene(canvas, { frozen }){
       shared.uClearAmt.value = c.amt;
       shared.uClearLift.value = 0.6;
     } else shared.uClearAmt.value = 0;
-    // while a sweep passes the wall's copy its box holds its side and turns as a unit, quickly, as the sweep's edge
-    // reaches the box's middle (night-glsl.js holdMask; wall.js turns the text with it)
-    const R = shared.uWipeR.value;
-    if (c && c.hold && R >= 0){
-      const h = c.hold, k = dpr, b = shared.uHoldRect.value;
-      b.set(h.left * k, (H0 - h.bottom) * k, h.right * k, (H0 - h.top) * k);
-      const dc = Math.hypot(0.5 * (b.x + b.z) - vpPx.x, 0.5 * (b.y + b.w) - vpPx.y), band = 10 * dpr;
-      const t = Math.min(Math.max((R - dc + band) / (2 * band), 0), 1);
-      shared.uHold.value = t * t * (3 - 2 * t);
-    } else shared.uHold.value = -1;
     runs.update(camera, W0, H0, time, c && c.amt > 0.3 ? c.rect : null, 0);
     post.render(scene, camera);
     renderer.autoClear = false;

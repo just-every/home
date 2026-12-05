@@ -1,10 +1,10 @@
-// The night stage: the clock on the wall, the line for each beat, the 3:00 incident tag and how the copy turns in a sweep.
-// The base wall is the real text, coloured for outside the sweep; a copy over it is coloured for inside the sweep. No
-// sweep's edge crosses the copy: the scene holds the copy's box on its side and turns it at once (night-glsl.js
-// holdMask), and the two layers cross-fade with it.
+// The night stage: the clock on the wall, the line for each beat, the 3:00 incident tag and the sweep's split.
+// The base wall is the real text, coloured for outside the sweep; a copy over it is coloured for inside the sweep
+// and clipped to its outline (wipe.js), so the numerals turn from navy to cream exactly where the paper does.
 import * as THREE from 'three';
 import { fmtClock } from '../scene/clock.js';
 import { deskAnchor } from '../scene/world.js';
+import { wipePolygon } from './wipe.js';
 
 export const FLARE = { col: 10, row: 6 };   // the broken desk: Status, up the right wall
 
@@ -21,7 +21,7 @@ export function setupWall(stage){
   const incText = inc.querySelector('[data-incident]');
   const anchor = new THREE.Vector3();
   const q = [0, 0];
-  let lastClock = '', lastWall = '', baseInk = null, overInk = null, lastFixed = null;
+  let lastClock = '', lastClip = '', lastWall = '', overOn = null, baseInk = null, overInk = null, lastFixed = null;
   // a line slides the whole of its arrival but is at full ink a quarter of the way in: it is never left half printed
   const setO = (el, o) => {
     const k = o.toFixed(2);
@@ -39,30 +39,22 @@ export function setupWall(stage){
       const r = vis.getBoundingClientRect();
       return { left: Math.min(c.left, r.left), top: c.top, right: Math.max(c.right, r.right), bottom: r.bottom };
     },
-    // the box a sweep holds and turns as a unit (CSS px): the clock and every line's place, so it never changes mid-sweep
-    holdRect(){
-      const r = { ...base.querySelector('.clock').getBoundingClientRect().toJSON() };
-      for (const l of lines[0]){
-        const b = l.getBoundingClientRect();
-        r.left = Math.min(r.left, b.left); r.right = Math.max(r.right, b.right); r.bottom = Math.max(r.bottom, b.bottom);
-      }
-      return r;
-    },
     update(S, scene){
+      const w = S.wall.toFixed(2);
+      if (w !== lastWall){ lastWall = w; [base, over].forEach((el) => { el.style.opacity = w; }); base.style.visibility = S.wall > 0.01 ? 'visible' : 'hidden'; }
       const t = fmtClock(S.minutes);
       if (t !== lastClock){ lastClock = t; clocks.forEach((c) => { c.textContent = t; }); }
       lines.forEach((ls) => ls.forEach((l, i) => setO(l, S.beats[i])));
       const bi = S.nightA > 0.5, oi = S.nightB > 0.5;
       if (bi !== baseInk){ baseInk = bi; base.classList.toggle('is-ink', bi); }
       if (oi !== overInk){ overInk = oi; over.classList.toggle('is-ink', oi); }
-      // while a sweep passes, the whole copy turns at once with the box the scene holds behind it (night-glsl.js
-      // holdMask): the base in the colours outside the sweep, the copy over it in the colours inside, cross-faded
-      const hold = S.wipe >= 0 ? Math.max(scene.shared.uHold.value, 0) : 0;
-      const k = (S.wall * (1 - hold)).toFixed(2) + '/' + (S.wall * hold).toFixed(2);
-      if (k !== lastWall){
-        lastWall = k;
-        base.style.opacity = (S.wall * (1 - hold)).toFixed(2); base.style.visibility = S.wall > 0.01 ? 'visible' : 'hidden';   // the real headings stay readable to assistive tech
-        over.style.opacity = (S.wall * hold).toFixed(2); over.style.visibility = S.wall * hold > 0.01 ? 'visible' : 'hidden';
+      const on = S.wipe >= 0 && S.wall > 0.01;
+      if (on !== overOn){ overOn = on; over.style.visibility = on ? 'visible' : 'hidden'; }
+      if (on){
+        const R = scene.shared.uWipeR.value, c = scene.shared.uWipeC.value, dpr = scene.dpr;
+        const top = stage.getBoundingClientRect().top;
+        const clip = wipePolygon(c.x, c.y, R, dpr, scene.size[1], 0, top);
+        if (clip !== lastClip){ lastClip = clip; over.style.clipPath = clip; }
       }
       // 3:00: the tag over the on-call desk, red while it burns, green once fixed
       const o = Math.max(S.flare[0], S.flare[1]);

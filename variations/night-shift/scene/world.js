@@ -43,7 +43,7 @@ export function makeUniforms(){
     uInk: { value: hex(PALETTE.ink) }, uInkDeep: { value: hex(PALETTE.deep) }, uVerm: { value: hex(PALETTE.verm) },
     uLight: { value: new THREE.Vector3(-0.16, 0.9, 0.24) },
     uPitch: { value: 3.4 }, uFadeDist: { value: 115 }, uRes: { value: new THREE.Vector2(1, 1) },
-    uClearRect: { value: new THREE.Vector4(0, 0, 0, 0) }, uClearAmt: { value: 0 }, uHold: { value: -1 }, uHoldRect: { value: new THREE.Vector4(0, 0, 0, 0) }, uClearLift: { value: 0.55 }, uNavBand: { value: 100 },
+    uClearRect: { value: new THREE.Vector4(0, 0, 0, 0) }, uClearAmt: { value: 0 }, uClearLift: { value: 0.55 }, uNavBand: { value: 100 },
     uTrays: { value: 0 },   // how far the policy trays have risen (desk.js)
     uYourCut: { value: 1e4 },   // your lane's sheets past this axial z are not drawn (desk.js)
     uTint: { value: 0 }, uLocal: { value: new THREE.Vector4(-1, 0, 0, 0) }, uCone: { value: 1 }, uReveal: { value: 1e4 },

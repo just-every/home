@@ -77,7 +77,7 @@ export function createPost(renderer, shared){
       uPaper: shared.uPaper, uSpread: { value: 0.5 },
       uTime: shared.uTime, uVP: shared.uVP, uRes: shared.uRes, uCity: shared.uCity,
       uWipeC: shared.uWipeC, uWipeR: shared.uWipeR, uNightAB: shared.uNightAB, uOwnLamp: shared.uOwnLamp,
-      uClearRect: shared.uClearRect, uClearAmt: shared.uClearAmt, uHold: shared.uHold, uHoldRect: shared.uHoldRect, uRailPx: shared.uRailPx,
+      uClearRect: shared.uClearRect, uClearAmt: shared.uClearAmt, uRailPx: shared.uRailPx,
     },
     depthTest: false, depthWrite: false,
   });

@@ -102,8 +102,6 @@ function start(){
     const hc = S.heroCopy.toFixed(2);
     if (hc !== lastHero){ lastHero = hc; heroCopy.style.opacity = hc; heroCopy.style.visibility = S.heroCopy > 0.01 ? 'visible' : 'hidden'; heroCopy.style.transform = `translateY(${(-(1 - S.heroCopy) * 36).toFixed(1)}px)`; }
     // the clearing behind whichever text leads
-    clear.hold = S.act === 1 && S.wall > 0.01 ? wall.holdRect() : null;   // a sweep never crosses the wall's copy (main.js)
-    if (clear.hold && phone){ const n = nav.getBoundingClientRect(); Object.assign(clear.hold, { top: 0, left: Math.min(clear.hold.left, n.left), right: Math.max(clear.hold.right, n.right) }); }   // on a phone the header sits on the copy: they turn together
     if (S.act === 0 && S.wall <= S.heroCopy){ clear.rect = heroH1.getBoundingClientRect(); clear.amt = 0.85 * S.heroCopy; }
     else if (S.act <= 1 || (S.act === 2 && S.wall > 0.01)){ clear.rect = wall.clearRect(); clear.amt = 0.85 * S.wall; }   // the 7:00 wall's clearing leaves with it
     else if (S.act === 2){ clear.rect = lightsTitle.getBoundingClientRect(); clear.amt = clamp01((acts[2].p - LIFT[1] + 0.07) / 0.07); }   // dark before the words arrive
@@ -118,17 +116,19 @@ function start(){
     // the header reads in ink on paper, in cream at night
     // (each part by the colour under its own middle, so a sweep crossing the header turns it part by part)
     const R = shared.uRes.value, c = shared.uWipeC.value;
-    const hr = shared.uHoldRect.value, hold = { t: shared.uHold.value, rect: [hr.x, hr.y, hr.z, hr.w] };
-    const nightUnder = (x) => nightAt(R.x * x, R.y * 0.95, c.x, c.y, shared.uWipeR.value, S.nightA, S.nightB, R.y, hold) >= 0.5;
-    let allNight = nightUnder(0) && nightUnder(1);
+    const nightUnder = (x, y = 0.95) => nightAt(R.x * x, R.y * y, c.x, c.y, shared.uWipeR.value, S.nightA, S.nightB, R.y) >= 0.5;
     for (const part of navParts){
       const paper = !nightUnder(part.x);
-      if (paper) allNight = false;
       if (paper !== part.paper){ part.paper = paper; part.el.classList.toggle('on-paper', paper); }
     }
-    // its solid night backing whenever the whole header is over the night (the scene's lines and lamps never read
-    // through it) and whenever page content is under it (the hero's copy leaving, the close and the footer)
-    const scrim = allNight || S.act === 3 || (S.heroCopy > 0.01 && heroH1.getBoundingClientRect().top < nav.getBoundingClientRect().bottom + 30);
+    // its solid night backing whenever the whole of that backing's band is over the night (the scene's lines and lamps
+    // never read through it, and it never lays a flat edge over a sweep) and whenever page content is under it (the
+    // hero's copy leaving, the close and the footer)
+    const navBottom = nav.getBoundingClientRect().bottom;
+    const bandY = 1 - (navBottom + 44) / innerHeight;   // the backing's lower edge (page.css .nav::before)
+    let allNight = true;
+    for (let i = 0; i <= 8 && allNight; i++) allNight = nightUnder(i / 8, 1) && nightUnder(i / 8, bandY);
+    const scrim = allNight || S.act === 3 || (S.heroCopy > 0.01 && heroH1.getBoundingClientRect().top < navBottom + 30);
     if (scrim !== lastScrim){ lastScrim = scrim; nav.classList.toggle('scrim', scrim); }
   }
 

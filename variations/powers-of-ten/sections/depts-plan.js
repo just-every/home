@@ -56,10 +56,9 @@ export function drawPlan(svg, districts, { cols, RW, RH }){
       // the chair: its back an arc behind the tool that sits in it
       const cy = ty + 50, rr = narrow ? 13 : 14.5;
       svgEl('path', { d: `M${cx - rr - 4},${cy + 2}A${rr + 4},${rr + 4} 0 0 0 ${cx + rr + 4},${cy + 2}`, fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-      // the tool in its chair (tools.js lifts it from here into the ring below)
-      const seat = svgEl('g', { class: 'seat', 'data-tool': t }, g);
-      svgEl('circle', { cx, cy, r: rr, fill: SHEET, stroke: INK, 'stroke-width': 1.2 }, seat);
-      svgEl('image', { href: `/marks/${t}.svg`, x: cx - rr * 0.78, y: cy - rr * 0.78, width: rr * 1.56, height: rr * 1.56 }, seat);
+      // the tool in its chair
+      svgEl('circle', { cx, cy, r: rr, fill: SHEET, stroke: INK, 'stroke-width': 1.2 }, g);
+      svgEl('image', { href: `/marks/${t}.svg`, x: cx - rr * 0.78, y: cy - rr * 0.78, width: rr * 1.56, height: rr * 1.56 }, g);
       const lb = svgEl('text', { x: cx, y: cy + rr + 17, 'text-anchor': 'middle', fill: '#203c70', 'font-size': narrow ? 9.5 : 10, 'font-weight': 560, 'font-family': 'Inter, system-ui, sans-serif' }, g);
       lb.textContent = TOOL_NAMES[t];
     });

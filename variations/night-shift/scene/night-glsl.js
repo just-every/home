@@ -19,8 +19,6 @@ uniform float uSkyPh;    // the hero's open sky: nothing is drawn up the walls p
 uniform vec2 uWallNear;  // wall desks left out (wallNearK): nearer the eye than x m, and (on the tiers up to y radians round) seen squarely onto their tops
 uniform vec4 uClearRect;  // the copy's box, device px (y up) (clear-glsl.js): every stage clears behind it
 uniform float uClearAmt;
-uniform float uHold;      // >= 0 while a sweep passes the wall's copy: its box holds its side and turns as a unit (0..1)
-uniform vec4 uHoldRect;   // that box (the clock and every line's place), device px, y up
 ${clearGlsl}
 uniform vec2 uOff;       // the lights switch (lights.js): (front m from your desk, mode) 0 all on, 1 going out, 2 coming back
 const vec3 N_PAPER = ${v3(NIGHT.paper)};
@@ -38,15 +36,13 @@ float lampsOnAt(float dm){
   return 1.0 - smoothstep(uOff.x - 6.0, uOff.x + 2.0, dm);
 }
 // the sweep's leading edge: a thin seam of warm light where the paper is turning (0 with no sweep)
-// the copy's box while a sweep passes it (uHold >= 0): 1 inside, so no edge of the sweep ever crosses a line of copy
-float holdMask(vec2 fc){ return uHold < 0.0 ? 0.0 : clearMask(fc, uHoldRect, 50.0); }
 float wipeSeam(vec2 fc){
   if (uWipeR < 0.0) return 0.0;
   vec2 d = fc - uWipeC;
   float a = atan(d.y, d.x);
   float rag = uWipeR * wipeRag(a);
   float x = (length(d) - uWipeR - rag) / (0.008 * uWipeR + 3.0);
-  return exp(-x * x) * smoothstep(0.0, 80.0, uWipeR) * (1.0 - holdMask(fc));
+  return exp(-x * x) * smoothstep(0.0, 80.0, uWipeR);
 }
 float nightAt(vec2 fc){
   if (uWipeR < 0.0) return uNightAB.x;
@@ -56,7 +52,6 @@ float nightAt(vec2 fc){
   float rag = uWipeR * wipeRag(a);
   float e = 0.02 * uWipeR + 2.5;
   float inside = 1.0 - smoothstep(-e, e, length(d) - uWipeR - rag);
-  inside = mix(inside, uHold, holdMask(fc));
   return mix(uNightAB.x, uNightAB.y, inside);
 }
 `;

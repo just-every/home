@@ -1,18 +1,24 @@
-// "Thirty-five tools. Every one of them yours." The floor plan above hands its tools down: as this section comes up
-// under the plan, each tool lifts out of its chair there (the bottom rooms first) and travels into one ring here; then
-// ownership runs round the ring. Last, the ring keeps growing: it opens up and new places join it, drawn dashed, each a
-// tool still to come (they lead to the suggestion page). Hover names a tool; pressing one stamps it Yours.
+// "Thirty-five tools. Every one of them yours." The thirty-five marks come in from wherever they were scattered,
+// grey, and close into one ring; then ownership runs round it and each one takes its own colour, and the heading's
+// second line lights up. Last, the ring keeps growing: it opens up and new places join it, drawn dashed, each a tool
+// still to come (they lead to the suggestion page). Hover names a tool; pressing one stamps it Yours.
 import { MARKS, TOOL_NAMES } from '../home/district-data.js';
 import { STILL, onScroll, trackProgress, clamp01, span, mix } from './util.js';
 
 const section = document.querySelector('.tools');
-const stage = section.querySelector('.tools-stage');
 const ring = document.querySelector('.tools-ring');
+const second = document.querySelector('.tools-head .own');
 const more = document.querySelector('.tools-more');
 const N = MARKS.length, NEW = 3;
-const seatOf = (slug) => document.querySelector(`.depts-plan .seat[data-tool="${slug}"]`);
 
-const tokens = MARKS.map((slug, i) => {
+// a fixed scatter: where each tool was before (golden-angle spiral, pushed out and jittered)
+const hash = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const scatter = MARKS.map((_, i) => {
+  const a = i * 2.39996 + 0.6, r = 0.35 + 0.75 * Math.sqrt((i + 0.5) / N);
+  return [Math.cos(a) * r * 1.25 + (hash(i, 1) - 0.5) * 0.25, Math.sin(a) * r + (hash(i, 2) - 0.5) * 0.25, (hash(i, 3) - 0.5) * 50];
+});
+
+const tokens = MARKS.map((slug) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'tool';
@@ -34,7 +40,7 @@ const fresh = [...Array(NEW)].map(() => {
   return a;
 });
 
-let box = 0, boxH = 0, tok = 0, slotsA = [], slotsB = [], from = [];
+let box = 0, boxH = 0, tok = 0, slotsA = [], slotsB = [];
 // the ring's places: a circle on wide screens; on the phone an upright oval that fills the stage, the tokens spaced
 // evenly along it by arc length. Two sets: the thirty-five, and the ring grown by the places still to come
 function measure(){
@@ -53,68 +59,51 @@ function measure(){
     return [box / 2 + Math.cos(a) * rx, boxH / 2 + Math.sin(a) * ry];
   });
   slotsA = places(N); slotsB = places(N + NEW);
-  // where each tool sits in the plan, in the ring's own coordinates as they stand before the stage sticks (until
-  // then the plan and the ring scroll together, so the offset holds for the whole hand-over)
-  const rr = ring.getBoundingClientRect(), sr = stage.getBoundingClientRect(), top = section.getBoundingClientRect().top + rr.top - sr.top;
-  from = MARKS.map((slug) => {
-    const seat = seatOf(slug), b = seat && seat.getBoundingClientRect();
-    return b ? { seat, x: b.left + b.width / 2 - rr.left, y: b.top + b.height / 2 - top, s: b.width / tok } : null;
-  });
 }
 
 const place = (t, x, y, rot, sc) => {
   t.style.transform = `translate(${(x - tok / 2).toFixed(1)}px, ${(y - tok / 2).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
 };
 
-// enter: 0 as the section's top comes up from the bottom of the window, 1 as its stage sticks; run: through the
-// stage. The tools travel from the plan while the section comes in (the ring is whole by the time the stage holds),
-// ownership runs round once it holds, and then the ring grows.
-function draw(enter, run){
-  const sweep = clamp01((run - 0.04) / 0.5); // ownership runs round
-  const grow = span(run, 0.6, 0.88);         // the ring makes room and the places still to come join it
-  const cx = box / 2, cy = boxH / 2;
+// t: through the stage, 0 as it sticks, 1 as it lets go. The first three quarters are the ring becoming yours, on
+// the same beat as before the ring grew (q: the tools gather over its first half, ownership runs round after); then
+// the ring grows, and a short hold before the stage lets go.
+function draw(t){
+  const q = clamp01((t - 0.045) / 0.745);
+  const gather = span(q, 0.0, 0.5);         // scattered -> ring
+  const sweep = clamp01((q - 0.52) / 0.36); // ownership runs round
+  const grow = span(t, 0.74, 0.93);         // the ring makes room and the places still to come join it
   const roomy = grow * grow * (3 - 2 * grow);
-  let home = 0;
-  tokens.forEach((t, i) => {
-    const f = from[i], d = (N - 1 - i) / N * 0.4;            // the bottom rooms let theirs go first
-    const k = STILL || !f ? 1 : span(enter, d, d + 0.42);
+  const cx = box / 2, cy = boxH / 2;
+  tokens.forEach((el, i) => {
+    const k = span(gather, i / N * 0.35, i / N * 0.35 + 0.65);
+    const s = scatter[i];
     const x1 = mix(slotsA[i][0], slotsB[i][0], roomy), y1 = mix(slotsA[i][1], slotsB[i][1], roomy);
-    if (k >= 1) place(t, x1, y1, 0, 1);
-    else {
-      // a shallow arc out of the chair and down into the ring, growing to its full size on the way
-      const lift = Math.sin(Math.PI * k) * Math.min(160, Math.abs(y1 - f.y) * 0.12);
-      place(t, mix(f.x, x1, k), mix(f.y, y1, k) - lift, 0, mix(f.s, 1, k));
-    }
-    // the hand-over: the tool is either in its chair in the plan or on its way here, never both
-    const gone = k > 0;
-    t.style.visibility = gone ? 'visible' : 'hidden';
-    if (f && !STILL) f.seat.style.visibility = gone ? 'hidden' : 'visible';
-    if (k >= 1) home++;
-    const own = clamp01((sweep * (N + 3) - i) / 3);
-    t.style.setProperty('--own', own.toFixed(3));
+    place(el, mix(cx + s[0] * box * 0.44, x1, k), mix(cy + s[1] * boxH * 0.44, y1, k), mix(s[2], 0, k), mix(0.72, 1, k));
+    el.style.setProperty('--own', clamp01((sweep * (N + 3) - i) / 3).toFixed(3));
   });
   // each new place comes in from just outside the ring, one after another, and settles into the gap made for it
-  fresh.forEach((t, j) => {
+  fresh.forEach((el, j) => {
     const e = span(grow, 0.3 + 0.2 * j, 0.7 + 0.1 * j), [bx, by] = slotsB[N + j];
     const out = 1 + 0.35 * (1 - e) * (1 - e);
-    place(t, cx + (bx - cx) * out, cy + (by - cy) * out, 0, mix(0.5, 1, e));
-    t.style.opacity = e.toFixed(3);
-    t.style.visibility = e > 0.01 ? 'visible' : 'hidden';
+    place(el, cx + (bx - cx) * out, cy + (by - cy) * out, 0, mix(0.5, 1, e));
+    el.style.opacity = e.toFixed(3);
+    el.style.visibility = e > 0.01 ? 'visible' : 'hidden';
   });
   ring.style.setProperty('--sweep', (sweep * 360).toFixed(1) + 'deg');
-  ring.classList.toggle('closed', home === N);
+  ring.classList.toggle('closed', gather > 0.98);
+  second.style.opacity = (0.28 + 0.72 * span(sweep, 0.6, 1)).toFixed(3);
   more.classList.toggle('on', grow > 0.6);
 }
 
-measure();
-let last = '';
+let last = -1;
 const update = () => {
-  const e = clamp01(1 - section.getBoundingClientRect().top / innerHeight), r = trackProgress(section);
-  const key = e.toFixed(3) + r.toFixed(3);
-  if (key !== last){ last = key; draw(e, r); }
+  const t = Math.round(trackProgress(section) * 1000) / 1000;
+  if (t !== last){ last = t; draw(t); }
 };
-// the plan redraws itself on resize (depts.js): measure once both have settled
-addEventListener('resize', () => requestAnimationFrame(() => { measure(); last = ''; if (STILL) draw(1, 1); else update(); }));
-document.fonts.ready.then(() => { measure(); last = ''; if (STILL) draw(1, 1); else update(); });
-if (STILL) draw(1, 1);
+const redraw = () => { measure(); last = -1; if (STILL) draw(1); else update(); };
+measure();
+addEventListener('resize', redraw);
+document.fonts.ready.then(redraw);
+if (STILL) draw(1);
 else onScroll(update);

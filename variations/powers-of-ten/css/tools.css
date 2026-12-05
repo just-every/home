@@ -1,14 +1,14 @@
-/* Set piece 3: the plan hands its thirty-five tools down into one ring, and they become yours (sections/tools.js).
-   The stage does not clip: the tools travel to it from the plan above. Its headline sits at the top of the stage, so
-   it is on screen as soon as the section comes up under the plan. */
-.tools { position: relative; height: 200vh; }
+/* Set piece 3: thirty-five tools close into a ring, become yours, and the ring keeps growing (sections/tools.js).
+   The stage holds for 160vh: the gather and the colour run on the beat they had before the ring grew, then the
+   growth and a short hold. */
+.tools { position: relative; height: 260vh; }
 .tools-stage {
-  position: sticky; top: 0; height: 100vh;
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: calc(2 * var(--u));
   padding: 0 var(--hpad);
 }
-.tools-head { align-self: start; padding-top: max(15vh, 110px); }
 .tools-head h2 { font-size: clamp(34px, calc(4.3 * var(--u)), 82px); max-width: 8.2em; }
+.tools-head .own { transition: opacity .3s ease; }
 .tools-more {
   margin: calc(1.4 * var(--u)) 0 0; font-size: clamp(17px, calc(1.5 * var(--u)), 26px); font-weight: 560; letter-spacing: -0.015em; color: #203c70;
   opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease;
@@ -39,6 +39,7 @@
 .tool img {
   display: block; width: 100%; height: 100%; padding: 11%; border-radius: 50%;
   background: #fffdf8; border: calc(1.5px + 0.8px * var(--own)) solid rgba(11, 38, 96, calc(0.6 + 0.4 * var(--own)));
+  filter: grayscale(calc(1 - var(--own))) opacity(calc(0.5 + 0.5 * var(--own)));
   transition: transform .2s ease;
 }
 .tool-new { visibility: hidden; display: block; }
@@ -73,11 +74,9 @@
 .is-still .tools-stage { position: relative; height: auto; min-height: 100vh; }
 
 @media (max-width: 760px) {
-  .tools { height: 190vh; }
+  .tools { height: 236vh; }
   .tools-stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: start; padding: 84px 18px 56px; gap: 20px; }
-  .tools-head { padding-top: 0; }
-  .tools-head { align-self: start; padding-top: max(15vh, 110px); }
-.tools-head h2 { font-size: clamp(32px, 9.4vw, 42px); }
+  .tools-head h2 { font-size: clamp(32px, 9.4vw, 42px); }
   .tools-ring { --tok: 40px; width: 100%; max-width: 420px; height: 100%; aspect-ratio: auto; align-self: stretch; }
   .tool-name { font-size: 11px; }
   .tools-more { font-size: 17px; margin-top: 10px; }
