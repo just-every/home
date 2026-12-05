@@ -22,10 +22,6 @@ export const POSES = {
   // the close
   close:  { s: 0.0, h: 7.0, z: 8.0, yaw: 0, pitch: -0.16, roll: 0, sx: 0.0, sy: -0.12, fov: 56 },
 };
-// tuning aid: ?pose=name:k=v,k=v overrides one pose (on the phone too: it wins over PHONE below)
-const TUNED = {};
-const _q = new URLSearchParams(location.search).get('pose');
-if (_q){ const [n, kv] = _q.split(':'); TUNED[n] = {}; kv.split(',').forEach((x) => { const [k, v] = x.split('='); POSES[n][k] = TUNED[n][k] = parseFloat(v); }); }
 // on narrow screens the copy stacks above, so the subject sits lower and nearer the centre
 const PHONE = {
   // the hero higher, so the city fills the frame down to your desk
@@ -45,7 +41,7 @@ export function blend(a, b, t, phone, target = out){
 const phoneCache = {};
 function withPhone(name, phone){
   if (!phone || !PHONE[name]) return POSES[name];
-  return phoneCache[name] || (phoneCache[name] = { ...POSES[name], ...PHONE[name], ...TUNED[name] });
+  return phoneCache[name] || (phoneCache[name] = { ...POSES[name], ...PHONE[name] });
 }
 
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _u = new THREE.Vector3(), _r = new THREE.Vector3(), _up = new THREE.Vector3();
