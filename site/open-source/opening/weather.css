@@ -1,0 +1,119 @@
+.sky-storm,
+.sky-sun {
+  pointer-events: none;
+}
+
+.sky-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sky-receding,
+.sky-precipitation {
+  transform-box: view-box;
+  transition: transform 460ms cubic-bezier(.22, .66, .3, 1), opacity 400ms ease-out;
+}
+
+.sky-receding {
+  transform-origin: 18% 25%;
+  opacity: var(--storm-ink, 1);
+  transform: translate(var(--storm-retreat, 0px), var(--storm-lift, 0px))
+    scale(var(--storm-width, 1), var(--storm-height, 1));
+}
+
+.sky-precipitation {
+  transform-origin: 18% 60%;
+  transform: translate(var(--storm-retreat, 0px), var(--rain-lift, 0px))
+    scale(var(--storm-width, 1), var(--rain-depth, 1));
+}
+
+.sky-rain-band {
+  opacity: var(--rain-ink, 1);
+  transition: opacity 320ms ease-out;
+}
+
+.sky-clearing {
+  opacity: var(--clearing-ink, .23);
+  transition: opacity 400ms ease-out;
+}
+
+.sky-sun-disc,
+.sky-sun-rays {
+  /* The pivot is the sun's center in the viewBox, shared by both drawings. */
+  transform-box: view-box;
+  transform-origin: 56.8182% 44.2857%;
+  transition: transform 460ms cubic-bezier(.22, .66, .3, 1), opacity 390ms ease-out;
+}
+
+.sky-sun-disc {
+  transform: scale(var(--solar-disc, 1));
+}
+
+.sky-sun-rays {
+  transform: scale(var(--solar-rays, 1));
+  opacity: var(--solar-ink, .79);
+}
+
+.sky-drizzle,
+.sky-falling-mark,
+.sky-coin {
+  animation-play-state: paused;
+}
+
+.sky-drizzle {
+  animation-name: sky-drizzle;
+  animation-duration: var(--fall-time);
+  animation-delay: var(--fall-delay);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.sky-falling-mark {
+  animation-name: sky-fall;
+  animation-duration: var(--fall-time);
+  animation-delay: var(--fall-delay);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.sky-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: sky-coin-turn;
+  animation-duration: var(--fall-time);
+  animation-delay: var(--fall-delay);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+[data-visible="true"] .sky-storm[data-weather-visible="true"] [data-dry="false"] :is(.sky-drizzle, .sky-falling-mark, .sky-coin) {
+  animation-play-state: running;
+}
+
+@keyframes sky-drizzle {
+  0% { transform: translate(3px, -9px); opacity: .23; }
+  24% { opacity: 1; }
+  83% { opacity: .94; }
+  100% { transform: translate(-4px, 11px); opacity: .23; }
+}
+
+@keyframes sky-fall {
+  0% { transform: translate(5px, -13px); opacity: 0; }
+  13% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translate(-5px, 14px); opacity: 0; }
+}
+
+@keyframes sky-coin-turn {
+  0%, 100% { transform: rotate(-13deg) scaleX(.58); }
+  52% { transform: rotate(13deg) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-drawing * {
+    animation: none;
+    transition: none;
+  }
+}

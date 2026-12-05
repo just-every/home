@@ -1,10 +1,11 @@
 node_modules
-.next
-.open-next
-out
+dist
+site
+variations
+.wrangler
 public
 *.min.js
 *.min.css
 package-lock.json
 pnpm-lock.yaml
-yarn.lock
+yarn.locksrc/ab/sections.json

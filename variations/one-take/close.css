@@ -1,0 +1,44 @@
+/* the close: "Take your seat." and the waitlist form on a low card at the foot of the picture, beside your desk at the
+   end of the ride (the sheet delivered, the track's buffer stop just short of it): both sit in the picture's lowest
+   third, so a visitor who jumps to the foot of the page sees the card and the desk together above the footer. */
+.copy-close { left: var(--hpad); right: auto; top: auto; bottom: max(3vh, 24px); max-width: none; width: min(740px, calc(100vw - 2 * var(--hpad))); }
+.copy-close.beat { transform: translateY(12px); }
+.copy-close.beat.on { transform: none; }
+.close-box {
+  padding: clamp(16px, calc(1.4 * var(--u)), 22px) clamp(20px, calc(2 * var(--u)), 28px);
+  border-radius: 14px; background: rgba(252, 249, 241, 0.95); border: 1px solid rgba(11, 38, 96, 0.16); box-shadow: 0 30px 70px -30px rgba(11, 38, 96, 0.35);
+}
+.copy-close h2 { margin: 0 0 clamp(8px, calc(0.9 * var(--u)), 12px); font-size: clamp(30px, calc(2.9 * var(--u)), 50px); line-height: 1.02; }
+.copy-close .waitlist { gap: 12px; max-width: none; }
+.copy-close .waitlist-fields { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 0 10px; align-items: start; }
+.copy-close .waitlist-fields .is-wide { grid-column: auto; }
+/* the invite code's help sits under its field, beside the button, so it costs the card no row of its own */
+.copy-close .waitlist-fields > div { position: relative; }
+.copy-close .waitlist-help { position: absolute; left: 0; right: 0; top: calc(100% + 6px); }
+.copy-close .btn-say { background: var(--verm); border-color: var(--verm); color: #fff; justify-self: start; }
+.copy-close .btn-say:hover { background: #c93c21; }
+/* the picture runs into the footer: its last few px fade into the paper the footer is printed on, and the footer's
+   rule follows at the kit's section spacing (page.css), so the close holds right up to it with no empty band */
+.stage::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; z-index: 3; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0), rgb(242, 236, 223)); opacity: 0; transition: opacity .4s ease;
+}
+.stage:has(.copy-close.on)::after { opacity: 1; }
+
+/* a short screen cannot hold the header, the card and the footer at once at the page's resting end: there the card
+   stands high in the picture instead, so at the end it has gone up under the header whole and the desk, the sheet and
+   the buffer stop are what run into the footer (never a card sliced by the header) */
+@media (min-width: 761px) and (max-height: 859px) {
+  .copy-close { top: calc(64px + 4vh); bottom: auto; }
+  .copy-close.beat { transform: translateY(-12px); }
+}
+
+@media (max-width: 760px) {
+  .copy-close { left: 14px; right: 14px; width: auto; max-width: none; top: auto; bottom: 56px; transform: none; }
+  .copy-close.beat, .copy-close.beat.on { transform: none; }
+  .copy-close.beat:not(.on) { transform: translateY(12px); }
+  .copy-close h2 { font-size: 34px; margin: 0 0 14px; max-width: none; }
+  .close-box { padding: 18px; }
+  .copy-close .waitlist-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .copy-close .waitlist-help { white-space: normal; position: static; }
+}

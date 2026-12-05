@@ -1,0 +1,115 @@
+:root {
+  --paper: #f2ecdf;
+  --ink: #0b2660;
+  --ink-2: #1c3466;
+  --ink-line: #50688e;
+  --verm: #e0482b;
+  /* large screens: sizes scale with the window up to 1440 px wide and stop there (--u is 1vw capped at 14.4 px), and
+     the nav and the copy sit in a centred column about 1290 px wide; a wider window shows more scene, not bigger words */
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+/* the kit (kit/kit.css) is linked before this file for the sections under the scene; the scene keeps its own type and
+   rhythm, so what the kit sets on the body is put back here and the sections set it again for themselves (after.css) */
+body {
+  font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font-size: 16px; line-height: normal; font-feature-settings: normal; text-rendering: auto;
+}
+a { color: inherit; text-decoration: none; }
+
+.track { position: relative; height: 300vh; }
+/* the kit has a .stage of its own (a padded, rounded, tinted media field): the scene's stage is bare paper, edge to edge */
+.stage { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: var(--paper); }
+/* the canvas stays out of sight until the scene has drawn its opening frame (main.js sets .scene-on) */
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; }
+.scene-on #scene { opacity: 1; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* nav */
+/* the header stays at the top from arrival to the footer. Over the hall it floats as it always has; once the page's
+   own sections pass under it a solid bar comes in behind it: paper with a hairline, or navy over the navy sections
+   (js/nav.js sets html[data-nav]). --bar-h is the bar's height, and every sticky stage starts under it. */
+:root { --nav-top: calc(1.95 * var(--u)); --bar-h: calc(var(--nav-top) + clamp(38px, calc(3 * var(--u)), 66px) + 12px); }
+html { scroll-padding-top: var(--bar-h); }
+.nav {
+  position: fixed; top: var(--nav-top); left: var(--hpad); right: var(--hpad);
+  display: flex; align-items: center; justify-content: space-between; z-index: 40;
+}
+.nav-bar {
+  position: fixed; z-index: 39; left: 0; right: 0; top: 0; height: var(--bar-h); pointer-events: none;
+  background: var(--paper); box-shadow: 0 1px 0 rgba(11, 38, 96, .16); opacity: 0; transition: opacity .2s ease, background-color .25s ease, box-shadow .25s ease;
+}
+html[data-nav="paper"] .nav-bar, html[data-nav="navy"] .nav-bar { opacity: 1; }
+html[data-nav="navy"] .nav-bar { background: #0c2152; box-shadow: 0 1px 0 rgba(242, 236, 223, .18); }
+.nav .logo, .links a, .signin, .home-menu > summary { transition: color .25s ease, border-color .25s ease, background-color .25s ease; }
+html[data-nav="navy"] .nav .logo, html[data-nav="navy"] .links a, html[data-nav="navy"] .home-menu > summary { color: #f2ecdf; }
+html[data-nav="navy"] .signin { color: #f2ecdf; border-color: rgba(242, 236, 223, .6); background: rgba(12, 33, 82, .4); }
+html[data-nav="navy"] .links a:hover, html[data-nav="navy"] .signin:hover { color: #ffb4a4; }
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+/* the JustEvery_ vector: cap height matched to the old Inter wordmark (0.727em of 117 of 151 units) */
+.nav .logo-mark { display: block; height: 0.94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; width: max-content; gap: calc(3.3 * var(--u)); }
+.links a { white-space: nowrap; font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
+.signin {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
+  border: 1px solid var(--ink-line); border-radius: 999px;
+  font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61;
+  background: rgba(242, 236, 223, 0.55);
+}
+.links a:hover, .signin:hover { color: var(--verm); }
+
+/* a soft paper scrim behind the nav on every beat past the landing (the landing clears the scene itself) */
+.nav-scrim {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(calc(1.95 * var(--u)) + 120px); z-index: 4; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0.94) 0, rgba(242, 236, 223, 0.86) 55%, rgba(242, 236, 223, 0));
+  opacity: 0;
+}
+@media (max-width: 760px) { .nav-scrim { height: 110px; } }
+
+/* labels on the world */
+.tag {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #102d61;
+  padding: 2px 7px; border: 1px solid rgba(28, 43, 90, 0.55); background: rgba(250, 246, 236, 0.92);
+  border-radius: 2px; transition: opacity .25s ease;
+  /* the kit (linked first) has a .tag of its own: the scene's labels keep theirs */
+  display: block; gap: 0; line-height: normal; text-transform: none;
+}
+.tag-tray { font-size: clamp(11px, calc(0.82 * var(--u)), 17px); }
+@media (max-width: 600px) { .tag-tray { font-size: 11px; padding: 1px 4px; letter-spacing: 0; } }
+.tag-ask { color: var(--verm); border-color: var(--verm); }
+.tag-job { font-size: 12px; font-family: 'Inter', system-ui, sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* WebGL unavailable: the still target with the same words in it */
+.no-webgl #scene { display: none; }
+.no-webgl .stage { background: url('fallback.jpg') center / cover no-repeat; }
+.no-webgl .track { height: 100vh; }
+.no-webgl #plates, .no-webgl .copy-never { display: none; }
+
+/* the phone's menu (final/home/after.css) */
+.home-menu { display: none; }
+
+/* phone */
+@media (max-width: 760px) {
+  :root { --nav-top: 16px; --bar-h: 72px; }
+  .links { display: none; }
+  .logo { font-size: 20px; }
+  .home-menu { display: block; position: relative; margin-inline: auto var(--s2); }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 44px; padding-inline: var(--s3); border-radius: var(--radius-pill);
+    cursor: pointer; font-size: 14px; font-weight: 550; list-style: none; color: #102d61;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary, html[data-nav="navy"] .home-menu[open] > summary { background: var(--paper-lift); color: #102d61; }
+  .home-menu nav {
+    position: absolute; top: calc(100% + var(--s2)); right: 0; min-width: max-content; padding: var(--s2);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper-lift); box-shadow: var(--shadow);
+  }
+  .home-menu nav a { display: block; padding: var(--s3) var(--s4); font-size: var(--fs-small); font-weight: 550; }
+  .home-menu nav a:hover { background: var(--paper-shade); }
+}

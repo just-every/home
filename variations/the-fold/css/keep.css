@@ -1,0 +1,106 @@
+/* What stays yours: a second sheet laid over the paper world, folded in three like a leaflet. As it scrolls in it
+   opens (the first panel swings out from the front, the last from behind), and each panel carries one drawing; shut,
+   its cover shows all three. --open (0 shut, 1 open) comes from keep.js. The sheet itself is opaque paper with a
+   shadow along both edges: the world's folded question rides up on its top edge and comes back out from under its
+   bottom edge for the close (hold.js). */
+.keep {
+  position: relative; height: 165vh; height: 165lvh; background: var(--paper);
+  box-shadow: 0 -20px 30px -24px rgba(11, 38, 96, .34), 0 20px 30px -24px rgba(11, 38, 96, .34);
+  --open: 1;
+}
+/* its words sit where every caption on the page sits, so the headline arrives right behind the sheet's edge; and as
+   it leaves, the open leaflet goes with the sheet's bottom edge, leaving no bare band of paper above it */
+.keep-in {
+  position: sticky; top: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: clamp(84px, 11vh, 120px) 20px 24px; text-align: center;
+}
+.keep h2 { margin: 0; font-size: clamp(32px, 4.4vw, 64px); font-weight: 720; letter-spacing: -.035em; line-height: 1.04; }
+.keep-sub { margin: 12px 0 0; font-size: clamp(15px, 1.3vw, 19px); color: #1f3b68; }
+
+.keep-sheet {
+  --pw: min(410px, (94vw - 8px) / 3, (100vh - 280px) * 0.8);
+  position: relative; display: flex; margin-top: clamp(22px, 4vh, 48px);
+  perspective: 2000px; transform-style: preserve-3d;
+  /* (open, it lies on the table, seen a little from above) */
+  transform: rotateX(calc(var(--open) * 12deg)) scale(calc(0.96 + var(--open) * 0.04));
+  transform-origin: 50% 0;
+}
+/* its shadow, hatched like the world's, falling to the left as theirs do; one panel wide while shut */
+.keep-sheet::before {
+  content: ''; position: absolute; top: 5%; bottom: -4%; left: 0; right: 0; transform: translate3d(-22px, 14px, -14px) scaleX(calc(0.34 + var(--open) * 0.66));
+  border-radius: 6px; pointer-events: none;
+  background: repeating-linear-gradient(-55deg, rgba(34, 56, 107, .2) 0 1px, transparent 1px 4px), rgba(34, 56, 107, .07);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.keep-panel { position: relative; margin: 0; width: var(--pw); transform-style: preserve-3d; }
+/* (the middle panel sits a hair back, so shut, the cover folded over its front always lies on top of it) */
+.keep-panel.is-mid { transform: translateZ(-2px); }
+/* (it opens like a leaflet: the first panel was folded over the front, the last behind; never quite flat on the middle
+   panel while shut, so the three never share a plane, and never quite flat open either: the creases keep their set) */
+.keep-panel.is-first { transform-origin: 100% 50%; transform: rotateY(calc(179deg - min(1, max(0, var(--open) * 1.6 - 0.45)) * 170deg)); z-index: 2; }
+.keep-panel.is-last { transform-origin: 0 50%; transform: rotateY(calc(179deg - min(1, var(--open) * 1.6) * 188deg)); }
+.keep-face, .keep-back {
+  position: relative; box-sizing: border-box; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-color: #f8f4eb;
+}
+.keep-face { padding: calc(var(--pw) * 0.07) calc(var(--pw) * 0.08) calc(var(--pw) * 0.1); }
+/* printed like the department cards: a rounded inked frame inside the edge */
+.keep-face::before {
+  content: ''; position: absolute; inset: calc(var(--pw) * 0.03); border: 1.5px solid rgba(11, 38, 96, .32); border-radius: 10px; pointer-events: none;
+}
+/* the creases: a scored line and the soft shade of the valley either side of it */
+.is-first .keep-face { border-radius: 3px 0 0 3px; background-image: linear-gradient(to left, rgba(11, 38, 96, .09), rgba(11, 38, 96, 0) 16%); }
+.is-mid .keep-face { background-image: linear-gradient(to right, rgba(11, 38, 96, .06), rgba(11, 38, 96, 0) 10%, rgba(11, 38, 96, 0) 90%, rgba(11, 38, 96, .06)); }
+.is-last .keep-face { border-radius: 0 3px 3px 0; background-image: linear-gradient(to right, rgba(11, 38, 96, .045), rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, .25)); }
+.is-mid .keep-face::after, .is-last .keep-face::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -1px; border-left: 1.5px dashed rgba(11, 38, 96, .3);
+}
+.keep-face img { position: relative; display: block; width: 100%; height: auto; }
+.keep figcaption { position: relative; margin-top: calc(var(--pw) * 0.02); }
+.keep h3 { margin: 0; font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; letter-spacing: -.02em; }
+.keep figcaption p { margin: 6px auto 0; max-width: 16em; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.4; color: #1f3b68; text-wrap: balance; }
+
+/* the outside of the leaflet: its cover (the three drawings small, and one word) and the back of the last panel */
+.keep-back {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  background-color: #f1e9d8;
+  background-image: linear-gradient(rgba(11, 38, 96, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 38, 96, .05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.keep-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--pw) * 0.05); padding: 8%; }
+.keep-cover::before {
+  content: ''; position: absolute; inset: calc(var(--pw) * 0.035); border: 2px dashed rgba(11, 38, 96, .3); border-radius: 8px;
+}
+.keep-cover-art { position: relative; display: flex; justify-content: center; width: 100%; }
+.keep-cover-art img { width: 40%; height: auto; margin: 0 -4%; }
+.keep-cover-art img:nth-child(2) { transform: translateY(-12%); }
+.keep-cover-word { position: relative; font-size: calc(var(--pw) * 0.2); font-weight: 720; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+.keep-cover-small { position: relative; font-size: calc(var(--pw) * 0.036); font-weight: 600; letter-spacing: .02em; color: #3a5079; }
+
+/* a phone: the leaflet folds top to bottom, each panel a drawing beside its words */
+@media (max-width: 700px) {
+  .keep { height: 150vh; height: 150lvh; }
+  .keep-in { padding: 76px 16px 16px; }
+  .keep-sheet { --pw: min(350px, 100%); flex-direction: column; margin-top: 18px; perspective: 2400px; transform: rotateX(calc(var(--open) * 6deg)); }
+  .keep-sheet::before { transform: translate3d(-12px, 10px, -14px) scaleY(calc(0.34 + var(--open) * 0.66)); transform-origin: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); }
+  .keep-face { display: grid; grid-template-columns: 44% 1fr; align-items: center; gap: 10px; padding: 14px 16px; text-align: left; }
+  .keep-face::before { inset: 6px; }
+  .keep figcaption { margin: 0; }
+  .keep h3 { font-size: 19px; }
+  .keep figcaption p { margin-left: 0; font-size: 14px; }
+  .keep-panel.is-first { transform-origin: 50% 100%; transform: rotateX(calc(min(1, max(0, var(--open) * 1.6 - 0.45)) * 170deg - 179deg)); }
+  .keep-panel.is-last { transform-origin: 50% 0; transform: rotateX(calc(min(1, var(--open) * 1.6) * 188deg - 179deg)); }
+  .keep-back { transform: rotateX(180deg); }
+  .is-first .keep-face { border-radius: 3px 3px 0 0; background-image: linear-gradient(to top, rgba(11, 38, 96, .09), rgba(11, 38, 96, 0) 22%); }
+  .is-mid .keep-face { background-image: linear-gradient(to bottom, rgba(11, 38, 96, .06), rgba(11, 38, 96, 0) 14%, rgba(11, 38, 96, 0) 86%, rgba(11, 38, 96, .06)); }
+  .is-last .keep-face { border-radius: 0 0 3px 3px; background-image: linear-gradient(to bottom, rgba(11, 38, 96, .045), rgba(255, 255, 255, 0) 22%); }
+  .is-mid .keep-face::after, .is-last .keep-face::after { top: -1px; bottom: auto; left: 0; right: 0; border-left: 0; border-top: 1.5px dashed rgba(11, 38, 96, .3); }
+  .keep-cover { flex-direction: row; gap: 14px; padding: 10px 18px; }
+  .keep-cover-art { width: 48%; }
+  .keep-cover-art img { width: 44%; margin: 0 -5%; }
+  .keep-cover-word { font-size: 40px; }
+  .keep-cover-small { display: none; }
+}

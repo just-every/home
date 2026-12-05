@@ -1,0 +1,41 @@
+/* Keep the section links within reach beside the catalogue on wide screens. */
+.register-layout { margin-top: var(--s8); }
+.register-nav ol { display: grid; gap: var(--s2); list-style: none; margin-top: var(--s3); }
+.release-log { margin-top: var(--s7); }
+.release-log .log-entry { scroll-margin-top: var(--s3); }
+.release-log .log-summary { margin-top: var(--s2); }
+.release-log .btn-row { margin-top: var(--s3); }
+.register-more { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+
+/* a tool's real mark on its tile, then its name */
+.release-table .app-key { --key: 2.1rem; display: inline-grid; vertical-align: middle; margin: 0 var(--s3) .35rem 0; }
+.tool-cell { color: var(--ink); vertical-align: middle; }
+.tool-cell:hover { text-decoration: underline; text-underline-offset: .2em; }
+.release-table tbody th, .release-table tbody td { vertical-align: middle; }
+.release-table tbody th { white-space: nowrap; }
+
+/* The tool's title link covers its feature. */
+.coming-tools { list-style: none; }
+.coming-tools .feature { position: relative; }
+.coming-tools a::after { content: ''; position: absolute; inset: 0; }
+
+@media screen and (min-width: 901px) {
+  .register-layout {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: start;
+  }
+  .register-nav { position: sticky; top: var(--s5); }
+  .release-log { margin-top: 0; }
+}
+
+@media screen and (max-width: 760px) {
+  .release-table.stack tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s3);
+    align-items: center;
+  }
+  .release-table tbody td:last-child { grid-column: 1 / -1; }
+}

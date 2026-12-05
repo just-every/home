@@ -1,5 +1,5 @@
 name = "justevery"
-main = ".open-next/worker.js"
+main = "src/worker/index.ts"
 compatibility_date = "2025-03-25"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = false
@@ -9,13 +9,22 @@ routes = [
   { pattern = "www.justevery.com/*", zone_name = "justevery.com" }
 ]
 
+# The site: static files assembled by `npm run build:cloudflare` (site/ plus
+# public/ plus the A/B test's arm pages at /h/<id>/, with dist/_redirects and
+# dist/_headers). Pages, redirects and the 404 page are answered here without
+# running the Worker; only /api/* and / reach src/worker/index.ts (/ is the
+# homepage A/B test: the visitor's arm, src/ab/arms.json). Folders are pages:
+# /tools answers 307 to /tools/.
 [assets]
-directory = ".open-next/assets"
+directory = "dist"
 binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/"]
 
-# Search matches, the search log and product suggestions (migrations/).
-# Local dev and preview need nothing more: `npm run db:migrate:local` creates the
-# local database under .wrangler/state.
+# Search matches, the search log, product suggestions, contact messages, token
+# counts and the usage log (migrations/). Local preview needs nothing more:
+# `npm run db:migrate:local` creates the local database under .wrangler/state.
 [[d1_databases]]
 binding = "DB"
 database_name = "justevery"
@@ -36,5 +45,13 @@ name = "EVENTS_RATE_LIMITER"
 namespace_id = "2026101601"
 simple = { limit = 120, period = 60 }
 
-# ANTHROPIC_API_KEY is a secret: `npx wrangler secret put ANTHROPIC_API_KEY`
-# in production, .dev.vars locally (see .dev.vars.example).
+# Per-visitor limit for /api/waitlist: more than a form, because a room of
+# people on one network (a conference) may join in the same minute.
+[[ratelimits]]
+name = "WAITLIST_RATE_LIMITER"
+namespace_id = "2026120401"
+simple = { limit = 60, period = 60 }
+
+# ANTHROPIC_API_KEY and WAITLIST_INVITE_CODES are secrets:
+# `npx wrangler secret put <NAME>` in production, .dev.vars locally (see
+# .dev.vars.example).

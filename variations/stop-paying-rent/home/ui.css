@@ -1,0 +1,202 @@
+:root {
+  --paper: #f2ecdf;
+  --ink: #0b2660;
+  --ink-2: #1c3466;
+  --ink-line: #50688e;
+  --verm: #e0482b;
+  /* large screens: sizes scale with the window up to 1440 px wide and stop there (--u is 1vw capped at 14.4 px), and
+     the nav and the copy sit in a centred column about 1290 px wide; a wider window shows more scene, not bigger words */
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+  /* the header bar, fixed over the whole page: its top margin, and its full height (sections keep their tops clear of it) */
+  --nav-top: calc(1.95 * var(--u));
+  --nav-bot: 14px;
+  --bar: calc(var(--nav-top) + clamp(38px, calc(3 * var(--u)), 66px) + var(--nav-bot));
+}
+@media (max-width: 760px) { :root { --nav-top: 13px; --nav-bot: 13px; --bar: 70px; } }
+/* an anchor (Join the waitlist) lands below the header, not under it */
+html { scroll-padding-top: var(--bar); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+/* the kit (kit/kit.css) is linked before this file for the sections under the scene; the scene keeps its own type and
+   rhythm, so what the kit sets on the body is put back here and the sections set it again for themselves (after.css) */
+body {
+  font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font-size: 16px; line-height: normal; font-feature-settings: normal; text-rendering: auto;
+}
+a { color: inherit; text-decoration: none; }
+
+.track { position: relative; height: 560vh; }
+/* the kit has a .stage of its own (a padded, rounded, tinted media field): the scene's stage is bare paper, edge to edge */
+.stage { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; padding: 0; border-radius: 0; background: var(--paper); }
+/* the canvas stays out of sight until the scene has drawn its opening frame (main.js sets .scene-on) */
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; }
+.scene-on #scene { opacity: 1; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* nav: fixed to the top from arrival to the footer. Over the hall it is bare (the hall's own .nav-scrim clears the
+   scene under it); once the page's sections pass under it, its paper bar fades in (page.js sets .is-solid) so nothing
+   reads through and Join the waitlist is always one click away */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--bar);
+  padding: var(--nav-top) var(--hpad) var(--nav-bot);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--paper); box-shadow: 0 1px 0 rgba(23, 45, 99, 0.16), 0 10px 22px -16px rgba(23, 45, 99, 0.35);
+  opacity: 0; transition: opacity .22s ease;
+}
+.nav.is-solid::before { opacity: 1; }
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+/* the JustEvery_ vector: cap height matched to the old Inter wordmark (0.727em of 117 of 151 units) */
+.nav .logo-mark { display: block; height: 0.94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.links a { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
+.signin {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
+  border: 1px solid var(--ink-line); border-radius: 999px;
+  font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61;
+  background: rgba(242, 236, 223, 0.55);
+}
+.links a:hover, .signin:hover, .hlink:hover { color: var(--verm); }
+
+/* a soft paper scrim behind the nav on every beat past the landing (the landing clears the scene itself) */
+.nav-scrim {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(calc(1.95 * var(--u)) + 120px); z-index: 4; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0.94) 0, rgba(242, 236, 223, 0.86) 55%, rgba(242, 236, 223, 0));
+  opacity: 0;
+}
+@media (max-width: 760px) { .nav-scrim { height: 110px; } }
+
+/* copy blocks */
+/* the later beats start hidden (set in the page's head, so it holds before this file arrives); main.js then drives
+   each one's visibility inline */
+.copy { position: absolute; z-index: 4; will-change: opacity, transform; }
+.copy-hero { left: 0; right: 0; top: max(calc(11.07 * var(--u)), 17.7vh); text-align: center; }
+.copy-hero .clear-box { display: inline-block; padding: 0 calc(1 * var(--u)); }
+.copy-hero h1 {
+  margin: 0; font-weight: 600; font-size: clamp(34px, calc(3.948 * var(--u)), 96px); line-height: 1.196;
+  letter-spacing: -0.018em; color: #06265c; text-wrap: balance;
+}
+.copy-hero .sub {
+  margin: calc(1.13 * var(--u)) 0 0; font-size: clamp(15px, calc(1.154 * var(--u)), 26px); line-height: 1.33; color: #203c70;
+}
+.actions { display: flex; align-items: center; justify-content: center; gap: calc(2.13 * var(--u)); margin-top: calc(1.93 * var(--u)); }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(104px, calc(7.93 * var(--u)), 190px); height: clamp(44px, calc(3.2 * var(--u)), 74px); padding: 0 1.4em;
+  border-radius: 999px; background: var(--verm); color: #fff;
+  font-weight: 500; font-size: clamp(15px, calc(1.2 * var(--u)), 28px);
+  transition: transform .2s ease, background .2s ease;
+}
+.btn-primary:hover { background: #ee5a3b; transform: translateY(-1px); }
+.hlink {
+  font-size: clamp(15px, calc(1.133 * var(--u)), 26px); color: #102f63;
+  border-bottom: 1px solid currentColor; padding-bottom: 3px;
+}
+
+.copy-beat { left: var(--hpad); bottom: 13vh; max-width: min(calc(36 * var(--u)), 620px); }
+.copy-beat h2 {
+  margin: 0; font-weight: 600; font-size: clamp(26px, calc(2.6 * var(--u)), 62px); line-height: 1.12;
+  letter-spacing: -0.016em; color: #06265c; text-wrap: balance;
+}
+.copy-beat p { margin: calc(0.9 * var(--u)) 0 0; font-size: clamp(15px, calc(1.154 * var(--u)), 26px); line-height: 1.4; color: #203c70; max-width: 30em; text-wrap: pretty; }
+.copy-close { bottom: auto; top: 34vh; max-width: min(calc(44 * var(--u)), 720px); }
+.copy-beat[data-beat="3"] { bottom: auto; top: 15vh; }
+.copy-center { left: 50%; top: 50%; bottom: auto; width: min(calc(34 * var(--u)), 520px); max-width: none; text-align: center; margin-left: calc(min(calc(34 * var(--u)), 520px) / -2); }
+.copy-center .clear-box { transform: translateY(-50%); }
+.copy-center p { margin-left: auto; margin-right: auto; }
+.copy-close .actions { justify-content: flex-start; }
+.nb { white-space: nowrap; }
+.copy-hero .fine { margin: calc(1.4 * var(--u)) 0 0; font-size: clamp(12px, calc(0.85 * var(--u)), 19px); line-height: 1.4; color: #3d5583; text-wrap: balance; }
+
+/* labels on the world */
+.tag {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #102d61;
+  padding: 2px 7px; border: 1px solid rgba(28, 43, 90, 0.55); background: rgba(250, 246, 236, 0.92);
+  border-radius: 2px; transition: opacity .25s ease;
+  /* the kit (linked first) has a .tag of its own: the scene's labels keep theirs */
+  display: block; gap: 0; line-height: normal; text-transform: none;
+}
+.tag-tray { font-size: clamp(11px, calc(0.82 * var(--u)), 17px); }
+@media (max-width: 600px) { .tag-tray { font-size: 11px; padding: 1px 4px; letter-spacing: 0; } }
+.tag-ask { color: var(--verm); border-color: var(--verm); }
+.tag-job { font-size: 12px; font-family: 'Inter', system-ui, sans-serif; }
+.tag-focus { font-size: 13px; font-weight: 600; padding: 3px 9px; border-color: #0b2660; transition: opacity .4s ease; }
+.tag-arrow { display: none; margin-right: 5px; }
+.tag-focus.is-edge .tag-arrow { display: inline-block; }
+
+/* a clicked desk near the camera offers its tool's plate (offer.js): quiet, a real link, kept clear of the buttons */
+.plate-offer {
+  position: absolute; left: 0; top: 0; z-index: 5; display: inline-flex; align-items: baseline; gap: 10px;
+  padding: 4px 10px; border: 1px solid #0b2660; border-radius: 2px; background: rgba(250, 246, 236, 0.96);
+  font-size: 12.5px; line-height: 1.3; color: #102d61; white-space: nowrap;
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.plate-offer.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.po-name { font-weight: 600; }
+.po-go { font-weight: 500; border-bottom: 1px solid currentColor; }
+.plate-offer:hover { background: #fffcf4; }
+@media (pointer: coarse) { .plate-offer { padding: 9px 14px; font-size: 14px; } }
+
+/* approve / reject, placed with the waiting sheet by controls.js */
+.decide {
+  position: absolute; left: 0; top: 0; z-index: 6; display: grid; gap: 8px; justify-items: start;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s;
+}
+/* shown with the scene, never ahead of it */
+.scene-on .decide.on { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.decide[data-layout="below"] { grid-template-columns: auto auto; }
+.decide[data-layout="below"] .decide-from { grid-column: 1 / -1; justify-self: center; }
+.decide-from {
+  margin: 0 0 2px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px 2px 5px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: #102d61;
+  background: rgba(250, 246, 236, 0.92); border-radius: 2px;
+}
+.decide-from .swatch { width: 8px; height: 8px; background: #b08739; }
+.decide button {
+  font: 500 14px/1 'Inter', system-ui, sans-serif; height: 34px; min-width: 92px; padding: 0 16px;
+  border-radius: 999px; cursor: pointer; transition: transform .15s ease, background .15s ease;
+}
+.btn-approve { background: #0c2152; color: #fffcf4; border: 1px solid #0c2152; }
+.btn-approve:hover { background: #1b3570; }
+.btn-reject { background: #fffcf4; color: #0c2152; border: 1px solid #0c2152; }
+.btn-reject:hover { background: #f2ecdf; }
+.decide button:active { transform: translateY(1px); }
+.decide button:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* temporary mode chip (?desk=logo | cylinder) */
+.mode-chip { position: absolute; left: 12px; bottom: 12px; z-index: 7; display: flex; border: 1px solid #50688e; border-radius: 999px; overflow: hidden; background: rgba(250, 246, 236, 0.92); }
+.mode-chip button { font: 500 11px/1 'Inter', system-ui, sans-serif; color: #102d61; background: none; border: 0; padding: 6px 10px; cursor: pointer; }
+.mode-chip button[aria-pressed="true"] { background: #0c2152; color: #fffcf4; }
+
+/* WebGL unavailable: the still target with the same words in it */
+.no-webgl #scene { display: none; }
+.no-webgl .stage { background: url('fallback.jpg') center / cover no-repeat; }
+.no-webgl .track { height: 100vh; }
+.no-webgl .decide { display: none; }
+.no-webgl .copy-beat { visibility: visible; }
+.no-webgl .copy {
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}
+
+/* phone: copy stacks above the subject */
+@media (max-width: 760px) {
+  .links { display: none; }
+  .logo { font-size: 20px; }
+  .copy-hero { top: 82px; padding: 0 16px; }
+  .copy-hero h1 { font-size: clamp(28px, calc(8 * var(--u)), 40px); }
+  .copy-hero .sub { font-size: 14.5px; margin-top: 12px; }
+  .br-wide { display: none; }
+  .actions { margin-top: 18px; gap: 22px; }
+  .copy-beat { left: 16px; right: 16px; top: 84px; bottom: auto; max-width: none; }
+  .copy-beat p { margin-top: 8px; }
+  .copy-close, .copy-beat[data-beat="3"] { top: 84px; }
+  .copy-center { left: 16px; right: 16px; width: auto; margin-left: 0; top: 84px; }
+  .copy-center .clear-box { transform: none; }
+}

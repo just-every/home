@@ -5,7 +5,7 @@
  * variants are named (seed-types.ts): mark.svg verbatim, mark-light.svg with
  * its dark-scheme rules removed (where the site keeps one or the new mark
  * adapts to a dark scheme). A seed whose mark is redrawn by hand in its ink
- * (mark-ink.svg, public/landing/marks/) is reported, not imported, until
+ * (mark-ink.svg) is reported, not imported, until
  * that redraw is done; so is a mark that looks like Base's placeholder.
  */
 import { readFileSync } from 'node:fs';
@@ -80,7 +80,7 @@ export async function detectMark(seed, repo, site) {
       },
     ];
   }
-  const handDrawn = [seed.marks.markInk, seed.marks.landingInk].filter(Boolean);
+  const handDrawn = [seed.marks.markInk].filter(Boolean);
   if (handDrawn.length) {
     return [
       {

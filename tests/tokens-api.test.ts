@@ -1,40 +1,22 @@
 /**
- * GET /api/tokens, the footer's "Made with N tokens", through its route
- * handler against a real local D1 (wrangler's platform proxy, in memory, with
+ * GET /api/tokens, the footer's "Made with N tokens", through the Worker's
+ * fetch handler against a real local D1 (wrangler's platform proxy, in memory, with
  * migrations/ applied).
  *
  *   npm test
  */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 
-import { getPlatformProxy } from 'wrangler';
+import worker from '../src/worker/index';
 
-import { GET as tokens } from '../src/app/api/tokens/route';
+import { startPlatform, type Platform } from './platform';
 
-type Proxy = Awaited<ReturnType<typeof getPlatformProxy<CloudflareEnv>>>;
-let proxy: Proxy;
+let proxy: Platform;
 
 before(async () => {
-  proxy = await getPlatformProxy<CloudflareEnv>({ persist: false });
-  for (const file of readdirSync('migrations').sort()) {
-    const statements = readFileSync(`migrations/${file}`, 'utf8')
-      .replace(/--.*$/gm, '')
-      .split(';')
-      .map(statement => statement.trim())
-      .filter(Boolean);
-    await proxy.env.DB.batch(statements.map(sql => proxy.env.DB.prepare(sql)));
-  }
-  // The route reads its bindings from OpenNext's global context and caches
-  // through the Workers Cache API.
-  (globalThis as Record<symbol, unknown>)[
-    Symbol.for('__cloudflare-context__')
-  ] = {
-    env: proxy.env,
-    cf: proxy.cf,
-    ctx: proxy.ctx,
-  };
+  proxy = await startPlatform();
+  // The route caches through the Workers Cache API.
   (globalThis as Record<string, unknown>).caches = proxy.caches;
 });
 
@@ -42,7 +24,12 @@ after(async () => {
   await proxy.dispose();
 });
 
-const get = () => tokens(new Request('http://localhost/api/tokens'));
+const get = () =>
+  worker.fetch(
+    new Request('http://localhost/api/tokens'),
+    proxy.env,
+    proxy.ctx as unknown as ExecutionContext
+  );
 
 test('tokens: no count before the first measurement, then the newest one', async () => {
   const none = await get();

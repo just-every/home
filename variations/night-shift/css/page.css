@@ -1,0 +1,98 @@
+/* Night shift: the page over one fixed canvas. Night colours: deep navy ink, warm cream line, vermilion for the action. */
+:root {
+  --night: #0e1832;
+  --cream: #f7ebd3;
+  --cream-dim: #d9cdb4;
+  --day-ink: #0b2660;
+  --verm: #e0482b;
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0; background: var(--night); color: var(--cream); overflow-x: hidden;
+  font-family: var(--font); -webkit-font-smoothing: antialiased; font-size: 16px; line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+.nb { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; opacity: 0; transition: opacity .35s; }
+.scene-on #scene { opacity: 1; }
+.still { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.no-webgl .still { display: block; }
+main { position: relative; z-index: 1; }
+
+/* the header: the site's own (wordmark, five links, one outline button), cream over the night and ink over paper
+   (page.js sets .on-paper from the colour under it) */
+.nav {
+  position: fixed; z-index: 10; top: calc(1.95 * var(--u)); left: var(--hpad); right: var(--hpad);
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.nav > *, .nav .links a { --nav-fg: var(--cream); --nav-line: rgba(247, 235, 211, .42); --nav-fill: rgba(14, 24, 50, .35); --nav-halo: rgba(14, 24, 50, .85); }
+.nav .on-paper, .nav .links a.on-paper { --nav-fg: #102d61; --nav-line: #50688e; --nav-fill: rgba(242, 236, 223, .55); --nav-halo: rgba(242, 236, 223, .9); }
+.nav > * { pointer-events: auto; }
+/* whenever page content scrolls under the header (page.js), it gets a solid night backing: nothing reads through it,
+   and only a short fade below the header's own band */
+.nav::before {
+  content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--hpad)); right: calc(-1 * var(--hpad)); top: calc(-1.95 * var(--u)); height: calc(100% + 1.95 * var(--u) + 44px);
+  background: linear-gradient(to bottom, #0e1832 calc(100% - 26px), rgba(14, 24, 50, 0)); opacity: 0; transition: opacity .12s; pointer-events: none;
+}
+.nav.scrim::before { opacity: 1; }
+.nav .logo { display: inline-flex; color: var(--nav-fg); font-size: clamp(22px, calc(1.923 * var(--u)), 40px); transition: color .3s; }
+.nav .logo-mark { display: block; height: .94em; width: auto; }
+.nav .links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.nav .links a, .nav .signin, .home-menu > summary {
+  font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 17px); white-space: nowrap; color: var(--nav-fg); transition: color .3s, border-color .3s, background .3s;
+}
+.nav .links a, .nav .logo { text-shadow: 0 0 3px var(--nav-halo), 0 0 14px var(--nav-halo); }
+.nav .signin {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 52px); padding: 0 1.1em;
+  border: 1px solid var(--nav-line); border-radius: 999px; background: var(--nav-fill); backdrop-filter: blur(6px);
+}
+.nav .links a:hover, .nav .signin:hover { color: var(--verm); }
+.nav .signin:hover { border-color: var(--verm); }
+.nav a:focus-visible, .home-menu > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 999px; }
+.home-menu { display: none; }
+
+/* the review strip: one quiet pill; its replay buttons show on hover or focus */
+.review {
+  position: fixed; left: 10px; bottom: 10px; z-index: 50; display: flex; gap: 6px; align-items: center;
+  padding: 4px 9px; border-radius: 999px; background: rgba(14, 24, 50, .5); color: rgba(255, 255, 255, .7);
+  font: 500 10.5px/1.4 var(--font); letter-spacing: .02em; backdrop-filter: blur(4px); opacity: .7; transition: opacity .2s;
+}
+.review button { display: none; font: inherit; color: #111; background: #fff; border: 0; border-radius: 999px; padding: 3px 8px; cursor: pointer; }
+.review:hover, .review:focus-within { opacity: 1; padding-right: 5px; }
+.review:hover button, .review:focus-within button { display: inline-block; }
+
+/* the footer: the site's own, on the night */
+.site-foot {
+  position: relative; z-index: 1; max-width: none; margin: 0; padding: var(--s7) var(--hpad) 2rem; background: var(--night);
+  --ink: var(--cream); --body: #cfc4ad; --muted: #a59d8c; --rule: rgba(247, 235, 211, .14); --rule-strong: rgba(247, 235, 211, .3);
+  color: var(--body); font-size: var(--fs-body); line-height: var(--lh-body);
+}
+.site-foot .cols { padding-top: 0; border-top: 0; }
+.site-foot .logo-mark { height: auto; color: var(--cream); }
+.site-foot a { color: inherit; }
+.site-foot .link { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule-strong); }
+
+@media (max-width: 940px) {   /* below this the five links no longer fit on one line beside the wordmark and the button */
+  .nav .links { display: none; }
+  .home-menu { display: block; position: relative; margin-inline: auto 8px; }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 40px; padding-inline: 14px; border-radius: 999px; cursor: pointer; list-style: none; font-size: 14px;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: var(--nav-fill); }
+  .home-menu nav {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: max-content; padding: 8px; border-radius: 12px;
+    background: #f7f2e7; border: 1px solid rgba(11, 38, 96, .18); box-shadow: 0 18px 40px rgba(0, 0, 0, .3);
+  }
+  .home-menu nav a { display: block; padding: 10px 14px; font-size: 14px; font-weight: 550; color: #102d61; border-radius: 8px; }
+  .home-menu nav a:hover { background: #ece4d3; }
+  .site-foot { padding-bottom: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { #scene { transition: none; } }

@@ -1,0 +1,71 @@
+/* the page: paper, the nav, the fixed room behind it, the labels and the desk's own buttons */
+:root {
+  --paper: #f2ecdf; --ink: #0b2660; --ink-line: #50688e; --verm: #e0482b;
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; font-size: 16px; line-height: normal; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the room: one fixed canvas the whole page scrolls over; paper sections cover it, clear ones show it */
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; z-index: 0; }
+.scene-on #scene { opacity: 1; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+main { position: relative; z-index: 1; }
+.room-blank #scene { opacity: 0; }
+.no-webgl #scene { display: none; }
+/* no WebGL: the still room stands in, and like the live room it is only there once the list is put down */
+.no-webgl:not(.room-blank) body { background: url('../home/fallback.jpg') center top / cover fixed no-repeat; }
+
+/* nav */
+.nav { position: fixed; top: calc(1.95 * var(--u)); left: var(--hpad); right: var(--hpad); display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+/* the band behind the header: paper as far as the header's items reach, then a short edge, so what scrolls under it is
+   hidden or at full strength, never left half-faded across a tall band */
+.nav-scrim { position: fixed; left: 0; right: 0; top: 0; height: calc(1.95 * var(--u) + 66px); z-index: 19; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242, 236, 223, 0.97) calc(100% - 16px), rgba(242, 236, 223, 0)); }
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+.nav .logo-mark { display: block; height: 0.94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.links a { white-space: nowrap; font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
+.signin { display: inline-flex; align-items: center; justify-content: center; min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px);
+  padding: 0 1.1em; white-space: nowrap; border: 1px solid var(--ink-line); border-radius: 999px; font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; background: rgba(242, 236, 223, 0.6); }
+.links a:hover, .signin:hover { color: var(--verm); }
+
+/* headings on paper */
+.sec-head h2, .list-head h2, .beat h2, .close-copy h2 {
+  font-weight: 650; font-size: clamp(34px, calc(4.4 * var(--u)), 80px); line-height: 1.04; letter-spacing: -0.045em; color: #06265c; text-wrap: balance;
+}
+.sec-head p, .list-head > p, .beat p { margin-top: max(calc(1.1 * var(--u)), 10px); font-size: clamp(16px, calc(1.3 * var(--u)), 28px); line-height: 1.4; color: #203c70; text-wrap: balance; }
+
+/* headlines: a compound never splits across lines */
+.nb { white-space: nowrap; }
+
+/* labels on the world */
+.tag { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #102d61; padding: 2px 7px;
+  border: 1px solid rgba(28, 43, 90, 0.55); background: rgba(250, 246, 236, 0.92); border-radius: 2px; transition: opacity .25s ease; display: block; line-height: normal; }
+.tag-tray { font-size: clamp(11px, calc(0.82 * var(--u)), 17px); }
+.tag-ask { color: var(--verm); border-color: var(--verm); }
+
+/* the review strip (only with ?review=1): one quiet pill; the replay buttons open on hover or focus. Outside the design */
+.review[hidden] { display: none; }
+.review { position: fixed; left: 10px; bottom: 10px; z-index: 40; display: flex; align-items: center; padding: 0 3px 0 0; border: 1px solid rgba(80, 104, 142, .55); border-radius: 999px; background: rgba(250, 246, 236, .78); font: 500 11px/1 var(--font); color: #3d5583; opacity: .7;
+  transition: opacity .25s ease, background .25s ease, border-color .25s ease; }
+.review:hover, .review:focus-within { opacity: 1; background: rgba(250, 246, 236, .97); border-color: #50688e; }
+.review span { padding: 7px 10px; cursor: default; }
+.review button { font: inherit; color: #102d61; background: none; border: 0; border-radius: 999px; max-width: 0; padding: 6px 0; margin: 0; overflow: hidden; white-space: nowrap; opacity: 0; cursor: pointer; transition: max-width .3s ease, padding .3s ease, opacity .2s ease; }
+.review:hover button, .review:focus-within button { max-width: 180px; padding: 6px 9px; opacity: 1; }
+.review button:hover, .review button:focus-visible { background: #0c2152; color: #fffcf4; outline: none; }
+
+@media (max-width: 760px) {
+  .nav { top: 16px; }
+  .links { display: none; }
+  .logo { font-size: 20px; }
+}
+
+/* ?still=1 and reduced motion: everything drawn at rest (main.js sets .still) */
+.still *, .still *::before, .still *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }

@@ -1,0 +1,15 @@
+/* The opening is the owner's "Stop renting" section, kept whole in opening/. The rest places kit components. */
+@import url('opening/layout.css');
+@import url('opening/rows.css');
+@import url('opening/weather.css');
+
+.os-licence { margin-top: var(--s7); }
+.os-code-actions { margin-top: var(--s6); }
+.os-run { display: grid; gap: var(--s4); max-width: 38rem; margin-top: var(--s5); }
+.os-run > * { margin-top: 0; }
+.os-run-pick { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5); }
+.os-run-pick .form { flex: 1 1 14rem; max-width: 18rem; }
+.steps.is-row.os-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.os-steps-link { margin-top: var(--s6); }
+@media (max-width: 900px) { .steps.is-row.os-steps-3 { grid-template-columns: minmax(0, 1fr); } }
+.os-essays { max-width: 52rem; }

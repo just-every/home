@@ -1,0 +1,24 @@
+/* "Your desk stays clear.": the close. A quiet room with a clear desk in the window light, and the form */
+.close { position: relative; z-index: 2; overflow-x: clip; background: var(--paper); padding: clamp(110px, 13vh, 160px) var(--hpad) clamp(40px, 5vh, 72px); }
+.close::before { content: ''; position: absolute; left: 0; right: 0; top: -12vh; height: 12vh; pointer-events: none; background: linear-gradient(to bottom, rgba(242, 236, 223, 0), var(--paper)); }
+.close-panel { position: relative; width: 100%; max-width: 1290px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: calc(1.5 * var(--u)); align-items: center; }
+/* one scene: the room's floor wash runs on under the form, so the words stand in the same room as the desk */
+.close-panel::before { content: ''; position: absolute; z-index: 0; left: -4%; right: 6%; top: 44%; bottom: -10%; pointer-events: none;
+  background: radial-gradient(ellipse 64% 62% at 66% 42%, rgba(233, 223, 202, .9), rgba(233, 223, 202, .45) 48%, rgba(233, 223, 202, 0) 74%); }
+.close-copy, .close-art { position: relative; z-index: 1; }
+.close-copy > p { margin-top: max(calc(1.1 * var(--u)), 12px); font-size: clamp(16px, calc(1.3 * var(--u)), 26px); line-height: 1.4; color: #203c70; }
+.close-copy .waitlist { margin-top: max(calc(2.2 * var(--u)), 24px); }
+/* the room at full ink; its floor-and-wall wash melts into the paper inside the drawing (close.js) */
+.close-art { position: relative; aspect-ratio: 740 / 610; margin-left: calc(-3 * var(--u)); }
+.close-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.close-art .lamp-light { opacity: 0; transition: opacity .9s cubic-bezier(.2, .7, .3, 1); }
+.close-art.lit .lamp-light { opacity: 1; }
+.close-art #desk-lamp { transform-box: fill-box; transform-origin: 50% 100%; }
+.close-art.click #desk-lamp { animation: nod .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes nod { 30% { transform: rotate(-1.6deg); } 100% { transform: none; } }
+@media (max-width: 900px) {
+  .close-panel { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .close-art { order: -1; max-width: 560px; margin: 0 auto -10px; width: 100%; }
+  .close-panel::before { left: -10%; right: -10%; top: 20%; bottom: 30%; background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(233, 223, 202, .8), rgba(233, 223, 202, 0) 72%); }
+  .close { padding-top: 96px; }
+}

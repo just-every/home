@@ -1,0 +1,263 @@
+.desk-jobs__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: var(--s3) var(--s7);
+  margin-bottom: var(--s6);
+}
+
+.desk-jobs__head .lede {
+  max-width: 30ch;
+}
+
+.desk-jobs__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+}
+
+.desk-jobs__spread + .desk-jobs__spread {
+  margin-top: var(--s8);
+}
+
+.desk-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  min-width: 0;
+}
+
+.desk-job__heading,
+.desk-job__copy {
+  min-width: 0;
+  padding-inline: var(--s2);
+}
+
+.desk-job__identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
+.desk-job__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 625;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 39%, transparent);
+  text-underline-offset: .22em;
+}
+
+.desk-job__tool:hover {
+  text-decoration-color: currentColor;
+}
+
+.desk-job__tool .tool-mark {
+  --s: 2.15rem;
+}
+
+.desk-job__department {
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  font-weight: 550;
+}
+
+.desk-job__title {
+  margin-top: var(--s1);
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: 660;
+  letter-spacing: -.026em;
+  line-height: var(--lh-head);
+  text-wrap: pretty;
+}
+
+.desk-job__work {
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+
+.desk-job__decision {
+  max-width: 44ch;
+  margin-top: var(--s3);
+  padding-inline-start: var(--s3);
+  border-inline-start: 2px solid var(--vermilion);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.desk-job__visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(var(--s4), 3vw, var(--s6));
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--job-field);
+}
+
+.desk-job__screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 25rem;
+}
+
+.desk-job--featured {
+  grid-column: 1 / -1;
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--job-field);
+}
+
+.desk-job--featured .desk-job__copy {
+  align-self: center;
+  padding: clamp(var(--s5), 4vw, var(--s7));
+}
+
+.desk-job--featured .desk-job__tool {
+  gap: var(--s3);
+  font-size: var(--fs-body);
+}
+
+.desk-job--featured .tool-mark {
+  --s: 3.3rem;
+}
+
+.desk-job--featured .desk-job__title {
+  max-width: 19ch;
+  margin-top: var(--s2);
+  font-size: var(--fs-h2);
+}
+
+.desk-job--featured .desk-job__work {
+  margin-top: var(--s3);
+}
+
+.desk-job--featured .desk-job__screen {
+  max-width: 33rem;
+}
+
+.desk-job--featured .desk-job__visual {
+  align-self: stretch;
+  padding: var(--s7) clamp(var(--s5), 4vw, var(--s7)) var(--s7) var(--s4);
+  border-radius: 0;
+}
+
+/* A short hatched edge connects the two large screens to the lines of Desk World. */
+.desk-job--featured .desk-job__screen::after {
+  position: absolute;
+  z-index: -1;
+  inset: 9px -9px -9px 9px;
+  border: 1px solid rgba(11, 38, 96, .3);
+  border-radius: 10px;
+  background: repeating-linear-gradient(132deg, transparent 0 3px, rgba(11, 38, 96, .28) 3px 4px);
+  content: '';
+}
+
+.desk-job[data-department="sales"] {
+  --job-field: #f8d4c4;
+}
+
+.desk-job[data-department="sales"] .desk-job__visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: -14% -17% auto auto;
+  width: 101%;
+  aspect-ratio: 1;
+  background: #efa27f;
+  mask: url('../../marks/orbit.svg') center / contain no-repeat;
+  content: '';
+}
+
+.desk-job[data-department="support"] {
+  --job-field: #d5e9e5;
+}
+
+.desk-job[data-department="operations"] {
+  --job-field: #eedbd1;
+}
+
+.desk-job[data-department="finance"] {
+  --job-field: #e0e3eb;
+}
+
+.desk-job[data-department="finance"] .desk-job__visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10% 0 0 14%;
+  background: #a9b9cc;
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  content: '';
+}
+
+.desk-job[data-department="people"] {
+  --job-field: #e2e6d7;
+}
+
+.desk-job[data-department="engineering"] {
+  --job-field: #d6e0ed;
+}
+
+
+@media (min-width: 761px) {
+  .desk-jobs__spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4) var(--s7);
+  }
+
+  .desk-job:not(.desk-job--featured) {
+    /* Keep the heading, picture and details aligned with the neighboring job. */
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .desk-job--featured {
+    grid-template-columns: minmax(0, 4.65fr) minmax(0, 7.35fr);
+    margin-bottom: var(--s5);
+  }
+}
+
+@media (max-width: 900px) {
+  .desk-job--featured .desk-job__visual {
+    padding-block: var(--s5);
+  }
+
+  .desk-jobs__spread {
+    column-gap: var(--s6);
+  }
+}
+
+@media (max-width: 760px) {
+  .desk-jobs__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk-job__heading,
+  .desk-job__copy {
+    padding-inline: var(--s1);
+  }
+
+  .desk-job__visual {
+    padding: var(--s3) var(--s4) var(--s4) var(--s3);
+  }
+
+  .desk-job--featured .desk-job__visual {
+    padding: var(--s3) var(--s4) var(--s5) var(--s3);
+  }
+
+  .desk-job[data-department="sales"] .desk-job__visual::before {
+    inset: -30% -15% auto auto;
+  }
+}

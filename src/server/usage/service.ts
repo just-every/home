@@ -1,6 +1,7 @@
 import { isUsageEvent, isViewId } from '@/lib/usage';
 import type { UsageEventName } from '@/lib/usage';
 
+import { isAutomated } from '../agents';
 import { requireDb } from '../env';
 import { ApiError } from '../http';
 import { takeRateLimit } from '../rate-limit';
@@ -9,15 +10,8 @@ export type DeviceClass = 'mobile' | 'tablet' | 'desktop' | 'bot';
 
 /** All /api/events keeps of the user agent. Crawlers and headless browsers are 'bot'. */
 export function deviceClass(userAgent: string | null): DeviceClass {
+  if (isAutomated(userAgent)) return 'bot';
   const agent = userAgent ?? '';
-  if (
-    !agent ||
-    /bot|crawl|spider|slurp|headless|lighthouse|preview|curl|wget|python/i.test(
-      agent
-    )
-  ) {
-    return 'bot';
-  }
   if (/ipad|tablet|android(?!.*mobile)/i.test(agent)) return 'tablet';
   if (/mobi|iphone|ipod|android/i.test(agent)) return 'mobile';
   return 'desktop';

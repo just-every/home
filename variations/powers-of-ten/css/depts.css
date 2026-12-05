@@ -1,0 +1,13 @@
+/* Set piece 2: every department at work, drawn as a floor plan (sections/depts.js, depts-plan.js). */
+.depts { padding: 16vh var(--hpad) 3vh; }
+.depts-head { padding: 0; }
+.depts-head h2 { font-size: clamp(36px, calc(5 * var(--u)), 96px); max-width: 12em; }
+
+.depts-floor { margin-top: calc(4.5 * var(--u)); }
+.depts-plan { display: block; width: 100%; height: auto; max-width: none; overflow: visible; font-family: 'Inter', system-ui, sans-serif; }
+
+@media (max-width: 760px) {
+  .depts { padding: 90px 18px 12px; }
+  .depts-head h2 { font-size: clamp(32px, 9.4vw, 42px); }
+  .depts-floor { margin-top: 28px; }
+}

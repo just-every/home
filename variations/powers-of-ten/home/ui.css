@@ -1,0 +1,153 @@
+:root {
+  --paper: #f2ecdf;
+  --ink: #0b2660;
+  --ink-2: #1c3466;
+  --ink-line: #50688e;
+  --verm: #e0482b;
+  /* large screens: sizes scale with the window up to 1440 px wide and stop there (--u is 1vw capped at 14.4 px), and
+     the nav and the copy sit in a centred column about 1290 px wide; a wider window shows more scene, not bigger words */
+  --u: min(1vw, 14.4px);
+  --hpad: max(clamp(18px, calc(5.34 * var(--u)), 140px), calc((100vw - 1290px) / 2));
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+/* the kit (kit/kit.css) is linked before this file for the sections under the scene; the scene keeps its own type and
+   rhythm, so what the kit sets on the body is put back here and the sections set it again for themselves (after.css) */
+body {
+  font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font-size: 16px; line-height: normal; font-feature-settings: normal; text-rendering: auto;
+}
+a { color: inherit; text-decoration: none; }
+
+.track { position: relative; height: 560vh; }
+/* the kit has a .stage of its own (a padded, rounded, tinted media field): the scene's stage is bare paper, edge to edge */
+.stage { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; padding: 0; border-radius: 0; background: var(--paper); z-index: 10; }
+/* the canvas stays out of sight until the scene has drawn its opening frame (main.js sets .scene-on) */
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; }
+.scene-on #scene { opacity: 1; }
+#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* nav: fixed to the window the whole way down the page (the stage's z-index keeps it over the sections below) */
+.nav {
+  position: fixed; top: calc(1.95 * var(--u)); left: var(--hpad); right: var(--hpad);
+  display: flex; align-items: center; justify-content: space-between; z-index: 5;
+}
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+/* the JustEvery_ vector: cap height matched to the old Inter wordmark (0.727em of 117 of 151 units) */
+.nav .logo-mark { display: block; height: 0.94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.links a { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; }
+.signin {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
+  border: 1px solid var(--ink-line); border-radius: 999px;
+  font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61;
+  background: rgba(242, 236, 223, 0.55);
+}
+.links a:hover, .signin:hover, .hlink:hover { color: var(--verm); }
+.links a:focus-visible, .signin:focus-visible, .logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.signin:hover { border-color: var(--verm); }
+
+/* the phone's menu, as the shipped homepage has it (final/home/after.css); it takes over from the row of links
+   wherever the row would crowd the wordmark */
+.links a { white-space: nowrap; }
+.home-menu { display: none; }
+@media (max-width: 960px) {
+  .links { display: none; }
+  .home-menu { display: block; position: relative; margin-inline: auto 8px; }
+  .home-menu > summary {
+    display: flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 999px; cursor: pointer;
+    font-size: 14px; font-weight: 550; color: #102d61; list-style: none;
+  }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu[open] > summary { background: #faf7ef; }
+  .home-menu nav {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: max-content; padding: 8px;
+    border: 1px solid rgba(11, 38, 96, 0.22); border-radius: 12px; background: #faf7ef; box-shadow: 0 14px 34px -20px rgba(11, 38, 96, 0.45);
+  }
+  .home-menu nav a { display: block; padding: 12px 16px; font-size: 14px; font-weight: 550; color: #102d61; }
+  .home-menu nav a:hover { color: var(--verm); }
+}
+
+/* footer column headings: labels, not page headlines (the kit styles them as h2) */
+.site-foot .foot-h { font-size: var(--fs-small); font-weight: 650; letter-spacing: -.01em; color: var(--ink); margin: 0 0 var(--s4); }
+
+/* a quiet paper scrim behind the nav once the landing has gone (sections/header.js): solid paper under the nav's
+   row so nothing reads through it, feathering out just below */
+.nav-scrim {
+  position: fixed; left: 0; right: 0; top: 0; height: calc(4.95 * var(--u) + 46px); z-index: 4; pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper) 0, var(--paper) calc(100% - 26px), rgba(242, 236, 223, 0));
+  opacity: 0; transition: opacity .3s ease;
+}
+.nav-solid .nav-scrim { opacity: 1; }
+@media (max-width: 760px) { .nav-scrim { height: 98px; } }
+
+/* copy blocks */
+/* the later beats start hidden (set in the page's head, so it holds before this file arrives); main.js then drives
+   each one's visibility inline */
+.copy { position: absolute; z-index: 4; will-change: opacity, transform; }
+.copy-hero { left: 0; right: 0; top: max(calc(11.07 * var(--u)), 17.7vh); text-align: center; }
+.copy-hero .clear-box { display: inline-block; padding: 0 calc(1 * var(--u)); }
+.copy-hero h1 {
+  margin: 0; font-weight: 600; font-size: clamp(34px, calc(3.948 * var(--u)), 96px); line-height: 1.196;
+  letter-spacing: -0.018em; color: #06265c; text-wrap: balance;
+}
+.copy-hero .sub {
+  margin: calc(1.13 * var(--u)) 0 0; font-size: clamp(15px, calc(1.154 * var(--u)), 26px); line-height: 1.33; color: #203c70;
+}
+.actions { display: flex; align-items: center; justify-content: center; gap: calc(2.13 * var(--u)); margin-top: calc(1.93 * var(--u)); }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: clamp(104px, calc(7.93 * var(--u)), 190px); height: clamp(44px, calc(3.2 * var(--u)), 74px); padding: 0 1.4em;
+  border-radius: 999px; background: var(--verm); color: #fff;
+  font-weight: 500; font-size: clamp(15px, calc(1.2 * var(--u)), 28px);
+  transition: transform .2s ease, background .2s ease;
+}
+.btn-primary:hover { background: #ee5a3b; transform: translateY(-1px); }
+.hlink {
+  font-size: clamp(15px, calc(1.133 * var(--u)), 26px); color: #102f63;
+  border-bottom: 1px solid currentColor; padding-bottom: 3px;
+}
+
+.nb { white-space: nowrap; }
+
+/* labels on the world */
+.tag {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #102d61;
+  padding: 2px 7px; border: 1px solid rgba(28, 43, 90, 0.55); background: rgba(250, 246, 236, 0.92);
+  border-radius: 2px; transition: opacity .25s ease;
+  /* the kit (linked first) has a .tag of its own: the scene's labels keep theirs */
+  display: block; gap: 0; line-height: normal; text-transform: none;
+}
+.tag-tray { font-size: clamp(11px, calc(0.82 * var(--u)), 17px); }
+@media (max-width: 600px) { .tag-tray { font-size: 11px; padding: 1px 4px; letter-spacing: 0; } }
+.tag-ask { color: var(--verm); border-color: var(--verm); }
+.tag-job { font-size: 12px; font-family: 'Inter', system-ui, sans-serif; }
+.tag-city {
+  font-size: 13px; font-weight: 600; letter-spacing: -0.005em; padding: 4px 9px; border-radius: 999px;
+  border-color: rgba(11, 38, 96, 0.45); background: rgba(250, 247, 239, 0.96); box-shadow: 0 6px 16px -10px rgba(11, 38, 96, 0.5);
+}
+.tag-city.tag-ask { color: #fff; background: var(--verm); border-color: var(--verm); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* WebGL unavailable: the still frame alone */
+.no-webgl #scene { display: none; }
+.no-webgl .stage { background: url('fallback.jpg') center / cover no-repeat; }
+.no-webgl .track { height: 100vh; }
+.no-webgl .copy {
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}
+
+/* phone: copy stacks above the subject */
+@media (max-width: 760px) {
+  .nav { top: 16px; }
+  .logo { font-size: 20px; }
+  .copy-hero { top: 82px; padding: 0 16px; }
+  .copy-hero h1 { font-size: clamp(28px, calc(8 * var(--u)), 40px); }
+  .copy-hero .sub { font-size: 14.5px; margin-top: 12px; }
+  .br-wide { display: none; }
+  .actions { margin-top: 18px; gap: 22px; }
+}

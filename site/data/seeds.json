@@ -1,0 +1,1604 @@
+[
+  {
+    "slug": "uptime",
+    "name": "Uptime",
+    "released": true,
+    "version": "v0.5.19",
+    "oneLine": "Alerts you only when a failure is confirmed.",
+    "replaces": [
+      "Pingdom",
+      "UptimeRobot",
+      "Better Stack"
+    ],
+    "category": "Engineering",
+    "inferred": false,
+    "colors": {
+      "accent": "#e8894f",
+      "ink": "#14204a",
+      "paper": "#f7f6fb",
+      "pastel": "#cfccf4"
+    },
+    "markUrl": "https://justevery.com/seeds/uptime/mark.svg",
+    "posterUrl": "https://justevery.com/video/uptime-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/uptime-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/uptime/gallery/01-monitors.webp",
+      "https://justevery.com/seeds/uptime/gallery/02-monitor-detail.webp",
+      "https://justevery.com/seeds/uptime/gallery/03-new-monitor.webp",
+      "https://justevery.com/seeds/uptime/gallery/04-job-monitor.webp"
+    ],
+    "demoUrl": "https://demo.run-uptime.com/",
+    "homepageUrl": "https://run-uptime.com",
+    "repoUrl": "https://github.com/just-every/run-uptime",
+    "pageUrl": "https://justevery.com/uptime"
+  },
+  {
+    "slug": "happytohelp",
+    "name": "HappyToHelp",
+    "released": true,
+    "version": "v0.4.32",
+    "oneLine": "Your Codex or Claude fixes the problem and writes the reply.",
+    "replaces": [
+      "Zendesk",
+      "Intercom",
+      "Help Scout",
+      "Freshdesk"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#8fe3ee",
+      "ink": "#141414",
+      "paper": "#f6f2ea",
+      "pastel": "#a9e5ed"
+    },
+    "markUrl": "https://justevery.com/seeds/happytohelp/mark.svg",
+    "posterUrl": "https://justevery.com/video/happytohelp-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/happytohelp-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/happytohelp/gallery/01-inbox.webp",
+      "https://justevery.com/seeds/happytohelp/gallery/02-move-in.webp"
+    ],
+    "demoUrl": "https://demo.happytohelp.com/",
+    "homepageUrl": "https://happytohelp.com",
+    "repoUrl": "https://github.com/just-every/run-happytohelp",
+    "pageUrl": "https://justevery.com/happytohelp"
+  },
+  {
+    "slug": "nook",
+    "name": "Nook",
+    "released": true,
+    "version": "v0.5.0",
+    "oneLine": "Team chat where a message becomes a decision.",
+    "replaces": [
+      "Slack",
+      "Microsoft Teams"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#c24e5b",
+      "ink": "#2a1d21",
+      "paper": "#faf5ef",
+      "pastel": "#fbc2c4"
+    },
+    "markUrl": "https://justevery.com/seeds/nook/mark.svg",
+    "posterUrl": "https://justevery.com/video/nook-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/nook-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/nook/gallery/01-channel.webp",
+      "https://justevery.com/seeds/nook/gallery/02-attention.webp"
+    ],
+    "demoUrl": "https://demo.run-nook.com/",
+    "homepageUrl": "https://run-nook.com",
+    "repoUrl": "https://github.com/just-every/run-nook",
+    "pageUrl": "https://justevery.com/nook"
+  },
+  {
+    "slug": "lamp",
+    "name": "Lamp",
+    "released": true,
+    "version": "v1.11.25",
+    "oneLine": "Publish incident and maintenance updates on your own status page.",
+    "replaces": [
+      "Atlassian Statuspage",
+      "Instatus",
+      "Better Stack"
+    ],
+    "category": "Engineering",
+    "inferred": false,
+    "colors": {
+      "accent": "#f4c25c",
+      "ink": "#182d24",
+      "paper": "#f8f6f0",
+      "pastel": "#fbde9c"
+    },
+    "markUrl": "https://justevery.com/seeds/lamp/mark.svg",
+    "posterUrl": "https://justevery.com/video/lamp-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/lamp-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/lamp/gallery/01-status-page.webp",
+      "https://justevery.com/seeds/lamp/gallery/02-incident.webp",
+      "https://justevery.com/seeds/lamp/gallery/03-maintenance.webp",
+      "https://justevery.com/seeds/lamp/gallery/04-subscribers.webp"
+    ],
+    "demoUrl": "https://demo.run-lamp.com/",
+    "homepageUrl": "https://run-lamp.com",
+    "repoUrl": "https://github.com/just-every/run-lamp",
+    "pageUrl": "https://justevery.com/lamp"
+  },
+  {
+    "slug": "cradle",
+    "name": "Cradle",
+    "released": true,
+    "version": "v0.4.0",
+    "oneLine": "Records, views and forms in one workspace.",
+    "replaces": [
+      "Airtable",
+      "Smartsheet"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#d7f25b",
+      "ink": "#12372e",
+      "paper": "#f3f3ee",
+      "pastel": "#d8ea99"
+    },
+    "markUrl": "https://justevery.com/seeds/cradle/mark.svg",
+    "posterUrl": "https://justevery.com/video/cradle-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/cradle-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/cradle/gallery/01-records.webp",
+      "https://justevery.com/seeds/cradle/gallery/02-pipeline.webp",
+      "https://justevery.com/seeds/cradle/gallery/03-new-task.webp",
+      "https://justevery.com/seeds/cradle/gallery/04-comments.webp"
+    ],
+    "demoUrl": "https://demo.run-cradle.com/",
+    "homepageUrl": "https://run-cradle.com",
+    "repoUrl": "https://github.com/just-every/run-cradle",
+    "pageUrl": "https://justevery.com/cradle"
+  },
+  {
+    "slug": "vector",
+    "name": "Vector",
+    "released": true,
+    "version": "v0.4.1",
+    "oneLine": "Issue tracking that shows what's now, what's next and why.",
+    "replaces": [
+      "Linear",
+      "Jira",
+      "Asana"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#2446dc",
+      "ink": "#171a20",
+      "paper": "#f4f0e6",
+      "pastel": "#b1c8fe"
+    },
+    "markUrl": "https://justevery.com/seeds/vector/mark.svg",
+    "posterUrl": "https://justevery.com/video/vector-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/vector-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/vector/gallery/01-current.webp",
+      "https://justevery.com/seeds/vector/gallery/02-my-work.webp",
+      "https://justevery.com/seeds/vector/gallery/03-issue.webp"
+    ],
+    "demoUrl": "https://demo.run-vector.com/",
+    "homepageUrl": "https://run-vector.com",
+    "repoUrl": "https://github.com/just-every/run-vector",
+    "pageUrl": "https://justevery.com/vector"
+  },
+  {
+    "slug": "slate",
+    "name": "Slate",
+    "released": true,
+    "version": "v0.4.0",
+    "oneLine": "Pages, databases and search in one wiki.",
+    "replaces": [
+      "Notion",
+      "Confluence",
+      "Guru"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#526f62",
+      "ink": "#1b1b18",
+      "paper": "#f6f3e8",
+      "pastel": "#b6dbca"
+    },
+    "markUrl": "https://justevery.com/seeds/slate/mark.svg",
+    "posterUrl": "https://justevery.com/video/slate-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/slate-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/slate/gallery/01-page.webp",
+      "https://justevery.com/seeds/slate/gallery/02-board.webp",
+      "https://justevery.com/seeds/slate/gallery/03-checklist.webp"
+    ],
+    "demoUrl": "https://demo.run-slate.com/",
+    "homepageUrl": "https://run-slate.com",
+    "repoUrl": "https://github.com/just-every/run-slate",
+    "pageUrl": "https://justevery.com/slate"
+  },
+  {
+    "slug": "pencil",
+    "name": "Pencil",
+    "released": true,
+    "version": "v0.7.0",
+    "oneLine": "Forms that ask only what fits the last answer.",
+    "replaces": [
+      "Typeform",
+      "Google Forms",
+      "Jotform"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#f2b33d",
+      "ink": "#1e2124",
+      "paper": "#fbfaf6",
+      "pastel": "#fed07c"
+    },
+    "markUrl": "https://justevery.com/seeds/pencil/mark.svg",
+    "posterUrl": "https://justevery.com/video/pencil-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/pencil-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/pencil/gallery/01-respondent.webp",
+      "https://justevery.com/seeds/pencil/gallery/02-answers.webp",
+      "https://justevery.com/seeds/pencil/gallery/03-results.webp"
+    ],
+    "demoUrl": "https://demo.run-pencil.com/",
+    "homepageUrl": "https://run-pencil.com",
+    "repoUrl": "https://github.com/just-every/run-pencil",
+    "pageUrl": "https://justevery.com/pencil"
+  },
+  {
+    "slug": "orbit",
+    "name": "Orbit",
+    "released": true,
+    "version": "v0.4.12",
+    "oneLine": "A CRM that shows which deal to work next, and why.",
+    "replaces": [
+      "HubSpot",
+      "Pipedrive",
+      "Salesforce"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#e85b1e",
+      "ink": "#16171d",
+      "paper": "#f5f1ea",
+      "pastel": "#febba9"
+    },
+    "markUrl": "https://justevery.com/seeds/orbit/mark.svg",
+    "posterUrl": "https://justevery.com/video/orbit-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/orbit-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/orbit/gallery/01-now-queue.webp",
+      "https://justevery.com/seeds/orbit/gallery/02-brief.webp",
+      "https://justevery.com/seeds/orbit/gallery/03-follow-up.webp",
+      "https://justevery.com/seeds/orbit/gallery/04-sources.webp"
+    ],
+    "demoUrl": "https://demo.run-orbit.com/",
+    "homepageUrl": "https://run-orbit.com",
+    "repoUrl": "https://github.com/just-every/run-orbit",
+    "pageUrl": "https://justevery.com/orbit"
+  },
+  {
+    "slug": "mango",
+    "name": "Mango",
+    "released": true,
+    "version": "v0.4.0",
+    "oneLine": "Newsletters that go only to people who said yes.",
+    "replaces": [
+      "Mailchimp",
+      "Klaviyo"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#f6b828",
+      "ink": "#1d1b17",
+      "paper": "#fbf7ee",
+      "pastel": "#ffca9c"
+    },
+    "markUrl": "https://justevery.com/seeds/mango/mark.svg",
+    "posterUrl": "https://justevery.com/video/mango-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/mango-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/mango/gallery/01-consent.webp",
+      "https://justevery.com/seeds/mango/gallery/02-campaign.webp"
+    ],
+    "demoUrl": "https://demo.run-mango.com/",
+    "homepageUrl": "https://run-mango.com",
+    "repoUrl": "https://github.com/just-every/run-mango",
+    "pageUrl": "https://justevery.com/mango"
+  },
+  {
+    "slug": "dial",
+    "name": "Dial",
+    "released": true,
+    "version": "v0.5.0",
+    "oneLine": "Booking pages that check your live calendar.",
+    "replaces": [
+      "Calendly",
+      "Acuity Scheduling",
+      "SavvyCal"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#dcab3c",
+      "ink": "#1d1c1a",
+      "paper": "#f4f1ea",
+      "pastel": "#e4d4b5"
+    },
+    "markUrl": "https://justevery.com/seeds/dial/mark.svg",
+    "posterUrl": "https://justevery.com/video/dial-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/dial-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/dial/gallery/01-booking-page.webp",
+      "https://justevery.com/seeds/dial/gallery/02-picker.webp",
+      "https://justevery.com/seeds/dial/gallery/03-bookings.webp",
+      "https://justevery.com/seeds/dial/gallery/04-booking-detail.webp",
+      "https://justevery.com/seeds/dial/gallery/05-requests.webp"
+    ],
+    "demoUrl": "https://demo.run-dial.com/",
+    "homepageUrl": "https://run-dial.com",
+    "repoUrl": "https://github.com/just-every/run-dial",
+    "pageUrl": "https://justevery.com/dial"
+  },
+  {
+    "slug": "penny",
+    "name": "Penny",
+    "released": true,
+    "version": "v0.2.1",
+    "oneLine": "Collect requests, and tell everyone who asked when it ships.",
+    "replaces": [
+      "Canny",
+      "UserVoice",
+      "Productboard"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#c85d2f",
+      "ink": "#20211f",
+      "paper": "#faf7ef",
+      "pastel": "#e7b99e"
+    },
+    "markUrl": "https://justevery.com/seeds/penny/mark.svg",
+    "posterUrl": "https://justevery.com/video/penny-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/penny-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/penny/gallery/01-feedback-board.webp",
+      "https://justevery.com/seeds/penny/gallery/02-roadmap.webp",
+      "https://justevery.com/seeds/penny/gallery/03-operator-overview.webp",
+      "https://justevery.com/seeds/penny/gallery/04-decision.webp",
+      "https://justevery.com/seeds/penny/gallery/05-moderation.webp"
+    ],
+    "demoUrl": "https://demo.run-penny.com/",
+    "homepageUrl": "https://run-penny.com",
+    "repoUrl": "https://github.com/just-every/run-penny",
+    "pageUrl": "https://justevery.com/penny"
+  },
+  {
+    "slug": "oncall",
+    "name": "Oncall",
+    "released": true,
+    "version": "v0.5.22",
+    "oneLine": "Who's on now, who's next, and when they hand over.",
+    "replaces": [
+      "PagerDuty",
+      "Opsgenie"
+    ],
+    "category": "Engineering",
+    "inferred": false,
+    "colors": {
+      "accent": "#d48f7f",
+      "ink": "#1d2a35",
+      "paper": "#f8f0e3",
+      "pastel": "#bfd1ea"
+    },
+    "markUrl": "https://justevery.com/seeds/oncall/mark.svg",
+    "posterUrl": "https://justevery.com/video/oncall-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/oncall-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/oncall/gallery/01-incident.webp",
+      "https://justevery.com/seeds/oncall/gallery/02-schedules.webp",
+      "https://justevery.com/seeds/oncall/gallery/03-incident-detail.webp"
+    ],
+    "demoUrl": "https://demo.run-oncall.com/",
+    "homepageUrl": "https://run-oncall.com",
+    "repoUrl": "https://github.com/just-every/run-oncall",
+    "pageUrl": "https://justevery.com/oncall"
+  },
+  {
+    "slug": "spool",
+    "name": "Spool",
+    "released": true,
+    "version": "v0.7.17",
+    "oneLine": "JavaScript errors, traced to the exact line in your source.",
+    "replaces": [
+      "Sentry",
+      "Bugsnag",
+      "Rollbar"
+    ],
+    "category": "Engineering",
+    "inferred": false,
+    "colors": {
+      "accent": "#f9d357",
+      "ink": "#1c1c1b",
+      "paper": "#f3f0e6",
+      "pastel": "#f7e890"
+    },
+    "markUrl": "https://justevery.com/seeds/spool/mark.svg",
+    "posterUrl": "https://justevery.com/video/spool-poster.webp",
+    "videoUrl": "https://assets.justevery.com/video/spool-720.mp4",
+    "galleryUrls": [
+      "https://justevery.com/seeds/spool/gallery/01-issues.webp",
+      "https://justevery.com/seeds/spool/gallery/02-issue-detail.webp",
+      "https://justevery.com/seeds/spool/gallery/03-issues-filtered.webp"
+    ],
+    "demoUrl": "https://demo.run-spool.com/",
+    "homepageUrl": "https://run-spool.com",
+    "repoUrl": "https://github.com/just-every/run-spool",
+    "pageUrl": "https://justevery.com/spool"
+  },
+  {
+    "slug": "balm",
+    "name": "Balm",
+    "released": true,
+    "version": "v0.1.4",
+    "oneLine": "Schedule, intake, notes and reminders, with insurance and patient billing through to paid.",
+    "replaces": [
+      "WebPT",
+      "SimplePractice",
+      "Jane"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#16403d",
+      "ink": "#17323a",
+      "paper": "#faf7f2",
+      "pastel": "#b5e3d7"
+    },
+    "markUrl": "https://justevery.com/seeds/balm/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/balm/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/balm/gallery/01-schedule.webp",
+      "https://justevery.com/seeds/balm/gallery/02-week.webp",
+      "https://justevery.com/seeds/balm/gallery/03-client.webp",
+      "https://justevery.com/seeds/balm/gallery/04-invoices.webp"
+    ],
+    "demoUrl": "https://demo.run-balm.com/",
+    "homepageUrl": "https://run-balm.com",
+    "repoUrl": "https://github.com/just-every/run-balm",
+    "pageUrl": "https://justevery.com/balm"
+  },
+  {
+    "slug": "beam",
+    "name": "Beam",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Courses from your procedures, with proof of who completed them.",
+    "replaces": [
+      "TalentLMS",
+      "Trainual",
+      "Docebo"
+    ],
+    "category": "People",
+    "inferred": false,
+    "colors": {
+      "accent": "#191d29",
+      "ink": "#191d29",
+      "paper": "#fbfaf7",
+      "pastel": "#d3dbb4"
+    },
+    "markUrl": "https://justevery.com/seeds/beam/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/beam/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/beam/gallery/01-my-learning.webp",
+      "https://justevery.com/seeds/beam/gallery/02-report.webp",
+      "https://justevery.com/seeds/beam/gallery/03-agent-work.webp",
+      "https://justevery.com/seeds/beam/gallery/04-role-paths.webp"
+    ],
+    "demoUrl": "https://demo.run-beam.com/",
+    "homepageUrl": "https://run-beam.com",
+    "repoUrl": "https://github.com/just-every/run-beam",
+    "pageUrl": "https://justevery.com/beam"
+  },
+  {
+    "slug": "cabin",
+    "name": "Cabin",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Syncs your booking channels, answers guests, sends the cleaner and builds owner statements.",
+    "replaces": [
+      "Guesty",
+      "Hostaway",
+      "OwnerRez"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#0f3d2e",
+      "ink": "#03221e",
+      "paper": "#faf7f3",
+      "pastel": "#bedfd1"
+    },
+    "markUrl": "https://justevery.com/seeds/cabin/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/cabin/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/cabin/gallery/01-calendar.webp",
+      "https://justevery.com/seeds/cabin/gallery/02-inbox.webp",
+      "https://justevery.com/seeds/cabin/gallery/03-readiness.webp",
+      "https://justevery.com/seeds/cabin/gallery/04-recovery.webp"
+    ],
+    "demoUrl": "https://demo.run-cabin.com/",
+    "homepageUrl": "https://run-cabin.com",
+    "repoUrl": "https://github.com/just-every/run-cabin",
+    "pageUrl": "https://justevery.com/cabin"
+  },
+  {
+    "slug": "chest",
+    "name": "Chest",
+    "released": true,
+    "version": "v0.2.0",
+    "oneLine": "Team file storage that syncs to every device and files what arrives.",
+    "replaces": [
+      "Google Drive",
+      "Dropbox",
+      "Box"
+    ],
+    "category": "Teamwork",
+    "inferred": false,
+    "colors": {
+      "accent": "#181818",
+      "ink": "#181818",
+      "paper": "#fdfcf8",
+      "pastel": "#d4d0ff"
+    },
+    "markUrl": "https://justevery.com/seeds/chest/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/chest/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/chest/gallery/01-library.webp",
+      "https://justevery.com/seeds/chest/gallery/02-record.webp",
+      "https://justevery.com/seeds/chest/gallery/03-versions.webp",
+      "https://justevery.com/seeds/chest/gallery/04-people-access.webp",
+      "https://justevery.com/seeds/chest/gallery/05-audit.webp"
+    ],
+    "demoUrl": "https://demo.run-chest.com/",
+    "homepageUrl": "https://run-chest.com",
+    "repoUrl": "https://github.com/just-every/run-chest",
+    "pageUrl": "https://justevery.com/chest"
+  },
+  {
+    "slug": "coaster",
+    "name": "Coaster",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Expense claims with receipts, approvals and a reimbursement batch.",
+    "replaces": [
+      "Expensify",
+      "SAP Concur",
+      "Emburse"
+    ],
+    "category": "Finance",
+    "inferred": false,
+    "colors": {
+      "accent": "#1e9e3a",
+      "ink": "#14171b",
+      "paper": "#ffffff",
+      "pastel": "#b5e4b7"
+    },
+    "markUrl": "https://justevery.com/seeds/coaster/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/coaster/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/coaster/gallery/01-claim.webp",
+      "https://justevery.com/seeds/coaster/gallery/02-approval.webp",
+      "https://justevery.com/seeds/coaster/gallery/03-batch-draft.webp",
+      "https://justevery.com/seeds/coaster/gallery/04-batch-paid.webp"
+    ],
+    "demoUrl": "https://demo.run-coaster.com/",
+    "homepageUrl": "https://run-coaster.com",
+    "repoUrl": "https://github.com/just-every/run-coaster",
+    "pageUrl": "https://justevery.com/coaster"
+  },
+  {
+    "slug": "coffer",
+    "name": "Coffer",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Takes donations, keeps every donor's story and sends the receipts and thank-yous.",
+    "replaces": [
+      "Bloomerang",
+      "Little Green Light",
+      "Neon CRM"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#6d4df5",
+      "ink": "#14194a",
+      "paper": "#f7f8fc",
+      "pastel": "#f6cda6"
+    },
+    "markUrl": "https://justevery.com/seeds/coffer/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/coffer/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/coffer/gallery/01-today.webp",
+      "https://justevery.com/seeds/coffer/gallery/02-donors.webp",
+      "https://justevery.com/seeds/coffer/gallery/03-letters.webp",
+      "https://justevery.com/seeds/coffer/gallery/04-appeal.webp",
+      "https://justevery.com/seeds/coffer/gallery/05-retention.webp"
+    ],
+    "demoUrl": "https://demo.run-coffer.com/",
+    "homepageUrl": "https://run-coffer.com",
+    "repoUrl": "https://github.com/just-every/run-coffer",
+    "pageUrl": "https://justevery.com/coffer"
+  },
+  {
+    "slug": "easel",
+    "name": "Easel",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Budgets, forecasts and a plan-versus-actual review every month.",
+    "replaces": [
+      "Workday Adaptive Planning",
+      "Planful",
+      "Anaplan"
+    ],
+    "category": "Finance",
+    "inferred": false,
+    "colors": {
+      "accent": "#f30270",
+      "ink": "#121010",
+      "paper": "#ffffff",
+      "pastel": "#ffc4cf"
+    },
+    "markUrl": "https://justevery.com/seeds/easel/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/easel/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/easel/gallery/01-overview.webp",
+      "https://justevery.com/seeds/easel/gallery/02-plan.webp",
+      "https://justevery.com/seeds/easel/gallery/03-scenarios.webp",
+      "https://justevery.com/seeds/easel/gallery/04-review.webp"
+    ],
+    "demoUrl": "https://demo.run-easel.com/",
+    "homepageUrl": "https://run-easel.com",
+    "repoUrl": "https://github.com/just-every/run-easel",
+    "pageUrl": "https://justevery.com/easel"
+  },
+  {
+    "slug": "gasket",
+    "name": "Gasket",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Asset register, preventive schedules and work orders for your equipment.",
+    "replaces": [
+      "MaintainX",
+      "UpKeep",
+      "Fiix"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#1a40e2",
+      "ink": "#0e1630",
+      "paper": "#ffffff",
+      "pastel": "#c3d6ff"
+    },
+    "markUrl": "https://justevery.com/seeds/gasket/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/gasket/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/gasket/gallery/01-work.webp",
+      "https://justevery.com/seeds/gasket/gallery/02-work-order.webp",
+      "https://justevery.com/seeds/gasket/gallery/03-assets.webp",
+      "https://justevery.com/seeds/gasket/gallery/04-overdue.webp",
+      "https://justevery.com/seeds/gasket/gallery/05-proposals.webp"
+    ],
+    "demoUrl": "https://demo.run-gasket.com/",
+    "homepageUrl": "https://run-gasket.com",
+    "repoUrl": "https://github.com/just-every/run-gasket",
+    "pageUrl": "https://justevery.com/gasket"
+  },
+  {
+    "slug": "gauge",
+    "name": "Gauge",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Time approval, capacity and billing packets for owner-led agencies.",
+    "replaces": [
+      "Kantata",
+      "Harvest",
+      "Scoro"
+    ],
+    "category": "People",
+    "inferred": false,
+    "colors": {
+      "accent": "#01b2bd",
+      "ink": "#0e1a2b",
+      "paper": "#ffffff",
+      "pastel": "#ade1e5"
+    },
+    "markUrl": "https://justevery.com/seeds/gauge/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/gauge/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/gauge/gallery/01-review.webp",
+      "https://justevery.com/seeds/gauge/gallery/02-engagements.webp",
+      "https://justevery.com/seeds/gauge/gallery/03-time.webp",
+      "https://justevery.com/seeds/gauge/gallery/04-capacity.webp",
+      "https://justevery.com/seeds/gauge/gallery/05-billing.webp"
+    ],
+    "demoUrl": "https://demo.run-gauge.com/",
+    "homepageUrl": "https://run-gauge.com",
+    "repoUrl": "https://github.com/just-every/run-gauge",
+    "pageUrl": "https://justevery.com/gauge"
+  },
+  {
+    "slug": "glove",
+    "name": "Glove",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Answers your calls, books and dispatches the job, and takes payment on site.",
+    "replaces": [
+      "Jobber",
+      "Housecall Pro",
+      "ServiceTitan"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#fd4b07",
+      "ink": "#0c1631",
+      "paper": "#f8fafd",
+      "pastel": "#ffc7b7"
+    },
+    "markUrl": "https://justevery.com/seeds/glove/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/glove/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/glove/gallery/01-dispatch.webp",
+      "https://justevery.com/seeds/glove/gallery/02-job.webp",
+      "https://justevery.com/seeds/glove/gallery/03-quotes.webp"
+    ],
+    "demoUrl": "https://demo.run-glove.com/",
+    "homepageUrl": "https://run-glove.com",
+    "repoUrl": "https://github.com/just-every/run-glove",
+    "pageUrl": "https://justevery.com/glove"
+  },
+  {
+    "slug": "larder",
+    "name": "Larder",
+    "released": true,
+    "version": "v0.1.3",
+    "oneLine": "Stock, orders, purchasing, production and shipments for small makers.",
+    "replaces": [
+      "Katana",
+      "MRPeasy",
+      "Fishbowl"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#e5261f",
+      "ink": "#1c1c1c",
+      "paper": "#f4f4f4",
+      "pastel": "#ffc6bd"
+    },
+    "markUrl": "https://justevery.com/seeds/larder/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/larder/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/larder/gallery/01-today.webp",
+      "https://justevery.com/seeds/larder/gallery/02-order.webp",
+      "https://justevery.com/seeds/larder/gallery/03-stock.webp",
+      "https://justevery.com/seeds/larder/gallery/04-handoff.webp"
+    ],
+    "demoUrl": "https://demo.run-larder.com/",
+    "homepageUrl": "https://run-larder.com",
+    "repoUrl": "https://github.com/just-every/run-larder",
+    "pageUrl": "https://justevery.com/larder"
+  },
+  {
+    "slug": "locket",
+    "name": "Locket",
+    "released": true,
+    "version": "v0.1.3",
+    "oneLine": "Contracts from template to renewal, approved on the exact version.",
+    "replaces": [
+      "Ironclad",
+      "Icertis",
+      "Agiloft"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#8e0f34",
+      "ink": "#111111",
+      "paper": "#ffffff",
+      "pastel": "#ffc4ca"
+    },
+    "markUrl": "https://justevery.com/seeds/locket/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/locket/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/locket/gallery/01-agreements.webp",
+      "https://justevery.com/seeds/locket/gallery/02-review-findings.webp",
+      "https://justevery.com/seeds/locket/gallery/03-terms-obligations.webp",
+      "https://justevery.com/seeds/locket/gallery/04-renewals.webp",
+      "https://justevery.com/seeds/locket/gallery/05-proposals.webp"
+    ],
+    "demoUrl": "https://demo.run-locket.com/",
+    "homepageUrl": "https://run-locket.com",
+    "repoUrl": "https://github.com/just-every/run-locket",
+    "pageUrl": "https://justevery.com/locket"
+  },
+  {
+    "slug": "lodge",
+    "name": "Lodge",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Hiring from an approved vacancy to a recorded offer decision.",
+    "replaces": [
+      "Greenhouse",
+      "Workable",
+      "Lever"
+    ],
+    "category": "People",
+    "inferred": false,
+    "colors": {
+      "accent": "#e02a21",
+      "ink": "#161e28",
+      "paper": "#f3f8fe",
+      "pastel": "#ffc6bd"
+    },
+    "markUrl": "https://justevery.com/seeds/lodge/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/lodge/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/lodge/gallery/01-overview.webp",
+      "https://justevery.com/seeds/lodge/gallery/02-applications.webp",
+      "https://justevery.com/seeds/lodge/gallery/03-application.webp",
+      "https://justevery.com/seeds/lodge/gallery/04-approvals.webp",
+      "https://justevery.com/seeds/lodge/gallery/05-audit.webp"
+    ],
+    "demoUrl": "https://demo.run-lodge.com/",
+    "homepageUrl": "https://run-lodge.com",
+    "repoUrl": "https://github.com/just-every/run-lodge",
+    "pageUrl": "https://justevery.com/lodge"
+  },
+  {
+    "slug": "nectar",
+    "name": "Nectar",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Plans, seats and usage turned into invoices you can explain.",
+    "replaces": [
+      "Stripe Billing",
+      "Chargebee",
+      "Recurly"
+    ],
+    "category": "Finance",
+    "inferred": false,
+    "colors": {
+      "accent": "#fc5450",
+      "ink": "#1c1a17",
+      "paper": "#fffcf5",
+      "pastel": "#ffc6c0"
+    },
+    "markUrl": "https://justevery.com/seeds/nectar/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/nectar/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/nectar/gallery/01-bill-run.webp",
+      "https://justevery.com/seeds/nectar/gallery/02-usage.webp",
+      "https://justevery.com/seeds/nectar/gallery/03-receivables.webp",
+      "https://justevery.com/seeds/nectar/gallery/04-proposal.webp"
+    ],
+    "demoUrl": "https://demo.run-nectar.com/",
+    "homepageUrl": "https://run-nectar.com",
+    "repoUrl": "https://github.com/just-every/run-nectar",
+    "pageUrl": "https://justevery.com/nectar"
+  },
+  {
+    "slug": "pantry",
+    "name": "Pantry",
+    "released": true,
+    "version": "v0.2.8",
+    "oneLine": "Bank and card feeds, receipts, invoices and a monthly close for US small businesses.",
+    "replaces": [
+      "QuickBooks Online",
+      "Xero",
+      "FreshBooks"
+    ],
+    "category": "Finance",
+    "inferred": false,
+    "colors": {
+      "accent": "#101a33",
+      "ink": "#101a33",
+      "paper": "#f7f6fb",
+      "pastel": "#c9d6f1"
+    },
+    "markUrl": "https://justevery.com/seeds/pantry/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/pantry/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/pantry/gallery/01-sales.webp",
+      "https://justevery.com/seeds/pantry/gallery/02-bank.webp",
+      "https://justevery.com/seeds/pantry/gallery/03-close.webp",
+      "https://justevery.com/seeds/pantry/gallery/04-questions.webp",
+      "https://justevery.com/seeds/pantry/gallery/05-agent-work.webp"
+    ],
+    "demoUrl": "https://demo.run-pantry.com/",
+    "homepageUrl": "https://run-pantry.com",
+    "repoUrl": "https://github.com/just-every/run-pantry",
+    "pageUrl": "https://justevery.com/pantry"
+  },
+  {
+    "slug": "pier",
+    "name": "Pier",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Stock across warehouses, orders from channel to carrier, and reordering.",
+    "replaces": [
+      "Cin7",
+      "inFlow",
+      "Fishbowl"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#0b1020",
+      "ink": "#0b1020",
+      "paper": "#f9f8f4",
+      "pastel": "#c2d6fe"
+    },
+    "markUrl": "https://justevery.com/seeds/pier/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/pier/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/pier/gallery/01-sales-orders.webp",
+      "https://justevery.com/seeds/pier/gallery/02-stock.webp",
+      "https://justevery.com/seeds/pier/gallery/03-purchasing.webp",
+      "https://justevery.com/seeds/pier/gallery/04-edi.webp"
+    ],
+    "demoUrl": "https://demo.run-pier.com/",
+    "homepageUrl": "https://run-pier.com",
+    "repoUrl": "https://github.com/just-every/run-pier",
+    "pageUrl": "https://justevery.com/pier"
+  },
+  {
+    "slug": "purse",
+    "name": "Purse",
+    "released": true,
+    "version": "v0.1.1",
+    "oneLine": "Purchase requests, approvals, orders and receiving.",
+    "replaces": [
+      "Procurify",
+      "Coupa",
+      "Precoro"
+    ],
+    "category": "Finance",
+    "inferred": false,
+    "colors": {
+      "accent": "#0067db",
+      "ink": "#040404",
+      "paper": "#ffffff",
+      "pastel": "#bdd8ff"
+    },
+    "markUrl": "https://justevery.com/seeds/purse/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/purse/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/purse/gallery/01-overview.webp",
+      "https://justevery.com/seeds/purse/gallery/02-requests.webp",
+      "https://justevery.com/seeds/purse/gallery/03-orders.webp",
+      "https://justevery.com/seeds/purse/gallery/04-authority.webp"
+    ],
+    "demoUrl": "https://demo.run-purse.com/",
+    "homepageUrl": "https://run-purse.com",
+    "repoUrl": "https://github.com/just-every/run-purse",
+    "pageUrl": "https://justevery.com/purse"
+  },
+  {
+    "slug": "willow",
+    "name": "Willow",
+    "released": true,
+    "version": "v0.1.0",
+    "oneLine": "Your people register, leave and joiner-to-leaver changes.",
+    "replaces": [
+      "BambooHR",
+      "Rippling",
+      "HiBob"
+    ],
+    "category": "People",
+    "inferred": false,
+    "colors": {
+      "accent": "#b1054f",
+      "ink": "#2a0b28",
+      "paper": "#faf8f6",
+      "pastel": "#ffc4cf"
+    },
+    "markUrl": "https://justevery.com/seeds/willow/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/willow/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/willow/gallery/01-home.webp",
+      "https://justevery.com/seeds/willow/gallery/02-people.webp",
+      "https://justevery.com/seeds/willow/gallery/03-person.webp",
+      "https://justevery.com/seeds/willow/gallery/04-proposal.webp",
+      "https://justevery.com/seeds/willow/gallery/05-payroll.webp"
+    ],
+    "demoUrl": "https://demo.run-willow.com/",
+    "homepageUrl": "https://run-willow.com",
+    "repoUrl": "https://github.com/just-every/run-willow",
+    "pageUrl": "https://justevery.com/willow"
+  },
+  {
+    "slug": "buoy",
+    "name": "Buoy",
+    "released": true,
+    "version": "v0.1.3",
+    "oneLine": "Renewal dates beside billing and support evidence, each decision recorded.",
+    "replaces": [
+      "Gainsight",
+      "ChurnZero",
+      "Totango"
+    ],
+    "category": "Customers and sales",
+    "inferred": false,
+    "colors": {
+      "accent": "#0b0b1f",
+      "ink": "#0b0b1f",
+      "paper": "#ffffff",
+      "pastel": "#eac7fb"
+    },
+    "markUrl": "https://justevery.com/seeds/buoy/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/buoy/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/buoy/gallery/01-accounts.webp",
+      "https://justevery.com/seeds/buoy/gallery/02-account.webp",
+      "https://justevery.com/seeds/buoy/gallery/03-playbook.webp",
+      "https://justevery.com/seeds/buoy/gallery/04-tasks.webp"
+    ],
+    "demoUrl": "https://demo.run-buoy.com/",
+    "homepageUrl": "https://run-buoy.com",
+    "repoUrl": "https://github.com/just-every/run-buoy",
+    "pageUrl": "https://justevery.com/buoy"
+  },
+  {
+    "slug": "lanyard",
+    "name": "Lanyard",
+    "released": true,
+    "version": "v0.1.3",
+    "oneLine": "Weekly rosters, phone clocking and approved timesheets for payroll.",
+    "replaces": [
+      "Deputy",
+      "When I Work",
+      "Homebase"
+    ],
+    "category": "People",
+    "inferred": false,
+    "colors": {
+      "accent": "#167a33",
+      "ink": "#22252a",
+      "paper": "#ffffff",
+      "pastel": "#bbe2bf"
+    },
+    "markUrl": "https://justevery.com/seeds/lanyard/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/lanyard/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/lanyard/gallery/01-roster.webp",
+      "https://justevery.com/seeds/lanyard/gallery/02-timesheets.webp",
+      "https://justevery.com/seeds/lanyard/gallery/03-payroll.webp",
+      "https://justevery.com/seeds/lanyard/gallery/04-people.webp"
+    ],
+    "demoUrl": "https://demo.run-lanyard.com/",
+    "homepageUrl": "https://run-lanyard.com",
+    "repoUrl": "https://github.com/just-every/run-lanyard",
+    "pageUrl": "https://justevery.com/lanyard"
+  },
+  {
+    "slug": "terrace",
+    "name": "Terrace",
+    "released": true,
+    "version": "v0.1.4",
+    "oneLine": "Tenancies, recorded rent, photo inspections and maintenance for landlords.",
+    "replaces": [
+      "AppFolio",
+      "Buildium",
+      "Rent Manager"
+    ],
+    "category": "Operations",
+    "inferred": false,
+    "colors": {
+      "accent": "#12163a",
+      "ink": "#12163a",
+      "paper": "#f6f5fd",
+      "pastel": "#cdd5f1"
+    },
+    "markUrl": "https://justevery.com/seeds/terrace/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/terrace/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/terrace/gallery/01-tenancies.webp",
+      "https://justevery.com/seeds/terrace/gallery/02-tenancy.webp",
+      "https://justevery.com/seeds/terrace/gallery/03-rent.webp",
+      "https://justevery.com/seeds/terrace/gallery/04-inspections.webp"
+    ],
+    "demoUrl": "https://demo.run-terrace.com/",
+    "homepageUrl": "https://run-terrace.com",
+    "repoUrl": "https://github.com/just-every/run-terrace",
+    "pageUrl": "https://justevery.com/terrace"
+  },
+  {
+    "slug": "auth",
+    "name": "Auth",
+    "released": false,
+    "version": "v0.1.0",
+    "oneLine": "Email-link and passkey sign-in that you run yourself.",
+    "replaces": [
+      "Auth0",
+      "Okta",
+      "Microsoft Entra"
+    ],
+    "category": "Engineering",
+    "inferred": true,
+    "colors": {
+      "accent": "#14536e",
+      "ink": "#1f2428",
+      "paper": "#fbf8f2",
+      "pastel": "#bcdbec"
+    },
+    "markUrl": "https://justevery.com/seeds/auth/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/auth/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [],
+    "demoUrl": "https://demo.run-auth.com/",
+    "homepageUrl": "https://run-auth.com",
+    "repoUrl": "https://github.com/just-every/run-auth",
+    "pageUrl": "https://justevery.com/auth"
+  },
+  {
+    "slug": "blotter",
+    "name": "Blotter",
+    "released": false,
+    "version": null,
+    "oneLine": "Recurring client jobs, document requests and sign-off for accounting practices.",
+    "replaces": [
+      "Karbon",
+      "TaxDome",
+      "Canopy"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#111111",
+      "ink": "#111111",
+      "paper": "#ffffff",
+      "pastel": "#dfccfa"
+    },
+    "markUrl": "https://justevery.com/seeds/blotter/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/blotter/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/blotter/gallery/01-jobs.webp",
+      "https://justevery.com/seeds/blotter/gallery/02-job.webp",
+      "https://justevery.com/seeds/blotter/gallery/04-preparations.webp"
+    ],
+    "demoUrl": "https://demo.run-blotter.com/",
+    "homepageUrl": "https://run-blotter.com",
+    "repoUrl": "https://github.com/just-every/run-blotter",
+    "pageUrl": "https://justevery.com/blotter"
+  },
+  {
+    "slug": "crank",
+    "name": "Crank",
+    "released": false,
+    "version": null,
+    "oneLine": "Workflow automation that connects your apps and retries what fails.",
+    "replaces": [
+      "Zapier",
+      "Make",
+      "Workato"
+    ],
+    "category": "Engineering",
+    "inferred": true,
+    "colors": {
+      "accent": "#011646",
+      "ink": "#061943",
+      "paper": "#f3f8fd",
+      "pastel": "#c7d7f3"
+    },
+    "markUrl": "https://justevery.com/seeds/crank/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/crank/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/crank/gallery/01-flows.webp",
+      "https://justevery.com/seeds/crank/gallery/02-workflow.webp",
+      "https://justevery.com/seeds/crank/gallery/03-runs.webp",
+      "https://justevery.com/seeds/crank/gallery/04-run.webp",
+      "https://justevery.com/seeds/crank/gallery/05-approvals.webp"
+    ],
+    "demoUrl": "https://demo.run-crank.com/",
+    "homepageUrl": "https://run-crank.com",
+    "repoUrl": "https://github.com/just-every/run-crank",
+    "pageUrl": "https://justevery.com/crank"
+  },
+  {
+    "slug": "evidence",
+    "name": "Evidence",
+    "released": false,
+    "version": null,
+    "oneLine": "Schedule control tests and share the evidence with your auditor.",
+    "replaces": [
+      "Vanta",
+      "Drata",
+      "Secureframe"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#16181d",
+      "ink": "#080c1a",
+      "paper": "#f4f9fe",
+      "pastel": "#c1d9ef"
+    },
+    "markUrl": "https://justevery.com/seeds/evidence/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/evidence/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/evidence/gallery/01-proof-desk.webp",
+      "https://justevery.com/seeds/evidence/gallery/02-access-log.webp",
+      "https://justevery.com/seeds/evidence/gallery/03-archive.webp",
+      "https://justevery.com/seeds/evidence/gallery/04-training.webp"
+    ],
+    "demoUrl": "https://demo.run-evidence.com/",
+    "homepageUrl": "https://run-evidence.com",
+    "repoUrl": "https://github.com/just-every/run-evidence",
+    "pageUrl": "https://justevery.com/evidence"
+  },
+  {
+    "slug": "inkwell",
+    "name": "Inkwell",
+    "released": false,
+    "version": null,
+    "oneLine": "Ordered PDF signatures, with the signed file and audit trail.",
+    "replaces": [
+      "Docusign",
+      "Adobe Acrobat Sign",
+      "Dropbox Sign"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#0a9e6c",
+      "ink": "#0b0d12",
+      "paper": "#ffffff",
+      "pastel": "#b3e3ca"
+    },
+    "markUrl": "https://justevery.com/seeds/inkwell/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/inkwell/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/inkwell/gallery/01-envelopes.webp",
+      "https://justevery.com/seeds/inkwell/gallery/02-signed-list.webp",
+      "https://justevery.com/seeds/inkwell/gallery/03-audit-trail.webp",
+      "https://justevery.com/seeds/inkwell/gallery/04-approval.webp",
+      "https://justevery.com/seeds/inkwell/gallery/05-move-in.webp"
+    ],
+    "demoUrl": "https://demo.run-inkwell.com/",
+    "homepageUrl": "https://run-inkwell.com",
+    "repoUrl": "https://github.com/just-every/run-inkwell",
+    "pageUrl": "https://justevery.com/inkwell"
+  },
+  {
+    "slug": "mallet",
+    "name": "Mallet",
+    "released": false,
+    "version": null,
+    "oneLine": "Estimates, customer authorisation, parts and labour for workshop repairs.",
+    "replaces": [
+      "Tekmetric",
+      "Shopmonkey",
+      "Mitchell 1 Manager SE"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#2a0a2b",
+      "ink": "#22061f",
+      "paper": "#f3f7fa",
+      "pastel": "#b3dcf9"
+    },
+    "markUrl": "https://justevery.com/seeds/mallet/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/mallet/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [],
+    "demoUrl": "https://demo.run-mallet.com/",
+    "homepageUrl": "https://run-mallet.com",
+    "repoUrl": "https://github.com/just-every/run-mallet",
+    "pageUrl": "https://justevery.com/mallet"
+  },
+  {
+    "slug": "pane",
+    "name": "Pane",
+    "released": false,
+    "version": null,
+    "oneLine": "A five-page business site with a contact inbox and rollback.",
+    "replaces": [
+      "Squarespace",
+      "Wix",
+      "WordPress.com"
+    ],
+    "category": "Customers and sales",
+    "inferred": true,
+    "colors": {
+      "accent": "#e8176e",
+      "ink": "#1f0717",
+      "paper": "#ffffff",
+      "pastel": "#ffc4cf"
+    },
+    "markUrl": "https://justevery.com/seeds/pane/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/pane/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/pane/gallery/01-overview.webp",
+      "https://justevery.com/seeds/pane/gallery/02-pages.webp",
+      "https://justevery.com/seeds/pane/gallery/03-history.webp",
+      "https://justevery.com/seeds/pane/gallery/04-contact-inbox.webp",
+      "https://justevery.com/seeds/pane/gallery/05-approvals.webp"
+    ],
+    "demoUrl": "https://demo.run-pane.com/",
+    "homepageUrl": "https://run-pane.com",
+    "repoUrl": "https://github.com/just-every/run-pane",
+    "pageUrl": "https://justevery.com/pane"
+  },
+  {
+    "slug": "placemat",
+    "name": "Placemat",
+    "released": false,
+    "version": null,
+    "oneLine": "Table bookings, walk-ins, waitlist and guest history for restaurants.",
+    "replaces": [
+      "OpenTable",
+      "Resy",
+      "SevenRooms"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#16583d",
+      "ink": "#0b2a20",
+      "paper": "#fbf8f2",
+      "pastel": "#c0dfce"
+    },
+    "markUrl": "https://justevery.com/seeds/placemat/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/placemat/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/placemat/gallery/01-floor.webp",
+      "https://justevery.com/seeds/placemat/gallery/02-services.webp",
+      "https://justevery.com/seeds/placemat/gallery/03-guests.webp",
+      "https://justevery.com/seeds/placemat/gallery/04-approvals.webp"
+    ],
+    "demoUrl": "https://demo.run-placemat.com/",
+    "homepageUrl": "https://run-placemat.com",
+    "repoUrl": "https://github.com/just-every/run-placemat",
+    "pageUrl": "https://justevery.com/placemat"
+  },
+  {
+    "slug": "platter",
+    "name": "Platter",
+    "released": false,
+    "version": null,
+    "oneLine": "Two-option proposals that clients accept online.",
+    "replaces": [
+      "PandaDoc",
+      "Proposify",
+      "Better Proposals"
+    ],
+    "category": "Customers and sales",
+    "inferred": true,
+    "colors": {
+      "accent": "#1f2121",
+      "ink": "#1c1c24",
+      "paper": "#ffffff",
+      "pastel": "#b9dbf5"
+    },
+    "markUrl": "https://justevery.com/seeds/platter/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/platter/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/platter/gallery/01-proposals.webp",
+      "https://justevery.com/seeds/platter/gallery/05-agent-access.webp"
+    ],
+    "demoUrl": "https://demo.run-platter.com/",
+    "homepageUrl": "https://run-platter.com",
+    "repoUrl": "https://github.com/just-every/run-platter",
+    "pageUrl": "https://justevery.com/platter"
+  },
+  {
+    "slug": "plinth",
+    "name": "Plinth",
+    "released": false,
+    "version": null,
+    "oneLine": "Quotes, site diaries, variations and progress claims for builders.",
+    "replaces": [
+      "Buildertrend",
+      "Procore",
+      "Houzz Pro"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#801030",
+      "ink": "#061320",
+      "paper": "#ffffff",
+      "pastel": "#fdc5ca"
+    },
+    "markUrl": "https://justevery.com/seeds/plinth/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/plinth/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/plinth/gallery/01-jobs.webp",
+      "https://justevery.com/seeds/plinth/gallery/02-site-diary.webp",
+      "https://justevery.com/seeds/plinth/gallery/03-variations.webp",
+      "https://justevery.com/seeds/plinth/gallery/04-purchasing.webp"
+    ],
+    "demoUrl": "https://demo.run-plinth.com/",
+    "homepageUrl": "https://run-plinth.com",
+    "repoUrl": "https://github.com/just-every/run-plinth",
+    "pageUrl": "https://justevery.com/plinth"
+  },
+  {
+    "slug": "satchel",
+    "name": "Satchel",
+    "released": false,
+    "version": null,
+    "oneLine": "Conflict checks, time, bills, files and deadlines for law firms.",
+    "replaces": [
+      "Clio",
+      "MyCase",
+      "Smokeball"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#0f5c66",
+      "ink": "#0e333c",
+      "paper": "#f4f7f6",
+      "pastel": "#b8dee4"
+    },
+    "markUrl": "https://justevery.com/seeds/satchel/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/satchel/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/satchel/gallery/01-matters.webp",
+      "https://justevery.com/seeds/satchel/gallery/02-documents.webp",
+      "https://justevery.com/seeds/satchel/gallery/03-preparations.webp",
+      "https://justevery.com/seeds/satchel/gallery/04-team.webp"
+    ],
+    "demoUrl": "https://demo.run-satchel.com/",
+    "homepageUrl": "https://run-satchel.com",
+    "repoUrl": "https://github.com/just-every/run-satchel",
+    "pageUrl": "https://justevery.com/satchel"
+  },
+  {
+    "slug": "stall",
+    "name": "Stall",
+    "released": false,
+    "version": null,
+    "oneLine": "An online shop with checkout, sales tax, shipping labels and returns.",
+    "replaces": [
+      "Shopify",
+      "Squarespace Commerce",
+      "BigCommerce"
+    ],
+    "category": "Customers and sales",
+    "inferred": true,
+    "colors": {
+      "accent": "#ff6a13",
+      "ink": "#0e0e10",
+      "paper": "#fefefe",
+      "pastel": "#ffc8b1"
+    },
+    "markUrl": "https://justevery.com/seeds/stall/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/stall/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/stall/gallery/01-orders.webp",
+      "https://justevery.com/seeds/stall/gallery/02-refund.webp",
+      "https://justevery.com/seeds/stall/gallery/03-shipped.webp",
+      "https://justevery.com/seeds/stall/gallery/04-products.webp",
+      "https://justevery.com/seeds/stall/gallery/05-activity.webp"
+    ],
+    "demoUrl": "https://demo.run-stall.com/",
+    "homepageUrl": "https://run-stall.com",
+    "repoUrl": "https://github.com/just-every/run-stall",
+    "pageUrl": "https://justevery.com/stall"
+  },
+  {
+    "slug": "strap",
+    "name": "Strap",
+    "released": false,
+    "version": null,
+    "oneLine": "Studio classes, pack credits, waitlists and member balances.",
+    "replaces": [
+      "Mindbody",
+      "WellnessLiving",
+      "Vagaro"
+    ],
+    "category": "Operations",
+    "inferred": true,
+    "colors": {
+      "accent": "#6e1041",
+      "ink": "#1d1a2a",
+      "paper": "#f5f8fb",
+      "pastel": "#f7c6d8"
+    },
+    "markUrl": "https://justevery.com/seeds/strap/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/strap/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/strap/gallery/01-classes.webp",
+      "https://justevery.com/seeds/strap/gallery/02-class-bookings.webp",
+      "https://justevery.com/seeds/strap/gallery/03-packs.webp",
+      "https://justevery.com/seeds/strap/gallery/04-people.webp"
+    ],
+    "demoUrl": "https://demo.run-strap.com/",
+    "homepageUrl": "https://run-strap.com",
+    "repoUrl": "https://github.com/just-every/run-strap",
+    "pageUrl": "https://justevery.com/strap"
+  },
+  {
+    "slug": "vane",
+    "name": "Vane",
+    "released": false,
+    "version": null,
+    "oneLine": "Website visits, sources, campaigns and goals without cookies.",
+    "replaces": [
+      "Plausible",
+      "Fathom",
+      "Matomo"
+    ],
+    "category": "Customers and sales",
+    "inferred": true,
+    "colors": {
+      "accent": "#1d58f0",
+      "ink": "#0b0d14",
+      "paper": "#f5f9fd",
+      "pastel": "#c2d6fe"
+    },
+    "markUrl": "https://justevery.com/seeds/vane/mark.svg",
+    "posterUrl": "https://justevery.com/seeds/vane/home.webp",
+    "videoUrl": null,
+    "galleryUrls": [
+      "https://justevery.com/seeds/vane/gallery/01-report.webp",
+      "https://justevery.com/seeds/vane/gallery/02-pages.webp",
+      "https://justevery.com/seeds/vane/gallery/03-approvals.webp"
+    ],
+    "demoUrl": "https://demo.run-vane.com/",
+    "homepageUrl": "https://run-vane.com",
+    "repoUrl": "https://github.com/just-every/run-vane",
+    "pageUrl": "https://justevery.com/vane"
+  }
+]

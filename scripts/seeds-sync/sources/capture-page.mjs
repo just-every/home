@@ -9,8 +9,7 @@
  *
  * jobs.json is [{ "slug": "uptime", "name": "Uptime", "url": "https://run-uptime.com" }].
  * Writes <out-dir>/<slug>.png for each page read and <out-dir>/results.json.
- * Needs playwright or playwright-core next to it (or global, as og-image.mjs
- * finds it) and Chrome or Playwright's Chromium.
+ * Needs playwright or playwright-core next to it (or global) and Chrome or Playwright's Chromium.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -1,0 +1,230 @@
+#renting {
+  --renting-row-height: 2rem;
+  --renting-row-gap: .15rem;
+  --renting-sky-height: 12rem;
+  --renting-column-gap: clamp(1.5rem, 3vw, 3rem);
+  display: grid;
+  align-content: center;
+  min-height: 900px;
+  padding-block: 3.3rem 3.35rem;
+  /* the page's column is main.wrap: the drawing may use its gutters, as it did the page's full width */
+  margin-inline: calc(var(--pad) * -1);
+  padding-inline: var(--pad);
+  overflow: clip;
+}
+
+.renting-artboard {
+  display: grid;
+  grid-template-columns: minmax(0, 25.5%) minmax(0, 1fr) minmax(0, 25.5%);
+  grid-template-rows: var(--renting-sky-height) auto 1fr;
+  grid-template-areas:
+    'storm  .      sun'
+    'rented intro  owned'
+    'rented result owned';
+  column-gap: var(--renting-column-gap);
+  isolation: isolate;
+}
+
+.renting-intro {
+  grid-area: intro;
+  margin-top: -2.3rem;
+  text-align: center;
+}
+
+.renting-intro .h1 {
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: .99;
+}
+
+.renting-intro p {
+  max-width: 22rem;
+  margin: 1.1rem auto 0;
+  font-size: var(--fs-lede);
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+#renting :is(.sky-storm, .sky-sun) {
+  position: relative;
+  width: min(calc(100% + 6.25rem), 26rem);
+  height: calc(var(--renting-sky-height) + .45rem);
+  align-self: end;
+  justify-self: center;
+  pointer-events: none;
+}
+
+#renting .sky-storm { grid-area: storm; }
+#renting .sky-sun { grid-area: sun; }
+
+.renting-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-area: result;
+  padding-top: 1.1rem;
+  text-align: center;
+}
+
+.renting-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  height: 9.05rem;
+}
+
+.renting-tile {
+  width: 10.3rem;
+  height: 100%;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: -1;
+  color: #faf6ed;
+  transition: opacity .32s ease;
+}
+
+.renting-icon img {
+  width: 4.25rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 0 .65rem .55rem;
+}
+
+.renting-trails {
+  position: absolute;
+  z-index: -2;
+  inset: 12% auto auto 50%;
+  translate: -50% 0;
+  width: calc(100% + 2 * var(--renting-column-gap));
+  max-width: none;
+  height: 75%;
+  opacity: .82;
+  transition: opacity .32s ease;
+}
+
+.renting-icon:has(img[hidden]) .renting-tile { opacity: .56; }
+.renting-icon:has(img[hidden]) .renting-trails { opacity: .4; }
+.renting-transfer { display: none; }
+.renting-icon:has(img[hidden]) .renting-transfer { display: inline; }
+
+.renting-pair {
+  min-height: 1.5em;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 680;
+  line-height: 1.5;
+}
+
+.renting-link {
+  min-height: 2.85rem;
+  margin-top: .65rem;
+  gap: .8rem;
+  white-space: nowrap;
+}
+
+.renting-link[inert] { visibility: hidden; }
+.renting-link-arrow { font-size: 1.24em; line-height: 1; }
+
+.renting-controls {
+  display: flex;
+  gap: .45rem;
+  margin-top: .95rem;
+}
+
+.renting-controls button {
+  min-height: 2.75rem;
+  padding: .4rem .92rem;
+  font-size: .79rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.renting-controls button[aria-disabled='true'] {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--rule-strong);
+  cursor: default;
+}
+
+.renting-progress {
+  margin-top: .42rem;
+  color: var(--muted);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 999px) {
+  #renting {
+    --renting-sky-height: clamp(7rem, 21vw, 10rem);
+    --renting-column-gap: clamp(.7rem, 3.1vw, 2rem);
+    min-height: 0;
+    padding-block: 2.75rem 2.5rem;
+  }
+
+  .renting-artboard {
+    max-width: 39rem;
+    margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto var(--renting-sky-height) auto auto;
+    grid-template-areas:
+      'intro  intro'
+      'storm  sun'
+      'rented owned'
+      'result result';
+  }
+
+  .renting-intro { margin-top: 0; padding-bottom: 1.4rem; }
+  #renting :is(.sky-storm, .sky-sun) { width: 109%; }
+
+  .renting-result {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: 7.2rem auto;
+    grid-template-areas:
+      'icon pair'
+      'icon link'
+      'controls controls'
+      'progress progress';
+    column-gap: .8rem;
+    max-width: 100%;
+    padding-top: 1.35rem;
+    text-align: left;
+  }
+
+  .renting-icon { grid-area: icon; height: 7.2rem; }
+  .renting-tile { width: 100%; }
+  .renting-icon img { width: 3.2rem; margin: 0 0 .5rem .3rem; }
+  .renting-trails { display: none; }
+  .renting-pair { grid-area: pair; align-self: end; }
+  .renting-link { grid-area: link; justify-self: start; align-self: start; margin-top: .4rem; }
+  .renting-controls { grid-area: controls; justify-content: center; margin-top: .6rem; }
+  .renting-progress { grid-area: progress; text-align: center; }
+}
+
+@media (max-width: 760px) {
+  #renting {
+    --renting-row-height: 2.75rem;
+    --renting-row-gap: .1rem;
+    padding-top: 2.3rem;
+  }
+
+  .renting-intro p { max-width: 19rem; }
+}
+
+@media (max-width: 360px) {
+  .renting-result { grid-template-columns: 5rem auto; column-gap: .45rem; }
+  .renting-icon { height: 5.5rem; }
+  .renting-icon img { width: 2.3rem; }
+  .renting-pair { font-size: .88rem; }
+  .renting-link { padding-inline: .75rem; font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .renting-tile, .renting-trails { transition: none; }
+}

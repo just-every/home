@@ -1,0 +1,35 @@
+[data-plan-choices] [data-plan][data-highlighted] {
+  background: var(--focus-wash);
+}
+
+[data-plan-choices] thead [data-plan]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+@media (max-width: 760px) {
+  [data-plan-choices] tbody [data-plan][data-highlighted] {
+    background: transparent;
+  }
+}
+
+/* the facts on the Your business screen, as a row of tags */
+.business-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+}
+
+.section-more {
+  margin-top: var(--s6);
+}
+
+/* software that is not ours: the words, and the way to send a project */
+.not-ours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s5) var(--s7);
+}

@@ -1,0 +1,67 @@
+/* "Your last receipt.": the close, a receipt with the waitlist form printed on it (last.js). */
+.last { overflow-x: clip; padding: clamp(60px, 7vw, 120px) 0 clamp(40px, 5vw, 80px); }
+.last-inner { display: grid; place-items: center; }
+.last-receipt { position: relative; width: min(600px, 100%); filter: drop-shadow(0 2px 0 #c9c2b0); }
+.lr-paper {
+  position: relative; padding: clamp(30px, 4vw, 52px) clamp(22px, 3.6vw, 48px) clamp(30px, 3.6vw, 44px);
+  background: #fffdf6; color: #172d63; box-shadow: 1px 0 0 #c9cbc8, -1px 0 0 #c9cbc8;
+  --zig: linear-gradient(135deg, transparent 50%, #fffdf6 50%) 0 0 / 16px 12px repeat-x, linear-gradient(225deg, transparent 50%, #fffdf6 50%) 8px 0 / 16px 12px repeat-x;
+}
+.lr-paper::before { content: ''; position: absolute; left: 0; right: 0; top: -11px; height: 12px; background: var(--zig); }
+.lr-tear { height: 12px; background: linear-gradient(45deg, transparent 50%, #fffdf6 50%) 0 0 / 16px 12px repeat-x, linear-gradient(-45deg, transparent 50%, #fffdf6 50%) 8px 0 / 16px 12px repeat-x; }
+.lr-brand { margin: 0 0 6px; font-weight: 750; letter-spacing: -0.03em; font-size: 18px; color: #06265c; }
+.last-receipt h2 {
+  margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1.5px dashed #9aa3b5; color: #06265c; font-weight: 700;
+  font-size: clamp(40px, 5.4vw, 74px); line-height: 0.98; letter-spacing: -0.05em;
+}
+.lr-lines { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.lr-lines li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; gap: 12px; align-items: baseline; }
+.lr-lines span::before { content: '\2192'; margin-right: 10px; font-weight: 500; color: #9aa3b5; }
+.lr-lines s { color: #8e99ad; text-decoration-thickness: 1.5px; }
+.lr-lines span { font-weight: 650; color: #06265c; white-space: nowrap; }
+.lr-lines span img { display: inline-block; width: 18px; height: 18px; margin-right: 7px; vertical-align: -4px; }
+.lr-lines b { font-weight: 700; color: #1e8a49; font-size: 13px; }
+.lr-rent { position: relative; display: flex; align-items: flex-end; gap: 14px; margin: 18px 0 26px; padding-top: 14px; border-top: 1.5px dashed #9aa3b5; font-weight: 700; font-size: 17px; }
+.lr-rent i { flex: 1; height: 2px; margin-bottom: 6px; background: #172d63; }
+.lr-rent::after {
+  content: ''; position: absolute; left: -6px; right: -6px; top: calc(14px + 0.62em); height: 4px; border-radius: 2px; background: #e0482b;
+  transform: scaleX(0) rotate(-1.5deg); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.6, 0, .2, 1);
+}
+.last-receipt.is-paid .lr-rent::after { transform: scaleX(1) rotate(-1.5deg); }
+.last-receipt.is-paid { animation: lr-hop .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lr-hop { 0% { transform: none; } 30% { transform: translateY(-10px) rotate(-1deg); } 100% { transform: none; } }
+
+/* the form as the receipt's signature: the email is signed on its line, the invite code is a smaller line under it */
+.last-receipt .waitlist { max-width: none; gap: 22px; }
+.last-receipt .waitlist-fields { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.last-receipt .waitlist label { font-size: 14px; font-weight: 650; color: #06265c; margin-bottom: 2px; }
+.last-receipt .lr-sign { position: relative; }
+.last-receipt .lr-sign input, .last-receipt .lr-code input {
+  min-height: 3.2rem; padding: .4rem 0 .3rem 2rem; border: 0; border-bottom: 2px solid #172d63; border-radius: 0; background: transparent;
+  font-size: clamp(20px, 2.1vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: #06265c;
+}
+.last-receipt .lr-sign::after {
+  /* the cross a signature line carries */
+  content: '\00d7'; position: absolute; left: 2px; top: calc(14px * 1.4 + 2px + 0.8rem); font-size: 24px; line-height: 1; font-weight: 500; color: #9aa3b5; pointer-events: none;
+}
+.last-receipt .lr-code input { min-height: 2.6rem; padding-left: 0; font-size: 17px; border-bottom: 1.5px solid #8e99ad; }
+.last-receipt input::placeholder { color: #b0b8c6; font-weight: 500; }
+.last-receipt .lr-sign input:focus, .last-receipt .lr-code input:focus { outline: none; border-color: #e0482b; box-shadow: 0 2px 0 #e0482b; }
+.last-receipt .waitlist .btn { justify-self: stretch; min-height: 3.6rem; font-size: 18px; font-weight: 650; border-radius: 999px; }
+
+.lr-scrap {
+  position: absolute; top: 40%; width: var(--w); height: calc(var(--w) * 0.55); background: var(--c); border-radius: 1px; pointer-events: none;
+  animation: lr-burst 1.6s cubic-bezier(.15, .7, .4, 1) var(--delay) both;
+}
+@keyframes lr-burst {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--x), calc(var(--y) + 260px)) rotate(var(--r)); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .lr-lines { font-size: 14px; }
+  .lr-lines li { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) auto; gap: 8px; }
+  .lr-lines span::before { margin-right: 6px; }
+  .lr-lines span img { width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; }
+}

@@ -1,0 +1,38 @@
+/* JustEvery kit · page header: crumbs, eyebrow, h1, lede, actions; optionally a figure beside it */
+
+.crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; margin-top: var(--s6); font-size: var(--fs-small); color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.crumbs .sep { color: var(--rule-strong); }
+
+.page-head { padding-top: var(--s8); max-width: var(--narrow); }
+.crumbs + .page-head { padding-top: var(--s6); }
+.page-head .eyebrow { display: flex; align-items: center; gap: .65rem; margin-bottom: var(--s4); }
+.page-head .eyebrow::before { content: ''; width: 1.1rem; height: 3px; border-radius: 2px; background: var(--focus); flex: none; }
+.page-head .lede { margin-top: var(--s5); max-width: 40rem; }
+.page-head .actions, .page-head .btn-row { margin-top: var(--s6); }
+.page-head .meta { margin-top: var(--s5); }
+
+.page-head.is-centered { margin-inline: auto; text-align: center; }
+.page-head.is-centered .eyebrow { justify-content: center; }
+.page-head.is-centered .lede { margin-inline: auto; }
+.page-head.is-centered .btn-row { justify-content: center; }
+
+/* with a figure: words left, figure right; the head takes the full column */
+.page-head.has-figure {
+  max-width: none; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s6) var(--s7); align-items: center;
+}
+.page-head.has-figure > .page-head-text { max-width: 36rem; }
+
+/* a small line of facts under the head: "Version v0.5 · MIT · …" */
+.meta { list-style: none; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+.meta > li { display: inline; }
+.meta > li + li::before { content: '·'; margin-inline: .5rem; color: var(--rule-strong); }
+
+@media (max-width: 900px) {
+  .page-head.has-figure { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .page-head { padding-top: var(--s7); }
+  .crumbs { margin-top: var(--s5); }
+}

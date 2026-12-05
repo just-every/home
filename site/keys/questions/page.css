@@ -1,0 +1,28 @@
+.q-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s5) var(--s7);
+  margin-top: var(--s8);
+}
+
+.q-search { grid-column: 1 / -1; }
+.q-browser .label { flex-basis: 100%; }
+.topic-n { margin-inline-start: var(--s3); }
+
+.q-prompt {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.q-prompt > a { justify-self: start; }
+
+@media (min-width: 901px) and (min-height: 32rem) {
+  .q-controls { position: sticky; top: var(--s5); }
+}
+
+@media (max-width: 900px) {
+  .q-browser { grid-template-columns: minmax(0, 1fr); }
+}

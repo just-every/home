@@ -1,0 +1,46 @@
+/* Shared reading layout for Quality, written down and The long way round. */
+.reading-page {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.reading-intro { margin-top: var(--s7); }
+.reading-chapter { margin-top: var(--s8); }
+.reading-sources a { overflow-wrap: anywhere; }
+
+/* the changed promise: the sentence, and where 60, the measurement and 240 fall on one line of seconds after the due time */
+.promise, .stack > .promise { margin: var(--s5) 0; padding: var(--s5); }
+.promise-change { white-space: nowrap; }
+.promise-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.promise-head .tool-mark { --s: 2.4rem; }
+.promise-head > span:nth-of-type(1) { color: var(--body); font-size: var(--fs-small); }
+.promise-head b { display: block; color: var(--ink); font-size: 1rem; font-weight: 650; letter-spacing: -.02em; }
+.promise-tag { margin-left: auto; padding: .35rem .65rem; border: 1px solid var(--line-card); border-radius: var(--radius-pill); background: #fcf9f2; color: var(--ink); font-size: var(--fs-micro); font-weight: 600; line-height: 1; }
+.promise-text { margin-top: var(--s4); padding: var(--s4) var(--s5); border: 1px solid var(--line-card); border-radius: var(--radius); background: #fcf9f2; box-shadow: var(--edge); color: var(--ink); font-size: 1.12rem; font-weight: 520; line-height: 1.45; letter-spacing: -.01em; }
+.promise-text del { color: var(--muted); text-decoration-thickness: 2px; }
+.promise-text ins { padding: 0 .25em; border-radius: 3px; background: var(--field-deep); color: var(--ink); font-weight: 680; text-decoration: none; }
+
+.promise-scale { position: relative; height: 6.2rem; margin: var(--s3) .5rem 0; }
+.promise-track { position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; border-block: 1px solid #7d8ca3; background: #fffdf6b0; }
+.promise-mark { position: absolute; left: calc(var(--at) * 1%); top: 50%; width: 0; height: 0; }
+.promise-mark::before { content: ''; position: absolute; left: -.45rem; top: -.45rem; width: .9rem; height: .9rem; border-radius: 50%; border: 1.5px solid var(--ink); background: #fcf9f2; }
+.promise-mark b, .promise-mark small { position: absolute; display: block; width: max-content; transform: translateX(-50%); text-align: center; line-height: 1.2; }
+.promise-mark b { top: 1.05rem; color: var(--ink); font-size: var(--fs-small); font-weight: 680; }
+.promise-mark small { top: 2.35rem; color: var(--muted); font-size: var(--fs-micro); font-weight: 520; }
+.promise-mark.is-due::before { left: -1px; width: 2px; height: 1.1rem; top: -.55rem; border: 0; border-radius: 0; background: var(--ink); }
+.promise-mark.is-due small { top: auto; bottom: 1.05rem; transform: none; text-align: left; }
+.promise-mark.is-old::before { border-style: dashed; border-color: var(--muted); }
+.promise-mark.is-old b, .promise-mark.is-old small { color: var(--muted); }
+.promise-mark.is-new::before { background: var(--ink); }
+.promise-mark.is-new b, .promise-mark.is-new small { transform: translateX(-100%); text-align: right; }
+.promise-mark.is-measured::before { box-shadow: 0 0 0 3px #fcf9f2, 0 0 0 4px var(--ink); }
+.promise-mark.is-measured b, .promise-mark.is-measured small { top: auto; transform: translateX(-100%); text-align: right; }
+.promise-mark.is-measured b { bottom: 2.35rem; }
+.promise-mark.is-measured small { bottom: 1.05rem; }
+.promise-source { margin-top: var(--s2); color: var(--body); font-size: var(--fs-small); line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .promise { padding: var(--s4); }
+  .promise-tag { margin-left: 0; }
+  .promise-text { padding: var(--s3) var(--s4); font-size: 1.02rem; }
+}

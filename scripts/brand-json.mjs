@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
-import { heroCopy, siteMeta } from '../src/content/meta.ts';
+import { brandColours, heroCopy, siteMeta } from '../src/content/meta.ts';
 import { seeds } from '../src/data/seeds.ts';
 import { upcoming } from '../src/data/upcoming.ts';
 
@@ -16,17 +16,6 @@ const asset = path => ({
   path,
   sha256: sha256(readFileSync(join(publicRoot, path))),
 });
-const css = readFileSync(
-  join(root, 'src/components/landing/label.module.css'),
-  'utf8'
-);
-const token = name => {
-  const value = css.match(new RegExp(`--${name}: (#[a-f0-9]{6});`))?.[1];
-  if (!value) throw new Error(`Missing brand colour: ${name}`);
-  return value;
-};
-const paper = css.match(/\n  background: (#[a-f0-9]{6});/)?.[1];
-if (!paper) throw new Error('Missing brand paper');
 const brand = {
   $schema: '/brand.schema.json',
   schema: 'brand/v1',
@@ -50,7 +39,7 @@ const brand = {
     '/img/favicon-192x192.png',
   ].map(asset),
   ogImage: asset(siteMeta.ogImage.url),
-  colours: { ink: token('ink'), paper, accent: token('brand-ink') },
+  colours: brandColours,
   profiles: { github: siteMeta.githubUrl, npm: null, x: null },
 };
 // brand/v1: sorted unique UTF-8 path NUL sha256 LF records; renderedFrom

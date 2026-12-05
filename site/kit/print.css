@@ -1,0 +1,13 @@
+/* JustEvery kit · print: black on white, no chrome, figures and media left out, links spelled out */
+@media print {
+  :root { --paper: #fff; --paper-lift: #fff; --paper-shade: #fff; --ink: #000; --body: #111; --muted: #444; --rule: #bbb; --rule-strong: #777; --focus: #555; --focus-wash: #eee; }
+  html { font-size: 11pt; }
+  body { background: #fff; }
+  .site-nav .links, .site-nav .signin, .site-foot .cols, .btn, .btn-row, .search, .filters, .cmd button,
+  .stage, .showcase-art, .own-rent-art, .drawing, .media video, .reel-toggle, [data-film-play], .skip, form, .no-print { display: none !important; }
+  .band { background: none; box-shadow: none; }
+  .split, .cols-2, .cols-3, .cols-4, .section.is-aside { display: block; }
+  .step, .log-entry, .card, tr { break-inside: avoid; }
+  .prose a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: .85em; color: #444; }
+  .term-tip { display: none; }
+}

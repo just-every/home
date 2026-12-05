@@ -1,0 +1,6 @@
+/* Your desk: placement only. The duo takes room to breathe beside the words. */
+.desk-duo { padding: var(--s6) var(--s7); }
+
+@media (max-width: 760px) {
+  .desk-duo { padding: var(--s5) var(--s4); }
+}

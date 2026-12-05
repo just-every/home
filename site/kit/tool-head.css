@@ -1,0 +1,37 @@
+/* JustEvery kit · tool page header: the whole head is the tool's colour field. Mark, name and function, the
+   headline, one line, the buttons a tool page needs, a line of facts; the real screen as a showcase beside it. */
+
+.tool-head {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 0 var(--s5);
+  margin-top: var(--s5);
+}
+.tool-head-copy { min-width: 0; padding: var(--s7) 0 var(--s7) var(--s7); }
+.tool-head-id { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s5); color: var(--ink); }
+.tool-head-id .tool-mark { --s: 3.1rem; }
+.tool-head-id b { display: block; font-size: 1.2rem; font-weight: 680; letter-spacing: -.03em; line-height: 1.1; }
+.tool-head-id span span { display: block; font-size: var(--fs-small); color: var(--field-ink); font-weight: 560; }
+.tool-head .h1 { max-width: 15ch; font-size: clamp(2.1rem, 1.4rem + 2vw, 3.1rem); }
+.tool-head .lede { max-width: 36ch; margin-top: var(--s4); }
+.tool-head .btn-row { margin-top: var(--s5); }
+.tool-head .meta { margin-top: var(--s4); color: color-mix(in oklab, var(--field-ink) 70%, var(--body)); }
+.tool-head .meta > li + li::before { color: var(--field-edge); }
+.tool-head > .showcase { align-self: stretch; display: grid; align-items: center; padding: var(--s6) var(--s6) var(--s5) 0; }
+
+/* the plain content page's header can carry one drawing on a field beside it (.page-head.has-figure) */
+.page-head-art { display: grid; place-items: center; padding: var(--s6); aspect-ratio: 4 / 3; margin: 0; }
+.page-head-art .drawing { max-width: 22rem; max-height: 100%; }
+
+@media (max-width: 900px) {
+  .tool-head { grid-template-columns: minmax(0, 1fr); }
+  .tool-head-copy { padding: var(--s6) var(--s6) 0; }
+  .tool-head > .showcase { padding: var(--s4) var(--s5) var(--s5); }
+  .tool-head .showcase-art { max-width: 40rem; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .tool-head { margin-top: var(--s4); }
+  .tool-head-copy { padding: var(--s5) var(--s4) 0; }
+  .tool-head-id { margin-bottom: var(--s4); }
+  .tool-head-id .tool-mark { --s: 2.6rem; }
+  .tool-head > .showcase { padding: var(--s3) var(--s3) var(--s4); }
+  .page-head-art { padding: var(--s4); }
+}

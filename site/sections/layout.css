@@ -1,0 +1,14 @@
+#sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--section);
+}
+
+/* Use the kit's desktop sizes from here on. Extra width becomes margin. */
+@media (min-width: 1440px) {
+  #sections {
+    --fs-h1: 3.4rem;
+    --fs-h2: 2.2rem;
+    --fs-lede: 1.3rem;
+  }
+}

@@ -1,0 +1,44 @@
+/* Keep the skill filters and live search together, then stack them on phones. */
+.skill-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: end;
+  gap: var(--s3) var(--s5);
+  margin-bottom: var(--s2);
+}
+
+.skill-controls .filters {
+  min-height: 3rem;
+}
+
+.skill-search {
+  display: grid;
+  gap: var(--s2);
+}
+
+#code li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .skill-controls .label {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .skill-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the roles: a label under each name, and the notes after the row */
+#fig-harness .feature { display: grid; grid-template-rows: 7.5rem auto auto 1fr; align-content: start; }
+#fig-harness .drawing { align-self: end; justify-self: start; }
+#fig-harness h3 + .small { margin-top: .15rem; color: var(--muted); font-weight: 600; }
+.roles-note { margin-top: var(--s6); }
+
+@media (max-width: 760px) {
+  #fig-harness .feature { grid-template-rows: auto; }
+  #fig-harness .drawing { margin-bottom: var(--s2); }
+}

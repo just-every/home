@@ -1,0 +1,208 @@
+.workday-map {
+  --workday-now: 63.333%;
+  --workday-axis-start: 17%;
+  --workday-axis-span: 55%;
+  height: 402px;
+  position: relative;
+  isolation: isolate;
+}
+.workday-plot, .workday-route-art, .workday-ribbon-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.workday-plot { overflow: clip; container-type: inline-size; }
+.workday-ribbon-art { pointer-events: none; max-width: none; }
+.workday-time-field, .workday-lane-events {
+  position: absolute;
+  left: var(--workday-axis-start);
+  width: var(--workday-axis-span);
+}
+.workday-time-field {
+  top: 0;
+  bottom: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.workday-time-scale { height: 100%; }
+.workday-time-scale i {
+  position: absolute;
+  left: var(--workday-tick);
+  top: 3.05rem;
+  bottom: 0;
+  border-left: 1px dashed #0b266019;
+  font: 500 var(--fs-micro)/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.workday-time-scale i span { position: relative; z-index: 1; display: block; transform: translate(-50%, -100%); padding: .12rem .2rem .26rem; background: var(--paper-lift); }
+.workday-now-line {
+  position: absolute;
+  left: var(--workday-now);
+  top: 1.35rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+.workday-now-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: -2px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.workday-now-flag {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  position: absolute;
+  left: 50%; bottom: 100%;
+  transform: translateX(-50%);
+  padding: .37rem .5rem;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--paper-lift);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.workday-now-flag::after {
+  position: absolute;
+  content: '';
+  top: 95%; left: calc(50% - 3px);
+  border: 3px solid transparent;
+  border-top-color: var(--ink);
+}
+.workday-lane { position: absolute; top: var(--workday-lane-y); width: 100%; }
+.workday-lane-name {
+  position: absolute;
+  left: 1.5rem;
+  top: -2.05rem;
+  color: var(--ink);
+  font: 590 var(--fs-small)/1 var(--font);
+}
+.workday-lane-events { height: 0; }
+.workday-card {
+  position: absolute;
+  left: var(--workday-at);
+  top: 0;
+  transform: translate(calc(-50% + var(--workday-travel, 0px)), -50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .57rem;
+  max-width: 12rem;
+  width: max-content;
+  min-height: 3.4rem;
+  padding: .55rem .8rem .55rem .6rem;
+  color: var(--ink);
+  background: #fcf9f2;
+  border: 1px solid #8290a3;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #c0c5c8;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.18;
+  z-index: 2;
+}
+.workday-card img { width: 2rem; height: 2rem; flex: none; object-fit: contain; }
+.workday-card-words { display: grid; gap: .2rem; }
+.workday-card-tool { font-size: var(--fs-micro); font-weight: 490; color: var(--muted); }
+.workday-card-job { color: var(--ink); font-size: var(--fs-small); font-weight: 620; letter-spacing: -.023em; }
+.workday-card:hover, .workday-card:focus-visible, .workday-card[data-workday-selected] {
+  border-color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.workday-route-art { pointer-events: none; color: var(--vermilion); }
+.workday-route-art path { fill: none; stroke: currentColor; }
+.workday-route-shadow { stroke-width: 6; opacity: .12; }
+[data-workday-route] { stroke-width: 1.6; }
+.workday-route-dot { fill: var(--paper-lift); stroke: currentColor; stroke-width: 1.5; }
+.workday-route-phone { display: none; }
+.workday-desk {
+  position: absolute;
+  right: 1.6%;
+  width: 18.6%;
+  top: 52px;
+  height: 265px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.workday-desk-drawing { width: 100%; height: 159px; object-fit: contain; }
+.workday-desk h3 { font-size: var(--fs-h3); font-weight: 620; line-height: 1.2; letter-spacing: -.035em; margin-top: -3px; }
+.workday-desk .workday-desk-card {
+  position: absolute;
+  left: 50%;
+  top: 227px;
+  width: 92%;
+  max-width: 11.3rem;
+  border-color: var(--vermilion);
+  background: #fff2e8;
+  box-shadow: 0 2px 0 #cd7056;
+}
+.workday-card[data-workday-arrived="false"]:not([data-workday-selected]) {
+  border-style: dashed;
+  border-color: #8391a3;
+  box-shadow: none;
+  background: var(--paper-lift);
+}
+.workday-desk .workday-desk-card[data-workday-arrived="false"] { border-style: dashed; box-shadow: none; background: var(--paper-lift); }
+[data-workday-desk-state] { display: none; }
+.workday-desk-card[data-workday-arrived="false"] [data-workday-desk-state] {
+  display: block;
+  position: absolute;
+  left: 0; top: calc(100% + .35rem);
+  width: 100%; text-align: center;
+  font-size: var(--fs-micro); color: var(--muted);
+}
+.workday-desk-card .workday-card-job, .workday-desk-open { color: #a43821; }
+.workday-desk-card .workday-card-tool { color: #98503e; }
+.workday-desk-card .workday-desk-open { margin-left: auto; font-size: var(--fs-body); }
+@media (min-width: 901px) and (max-width: 1130px) {
+  .workday-lane-name { left: 1rem; }
+  .workday-card { gap: .35rem; padding-inline: .4rem .55rem; }
+}
+@media (max-width: 900px) {
+  .workday-map { --workday-axis-start: 17%; --workday-axis-span: 64%; height: 605px; }
+  .workday-plot { height: 458px; }
+  .workday-ribbon-art { width: 137%; }
+  .workday-lane-name { top: -3.05rem; left: 1rem; }
+  .workday-time-field { bottom: 1.4rem; }
+  .workday-route-wide { display: none; }
+  .workday-route-phone { display: block; }
+  .workday-desk {
+    top: auto; bottom: 0; left: 0; right: 0;
+    width: 100%; height: 9.2rem;
+    display: grid; align-content: center; align-items: center;
+    justify-content: center; padding-inline: 1rem;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  .workday-desk .workday-desk-drawing { grid-area: 1/2/3/3; justify-self: center; height: 9rem; width: min(100%, 12rem); }
+  .workday-desk h3 { align-self: end; grid-area: 1/1/2/2; margin: 0 0 .65rem; }
+  .workday-desk .workday-desk-card { align-self: start; position: relative; top: auto; left: auto; grid-area: 2/1/3/2; transform: none; width: 100%; }
+}
+@media (max-width: 680px) {
+  .workday-map { --workday-axis-start: 16%; --workday-axis-span: 72%; }
+  .workday-card {
+    gap: .33rem;
+    padding: .4rem .46rem;
+    max-width: min(8.6rem, 37.25cqw);
+    min-height: 3.05rem;
+    transform: translate(calc(-50% + var(--workday-travel, 0px) * .22), -50%);
+  }
+  .workday-card img { width: 1.48rem; height: 1.48rem; }
+  .workday-card-tool { font-size: var(--fs-micro); }
+  .workday-card-job { font-size: var(--fs-small); }
+  .workday-lane-name { font-size: var(--fs-small); }
+  .workday-time-scale i:nth-child(2), .workday-time-scale i:nth-child(4), .workday-time-scale i:nth-child(5) { display: none; }
+  .workday-desk { gap: 0 .55rem; }
+  .workday-desk .workday-desk-card { max-width: none; }
+}
+
+@media (max-width: 360px) {
+  .workday-card { gap: .2rem; padding-inline: .32rem; }
+  .workday-card img { width: 1.15rem; height: 1.15rem; }
+}

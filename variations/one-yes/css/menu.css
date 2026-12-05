@@ -1,0 +1,13 @@
+/* the site's shared phone Menu (as on every other page): the five destinations behind one pill, between the wordmark and
+   Join the waitlist. Wider screens show the links in the bar instead. */
+.home-menu { display: none; }
+@media (max-width: 760px) {
+  .home-menu { display: block; position: relative; margin-inline: auto var(--s2); }
+  .home-menu > summary { display: flex; align-items: center; min-height: 44px; padding-inline: var(--s3); border-radius: var(--radius-pill); cursor: pointer; font-size: 14px; font-weight: 550; color: #102d61; list-style: none; }
+  .home-menu > summary::-webkit-details-marker { display: none; }
+  .home-menu > summary:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+  .home-menu[open] > summary { background: var(--paper-lift); }
+  .home-menu nav { position: absolute; top: calc(100% + var(--s2)); right: 0; min-width: max-content; padding: var(--s2); border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper-lift); box-shadow: var(--shadow); }
+  .home-menu nav a { display: block; padding: var(--s3) var(--s4); font-size: var(--fs-small); font-weight: 550; color: #102d61; border-radius: 6px; }
+  .home-menu nav a:hover { background: var(--paper-shade); }
+}

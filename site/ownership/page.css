@@ -1,0 +1,23 @@
+/* Preserve plan-column highlighting with the page focus colour. */
+.ownership-compare [data-plan] {
+  transition: background var(--quick) ease;
+}
+.ownership-compare:has([data-plan="self-host"]:hover) [data-plan="self-host"],
+.ownership-compare:has([data-plan="self-host"]:focus-within) [data-plan="self-host"],
+.ownership-compare:has([data-plan="assisted"]:hover) [data-plan="assisted"],
+.ownership-compare:has([data-plan="assisted"]:focus-within) [data-plan="assisted"],
+.ownership-compare:has([data-plan="managed"]:hover) [data-plan="managed"],
+.ownership-compare:has([data-plan="managed"]:focus-within) [data-plan="managed"] {
+  background: color-mix(in srgb, var(--focus-wash) 42%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ownership-compare [data-plan] { transition: none; }
+}
+
+.own-index { margin-top: var(--s6); }
+.own-leave-note { margin-top: var(--s5); }
+.steps.is-row.own-managed-steps, .steps.is-row.own-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.own-updates-note { margin-top: var(--s6); max-width: 44rem; }
+@media (max-width: 900px) {
+  .steps.is-row.own-managed-steps, .steps.is-row.own-steps-3 { grid-template-columns: minmax(0, 1fr); }
+}

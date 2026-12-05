@@ -1,0 +1,88 @@
+/* JustEvery kit · flow strip (after "What got done today"): work moving along lanes to your desk, the one item
+   that needs you picked out in vermilion. Still by default; kit/js/flow.js runs the "now" line across it once
+   when it first scrolls into view. Items are placed with --at (a share of the lane); the map's --now says
+   how far the day has gone. All three are plain numbers from 0 to 100. */
+
+.flow { margin: 0; padding: 0; }
+.flow-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem var(--s5); padding: 1.1rem var(--s5) 0; }
+.flow-title { color: var(--ink); font-weight: 650; letter-spacing: -.02em; }
+.flow-note { color: var(--body); font-size: var(--fs-small); }
+.flow-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: var(--s4); padding: var(--s4) var(--s5) var(--s5) 0; }
+
+.flow-map { --track: 8.5rem; position: relative; padding-top: 2.6rem; }
+.flow-scale { list-style: none; position: absolute; inset: 0 0 0 var(--track); pointer-events: none; }
+.flow-scale li {
+  position: absolute; top: 1.1rem; bottom: 0; left: calc(var(--at) * 1%); border-left: 1px dashed #0b266019;
+  font: 500 var(--fs-micro)/1 var(--font); color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.flow-scale li span { position: absolute; top: 0; transform: translate(-50%, -100%); padding-bottom: .3rem; white-space: nowrap; }
+.flow-now {
+  position: absolute; z-index: 3; top: .2rem; bottom: 0; left: calc(var(--track) + (100% - var(--track)) * var(--now) / 100);
+  width: 1px; background: var(--ink); pointer-events: none;
+}
+.flow-now::before {
+  content: attr(data-label); position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  padding: .3rem .45rem; border-radius: 5px; background: var(--ink); color: var(--paper-lift);
+  font-size: var(--fs-micro); font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.flow-now::after { content: ''; position: absolute; bottom: 0; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+
+.flow-lane { position: relative; height: 5.2rem; }
+.flow-lane-name { position: absolute; left: var(--s5); top: .55rem; color: var(--ink); font-size: var(--fs-small); font-weight: 600; }
+/* the lane: a ribbon of two fine lines, entering from the left edge */
+.flow-lane::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 2.75rem; height: 8px;
+  border-block: 1px solid #7d8ca3; background: linear-gradient(90deg, transparent, #fffdf6 18%);
+  -webkit-mask: linear-gradient(90deg, #0004, #000 14%); mask: linear-gradient(90deg, #0004, #000 14%);
+}
+/* the vermilion route of the item that left this lane for your desk */
+.flow-lane.has-say::after {
+  content: ''; position: absolute; top: calc(2.75rem + 3px); right: calc(-1 * var(--s4) - 1px);
+  left: calc(var(--track) + (100% - var(--track)) * var(--say-at) / 100);
+  height: 2px; background: var(--vermilion);
+}
+.flow-items { list-style: none; position: absolute; inset: 0 0 0 var(--track); }
+
+.flow-item {
+  position: absolute; z-index: 2; left: calc(var(--at) * 1%); top: 2.75rem; transform: translate(-50%, calc(-50% + 4px));
+  display: flex; align-items: center; gap: .55rem; width: max-content; max-width: 12rem; min-height: 3.2rem;
+  padding: .5rem .8rem .5rem .55rem; border: 1px solid var(--line-card); border-radius: var(--radius);
+  background: #fcf9f2; box-shadow: var(--edge); color: var(--ink); line-height: 1.18;
+  transition: opacity var(--fade) ease, border-color var(--fade) ease;
+}
+.flow-item > img { width: 1.9rem; height: 1.9rem; flex: none; object-fit: contain; }
+.flow-item > span { display: grid; gap: .2rem; font-size: var(--fs-small); font-weight: 620; letter-spacing: -.023em; }
+.flow-item small { font-size: var(--fs-micro); font-weight: 490; color: var(--muted); letter-spacing: 0; }
+.flow-item.is-later { border-style: dashed; background: #fcf9f2c0; box-shadow: none; }
+.flow-item.is-later > span { font-weight: 560; }
+
+/* your desk: the drawing, its name, the one item that needs you */
+.flow-desk { display: grid; justify-items: center; align-content: center; gap: .55rem; }
+.flow-desk .drawing { max-width: 13rem; }
+.flow-desk-name { margin-top: -.6rem; color: var(--ink); font-size: var(--fs-h3); font-weight: 650; letter-spacing: -.03em; }
+.flow-desk .flow-item { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: 14rem; }
+.flow-item.is-say { border-color: var(--vermilion); box-shadow: 0 2px 0 color-mix(in srgb, var(--vermilion) 45%, #fff); background: color-mix(in srgb, var(--vermilion-wash) 35%, #fffcf6); }
+.flow-item.is-say small { color: var(--vermilion-deep); font-weight: 600; }
+.flow-item.is-say > span { color: var(--vermilion-deep); }
+.flow[data-playing] .flow-item.is-say:not(.is-arrived) { opacity: 0; }
+
+@media (max-width: 900px) {
+  .flow-body { grid-template-columns: minmax(0, 1fr); padding-left: var(--s5); }
+  .flow-map { --track: 7rem; margin-left: calc(-1 * var(--s5)); }
+}
+@media (max-width: 760px) {
+  /* lanes stack; each lane lists its items in order; the desk follows */
+  .flow-head { padding-inline: var(--s4); }
+  .flow-body { padding: var(--s3) var(--s4) var(--s4); }
+  .flow-map { margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  .flow-scale, .flow-now { display: none; }
+  .flow-lane { height: auto; display: grid; gap: .5rem; padding-left: .9rem; border-left: 1px solid #7d8ca3; }
+  .flow-lane::before, .flow-lane.has-say::after { display: none; }
+  .flow-lane-name { position: static; }
+  .flow-items { position: static; display: grid; gap: .5rem; }
+  .flow-item { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: none; }
+  .flow-desk { grid-template-columns: 6rem minmax(0, 1fr); justify-items: start; align-items: center; column-gap: var(--s4); }
+  .flow-desk .drawing { grid-row: 1 / span 2; }
+  .flow-desk-name { margin: 0; align-self: end; }
+  .flow-desk .flow-item { align-self: start; }
+}

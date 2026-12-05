@@ -1,35 +1,36 @@
 /**
- * The landing page's endpoints through their route handlers, against a
+ * The site's endpoints through the Worker's fetch handler, against a
  * real local D1 and rate limiter (wrangler's platform proxy, in memory, with
  * migrations/ applied). Only the Anthropic API is faked, at fetch.
  *
  *   npm test
  */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
 import { after, before, beforeEach, test } from 'node:test';
 
-import { getPlatformProxy } from 'wrangler';
+import worker from '../src/worker/index';
 
-import { POST as contact } from '../src/app/api/contact/route';
-import { POST as events } from '../src/app/api/events/route';
-import { POST as match } from '../src/app/api/match/route';
-import { POST as suggest } from '../src/app/api/suggest/route';
+import { startPlatform, type Platform } from './platform';
 
-type Proxy = Awaited<ReturnType<typeof getPlatformProxy<CloudflareEnv>>>;
-let proxy: Proxy;
-const contextKey = Symbol.for('__cloudflare-context__');
+let proxy: Platform;
+let env: CloudflareEnv;
 const realFetch = globalThis.fetch;
 let modelCalls: unknown[] = [];
 
-/** The route handlers read their bindings from OpenNext's global context. */
-function useEnv(env: Partial<CloudflareEnv>) {
-  (globalThis as Record<symbol, unknown>)[contextKey] = {
-    env: { ...proxy.env, ...env },
-    cf: proxy.cf,
-    ctx: proxy.ctx,
-  };
+/** The bindings the Worker runs with: the local ones, plus any overrides. */
+function useEnv(overrides: Partial<CloudflareEnv>) {
+  env = { ...proxy.env, ...overrides };
 }
+
+const call = (request: Request) =>
+  worker.fetch(request, env, proxy.ctx as unknown as ExecutionContext);
+const [contact, events, match, suggest, waitlist] = [
+  call,
+  call,
+  call,
+  call,
+  call,
+];
 
 /** Claude's structured output for every request, as the Messages API sends it. */
 function fakeClaude(output: object) {
@@ -59,15 +60,7 @@ const post = (path: string, body: object, ip = '203.0.113.7') =>
   });
 
 before(async () => {
-  proxy = await getPlatformProxy<CloudflareEnv>({ persist: false });
-  for (const file of readdirSync('migrations').sort()) {
-    const statements = readFileSync(`migrations/${file}`, 'utf8')
-      .replace(/--.*$/gm, '')
-      .split(';')
-      .map(statement => statement.trim())
-      .filter(Boolean);
-    await proxy.env.DB.batch(statements.map(sql => proxy.env.DB.prepare(sql)));
-  }
+  proxy = await startPlatform();
 });
 
 after(async () => {
@@ -209,6 +202,80 @@ test('contact: stores the message, refuses the honeypot and bad input, then rate
   for (let i = 0; i < 10; i += 1) statuses.push((await send(message)).status);
   assert.deepEqual(statuses.slice(0, 9), Array(9).fill(201));
   assert.equal(statuses[9], 429);
+});
+
+test('waitlist: joins, a valid code moves an address to the front, joining again updates its row', async () => {
+  useEnv({ WAITLIST_INVITE_CODES: 'SYDNEY26, other-code' });
+  const join = async (body: object) => {
+    const response = await waitlist(
+      post('/api/waitlist', { website: '', ...body }, '198.51.100.30')
+    );
+    return { status: response.status, body: await response.json() };
+  };
+
+  assert.deepEqual(
+    await join({ email: 'Ada@Example.com', company: 'Ada Ltd', page: '/' }),
+    {
+      status: 201,
+      body: { ok: true, priority: false, invite: 'none', returning: false },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: 'grace@example.com', code: '  sydney26 ', page: '/' }),
+    {
+      status: 201,
+      body: { ok: true, priority: true, invite: 'accepted', returning: false },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: 'ada@example.com', code: 'SYDNEY25', page: '/plans/' }),
+    {
+      status: 200,
+      body: { ok: true, priority: false, invite: 'unknown', returning: true },
+    }
+  );
+  assert.deepEqual(
+    await join({ email: ' ada@example.com', code: 'Sydney26' }),
+    {
+      status: 200,
+      body: { ok: true, priority: true, invite: 'accepted', returning: true },
+    }
+  );
+  assert.equal((await join({ email: 'not an email' })).status, 400);
+
+  const { results } = await proxy.env.DB.prepare(
+    'SELECT email, company, invite_code, priority, page, joins FROM waitlist ORDER BY priority DESC, created_at, id'
+  ).all();
+  assert.deepEqual(results, [
+    {
+      email: 'ada@example.com',
+      company: 'Ada Ltd',
+      invite_code: 'Sydney26',
+      priority: 1,
+      page: '/',
+      joins: 3,
+    },
+    {
+      email: 'grace@example.com',
+      company: null,
+      invite_code: '  sydney26 ',
+      priority: 1,
+      page: '/',
+      joins: 1,
+    },
+  ]);
+
+  // With no codes configured, a typed code is never treated as recognised.
+  useEnv({ WAITLIST_INVITE_CODES: undefined });
+  assert.deepEqual(
+    (await join({ email: 'lin@example.com', code: 'sydney26' })).body,
+    {
+      ok: true,
+      priority: false,
+      invite: 'unknown',
+      returning: false,
+    }
+  );
 });
 
 test('events: stores page views and events without an IP; refuses unknown beacons', async () => {

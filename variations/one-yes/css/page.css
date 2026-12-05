@@ -1,0 +1,47 @@
+/* page frame: the canvas is fixed behind everything; sections are transparent over it unless they say otherwise */
+:root { --u: min(1vw, 14.4px); --hpad: max(clamp(18px, 4.4vw, 140px), calc((100vw - 1290px) / 2)); --ink-line: #50688e; --h2: clamp(2.4rem, 1.1rem + 4.4vw, 4.6rem); }
+html { scroll-behavior: auto; }
+body { overflow-x: clip; min-height: 100vh; font-family: var(--font); }
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; display: block; opacity: 0; touch-action: pan-y; transition: opacity .18s linear; }
+.still-img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+main { position: relative; z-index: 1; }
+
+/* the site's own header: wordmark, the five destinations, one outline Join the waitlist */
+.nav { position: fixed; z-index: 10; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(1.95 * var(--u)) var(--hpad) 0; pointer-events: none; }
+.nav > * { pointer-events: auto; }
+/* the bar itself is solid paper, so nothing ever reads through the links; it softens to nothing just below them */
+.nav::before { content: ''; position: absolute; inset: 0 0 -22px 0; z-index: -1; pointer-events: none; background: linear-gradient(#f2ecdf 0, #f2ecdf calc(100% - 26px), rgba(242, 236, 223, 0)); }
+.logo { display: inline-flex; align-items: center; font-size: clamp(20px, calc(1.923 * var(--u)), 46px); color: #09285d; }
+.nav .logo-mark { display: block; height: .94em; width: auto; }
+.links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(3.3 * var(--u)); }
+.links a { font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; transition: color .18s ease; }
+.signin { display: inline-flex; align-items: center; justify-content: center; min-width: clamp(92px, calc(7.53 * var(--u)), 170px); height: clamp(38px, calc(3 * var(--u)), 66px); padding: 0 1.1em; white-space: nowrap;
+  border: 1px solid var(--ink-line); border-radius: 999px; font-weight: 500; font-size: clamp(14px, calc(1.066 * var(--u)), 24px); color: #102d61; background: rgba(242, 236, 223, .55); transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.links a:hover, .signin:hover { color: var(--vermilion); }
+.signin:hover { border-color: var(--vermilion); }
+.signin:active { background: rgba(247, 220, 207, .8); }
+.nav a:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; border-radius: 6px; }
+@media (max-width: 760px) { .nav { padding-top: 16px; } .links { display: none; } .logo { font-size: 20px; } }
+
+h1, h2 { color: var(--ink); text-wrap: balance; }
+.big { font-size: var(--h2); line-height: 1.0; font-weight: 700; letter-spacing: -.05em; }
+.lede { font-size: clamp(1.05rem, .95rem + .5vw, 1.4rem); line-height: 1.45; color: var(--body); max-width: 34rem; margin-top: 1.1rem; font-weight: 450; text-wrap: balance; }
+.wrap { max-width: 78rem; margin: 0 auto; padding: 0 var(--pad); }
+
+/* the footer is the site's, on paper */
+.foot-band { position: relative; z-index: 1; background: var(--paper); border-top: 1px solid var(--rule); }
+.foot-band .site-foot { margin-top: 0; padding-top: var(--s6); }
+.foot-band .site-foot .cols { border-top: 0; padding-top: var(--s5); }
+
+/* Review: one quiet pill for reviewers (shown only with ?review=1); it opens on hover or focus to show the replay */
+.review[hidden] { display: none; }
+.review { position: fixed; left: 12px; bottom: 12px; z-index: 40; display: flex; align-items: center; padding: 3px; max-width: 4.6rem; overflow: hidden; background: rgba(248, 244, 235, .9); border: 1px solid var(--rule); border-radius: 999px; font-size: 11px; color: var(--muted); opacity: .75; transition: max-width .32s cubic-bezier(.3, .9, .3, 1), opacity .2s ease; }
+.review span { padding: 3px 9px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.review button { font: inherit; font-weight: 600; white-space: nowrap; padding: 4px 11px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; cursor: pointer; opacity: 0; transition: opacity .2s ease; }
+.review:hover, .review:focus-within { max-width: 16rem; opacity: 1; }
+.review:hover button, .review:focus-within button { opacity: 1; }
+.review button:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 1px; }
+.review button[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { #scene, .review, .review button { transition: none; } }
+.foot-band { padding-bottom: 3.4rem; }

@@ -26,7 +26,6 @@ import { commitAt, mapLimit, Unreadable } from './lib/net.mjs';
 import { captureHomepages } from './sources/homepage.mjs';
 import { brandTokens, readFiles, readRepo } from './sources/repo.mjs';
 import { loadSite } from './sources/site.mjs';
-import { shareImageNotes } from './report/share-image.mjs';
 import { printReport, writeReport } from './report/write.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -195,7 +194,6 @@ const report = await writeReport(out, {
     baselineDate: args['baseline-date'] ?? null,
   },
   results,
-  shareImage: shareImageNotes(results, site),
   apply,
 });
 printReport(report);

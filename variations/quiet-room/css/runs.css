@@ -1,0 +1,76 @@
+/* the runs: a floor of desks at work on paper, then the one sheet that comes to you */
+.runs { position: relative; z-index: 2; height: 210vh; background: var(--paper); }
+.rpin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.runs-head { position: relative; z-index: 80; padding: clamp(84px, calc(8.4 * var(--u)), 130px) var(--hpad) 0; text-align: center; height: calc(clamp(84px, calc(8.4 * var(--u)), 130px) + clamp(120px, calc(11.5 * var(--u)), 190px)); pointer-events: none; }
+.beat { position: absolute; left: var(--hpad); right: var(--hpad); top: clamp(84px, calc(8.4 * var(--u)), 130px); opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity .22s ease, transform .3s ease, visibility 0s linear .22s; }
+.beat.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease .2s, transform .45s cubic-bezier(.3, 1.3, .5, 1) .2s, visibility 0s; }
+.beat h2 { max-width: 13.5em; margin: 0 auto; }
+.beat p { margin-left: auto; margin-right: auto; max-width: 40em; }
+.floor { position: absolute; left: var(--hpad); right: var(--hpad); top: 31vh; bottom: 3vh; transform-origin: 50% 40%; }
+.floor .grid { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; --gm: linear-gradient(to bottom, transparent, #000 30%), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: var(--gm); mask-image: var(--gm); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.rdesk { position: absolute; aspect-ratio: 160 / 132; }
+.rdesk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rdesk .top, .rdesk .face, .rdesk .ped, .rdesk .leg { fill: var(--c); }
+.rdesk .hat { fill: url(#qr-hatch); }
+.rdesk .mk { transform-box: view-box; transform-origin: 50px 64px; }
+.rdesk.busy .mk { animation: bob 1.2s ease-in-out infinite; }
+.rdesk .sheet { transition: transform .4s ease; }
+.rdesk.busy .sheet { transform: translateX(3px); }
+
+/* a job off your list: the same paper card as the pile, small enough to land in a tray */
+.job { position: absolute; left: 0; top: 0; width: 124px; padding: 7px 9px 8px 25px; border: 1.5px solid #243c60; border-radius: 6px; background: var(--c);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%); box-shadow: 0 2.5px 0 #243c60, 0 8px 14px -6px rgba(36, 60, 96, .4);
+  opacity: 0; will-change: transform, opacity; transform-origin: 50% 50%; --wr: 0; }
+.job b { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.2; color: #0b2660; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job::before { content: ''; position: absolute; left: 8px; top: 8px; width: 10px; height: 10px; border: 1.4px solid #243c60; border-radius: 2px; background: #fffdf4; }
+.job i { display: block; height: 1.5px; margin-top: 5px; background: rgba(36, 60, 96, .4); width: calc(var(--wr) * 100%); }
+.job i + i { width: calc(var(--wr) * 62%); }
+.job .tick { position: absolute; left: 9.5px; top: 6px; width: 6px; height: 10px; border: solid #243c60; border-width: 0 2.4px 2.4px 0; transform: rotate(40deg) scale(0); transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.job.ticked .tick { transform: rotate(40deg) scale(1); }
+
+/* the line that rises over a desk as its job comes off */
+.jobdone { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 7px; border: 1.5px solid #243c60; border-radius: 999px; background: #fffdf4;
+  box-shadow: 0 2.5px 0 #243c60, 0 10px 18px -10px rgba(36, 60, 96, .5); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: #0b2660; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.jobdone .tx { max-width: calc(100vw - 64px); overflow: hidden; text-overflow: ellipsis; text-decoration: line-through; text-decoration-color: rgba(224, 72, 43, .85); text-decoration-thickness: 1.5px; }
+.jobdone .ck { position: relative; flex: none; width: 18px; height: 18px; border-radius: 50%; background: #bde5c4; border: 1.5px solid #243c60; }
+.jobdone .ck::after { content: ''; position: absolute; left: 5.2px; top: 2.2px; width: 4px; height: 7.5px; border: solid #243c60; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.jobdone.mine { background: #fff6d9; }
+
+/* the one sheet: paper with a vermilion tab, the question, and the two buttons that answer it */
+.ask { position: absolute; left: 0; top: 0; z-index: 90; width: min(440px, calc(100vw - 40px)); padding: 26px 28px 24px; border: 1.8px solid #243c60; border-radius: 8px; background: #fffdf4;
+  box-shadow: 0 3px 0 #243c60, 0 26px 50px -18px rgba(36, 60, 96, .55), 0 6px 14px -6px rgba(36, 60, 96, .25); opacity: 0; visibility: hidden; transform-origin: 50% 50%; will-change: transform, opacity; }
+.ask-tab { position: absolute; right: 30px; top: -2px; width: 34px; height: 52px; background: var(--verm); border: 1.6px solid #a8321b; border-top: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+.ask-from { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; color: #3d5583; letter-spacing: 0.01em; }
+.ask-from img { width: 26px; height: 26px; padding: 2px; border: 1.5px solid #243c60; border-radius: 50%; background: #ffc6c0; }
+.ask-q { margin-top: 14px; padding-right: 40px; font-size: clamp(19px, calc(1.6 * var(--u)), 24px); font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; color: #06265c; text-wrap: balance; }
+.ask-rule { display: block; height: 1.5px; margin-top: 12px; background: rgba(36, 60, 96, .22); }
+.ask-rule + .ask-rule { width: 64%; margin-top: 9px; }
+.ask-btns { display: flex; gap: 10px; margin-top: 22px; }
+.ask-btns button { font: 600 15px/1 var(--font); height: 44px; min-width: 120px; padding: 0 22px; border-radius: 999px; cursor: pointer; border: 1.5px solid #0c2152; box-shadow: 0 3px 0 #243c60; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.ask-btns button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #243c60; }
+.ask-btns button:active { transform: translateY(2px); box-shadow: 0 1px 0 #243c60; }
+.ask-btns button:focus-visible { outline: 2px solid var(--verm); outline-offset: 3px; }
+.ask-yes { background: #0c2152; color: #fffcf4; } .ask-yes:hover { background: #1b3570; }
+.ask-no { background: #fffdf4; color: #0c2152; } .ask-no:hover { background: #f2ecdf; }
+.ask-stamp { position: absolute; right: 26px; bottom: 26px; padding: 6px 12px; border: 2.5px solid #1f7a45; border-radius: 6px; color: #1f7a45; font-size: 17px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase;
+  transform: rotate(-9deg) scale(1.6); opacity: 0; transition: transform .28s cubic-bezier(.3, 1.6, .5, 1), opacity .18s ease; }
+.ask.approved .ask-stamp::after { content: 'Approved'; }
+.ask.rejected .ask-stamp { border-color: #8a2a16; color: #8a2a16; }
+.ask.rejected .ask-stamp::after { content: 'Sent back'; }
+.ask.approved .ask-stamp, .ask.rejected .ask-stamp { opacity: 1; transform: rotate(-9deg) scale(1); }
+.ask-done { position: absolute; left: 50%; top: 62%; z-index: 85; max-width: calc(100vw - 32px); padding: .55em 1.1em; border: 1.5px solid #243c60; border-radius: 999px; background: #fffdf4; box-shadow: 0 3px 0 #243c60, 0 18px 34px -16px rgba(36, 60, 96, .5);
+  text-align: center; font-size: clamp(16px, calc(1.4 * var(--u)), 22px); font-weight: 650; letter-spacing: -0.02em; color: #06265c; text-wrap: balance; opacity: 0; transform: translate(-50%, 8px); transition: opacity .4s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; }
+.ask-done:empty { display: none; }
+.ask-done.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  .runs { height: 200vh; }
+  .runs-head { padding-top: 96px; height: 250px; }
+  .beat { top: 96px; left: 18px; right: 18px; }
+  .floor { left: 6px; right: 6px; top: 37vh; bottom: 2vh; }
+  .rdesk .hat { fill: url(#qr-hatch-lg); }
+  .jobdone { font-size: 12.5px; padding: 5px 9px 5px 6px; }
+  .ask { padding: 22px 20px 20px; }
+  .ask-btns button { min-width: 0; flex: 1; }
+}

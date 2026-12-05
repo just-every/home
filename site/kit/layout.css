@@ -1,0 +1,59 @@
+/* JustEvery kit · layout: the capped column, sections and their heads, column rows, bands */
+
+/* the page column: centred, never wider than --content; a wide window shows more paper */
+.wrap { width: 100%; max-width: calc(var(--content) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.measure { max-width: var(--measure); }
+
+/* ---- section: the unit of a page ---- */
+.section { margin-top: var(--section); }
+.section.is-ruled { padding-top: var(--s7); border-top: 1px solid var(--rule); }
+.section-head { max-width: var(--narrow); margin-bottom: var(--s6); }
+.section-head .eyebrow { display: flex; align-items: center; gap: .65rem; margin-bottom: var(--s3); }
+.section-head .eyebrow::before { content: ''; width: 1.1rem; height: 3px; border-radius: 2px; background: var(--focus); flex: none; }
+.section-head > p:not(.eyebrow) { margin-top: var(--s4); max-width: var(--measure); color: var(--body); }
+.section-head > p.lede { font-size: var(--fs-lede); }
+
+/* aside: the head in a narrow left column, the body to its right (an editorial row) */
+.section.is-aside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s5) var(--s7); align-items: start; }
+.section.is-aside > .section-head { margin-bottom: 0; position: sticky; top: var(--s5); }
+.section.is-aside > .section-head .h2 { font-size: calc(var(--fs-h2) * .82); }
+.section.is-aside > :not(.section-head) { min-width: 0; }
+.section.is-aside > .section-body > * + * { margin-top: var(--s4); }
+
+/* ---- column rows ---- */
+.cols-2, .cols-3, .cols-4 { display: grid; gap: var(--s6) var(--s6); align-items: start; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s7); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); }
+.cols-2.is-ruled > *, .cols-3.is-ruled > *, .cols-4.is-ruled > * { padding-top: var(--s4); border-top: 1px solid var(--rule-strong); }
+
+/* split: words on one side, a figure or media on the other (5:7); .is-reverse puts the figure first */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5) var(--s7); align-items: center; }
+.split.is-top { align-items: start; }
+.split.is-reverse > :first-child { order: 2; }
+
+/* band: a full-width strip of shaded paper behind a section (no horizontal scroll: it paints, it does not widen) */
+.band {
+  background: var(--paper-shade);
+  box-shadow: 0 0 0 100vmax var(--paper-shade); clip-path: inset(0 -100vmax);
+  padding-block: var(--s8);
+}
+
+.stack > * + * { margin-top: var(--s4); }
+.stack-lg > * + * { margin-top: var(--s6); }
+.rule { height: 0; border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+@media (max-width: 1100px) {
+  .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .section.is-aside { grid-template-columns: minmax(0, 1fr); }
+  .section.is-aside > .section-head { position: static; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split.is-reverse > :first-child { order: 0; }
+}
+@media (max-width: 760px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .band { padding-block: var(--s7); }
+}

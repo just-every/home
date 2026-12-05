@@ -1,0 +1,46 @@
+/* Directed by you. Owned by {Name}.: end credits on navy, rolling with scroll, ending on a title card to keep. */
+.credits { position: relative; height: 260vh; background: #0c2152; color: #f2ecdf; }
+/* the roll comes up out of the dark and goes off into it, as a film's credits do: each line lights as it enters the
+   window's band and goes as it leaves (js/credits.js) */
+.cr-stage {
+  position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: hidden;
+}
+.cr-ln { transition: opacity .45s ease; }
+.cr-ln.off { opacity: 0; }
+.cr-roll { position: absolute; left: 0; right: 0; top: 0; text-align: center; will-change: transform; }
+.cr-kick { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #e0482b; }
+.cr-title { margin: 10px auto 22vh; max-width: 14ch; font-weight: 750; font-size: clamp(56px, calc(9 * var(--u)), 190px); line-height: .95; letter-spacing: -0.05em; overflow-wrap: anywhere; }
+.cr-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: start; max-width: 900px; margin: 0 auto 64px; padding: 0 16px; }
+.cr-role { margin: 6px 0 0; text-align: right; font-size: clamp(14px, calc(1.1 * var(--u)), 20px); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9fb1d3; }
+.cr-tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; text-align: left; }
+.cr-tools li { display: flex; align-items: center; gap: 14px; font-size: clamp(22px, calc(2 * var(--u)), 38px); font-weight: 650; letter-spacing: -0.02em; }
+.cr-tools img { width: 1.3em; height: 1.3em; padding: 4px; border-radius: 8px; background: #f2ecdf; }
+.cr-last { text-align: center; margin-top: 12vh; }
+/* nine departments' marks in a row, their lines gathering down into "You" */
+.cr-reports { position: relative; max-width: 760px; margin: 28px auto 0; padding: 0 16px; }
+.cr-marks { display: flex; justify-content: space-between; gap: 8px; margin: 0; }
+.cr-marks img { width: clamp(34px, calc(3.4 * var(--u)), 52px); height: auto; aspect-ratio: 1; padding: 6px; box-sizing: border-box; border-radius: 12px; background: #f2ecdf; }
+.cr-fork { display: block; height: 56px; margin: 0 calc(16px + clamp(17px, calc(1.7 * var(--u)), 26px)); border: 2px solid rgba(159, 177, 211, .55); border-top: 0; border-radius: 0 0 18px 18px; position: relative; }
+.cr-fork::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; margin-left: -1px; background: rgba(159, 177, 211, .55); }
+.cr-you-sub { margin: 18px auto 0; max-width: 26em; text-wrap: balance; font-size: clamp(16px, calc(1.3 * var(--u)), 24px); color: #c9d3e8; }
+.cr-you { margin: 40px 0 0; font-size: clamp(56px, calc(7.4 * var(--u)), 150px); font-weight: 750; letter-spacing: -0.05em; line-height: 1; }
+.cr-you::after { content: ''; display: block; width: 72px; height: 6px; margin: 22px auto 0; background: var(--verm); }
+.cr-card {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0; padding: 0 16px; text-align: center;
+  visibility: hidden; opacity: 0; background: radial-gradient(ellipse at 50% 50%, #0c2152 40%, rgba(12, 33, 82, .92));
+}
+.cr-logo { width: clamp(140px, calc(15 * var(--u)), 260px); height: auto; color: #f2ecdf; }
+.cr-card h2 { margin: calc(3 * var(--u)) 0 0; display: grid; gap: 10px; font-weight: 750; color: #f2ecdf; }
+.cr-line:first-child { font-size: clamp(30px, calc(3.6 * var(--u)), 72px); font-weight: 600; letter-spacing: -0.03em; }
+.cr-line:last-child { font-size: clamp(44px, calc(7.4 * var(--u)), 160px); line-height: .98; letter-spacing: -0.05em; overflow-wrap: anywhere; max-width: 16ch; }
+.cr-line:last-child::after { content: ''; display: block; width: 120px; height: 7px; margin: 28px auto 0; background: var(--verm); }
+.cr-save { margin-top: calc(2.6 * var(--u)); background: #f2ecdf; color: #0c2152; border-color: #f2ecdf; }
+.cr-save:hover { background: #fff; }
+@media (max-width: 760px) {
+  .cr-block { grid-template-columns: 1fr; gap: 10px; margin-bottom: 44px; }
+  .cr-role { text-align: center; }
+  .cr-tools { justify-items: center; }
+  .cr-marks { gap: 4px; }
+  .cr-marks img { width: 32px; padding: 5px; border-radius: 9px; }
+  .cr-fork { margin: 0 32px; height: 44px; }
+}

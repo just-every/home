@@ -1,0 +1,60 @@
+/* "Every lock opens.": the wall of padlocked tools (locks.js). Locked: the hero's rented graphite proof, the mark drained, a big
+   padlock on each. Open: the shackle flips, the lock drops away, the tile takes the tool's own pastel. */
+.locks { overflow-x: clip; padding: clamp(80px, 9vw, 150px) 0 clamp(70px, 8vw, 130px); }
+.locks-head h2 {
+  margin: 0 0 clamp(28px, 3.4vw, 56px); color: #06265c; font-weight: 700;
+  font-size: clamp(40px, calc(5.6 * var(--u)), 108px); line-height: 0.96; letter-spacing: -0.052em;
+}
+.lock-wall {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px);
+  width: min(100% - 2 * var(--hpad), 1290px); margin: 0 auto; outline: none; cursor: crosshair; touch-action: pan-y;
+}
+.lock-wall:focus-visible { outline: 2px solid #e0482b; outline-offset: 8px; border-radius: 14px; }
+.lk {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 4px;
+  aspect-ratio: 1.45; padding: clamp(10px, 1vw, 16px) 8px 8px; border-radius: 12px;
+  background: linear-gradient(135deg, #f5f0e5, #e8e2d4 55%, #ddd6c6);
+  box-shadow: 0 0 0 1px #a39d90, 0 2px 0 1px #938d80;
+  transition: background .5s ease var(--d, 0ms), box-shadow .5s ease var(--d, 0ms), transform .45s cubic-bezier(.3, 1.8, .5, 1) var(--d, 0ms);
+}
+.lk-tile {
+  position: relative; display: grid; place-items: center; width: 34%; aspect-ratio: 1; border-radius: 24%;
+  background: #f3eee3; box-shadow: 0 0 0 1.4px #85807a, inset 0 0 0 3px #fffdf6;
+  transition: background .5s ease var(--d, 0ms), box-shadow .5s ease var(--d, 0ms);
+}
+.lk-tile img { position: absolute; inset: 16%; width: 68%; height: 68%; object-fit: contain; filter: grayscale(1) opacity(.5); transition: filter .45s ease var(--d, 0ms); }
+.lk-name { margin-top: 6px; font-weight: 650; font-size: clamp(12px, 1.05vw, 17px); letter-spacing: -0.015em; color: #5c5850; transition: color .4s ease var(--d, 0ms); }
+.lk-fn { font-size: clamp(10px, .82vw, 13px); color: #858075; text-align: center; line-height: 1.2; transition: color .4s ease var(--d, 0ms); }
+.lk-lock {
+  position: absolute; right: -36%; top: 18%; width: 52%; overflow: visible;
+  transition: transform .55s cubic-bezier(.5, 0, .9, .5) calc(var(--d, 0ms) + 220ms), opacity .3s ease calc(var(--d, 0ms) + 420ms);
+}
+.lk-shackle { transform-origin: 35px 28px; transition: transform .28s cubic-bezier(.3, 2, .5, 1) var(--d, 0ms); }
+.lk-sh-o { fill: none; stroke: #172d63; stroke-width: 6.5; stroke-linecap: round; }
+.lk-sh-i { fill: none; stroke: #c9cdd8; stroke-width: 2.2; stroke-linecap: round; transform: translate(-1px, 0); }
+.lk-lit { stroke: #ff9b80; stroke-width: 2.6; stroke-linecap: round; }
+.lk-dark { stroke: #a92e16; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.lk-body { fill: #e0482b; stroke: #172d63; stroke-width: 3; }
+.lk-lock { filter: drop-shadow(0 2px 2px rgba(23, 45, 99, .25)); }
+.lk-hole { fill: #fff3ec; }
+
+.lock-wall.is-open .lk, .lk.is-caught {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pastel) 42%, #fbf7ee), color-mix(in srgb, var(--pastel) 72%, #fbf7ee));
+  box-shadow: 0 0 0 1px #172d63, 0 2px 0 1px #172d63;
+  transform: translateY(-4px);
+}
+.lock-wall.is-open .lk-tile, .lk.is-caught .lk-tile { background: color-mix(in srgb, var(--pastel) 35%, #fffdf4); box-shadow: 0 0 0 1.6px #172d63, inset 0 0 0 3px #fff; }
+.lock-wall.is-open .lk-tile img, .lk.is-caught .lk-tile img { filter: none; }
+.lock-wall.is-open .lk-name, .lk.is-caught .lk-name { color: #06265c; }
+.lock-wall.is-open .lk-fn, .lk.is-caught .lk-fn { color: #2c4470; }
+.lock-wall.is-open .lk-shackle, .lk.is-caught .lk-shackle { transform: translateY(-9px) rotate(38deg); }
+.lock-wall.is-open .lk-lock { transform: translateY(260%) rotate(28deg); opacity: 0; }
+.lk.is-caught .lk-lock { transform: translateY(70%) rotate(18deg); }
+
+@media (max-width: 760px) {
+  .lock-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; width: calc(100% - 28px); }
+  .lk { aspect-ratio: 0.82; padding: 10px 2px 6px; border-radius: 9px; }
+  .lk-tile { width: 56%; }
+  .lk-name { font-size: min(10px, 2.5vw); margin-top: 3px; letter-spacing: -0.035em; white-space: nowrap; max-width: 100%; }
+  .lk-fn { display: none; }
+}

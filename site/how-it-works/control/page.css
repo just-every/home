@@ -1,0 +1,14 @@
+/* Control page placement. */
+.control-fig { margin-top: var(--s7); }
+.control-fig .flow-map { padding-top: .6rem; }
+#amounts .card { max-width: var(--measure); }
+#amounts output { overflow-wrap: anywhere; }
+#try-amount { max-width: 11rem; }
+
+@media (max-width: 900px) {
+  .amount-policy { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .action-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

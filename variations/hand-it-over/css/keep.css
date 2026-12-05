@@ -1,0 +1,63 @@
+/* "Still nervous? You keep the decisions, the code and the keys.": three things you can pick up, each one yours */
+.keep { padding: clamp(64px, 8vw, 116px) 0 clamp(72px, 9vw, 130px); text-align: center; }
+.keep h2 { max-width: 13em; margin: 0 auto; }
+.keep-q { display: block; font-size: .5em; letter-spacing: -0.03em; color: var(--vermilion); margin-bottom: .25em; }
+.keep-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); margin-top: clamp(46px, 6vw, 80px); }
+.keep-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 20px 34px; cursor: pointer;
+  background: #fffcf4; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease;
+}
+/* on hover the drawing lifts, not the card, so the three cards always stand on one line */
+.keep-item:hover { background: #fffaf0; }
+.keep.in .keep-item:hover .keep-art svg { transform: translateY(-5px); transition-delay: 0s; }
+.keep-item:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--ink); }
+.keep-item:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 4px; }
+/* each thing's drawing (art/keep/*.svg), about 300px wide */
+.keep-art { display: block; width: min(300px, 100%); aspect-ratio: 360 / 270; }
+.keep-art svg { display: block; width: 100%; height: 100%; }
+.keep-name { font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.03em; }
+.keep-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.keep-line { max-width: 17em; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.35; color: #203c70; text-wrap: balance; }
+.keep-yours {
+  position: absolute; top: 18px; right: 18px; padding: 6px 16px; border-radius: 999px; background: var(--vermilion); color: #fff; border: 2.5px solid var(--ink);
+  font-weight: 800; font-size: 22px; letter-spacing: -0.02em; opacity: 0; transform: scale(.3) rotate(-20deg); transition: opacity .1s ease, transform .35s cubic-bezier(.2, 2, .4, 1);
+}
+.keep-item[aria-pressed="true"] .keep-yours { opacity: 1; transform: rotate(8deg); }
+
+/* the drawings (art/keep/*.svg, drawn in by keep.js): they arrive when the section does, one after another, and
+   each does its own small thing as it lands: the Approve presses, the cursor comes on, the tag swings, the keys
+   chink on their ring. Pressing a card does it again. */
+.keep-art svg { opacity: 0; transform: translateY(18px) rotate(-2deg); transition: opacity .5s ease, transform .7s cubic-bezier(.2, 1.5, .4, 1); }
+.keep.in .keep-art svg { opacity: 1; transform: none; }
+.keep.in .keep-item:nth-child(2) .keep-art svg { transition-delay: .15s; }
+.keep.in .keep-item:nth-child(3) .keep-art svg { transition-delay: .3s; }
+/* (each runs on into the drawing's own idle motion, which the drawing defines for visitors who allow motion) */
+.play #buttons .btn-approve { transform-box: fill-box; transform-origin: center; animation: approve-in .6s cubic-bezier(.3, 1.8, .5, 1) .6s both, approve-breathe 5.2s ease-in-out 1.2s infinite; }
+@keyframes approve-in { 0% { transform: none; } 35% { transform: scale(.82) translateY(1.5px); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+.play #screen-code .code-cursor { animation: cursor-in 1.1s steps(1) .8s both, cursor-blink 2.4s ease-in-out 1.9s infinite; }
+@keyframes cursor-in { 0%, 50% { opacity: 0; } 25%, 75%, 100% { opacity: 1; } }
+.play #owner-tag .tag-swing { animation: tag-in 1.4s cubic-bezier(.3, 1.2, .4, 1) .9s both, tag-sway 6.4s ease-in-out 2.3s infinite; }
+@keyframes tag-in { 0% { transform: rotate(16deg); } 30% { transform: rotate(-9deg); } 55% { transform: rotate(5deg); } 78% { transform: rotate(-2deg); } 100% { transform: none; } }
+.play #key-1, .play #key-2, .play #key-3 { transform-origin: 188.68px 132.76px; animation: chink 1s cubic-bezier(.3, 1.4, .5, 1) 1s both; }
+.play #key-1 { animation: chink 1s cubic-bezier(.3, 1.4, .5, 1) 1s both, key-settle 6.8s ease-in-out 2s infinite; }
+.play #key-2 { animation-delay: 1.06s; animation-direction: reverse; }
+.play #key-3 { animation-delay: 1.12s; }
+@keyframes chink { 0%, 100% { transform: none; } 25% { transform: rotate(7deg); } 50% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .keep-art svg { transition: none; transform: none; }
+  .keep-art svg * { animation: none !important; }
+}
+
+@media (max-width: 860px) {
+  .keep-row { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+}
+/* phone: each thing a short row, the picture beside its name */
+@media (max-width: 760px) {
+  .keep-row { gap: 16px; }
+  .keep-item { flex-direction: row; gap: 14px; padding: 14px 18px; }
+  .keep-art { width: 150px; flex: none; }
+  .keep-text { flex: 1; align-items: flex-start; gap: 4px; text-align: left; }
+  .keep-name { font-size: 22px; }
+  .keep-line { font-size: 14.5px; }
+  .keep-yours { top: -12px; right: 12px; padding: 4px 12px; font-size: 16px; }
+}

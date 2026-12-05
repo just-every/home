@@ -1,0 +1,8 @@
+/* The waitlist page: the form under the lede, the desk beside it. */
+.waitlist-head { align-items: start; }
+.waitlist-head .waitlist, .waitlist-head .waitlist-done { margin-top: var(--s6); }
+.waitlist-head .page-head-art { margin-top: var(--s5); }
+
+@media (max-width: 900px) {
+  .waitlist-head .page-head-art { margin-top: 0; max-width: 32rem; }
+}

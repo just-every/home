@@ -1,0 +1,140 @@
+/* One decision: the day's finished work runs past on the left; one card lands on "Your desk" on the right and waits
+   for the visitor's answer (decision.js). The desk's states: away (card not yet arrived), waiting, yes / no (stamped,
+   the work carries on under it), filed (the card gone into the tray, the desk clear). */
+.decide { position: relative; padding: clamp(80px, 12vh, 150px) var(--hpad); }
+.dc-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(600px, 44vw)); gap: clamp(32px, calc(5 * var(--u)), 90px); align-items: center; min-height: calc(100vh - 2 * clamp(80px, 12vh, 150px)); }
+
+.dc-title {
+  margin: 0; font-weight: 700; font-size: clamp(38px, calc(4.9 * var(--u)), 106px); line-height: 0.98; letter-spacing: -0.045em;
+  color: #06265c; text-wrap: balance;
+}
+.dc-sub { margin: calc(1.6 * var(--u)) 0 0; max-width: 30em; font-size: clamp(16px, calc(1.3 * var(--u)), 26px); line-height: 1.42; font-weight: 500; color: #1c3868; text-wrap: pretty; }
+
+/* the work that never reaches the desk: newest at the top, each row opening in, the oldest sinking into the paper */
+.dc-handled {
+  list-style: none; margin: calc(2.6 * var(--u)) 0 0; padding: 0; max-width: 620px; height: calc(6 * 52px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+.dc-handled li, .dc-after li {
+  display: grid; grid-template-columns: 3.4em 26px minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 52px; box-sizing: border-box;
+  border-bottom: 1px solid rgba(11, 38, 96, .14); font-size: 15px; color: #1c3868;
+  transition: height .45s cubic-bezier(.2, .7, .2, 1), opacity .45s ease;
+}
+.dc-handled li:not(.in), .dc-after li:not(.in) { height: 0; opacity: 0; }
+.dc-handled time, .dc-after time { font-feature-settings: 'tnum'; color: #50688e; }
+.dc-handled img, .dc-after img { width: 26px; height: 26px; padding: 3px; box-sizing: border-box; border-radius: 7px; background: #fffcf4; box-shadow: inset 0 0 0 1px rgba(11, 38, 96, .14); }
+.dc-what { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-what b { font-weight: 650; color: #0b2660; margin-right: .5em; }
+.dc-done { padding: 3px 9px; border-radius: 999px; background: rgba(31, 122, 85, .12); color: #1f6e4d; font-size: 14px; font-weight: 600; }
+
+/* the desk */
+.dc-desk {
+  position: relative; display: flex; flex-direction: column; min-height: min(690px, calc(100vh - var(--bar-h) - 40px)); padding: 18px 22px 0; box-sizing: border-box;
+  border: 1.5px solid #0b2660; border-radius: 18px; background: #ebe4d3; overflow: hidden;
+  box-shadow: inset 0 1.5px 0 #fff, 0 3px 0 #0b2660, 12px 16px 0 -3px rgba(11, 38, 96, .1), 0 40px 70px -40px rgba(11, 38, 96, .55);
+}
+.dc-desk-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 16px; font-size: 14px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: #0b2660; }
+.dc-count { padding: 4px 11px; border-radius: 999px; background: var(--verm); color: #fff; letter-spacing: 0; text-transform: none; font-weight: 600; transition: background .3s ease; }
+.dc-desk[data-state="away"] .dc-count { background: #b9b2a2; }
+.dc-desk:is([data-state="yes"], [data-state="no"], [data-state="filed"]) .dc-count { background: #1f7a55; }
+
+/* the card: it drops onto the desk, waits, is stamped, and files itself in the tray */
+.dc-card {
+  position: relative; z-index: 2; padding: 22px 24px 22px 28px; border-radius: 12px; background: #fffcf4; color: #06265c;
+  box-shadow: 0 0 0 1px rgba(11, 38, 96, .22), inset 5px 0 0 var(--verm), 0 2px 0 rgba(11, 38, 96, .2), 0 24px 40px -22px rgba(11, 38, 96, .5);
+  transform-origin: 50% 100%;
+  transition: transform .7s cubic-bezier(.2, 1.25, .35, 1), opacity .4s ease;
+}
+.dc-desk[data-state="away"] .dc-card { transform: translateY(-46px) rotate(-1.5deg); opacity: 0; transition: none; }
+.dc-desk[data-state="filed"] .dc-card { transform: translateY(78%) scale(.16); opacity: 0; transition: transform .7s cubic-bezier(.6, 0, .4, 1), opacity .5s ease .2s; }
+.dc-from { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; color: #50688e; }
+.dc-from b { color: #0b2660; font-weight: 650; }
+.dc-from img { width: 26px; height: 26px; }
+.dc-new { margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--verm); color: var(--verm); font-size: 14px; font-weight: 650; white-space: nowrap; }
+.dc-ask { margin: 14px 0 0; font-size: clamp(22px, calc(1.85 * var(--u)), 30px); line-height: 1.16; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+.dc-why { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #1c3868; text-wrap: pretty; }
+.dc-facts { margin: 16px 0 0; }
+.dc-facts > div { display: grid; grid-template-columns: 9.6em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(11, 38, 96, .16); font-size: 15px; }
+.dc-facts dt { color: #50688e; font-weight: 500; }
+.dc-facts dd { margin: 0; font-weight: 600; }
+.dc-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.dc-acts .btn { font-size: 15px; }
+.dc-desk:not([data-state="waiting"]) .dc-acts { visibility: hidden; }
+/* the stamp across the card once it is answered */
+.dc-stamp {
+  position: absolute; right: 22px; bottom: 20px; margin: 0; padding: 8px 14px; border: 3px solid currentColor; border-radius: 8px;
+  font-size: 18px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1f7a55;
+  rotate: -8deg; opacity: 0; scale: 1.6; mix-blend-mode: multiply; pointer-events: none;
+  transition: opacity .2s ease, scale .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.dc-desk[data-state="no"] .dc-stamp { color: #a8641a; }
+.dc-desk:is([data-state="yes"], [data-state="no"]) .dc-stamp { opacity: 1; scale: 1; }
+
+/* the work carrying on, under the card */
+.dc-after { list-style: none; min-height: calc(3 * 52px); margin: 12px 0 0; padding: 0 4px; transition: opacity .4s ease; }
+.dc-after li { border-bottom-color: rgba(11, 38, 96, .18); }
+.dc-desk[data-state="filed"] .dc-after { opacity: 0; }
+
+/* the clear desk */
+.dc-clear {
+  position: absolute; z-index: 1; left: 22px; right: 22px; top: 50%; translate: 0 -50%; text-align: center;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .5s ease .5s, transform .6s ease .5s;
+}
+.dc-desk[data-state="filed"] .dc-clear { opacity: 1; transform: none; pointer-events: auto; }
+.dc-status { margin: 0; font-size: 15px; font-weight: 600; color: #1f6e4d; }
+.dc-clear-big { margin: 10px 0 0; font-size: clamp(32px, calc(3 * var(--u)), 46px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 750; color: #06265c; }
+.dc-clear-sub { margin: 8px 0 0; font-size: 17px; color: #1c3868; }
+.dc-cta { display: inline-block; margin-top: 22px; font-size: 16px; font-weight: 650; color: var(--verm); text-decoration: underline; text-underline-offset: 4px; }
+.dc-cta:hover { color: #b8361d; }
+
+/* the tray at the foot of the desk */
+.dc-tray {
+  display: flex; justify-content: space-between; align-items: center; margin: auto -22px 0; padding: 14px 22px; border-top: 1.5px dashed rgba(11, 38, 96, .3);
+  background: #e2dac6; font-size: 15px; font-weight: 600; color: #0b2660;
+}
+.dc-filed { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; margin: 0 12px; font-weight: 500; color: #1c3868; white-space: nowrap; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity .4s ease .55s, transform .4s ease .55s; }
+.dc-filed img { width: 22px; height: 22px; flex: none; }
+.dc-filed span { overflow: hidden; text-overflow: ellipsis; }
+.dc-desk[data-state="filed"] .dc-filed { opacity: 1; transform: none; }
+.dc-tray b { display: grid; place-items: center; min-width: 30px; height: 30px; border-radius: 8px; background: #fffcf4; box-shadow: inset 0 0 0 1.5px #0b2660; transition: background .3s ease .5s, color .3s ease .5s; }
+.dc-desk[data-state="filed"] .dc-tray b { background: #0b2660; color: #fffcf4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-card, .dc-clear, .dc-handled li, .dc-after li, .dc-stamp { transition: none; }
+}
+
+@media (max-width: 1180px) {
+  /* where the column is narrow, rows wrap rather than cut a sentence short */
+  .dc-handled li, .dc-after li { grid-template-columns: 3em 24px minmax(0, 1fr); gap: 10px; height: auto; min-height: 52px; max-height: 120px; padding: 8px 0; overflow: hidden; transition: max-height .45s cubic-bezier(.2, .7, .2, 1), min-height .45s cubic-bezier(.2, .7, .2, 1), padding .45s ease, opacity .45s ease; }
+  .dc-handled li:not(.in), .dc-after li:not(.in) { height: auto; max-height: 0; min-height: 0; padding: 0; }
+  .dc-what { white-space: normal; line-height: 1.35; }
+  .dc-done { display: none; }
+}
+
+@media (max-width: 760px) {
+  .decide { padding: 36px 12px 80px; }
+  /* the phone reads it in order: the headline, the desk, then the work that went past it */
+  .dc-stage { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; }
+  .dc-side { display: contents; }
+  .dc-title { order: 1; padding: 0 4px; font-size: clamp(32px, 9vw, 44px); }
+  .dc-sub { order: 2; padding: 0 4px; margin-top: 10px; font-size: 16px; }
+  .dc-desk { order: 3; margin-top: 24px; min-height: 0; padding: 14px 14px 0; }
+  .dc-handled { order: 4; margin-top: 24px; padding: 0 4px; }
+  .dc-handled { height: 236px; }
+  /* no room is held for what has not happened: the work under the card grows row by row, and once the card files,
+     the card and that work fold away and the clear desk takes their place (the page below moves up with it) */
+  .dc-after { min-height: 0; max-height: var(--h, none); overflow: hidden; transition: max-height .6s cubic-bezier(.6, 0, .4, 1), margin .6s ease, opacity .4s ease; }
+  .dc-desk[data-state="filed"] .dc-after { max-height: 0; margin-top: 0; }
+  .dc-card { max-height: var(--h, none); transition: transform .7s cubic-bezier(.2, 1.25, .35, 1), opacity .4s ease, max-height .6s cubic-bezier(.6, 0, .4, 1), padding .6s ease; }
+  .dc-desk[data-state="filed"] .dc-card { max-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; transform: scale(.96); opacity: 0; transition: max-height .6s cubic-bezier(.6, 0, .4, 1), padding .6s ease, opacity .3s ease, transform .6s ease; }
+  .dc-card { padding: 18px 16px 18px 20px; }
+  .dc-ask { font-size: 22px; }
+  .dc-facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .dc-acts .btn { flex: 1 1 auto; }
+  .dc-stamp { right: 14px; bottom: 14px; font-size: 16px; }
+  .dc-tray { margin: auto -14px 0; padding: 12px 14px; }
+  .dc-clear { position: relative; left: auto; right: auto; top: auto; translate: none; max-height: 0; overflow: hidden; transition: opacity .5s ease .45s, transform .6s ease .45s, max-height .6s cubic-bezier(.6, 0, .4, 1), padding .6s ease; }
+  .dc-desk[data-state="filed"] .dc-clear { max-height: 420px; padding: 22px 0 28px; }
+  .dc-desk[data-state="filed"] .dc-tray > span:first-child { display: none; }
+  .dc-filed { margin-left: 0; }
+}

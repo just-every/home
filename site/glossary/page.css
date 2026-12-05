@@ -1,0 +1,25 @@
+/* Glossary layout: group navigation beside definitions, above them on smaller screens. */
+
+.gloss-find { margin-top: var(--s5); }
+.gloss {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: var(--s7);
+  align-items: start;
+  margin-top: var(--s6);
+}
+
+.gloss-index { position: sticky; top: var(--s5); }
+.gloss-index ul { display: grid; gap: var(--s2); list-style: none; margin-top: var(--s3); }
+.gloss-index a { display: flex; justify-content: space-between; gap: var(--s3); }
+.gloss-index[hidden] + .gloss-body { grid-column: 1 / -1; }
+.gloss-body > .section:not(.is-ruled) { margin-top: 0; }
+.gloss-body > .filter-empty { padding-top: 0; }
+.gloss-body > .section, .gloss-body .entry { scroll-margin-top: var(--s5); }
+
+@media (max-width: 900px) {
+  .gloss { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .gloss-index { position: static; }
+  .gloss-index ul { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--s2) var(--s5); }
+  .gloss-index a { justify-content: flex-start; gap: var(--s2); }
+}

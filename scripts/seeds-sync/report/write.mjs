@@ -91,7 +91,6 @@ export async function writeReport(out, run) {
   const report = {
     ...run.meta,
     seeds,
-    shareImage: run.shareImage,
     apply: run.apply ?? null,
   };
   writeFileSync(
@@ -190,43 +189,12 @@ function markdown(report) {
     lines.push('');
   }
 
-  const share = report.shareImage.filter(note => note.onShareImage);
-  const card = report.shareImage.filter(note => !note.onShareImage);
-  if (share.length) {
-    lines.push(
-      '## Share image needs regenerating',
-      '',
-      'public/og-image.png (scripts/og-image.mjs, from a build) shows the first eight hero rows; what it shows of these changed. The sync does not regenerate it.',
-      '',
-      ...share.map(
-        note =>
-          `- ${note.name} (hero row ${note.row}): ${note.changed.join(', ')}`
-      ),
-      ''
-    );
-  }
-  if (card.length) {
-    lines.push(
-      '## Hero card',
-      '',
-      "Rows below the share image's eight; the card is built from the data, so nothing to do:",
-      '',
-      ...card.map(
-        note =>
-          `- ${note.name} (hero row ${note.row}): ${note.changed.join(', ')}`
-      ),
-      ''
-    );
-  }
-
   if (report.apply) {
     lines.push(
       '## Applied',
       '',
       `Files written: ${report.apply.written.length}.`
     );
-    if (report.apply.favicons)
-      lines.push('Favicons regenerated (`npm run favicons`).');
     lines.push('', ...report.apply.written.map(path => `- ${path}`), '');
   }
 
@@ -271,10 +239,5 @@ export function printReport(report) {
   if (open)
     console.log(
       `\n${open} finding(s) still open from the last sync (report.md lists them).`
-    );
-  const share = report.shareImage.filter(note => note.onShareImage);
-  if (share.length)
-    console.log(
-      `\nShare image needs regenerating:\n${share.map(note => `  ${note.name} (row ${note.row}): ${note.changed.join(', ')}`).join('\n')}`
     );
 }

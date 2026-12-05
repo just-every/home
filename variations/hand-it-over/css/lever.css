@@ -1,0 +1,180 @@
+/* the lever: an enormous vermilion slab across the foot of the hero, a groove from "one job" to "everything" with a
+   rubber stop at each end, nine notches, a button for each department, and a fat grip on a stick.
+   --p (0..1): the handle's place along the groove; --lean: the stick's lean (lever.js drives both every frame). */
+.lever {
+  --p: 0; --lean: -16deg; --k: 0; --slam: 0; --dir: 1;
+  /* the groove runs near the top of the plate (centre --gy, height --gh); the keys hang below it in two rows (--ra, --rb) */
+  --gy: 40px; --gh: clamp(22px, 2.7vh, 26px); --ra: 64px; --rb: 110px;
+  position: absolute; z-index: 6; left: 50%; bottom: clamp(14px, 3vh, 30px); transform: translateX(-50%);
+  width: min(1180px, calc(100% - 2 * clamp(12px, 3vw, 48px)));
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.lever-plate {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 2.2vw, 36px);
+  height: 156px; padding: 0 clamp(14px, 2.4vw, 40px);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 214, 196, .28), transparent 60%),
+    repeating-linear-gradient(125deg, rgba(120, 25, 10, .10) 0 2px, transparent 2px 7px),
+    linear-gradient(#e6532f, #d6412a);
+  border: 3px solid var(--ink); border-radius: 22px; cursor: grab;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 205, .55), inset 0 -3px 0 rgba(120, 25, 10, .35),
+    0 9px 0 -3px #9c2f17, 0 9px 0 0 var(--ink), 0 26px 40px -22px rgba(11, 38, 96, .55);
+}
+html.lever-grabbing, html.lever-grabbing * { cursor: grabbing !important; }
+
+/* the two ends: big words that are buttons (one job = Support alone, everything = all nine) */
+.lever-end {
+  position: relative; z-index: 2; align-self: start; margin: calc(var(--gy) - 22px) 0 0; padding: 4px 12px 7px; border: 0; border-radius: 14px; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 750; font-size: clamp(20px, 2.3vw, 34px); letter-spacing: -0.03em; line-height: 1.05; color: #fff8ef; white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(120, 25, 10, .45);
+  transition: background-color .18s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s ease;
+}
+.lever-end::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 3px; border-radius: 2px; background: #fff8ef;
+  opacity: 0; transform: scaleX(.2); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), opacity .2s ease;
+}
+.lever-end:hover { background: rgba(120, 25, 10, .16); transform: translateY(-1px); }
+.lever-end:hover::after { transform: none; opacity: .85; }
+.lever-end:active { transform: translateY(2px); background: rgba(120, 25, 10, .26); }
+.lever-end:focus-visible { outline: 3px solid #fff8ef; outline-offset: 2px; }
+
+.screw { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f9a58c, #e8694b 60%); border: 2px solid var(--ink); pointer-events: none; }
+.screw::after { content: ''; position: absolute; left: 1px; right: 1px; top: 4px; height: 2px; background: var(--ink); transform: rotate(40deg); }
+.s1 { left: 11px; top: 11px; } .s2 { right: 11px; top: 11px; } .s3 { left: 11px; bottom: 11px; } .s4 { right: 11px; bottom: 11px; }
+.s2::after { transform: rotate(-20deg); } .s3::after { transform: rotate(75deg); } .s4::after { transform: rotate(10deg); }
+
+.lever-rail { position: relative; height: 100%; }
+.lever-track { position: absolute; inset: 0; outline: none; cursor: pointer; }
+.lever-slot {
+  position: absolute; left: -14px; right: -14px; top: var(--gy); height: var(--gh); transform: translateY(-50%);
+  background: linear-gradient(#04153d, #0b2660 45%, #10306f); border-radius: 999px;
+  box-shadow: inset 0 4px 0 #020c26, inset 0 -2px 0 rgba(120, 150, 220, .25), 0 2px 0 rgba(255, 230, 220, .5), 0 -1px 0 rgba(120, 25, 10, .45);
+  overflow: hidden;
+}
+.lever-fill { position: absolute; inset: 5px 14px; display: flex; }
+.lever-fill i { flex: 1; border-radius: 3px; margin-right: 2px; opacity: 0; transform: scaleY(.3); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(11, 38, 96, .18); transition: opacity .18s ease, transform .3s cubic-bezier(.2, 1.8, .4, 1); }
+.lever-fill i.on { opacity: 1; transform: none; }
+/* the rubber stops at each end of the groove */
+.lever-stop {
+  position: absolute; top: var(--gy); width: 11px; height: calc(var(--gh) + 10px); transform: translateY(-50%);
+  background: linear-gradient(90deg, #26345a, #3b4a72 50%, #26345a); border: 2.5px solid var(--ink); border-radius: 5px;
+}
+.lever-stop.is-a { left: -26px; transform-origin: 0 50%; }
+.lever-stop.is-b { right: -26px; transform-origin: 100% 50%; }
+.lever.slam.at-a .lever-stop.is-a, .lever.slam.at-b .lever-stop.is-b { animation: squash .32s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes squash { 25% { transform: translateY(-50%) scaleX(calc(1 - .55 * var(--slam))) scaleY(calc(1 + .12 * var(--slam))); } }
+
+.lever-ticks { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.lever-ticks li { position: absolute; top: 0; bottom: 0; width: 0; }
+.lever-ticks li::before { content: ''; position: absolute; left: -1.5px; top: calc(var(--gy) - var(--gh) / 2 - 13px); width: 3px; height: 9px; background: #fff8ef; border-radius: 2px; opacity: .9; }
+
+/* the departments: one raised key each, hung below the groove from its notch in two staggered rows (odd notches
+   close under the groove, even ones lower on a longer leader), so the stick standing in any notch never covers a
+   key and no key ever has to move; handed over, a key is pressed in and takes its department's colour (the colour
+   it lights in the hall); the one on top is ringed in paper */
+.lever-depts { position: absolute; inset: 0; pointer-events: none; }
+.dept {
+  --dy: 0px; --row: var(--ra);
+  position: absolute; left: var(--x); top: var(--row); z-index: 1; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; margin: 0; padding: 0 12px 0 3px;
+  background: #fdf1e6; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: clamp(12.5px, 1vw, 14px); font-weight: 680; letter-spacing: -0.01em; line-height: 1; white-space: nowrap;
+  box-shadow: 0 3px 0 var(--ink);
+  transform: translate(-50%, var(--dy));
+  transition: transform .28s cubic-bezier(.3, 1.6, .5, 1), box-shadow .16s ease, background-color .2s ease;
+}
+.dept:nth-child(even) { --row: var(--rb); }
+.dept::after {
+  content: ''; position: absolute; left: calc(50% - 1.5px); bottom: calc(100% + 2px); width: 3px; height: calc(var(--row) - var(--gy) - var(--gh) / 2 - 6px);
+  border-radius: 2px; background: #fff8ef; opacity: .9; pointer-events: none;
+}
+.dept-lamp {
+  position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 2px; border-radius: 50%;
+  background: #fffaf3; border: 1.5px solid rgba(11, 38, 96, .45); filter: grayscale(1) contrast(1.2); transition: background-color .2s ease, box-shadow .25s ease, filter .2s ease;
+}
+.dept:hover .dept-lamp, .dept.on .dept-lamp { filter: none; }
+.dept:hover { --dy: -2px; box-shadow: 0 5px 0 var(--ink); background: #fffaf3; }
+.dept:active { --dy: 2px; box-shadow: 0 1px 0 var(--ink); }
+.dept:focus-visible { outline: 3px solid #fff8ef; outline-offset: 2px; }
+.dept.on { --dy: 2px; background: var(--c); box-shadow: 0 1px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, .55); }
+.dept.on .dept-lamp { background: #fffcf4; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255, 252, 244, .55), 0 0 10px 2px rgba(255, 252, 244, .8); }
+.dept.on:hover { --dy: 1px; box-shadow: 0 2px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, .55); }
+.dept.here { box-shadow: 0 1px 0 var(--ink), 0 0 0 3px #fff8ef, inset 0 2px 0 rgba(255, 255, 255, .55); }
+.dept.on.pop { animation: pop .34s cubic-bezier(.3, 1.8, .5, 1); }
+
+.lever.thunk .lever-plate { animation: thunk calc(.22s + .25s * var(--k)) cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes thunk { 30% { transform: translateY(calc(1px + 7px * var(--k))) rotate(calc(-.5deg * var(--k))); } }
+.lever.slam .lever-plate { animation: slam calc(.3s + .25s * var(--slam)) cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes slam {
+  20% { transform: translate(calc(var(--dir) * 9px * var(--slam)), calc(4px * var(--slam))) rotate(calc(var(--dir) * .6deg * var(--slam))); }
+  55% { transform: translate(calc(var(--dir) * -3px * var(--slam)), 0); }
+}
+
+.lever-handle {
+  position: absolute; z-index: 3; left: calc(var(--p) * 100%); bottom: calc(100% - var(--gy)); width: clamp(96px, 10vw, 150px); aspect-ratio: 160 / 220;
+  transform: translateX(-50%) translateY(14%); pointer-events: none; touch-action: none;
+}
+.lever-handle svg { width: 100%; height: 100%; display: block; overflow: visible; transform: rotate(var(--lean)); transform-origin: 50% 95.5%; filter: drop-shadow(0 10px 0 rgba(11, 38, 96, .2)); }
+.lever-handle .grip, .lever-handle .stick { pointer-events: visiblePainted; cursor: grab; }
+.lever-handle .grip { transform-box: fill-box; transform-origin: 50% 60%; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.lever-handle .grip:hover { transform: scale(1.04); }
+.lever.is-dragging .lever-handle .grip { transform: scale(.95, .93); transition-duration: .12s; }
+.lever.is-dragging .lever-handle svg { filter: drop-shadow(0 14px 0 rgba(11, 38, 96, .16)); }
+.lever-track:focus-visible .lever-handle svg { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff); }
+.lever.nudge .lever-handle svg { animation: nudge 1.5s cubic-bezier(.4, 0, .3, 1) 2; }
+@keyframes nudge { 0%, 100% { transform: rotate(var(--lean)); } 28% { transform: rotate(14deg) translateX(16px); } 52% { transform: rotate(-12deg); } 74% { transform: rotate(5deg) translateX(5px); } }
+@keyframes pop { 40% { transform: translate(-50%, var(--dy)) scale(1.16); } }
+
+.lever-say {
+  position: absolute; left: 0; bottom: calc(100% + clamp(74px, 12vh, 130px)); transform: translateX(-50%) translateY(6px) scale(.92);
+  padding: 7px 14px 8px; border-radius: 10px; background: #fffcf4; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 680; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; color: var(--ink); opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.lever-say.show { opacity: 1; transform: translateX(-50%); }
+.lever-say::after { content: ''; position: absolute; left: calc(50% + var(--tail, 0px)); bottom: -8px; width: 12px; height: 12px; background: #fffcf4; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+
+/* the phone's readout: the department that just lit, between the two ends */
+.lever-now { display: none; }
+
+@media (max-width: 760px) {
+  /* on a phone the groove takes the plate's width, the departments are round keys under it in two staggered rows
+     (each with its lead tool's mark and a 44px target; the lower row hangs from the groove on a leader), and the two
+     ends and the readout are written along the bottom */
+  .lever { --gy: 42px; --gh: 22px; }
+  .lever-plate { display: block; height: 188px; padding: 0 36px; border-radius: 18px; }
+  .lever-rail { position: absolute; left: 36px; right: 36px; top: 0; height: 152px; }
+  .lever-handle { width: 78px; }
+  .dept { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; box-shadow: 0 3px 0 var(--ink); }
+  .dept::before { content: ''; position: absolute; inset: -8px; border-radius: 14px; }
+  .dept-lamp { width: 24px; height: 24px; padding: 1px; background: transparent; border: 0; }
+  .dept.on .dept-lamp { background: transparent; box-shadow: none; }
+  .dept.on { box-shadow: 0 1px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, .6); }
+  .dept.here { box-shadow: 0 1px 0 var(--ink), 0 0 0 2.5px #fff8ef; }
+  .dept-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lever-end { position: absolute; bottom: 10px; margin: 0; padding: 4px 8px 6px; font-size: 16px; line-height: 1; }
+  .lever-end::after { left: 8px; right: 8px; bottom: 1px; height: 2px; }
+  .lever-end.is-a { left: 18px; } .lever-end.is-b { right: 18px; }
+  .screw { width: 10px; height: 10px; }
+  .screw::after { top: 2px; }
+  .s1 { left: 9px; top: 9px; } .s2 { right: 9px; top: 9px; } .s3 { left: 9px; bottom: 9px; } .s4 { right: 9px; bottom: 9px; }
+  .lever-now {
+    display: block; position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); padding: 3px 10px 4px; border-radius: 999px;
+    background: var(--c, transparent); border: 2px solid rgba(255, 248, 239, .45); font-size: 13px; font-weight: 700; line-height: 1.1; color: #fff8ef; white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .lever-now.on { color: var(--ink); border-color: var(--ink); animation: now-pop .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .lever-say { font-size: 13px; }
+}
+@keyframes now-pop { 40% { transform: translateX(-50%) scale(1.14); } }
+@media (max-width: 380px) {
+  .lever-plate { padding: 0 30px; }
+  .lever-rail { left: 30px; right: 30px; }
+  .lever-end { font-size: 14px; }
+  .lever-end.is-a { left: 12px; } .lever-end.is-b { right: 12px; }
+  .lever-now { font-size: 12px; padding: 2px 8px 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lever.thunk .lever-plate, .lever.slam .lever-plate, .lever.nudge .lever-handle svg, .lever-stop { animation: none !important; }
+}

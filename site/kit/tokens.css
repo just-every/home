@@ -1,0 +1,148 @@
+/* JustEvery kit · tokens
+   Cream paper, navy ink, vermilion for the main action and "your say", and one focus colour per page.
+   Where each colour may appear is set out in KIT.md ("Colour"). */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* What shows until Inter arrives: Arial scaled to Inter's metrics, so the swap moves no line (no layout shift). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* paper */
+  --paper: #f2ecdf;          /* the page */
+  --paper-lift: #f8f4eb;     /* cards, media frames, the figure slot, the command box */
+  --paper-shade: #ebe4d3;    /* bands, table heads, thumbnails while loading */
+
+  /* ink */
+  --ink: #0b2660;            /* headings, wordmark, buttons, numbers */
+  --ink-deep: #071a45;       /* pressed, hover of the ink button */
+  --body: #1f3b68;           /* running text (9:1 on paper) */
+  --muted: #526486;          /* captions, secondary text (at least 4.5:1 on the paper shades) */
+  --rule: #d6d0c2;           /* hairlines */
+  --rule-strong: #aab0bd;    /* stronger editorial rules and frames */
+  --control-line: #768197;   /* interactive input borders */
+
+  /* your say: Start, Approve, the main action of a view. One per view. */
+  --vermilion: #d34225;
+  --vermilion-deep: #c43c1f; /* primary button hover */
+  --vermilion-wash: #f7dccf;
+
+  /* coming soon: words first, grey second */
+  --soon: #6b6b6b;           /* text (4.6:1) */
+  --soon-line: #a8a49b;      /* dashed tag border */
+
+  /* the page's one focus colour: marks, rules and fills only, never running text.
+     Set per page with data-focus="sage | gold | ink" on <body>, or inline (tool pages use the tool's brand colours). */
+  --focus: #3a5a98;
+  --focus-wash: #dfe4ee;
+
+  /* type: root is 16px, 17px from 1024px wide; it never grows with the window */
+  --font: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-h1: clamp(2.25rem, 1.45rem + 2.3vw, 3.4rem);
+  --fs-h2: clamp(1.65rem, 1.2rem + 1.15vw, 2.2rem);
+  --fs-h3: 1.22rem;
+  --fs-lede: clamp(1.12rem, 1rem + .35vw, 1.3rem);
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-micro: .75rem;        /* eyebrows and labels: caps, tracked */
+  --lh-tight: 1.08;
+  --lh-head: 1.18;
+  --lh-body: 1.6;
+
+  /* space */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem;
+  --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 6.5rem;
+  --section: var(--s9);      /* between sections */
+
+  /* width: content sits in a centred column; a wider window shows more paper */
+  --content: 70rem;          /* 1190px at 17px: the widest anything gets */
+  --narrow: 48rem;           /* page and section heads */
+  --measure: 37rem;          /* running text, about 70 characters */
+  --pad: clamp(16px, 4vw, 48px);   /* side gutter */
+
+  --hair: 1px;
+  --radius: 8px;             /* cards, media, small panels */
+  --radius-field: 12px;      /* colour fields, frames, the closing band */
+  --radius-screen: 8px;      /* a real screen inside its window */
+  --radius-tile: 24%;        /* app tiles and mark tiles (a share of the tile, so it scales) */
+  --radius-sm: 4px;          /* inputs, code */
+  --radius-pill: 999px;      /* buttons, chips, tags */
+
+  /* ---- the drawn look (KIT.md, "The look") ----
+     Objects get their thickness from stacked hard edges, alternating a light and a dark line, never from a blur. */
+  --line: #88939c;           /* the 1px frame around a field, a dock, a panel */
+  --line-card: #8290a3;      /* the 1px outline of a small card (a lane item, a tile on paper) */
+  --line-screen: #657180;    /* the outline of a real screen */
+  --edge: 0 2px 0 #c0c5c8;   /* a card's one hard bottom edge */
+  --edge-ink: 0 2px 0 var(--ink);
+  --edge-key: 0 1px #7c8995, 0 2px #c6cccd, 0 3px #7c8995, 0 4px #c6cccd, 0 5px #54647b, 1px 7px 1px #27374a2b;
+  --edge-tile: 1px 1px #d9d7c9, 2px 2px #63718b, 3px 3px #ced1c9, 4px 4px #7c8ba0, 5px 5px #d0d0c4, 6px 6px #586881, 8px 8px #30415a, 11px 12px 1px #152a4420;
+  --edge-device: 1px 1px #b8c0c4, 2px 3px #54647a, 3px 4px #c5c8c5, 4px 5px #69748a, 4.7px 6px #3e4b65;
+  --edge-screen: 1px 3px #87929c;
+  --shadow: 0 1px 0 rgba(11, 38, 96, .04), 0 18px 40px -28px rgba(11, 38, 96, .45);   /* dialogs only */
+
+  /* the drawings' inks (kit/draw/drawings.svg reads these; the closing band redefines them for navy) */
+  --d-ink: #243c60;          /* outlines */
+  --d-line: #344a69;         /* inner lines */
+  --d-soft: #61748a;         /* secondary outlines, stacked thickness */
+  --d-hatch: #778796;        /* fine shading lines */
+  --d-paper: #fffdf4;        /* a lit face */
+  --d-mist: #e6e9e5;         /* a face turned away */
+  --d-shade: #ccd5d6;        /* a face in shade */
+  --d-deep: #9fadb9;         /* the darkest face, slots, a cast shadow */
+  --d-say: var(--vermilion); /* the one thing that needs you */
+  --d-sheet: #fffdf4;        /* paper that stays paper, even on navy */
+
+  /* rented, locked, the provider's cloud: cool neutrals */
+  --rent-a: #f1f0e9;
+  --rent-b: #dadee0;
+  --rent-c: #c9d1d4;
+  --rent-ink: #475563;       /* a rented product's name (6.9:1 on --rent-b) */
+  --rent-line: #516076;
+
+  /* the closing band */
+  --close: var(--ink);
+  --close-text: #e1e7f1;
+
+  --fade: 300ms;
+  --quick: 160ms;
+}
+
+/* ---- a tool's colour, washed into a field ----
+   Inputs: --tool (its colors.accent) and --tool-pastel (its colors.pastel), set inline on the element or <body>.
+   Without them a field takes the page's focus colour. Outputs, used by every component that sits on a field:
+   --field (the wash), --field-a/b (its two stops), --field-edge (rules and frames on it), --field-ink (a tinted label
+   colour, at least 5.7:1 on the wash for all 49 tools), --field-deep (a deeper wash for a shape behind a screen). */
+:root, body, [data-focus] { --tool: var(--focus); --tool-pastel: var(--focus-wash); }
+:root, body, [style*="--tool"], [data-focus] {
+  --field-a: color-mix(in srgb, var(--tool-pastel) 42%, #fcf7e8);
+  --field-b: color-mix(in srgb, var(--tool-pastel) 72%, #f6eedd);
+  --field: linear-gradient(135deg, var(--field-a), var(--field-b));
+  --field-edge: color-mix(in oklab, var(--tool-pastel) 40%, #4f5f73);
+  --field-ink: color-mix(in oklab, var(--tool) 26%, var(--ink));
+  --field-deep: color-mix(in oklab, var(--tool-pastel) 82%, var(--tool));
+  --d-tint: var(--tool-pastel);   /* the drawings' one face washed in the tool's (or page's) colour */
+}
+:root { --rent: linear-gradient(155deg, var(--rent-a), var(--rent-b) 69%, var(--rent-c)); }
+
+/* focus presets (KIT.md, "Colour"): sage for what is yours, gold for keys and access, ink for agents' work */
+[data-focus="sage"] { --focus: #587a52; --focus-wash: #dde6d4; }
+[data-focus="gold"] { --focus: #a77a14; --focus-wash: #efe1b9; }
+[data-focus="ink"]  { --focus: #3a5a98; --focus-wash: #dfe4ee; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 0ms; --quick: 0ms; }
+}

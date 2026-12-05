@@ -1,0 +1,16 @@
+/* Your turn: the navy close with the waitlist form, and a desk the visitor draws by joining. */
+.close { position: relative; z-index: 2; background: #f2ecdf; padding: calc(4 * var(--u) + 30px) var(--hpad) 30px; }
+.close-panel {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px;
+  background: #0b2660; color: #e1e7f1; border-radius: 14px; overflow: hidden; padding: calc(3.6 * var(--u) + 16px);
+}
+.close h2 { margin: 0; font-weight: 700; font-size: clamp(44px, calc(6 * var(--u)), 88px); line-height: 1; letter-spacing: -.05em; color: #f2ecdf; }
+.close-words > p { margin: 14px 0 26px; max-width: 30em; text-wrap: balance; font-size: 18px; line-height: 1.45; color: #c9d4e8; }
+.close-art { position: relative; width: 100%; aspect-ratio: 520 / 420; }
+.close-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.close .btn-say { background: var(--verm); border-color: var(--verm); color: #fff; }
+@media (max-width: 860px) {
+  .close-panel { grid-template-columns: 1fr; padding: 28px 22px; }
+  .close-art { order: -1; max-width: 420px; }
+}
+.close-ghost { opacity: .55; }

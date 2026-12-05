@@ -1,0 +1,119 @@
+/* JustEvery kit · content blocks: feature, card, steps, definition rows, checklist, call-out, quote, stats
+   (the call to action, .cta, is the sign-up close in close.css) */
+
+/* ---- feature: a short titled block, set in .cols-2/3/4 ---- */
+.feature > * + * { margin-top: var(--s3); }
+.feature .h3 { font-size: 1.1rem; }
+.feature p { color: var(--body); }
+.feature .feature-n {
+  display: block; font-size: 2.4rem; line-height: 1; font-weight: 300; letter-spacing: -.03em;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.feature .feature-n::after { content: ''; display: block; width: 1.1rem; height: 2px; background: var(--focus); margin-top: var(--s4); }
+.feature .feature-mark {   /* the real mark on a small tile */
+  width: 3.1rem; height: 2.85rem; padding: .42rem; object-fit: contain;
+  border: 1.15px solid #33415c; border-radius: var(--radius-tile);
+  background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 70%, #fffdf3));
+  box-shadow: inset 0 0 0 2px #fffefa85, var(--edge-key); margin-bottom: .45rem;
+}
+.feature .drawing { max-width: 11rem; max-height: 7.5rem; width: auto; margin-bottom: var(--s2); }
+.feature .link-more { font-size: var(--fs-small); }
+/* a feature on a card */
+.card { background: #fcf9f2; border: 1px solid var(--line-card); border-radius: var(--radius-field); box-shadow: var(--edge); padding: var(--s6); }
+.card.is-wash { background: var(--field); border-color: var(--line); box-shadow: none; }
+.card > * + * { margin-top: var(--s3); }
+
+/* ---- steps: a numbered sequence joined by a thread ---- */
+.steps { list-style: none; display: grid; }
+.step { position: relative; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: var(--s5); padding-bottom: var(--s7); }
+.step::before { content: ''; position: absolute; left: calc(1.3rem - .5px); top: 2.9rem; bottom: .3rem; width: 1px; background: var(--rule-strong); }
+.step:last-child { padding-bottom: 0; }
+.step:last-child::before { display: none; }
+.step-n {
+  grid-row: 1 / span 9; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
+  border: 1.15px solid var(--ink); background: #fcf9f2; color: var(--ink); box-shadow: var(--edge);
+  font-size: .95rem; font-weight: 640; font-variant-numeric: tabular-nums;
+  transition: background var(--quick) ease, color var(--quick) ease;
+}
+.step > :not(.step-n) { grid-column: 2; min-width: 0; }
+.step > .h3 { padding-top: .45rem; font-size: 1.4rem; letter-spacing: -.015em; }
+.step > * + *:not(.step-n) { margin-top: var(--s4); }
+.step > .h3 + * { margin-top: var(--s3); }
+.step > .step-n + * { margin-top: 0; }
+.step.is-current .step-n { background: var(--ink); color: var(--paper); box-shadow: var(--edge-ink); }
+
+/* steps in a row: a short overview, four across */
+.steps.is-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6) var(--s5); }
+.steps.is-row .step { display: block; padding: var(--s4) 0 0; border-top: 1px solid var(--focus); }
+.steps.is-row .step::before { display: none; }
+.steps.is-row .step-n { width: auto; height: auto; border: 0; background: none; box-shadow: none; display: block; font-size: var(--fs-small); color: var(--ink); font-weight: 680; }
+.steps.is-row .step > .h3 { padding-top: .2rem; font-size: 1.02rem; }
+.steps.is-row .step > * + * { margin-top: .3rem; }
+.steps.is-row .step p { font-size: var(--fs-small); line-height: 1.5; }
+.steps.is-row .link-more { font-size: var(--fs-small); }
+
+/* ---- definition rows: a term and what it means; .is-cols sets them side by side ---- */
+.defs { display: grid; border-top: 1px solid var(--rule-strong); }
+.defs > div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--s2) var(--s6); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); }
+.defs dt { font-weight: 620; color: var(--ink); }
+.defs dd { color: var(--body); }
+.defs dd > * + * { margin-top: var(--s3); }
+.defs.is-cols { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
+.defs.is-cols > div { display: block; padding: var(--s4) var(--s5) 0 0; border-bottom: 0; }
+.defs.is-cols > div + div { padding-left: var(--s5); border-left: 1px solid var(--rule); }
+.defs.is-cols dt { font-size: var(--fs-small); font-weight: 650; color: var(--ink); letter-spacing: -.01em; margin-bottom: var(--s2); }
+.defs.is-cols dd { font-size: .96rem; line-height: 1.55; }
+
+/* ---- checklist: what a thing does, ticked in the focus colour ---- */
+.checklist { list-style: none; display: grid; gap: var(--s3) var(--s6); }
+.checklist.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checklist > li { position: relative; padding-left: 1.7rem; color: var(--body); }
+.checklist > li::before {
+  content: ''; position: absolute; left: 0; top: .32em; width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: var(--focus-wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2 4.7-5' fill='none' stroke='%230b2660' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 45%, transparent);
+}
+
+/* ---- call-out: a note set apart; .is-say when it is the owner's decision ---- */
+.callout {
+  padding: var(--s5) var(--s6); max-width: 44rem;
+  background: var(--field); border: 1px solid var(--line); border-radius: var(--radius-field);
+}
+.callout > * + * { margin-top: var(--s3); }
+.callout .callout-title { font-weight: 640; color: var(--ink); }
+.callout.is-say { position: relative; padding-left: calc(var(--s6) + 2px); }
+.callout.is-say::before { content: ''; position: absolute; left: var(--s5); top: var(--s5); bottom: var(--s5); width: 2px; background: var(--vermilion); }
+
+/* ---- quote: one line said with weight (a promise, a rule) ---- */
+.quote { padding-left: var(--s5); border-left: 2px solid var(--focus); }
+.quote p { font-size: var(--fs-lede); line-height: 1.4; font-weight: 520; color: var(--ink); letter-spacing: -.01em; text-wrap: balance; }
+.quote cite, .quote .cite { display: block; margin-top: var(--s3); font-style: normal; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---- stats: real figures, large ---- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s6); }
+.stat { padding-top: var(--s4); border-top: 2px solid var(--focus); }
+.stat-n { display: block; font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3rem); line-height: 1; font-weight: 680; letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat-l { display: block; margin-top: var(--s3); font-size: var(--fs-small); line-height: 1.45; color: var(--body); max-width: 17rem; }
+
+@media (max-width: 1100px) {
+  .steps.is-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .step { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: var(--s4); }
+  .step-n { width: 2.2rem; height: 2.2rem; font-size: .85rem; }
+  .step::before { left: calc(1.1rem - .5px); top: 2.5rem; }
+  .step > .h3 { padding-top: .3rem; font-size: 1.2rem; }
+  .steps.is-row { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .defs > div { grid-template-columns: minmax(0, 1fr); }
+  .defs.is-cols { grid-auto-flow: row; }
+  .defs.is-cols > div, .defs.is-cols > div + div { padding: var(--s3) 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .checklist.is-2 { grid-template-columns: minmax(0, 1fr); }
+  .callout { padding: var(--s4) var(--s5); }
+}
+
+/* ---- bullets and link rows ---- */
+.bullets { list-style: none; display: grid; gap: var(--s3); }
+.bullets > li { position: relative; padding-left: 1.2rem; }
+.bullets > li::before { content: ''; position: absolute; left: 0; top: .78em; width: .55rem; height: 2px; background: var(--focus); }
+.link-row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+.link-row .link-more { font-size: var(--fs-small); }

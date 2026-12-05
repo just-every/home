@@ -209,16 +209,6 @@ jobs:
           node-version: '22'
           cache: 'npm'
           
-      - name: Cache Next.js build
-        uses: actions/cache@v4
-        with:
-          path: |
-            .next/cache
-          key: ${{ runner.os }}-nextjs-cache-${{ hashFiles('**/package-lock.json', '**/package.json') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-cache-${{ hashFiles('**/package-lock.json', '**/package.json') }}-
-            ${{ runner.os }}-nextjs-cache-
-            
       - name: Cache node_modules
         id: cache-node-modules
         uses: actions/cache@v4
@@ -232,30 +222,19 @@ jobs:
         if: steps.cache-node-modules.outputs.cache-hit != 'true'
         run: npm ci
         
-      - name: Build application
-        env:
-          NEXT_PUBLIC_R2_PUBLIC_URL: https://assets.justevery.com
-          NEXT_PUBLIC_R2_BUCKET_NAME: justevery-assets
-        run: |
-          echo "🔨 Building application for production..."
-          npm run build:cloudflare
-        
-      - name: Clean up video files from build
-        run: |
-          echo "🧹 Removing video files from build output..."
-          find .open-next/assets -type f \( -name "*.mp4" -o -name "*.webm" -o -name "*.mov" -o -name "*.avi" \) -delete 2>/dev/null || true
-          
+      - name: Build site and Worker
+        run: npm run build:cloudflare
+
       - name: Verify build output
         run: |
-          if [ ! -f ".open-next/worker.js" ]; then
-            echo "❌ Build output not found! The .open-next/worker.js file is missing."
-            exit 1
-          else
-            echo "✅ Build output verified: .open-next/worker.js exists"
-            echo "📁 Asset files in .open-next/assets/_next/static/:"
-            ls -la .open-next/assets/_next/static/ || true
-          fi
-          
+          for file in dist/index.html dist/404.html dist/_redirects dist/_headers dist/sitemap.xml; do
+            if [ ! -f "$file" ]; then
+              echo "❌ Build output missing: $file"
+              exit 1
+            fi
+          done
+          echo "✅ Build output verified: $(find dist -type f | wc -l) files in dist/"
+
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:

@@ -1,0 +1,21 @@
+/* Suggest a tool: the ask beside the form (a card), then the coming-soon tools with their marks on tiles. */
+
+.suggest { margin-top: var(--s8); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: start; }
+.suggest > .page-head { padding-top: 0; }
+.suggest .form {
+  max-width: 34rem; padding: var(--s6);
+  background: #fcf9f2; border: 1px solid var(--line-card); border-radius: var(--radius-field); box-shadow: var(--edge);
+}
+.idea-preview { margin-top: var(--s4); overflow-wrap: anywhere; }
+.on-the-way { margin-top: var(--s9); }
+.suggestion-grid { row-gap: var(--s7); }
+.suggestion-grid .h3 a { color: var(--ink); }
+.suggestion-grid .h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 900px) {
+  .suggest { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .on-the-way { margin-top: var(--s8); }
+}
+@media (max-width: 760px) {
+  .suggest .form { padding: var(--s5) var(--s4); }
+}

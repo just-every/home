@@ -1,94 +1,196 @@
 # justevery.com
 
-The Just Every homepage: one page that shows the collection of open-source
-products as a box set, lets a visitor find the replacement for a tool they use
-today, and takes suggestions for what to build next.
+The JustEvery site: a static site (the homepage's desk scene, a page per tool,
+the tool directory and the hand-built pages) served by a Cloudflare Worker
+whose only code is the site's API: tool matching, suggestions, contact
+messages, the waitlist, the usage log and the token count. D1 stores what the
+API keeps; R2 (`assets.justevery.com`) serves the product reels.
 
-Next.js 15 (App Router) on Cloudflare Workers through OpenNext, with D1 for
-search logs, suggestions and the usage log, and R2 (`assets.justevery.com`) for the demo reels.
+## How it fits together
+
+- `site/` is the static site exactly as built in the harness site project
+  (`final/`). It is never edited here: `npm run site:sync` replaces it whole
+  (source directory: `SITE_SOURCE`, defaulting to that project's `final/`).
+- `public/` holds this repository's own files: each seed's marks, galleries
+  and homepage stills (`public/seeds/`), reel posters (`public/video/`), icons,
+  `brand.json`, `data/listings.json`, the share image (`og/`) and the usage
+  script (`js/usage.js`).
+- `npm run build:cloudflare` writes `dist/` (`scripts/site/build.mjs`): site/
+  plus public/, each tool's version and mark brought up to date from
+  `public/data/listings.json`, head tags (canonical, Open Graph, schema.org,
+  usage script), `_redirects` (old addresses), `_headers` (security headers),
+  `sitemap.xml`, `robots.txt` and `404.html`; then it checks that every file a
+  page points at is present, and bundles the Worker (dry run).
+- Cloudflare serves `dist/` directly (`wrangler.toml` `[assets]`): pages,
+  redirects and the 404 page never run code. Only `/api/*` and `/` reach the
+  Worker, `src/worker/index.ts`, which routes to `src/worker/routes/` and the
+  services in `src/server/`.
+
+## The homepage A/B test
+
+Each new visitor to `/` is given one of the homepages in `src/ab/arms.json`
+(`weights`) at random by weight (`control`, the desk scene in
+`site/index.html`, and the twelve variations), served at `/` itself and kept
+for 90 days in the `je_arm` cookie, which holds only the arm id. A stored arm
+sticks whatever its weight: weight decides new assignments only, so an arm set
+to 0 gets no new visitors and keeps the ones it has. `/` is
+`Cache-Control: private, no-store`.
+
+One rule keeps the counts clean: a browser has a counted `assigned` if and
+only if it holds a plain `je_arm=<id>` cookie. A cookie is set only on a GET
+whose count is admitted (prefetch and prerender included); a HEAD, or a first
+visit over the assignment rate limit (10 a minute per address), gets the page
+and no cookie, and its next visit is assigned. An unknown or malformed value
+is no cookie.
+
+`/?v=<id>` shows that arm (an unknown id is ignored), outside the experiment:
+
+- A browser with no arm is stored `je_arm=f.<id>` and is forced from then on:
+  everything it does, in any tab, counts only as `forced` and
+  `forced_signup` (the Worker reads the cookie), and its sign-ups are stored
+  with `ab_forced = 1`. An ad landing on `?v=` gets the same page on every
+  visit. An `f.` cookie never becomes a plain one.
+- A browser already in the experiment keeps its cookie and its arm. Only that
+  tab is forced (sessionStorage): it sends no measures, and a sign-up from it
+  is forced on the arm the tab showed.
+
+Crawlers and link previewers (named crawlers and tools, never a phone model
+such as CUBOT) are served like anyone else, an arm at random, but get no
+cookie and are never counted. Every arm's finished head is control's (title,
+description, canonical `/`, robots, every Open Graph and X tag, structured
+data): the build checks it tag by tag and fails on any difference or repeat.
+At `/` the Worker drops the asset layer's `X-Robots-Tag`, validators and cache
+status; `/h/<id>/` stays `noindex` by header.
+
+- `npm run ab:sync` brings the variations in from the design folder
+  (`AB_SOURCE`, default the harness site project's `lab/round9/`) as
+  `variations/<id>/`, served at `/h/<id>/`: their own addresses made absolute
+  (import maps too), control's head tags, and the site's three.js in place of
+  a copy at the same revision. Run it whenever the pages change. The build
+  checks every arm has its page, and writes `src/ab/sections.json` from the
+  pages' `data-ab-section` marks.
+- `public/js/ab.js`, on every page: on the homepage, once it is visible, one
+  page view; the first use of the hero control (`data-ab-hero`: a click or
+  tap, typing or choosing in it, Enter or Space on it, or a mouse or pen drag
+  of 12px from it; a touch scroll never counts); the first click on a way to
+  the waitlist (`data-ab-cta`); and once, as late as the browser allows, the
+  deepest section reached (Chrome holds it with `fetchLater` and sends it when
+  the page is left or closed or after a minute hidden; other browsers send it
+  the first time the page is hidden). At most four counts per view. It keeps
+  the landing address's `utm_*`, `gclid`, `gbraid` and `wbraid`, and a `?v=`
+  tab's forced flag, in sessionStorage and adds them to a waitlist sign-up.
+- D1 keeps counts only (`ab_counts`: day, arm, measure, count; one row write
+  per count), and each waitlist row its arm, forced flag and ad parameters
+  (migration 0007). Counting never fails a page or a sign-up: it happens after
+  the answer; an ad parameter that is not text is dropped and a long one cut.
+- `npm run ab:report [-- --remote] [-- --json]` prints, over all days and per
+  arm, visitors, views, hero and call-to-action rates, how far down views got,
+  sign-ups and the sign-up rate with its interval, and the forced visitors and
+  sign-ups apart. There is no verdict until every active arm has
+  `plan.visitorsPerArm` visitors (`src/ab/arms.json`, default 4400: enough to
+  tell 3.0% from 4.5%, with 80% power, two-sided, Bonferroni-corrected over
+  twelve arms); until then the verdict column reads "not yet: N of M
+  visitors". The verdict is then judged once, on the counts up to the day the
+  plan was reached, and intervals are printed at the test's corrected level.
+  The best-looking arm's lift is biased upward: re-test it against control
+  before trusting its size. `-- --days 14` adds a table of each day's
+  activity.
+
+### Going live
+
+1. Run the migrations on production first: `npm run db:migrate:remote`
+   (0006, the waitlist, and 0007, the A/B counts and the waitlist's new
+   columns).
+2. Set the waitlist's invite codes: `npx wrangler secret put
+WAITLIST_INVITE_CODES` (comma separated; the command replaces the whole
+   list, so type every code that should keep working). The talk page
+   `/sydney/` (unlisted: noindex, not in the sitemap, `UNLISTED` in
+   `scripts/site/paths.mjs`) sends the code in its hidden field; without that
+   code in the secret its sign-ups join the ordinary queue.
+3. Then merge to `main`, which deploys.
+
+With the merge before the migrations, every waitlist sign-up answers 500 until the migrations
+run: the Worker writes columns that do not exist yet. The homepage itself
+keeps working (its counts are written after the answer and only logged when
+they fail).
 
 ## Run it
 
 ```bash
 npm ci
-npm run dev                       # local D1 migrations, then next dev
-npm run preview -- --port 3334    # the Worker build under wrangler, with local D1
+npm run preview -- --port 4790   # build, local D1 migrations, wrangler dev
 ```
 
 `POST /api/match` needs `ANTHROPIC_API_KEY` in `.dev.vars` (copy
-`.dev.vars.example`); without it the AI match answers 503 and the instant local
-match still works.
+`.dev.vars.example`); without it the match answers 503 and the directory's
+instant search still works. The pages skip `/api/tokens` on localhost.
 
 ## Checks
 
 ```bash
 npm run lint
 npm run type-check
-npm test                 # the /api/match, /api/suggest, /api/contact and /api/events flows
-npm run build
+npm test                  # the API through the Worker, and the old addresses
 npm run build:cloudflare
 ```
 
-## Where things are
+## Keeping the site current
 
-- `src/components/landing/` — the page, one component and CSS module per
-  section. `label.module.css` holds the shared tokens (text colours, card
-  border, radius, section rhythm).
-- `src/components/landing/hero/` — the hero (12ui design G): the rented
-  stack as a picker beside the seeds that replace it, over the watercolour
-  landscape in `public/landing/hero/`.
-- `src/components/landing/search/` and `suggest/` — "What do you use today?"
-  and "What should we build next?".
-- `src/data/seeds.ts` — the products, in collection order, with marks and reels.
-- `src/content/` — page copy and site metadata.
-- `src/app/api/match`, `src/app/api/suggest`, `src/server/` — the two endpoints,
-  validation, the shared per-visitor rate limit and D1 storage.
-- `src/lib/usage.ts`, `src/lib/usage-client.ts`, `src/app/api/events` — the
-  first-party usage log: one row per page view (`page_views`) and per
-  engagement event (`events`), keyed by a random per-page-view id, with no IP,
-  cookie or user agent stored. `src/lib/x-pixel.ts` sends each event to it and
-  to the X pixel.
-- `migrations/` — the D1 schema.
+A seed sync (`npm run seeds:sync -- --apply`, then `npm run listings`) updates
+`public/data/listings.json` and the seeds' marks; the next build carries each
+tool's version and mark into its page, the directory and the change register.
+When a tool is added, released or withdrawn, the build stops and says so: the
+site has to be regenerated in the harness site project (its `data/seeds.json`
+and tool copy, then `build/build.mjs`) and synced with `npm run site:sync`.
+Colours, headlines and the "alternative to" lists are part of the site's own
+data and change only that way.
 
 ## Scripts
 
-- `scripts/update-reels.mjs` — re-encodes the newest finished product reels into
+- `npm run seeds:sync` — reports and imports what the seed teams changed
+  (`scripts/seeds-sync/README.md`).
+- `scripts/gallery-ingest.mjs` — imports product screenshots into
+  `public/seeds/<slug>/gallery/`.
+- `scripts/update-reels.mjs` — re-encodes the newest product reels into
   `public/video/<slug>-720.mp4` and a poster.
-- `scripts/og-image.mjs` — renders the share image, `public/og-image.png`, from
-  the built site's hero (`npm run build` first).
-- `npm run suggestions [-- --remote]` — prints recent suggestions and unmatched
-  searches.
-- `npm run usage [-- --remote] [-- --days 7]` — prints page views, the share
-  with an event, and each event's counts and top details.
+- `npm run suggestions [-- --remote]` — recent suggestions, contact messages
+  and unmatched searches.
+- `npm run waitlist [-- --remote]` — the waitlist in queue order: invite-code
+  holders (the front of the queue) first, then by when each address joined.
+- `npm run usage [-- --remote] [-- --days 7]` — page views, the share with an
+  event, and each event's counts and top details.
+- `npm run tokens:publish` — measures the tokens spent building the products
+  and stores the footer's count (`scripts/token-count/README.md`).
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy-production.yml`: when the pushed
-commit changes `public/video/` it uploads the reels to R2, then it builds with
-`NEXT_PUBLIC_R2_PUBLIC_URL=https://assets.justevery.com`, and deploys the Worker
-to `justevery.com`. Reels are Git LFS files; `.husky/pre-push` runs
-`git lfs pre-push` so a push uploads them. Production secrets are set with
-`npx wrangler secret put ANTHROPIC_API_KEY`, and D1 migrations with
-`npm run db:migrate:remote`.
+A push to `main` runs `.github/workflows/deploy-production.yml`: when the
+pushed commit changes `public/video/` it uploads the reels to R2, then it runs
+`npm run build:cloudflare`, deploys the Worker and `dist/` to `justevery.com`
+and purges the zone cache. Pull requests run `.github/workflows/verify.yml`
+(lint, type-check, tests, brand and listings checks, the build). Reels are Git
+LFS files; `.husky/pre-push` runs `git lfs pre-push`. Production secrets:
+`npx wrangler secret put ANTHROPIC_API_KEY` and
+`npx wrangler secret put WAITLIST_INVITE_CODES` (the waitlist's invite codes,
+comma separated; without it no code is recognised); D1 migrations:
+`npm run db:migrate:remote` (before the A/B test's first deploy: see "Going
+live" above).
 
 ## Public manifests
 
-- `npm run brand` writes `/brand.json` from the site's metadata, landing tokens
-  and real public assets. It follows `/brand.schema.json` (`brand/v1`); asset
-  hashes use actual bytes, and `look` hashes sorted unique `path\0sha256\n`
-  records for the logos, hero and OG image. Regenerate the share image with
-  `node scripts/og-image.mjs` after changing the hero, then refresh the manifest.
+- `npm run brand` writes `/brand.json` from the site's metadata
+  (`src/content/meta.ts`) and real public assets. It follows
+  `/brand.schema.json` (`brand/v1`); asset hashes use actual bytes, and `look`
+  hashes sorted unique `path\0sha256\n` records for the logos, hero and OG
+  image.
 - `npm run brand:rer` explicitly refreshes the committed
   `src/data/rer-cli.generated.json` from RER's live brand manifest. Invalid or
-  unavailable input fails without replacing the snapshot. Production builds
-  consume this snapshot offline.
-- `npm run listings` writes `/data/listings.json` from the visible released,
-  coming-soon and page-content modules. A content change advances `generatedAt`;
-  running it again without changes preserves the timestamp.
+  unavailable input fails without replacing the snapshot.
+- `npm run listings` writes `/data/listings.json` from the released,
+  coming-soon and page-content modules in `src/data/`. A content change
+  advances `generatedAt`; running it again without changes preserves it.
 - `npm run brand -- --check` and `npm run listings -- --check` fail on stale
   generated content. Branch verification runs both without network refreshes.
-- Retired and hidden slugs live in `src/data/hidden-seeds.json`. They are absent
-  from public data and assets; sync and gallery ingestion also exclude them.
-
-The gallery import remains a separate stage with supplied, validated manifests.
-Do not use an existing local capture directory as an input to listing sync.
+- Retired and hidden slugs live in `src/data/hidden-seeds.json`. They are
+  absent from public data and assets; sync and gallery ingestion also exclude
+  them.

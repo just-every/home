@@ -1,0 +1,55 @@
+/* The reading column stays at the kit's prose measure beside the contents. */
+.legal-notice { margin-bottom: var(--s5); }
+.legal-details { margin-top: var(--s5); }
+.legal-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, var(--measure));
+  gap: var(--s8);
+  align-items: start;
+}
+/* Split the header-to-content space evenly around its hairline. */
+.legal-layout.is-ruled {
+  --intro-gap: var(--s7);
+  margin-top: calc(var(--intro-gap) / 2);
+  padding-top: calc(var(--intro-gap) / 2);
+}
+.legal-text { min-width: 0; overflow-wrap: anywhere; }
+.legal-text section + section {
+  margin-top: var(--s7);
+  padding-top: var(--s6);
+  border-top: 1px solid var(--rule);
+}
+.legal-text .prose { margin-top: var(--s4); }
+.legal-text h2 .num { margin-right: var(--s3); vertical-align: middle; }
+
+.legal-contents {
+  position: sticky;
+  top: var(--s5);
+  max-height: calc(100vh - 2 * var(--s5));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.legal-contents summary { cursor: pointer; }
+.legal-contents ol { list-style: none; margin-top: var(--s3); }
+.legal-contents li + li { border-top: 1px solid var(--rule); }
+.legal-contents a {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--s2);
+  align-items: baseline;
+  padding: var(--s2);
+}
+.legal-contents a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.legal-contents a[aria-current] { color: var(--ink); font-weight: 620; background: var(--focus-wash); }
+.legal-contents a:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 900px) {
+  .legal-layout { grid-template-columns: minmax(0, var(--measure)); gap: var(--s6); }
+  .legal-layout.is-ruled { --intro-gap: var(--s6); }
+  .legal-contents { position: static; max-height: none; overflow: visible; }
+}
+
+@media print {
+  .legal-layout { display: block; }
+  .legal-text h2 { break-after: avoid; }
+}

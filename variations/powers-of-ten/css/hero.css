@@ -1,0 +1,103 @@
+/* The hero: one long sticky stage for the pull-back (home/main.js drives everything on it from scroll position). */
+.track { height: 760vh; }
+body { overflow-x: hidden; }
+
+.copy-hero { left: var(--hpad); right: auto; top: max(calc(10.5 * var(--u)), 17vh); text-align: left; max-width: min(calc(50 * var(--u)), 720px); }
+.copy-hero .clear-box { display: block; padding: 0; }
+.copy-hero h1 {
+  font-size: clamp(40px, calc(5.4 * var(--u)), 108px); line-height: 1.02; font-weight: 680; letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.copy-hero .sub { max-width: 27em; font-size: clamp(16px, calc(1.32 * var(--u)), 28px); line-height: 1.38; margin-top: calc(1.6 * var(--u)); }
+.copy-hero .actions { justify-content: flex-start; margin-top: calc(2.2 * var(--u)); }
+
+/* the reveal: left of the ring on the desk */
+.copy-reveal { left: var(--hpad); top: max(calc(10.5 * var(--u)), 17vh); max-width: min(calc(40 * var(--u)), 600px); visibility: hidden; }
+.copy-reveal h2 {
+  margin: 0; font-weight: 680; letter-spacing: -0.045em; line-height: 1.02; color: #06265c;
+  font-size: clamp(36px, calc(5 * var(--u)), 100px); text-wrap: balance;
+}
+.copy-reveal p { margin: calc(1.4 * var(--u)) 0 0; font-size: clamp(16px, calc(1.32 * var(--u)), 28px); color: #203c70; }
+
+/* the one Approve button, placed on whichever sheet carries it (approve.js) */
+.approve { position: absolute; left: 0; top: 0; z-index: 6; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.scene-on .approve.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.approve button {
+  font: 600 17px/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; height: 46px; min-width: 150px; padding: 0 28px;
+  border-radius: 999px; border: 0; background: var(--verm); color: #fff; cursor: pointer;
+  box-shadow: 0 2px 0 #a8321b; transition: background .15s ease, transform .15s ease;
+}
+.approve button:hover { background: #ee5a3b; }
+.approve button:active { transform: translateY(2px); box-shadow: none; }
+.approve button:focus-visible { outline: 2px solid #0b2660; outline-offset: 3px; }
+.approve.done button { background: #0b2660; box-shadow: 0 2px 0 #06173d; }
+
+/* the scale ruler: an instrument on its own paper plate at the right edge, one stop per station; the station the
+   camera has reached reads in full ink beside the vermilion marker */
+.ruler {
+  position: absolute; right: var(--hpad); top: 50%; height: min(38vh, 310px); transform: translateY(-50%); z-index: 5;
+  display: flex; gap: 14px; opacity: 0; pointer-events: none; padding: 18px 18px 18px 14px;
+  background: rgba(250, 247, 239, 0.95); border: 1px solid rgba(11, 38, 96, 0.2); border-radius: 12px;
+  box-shadow: 0 14px 34px -22px rgba(11, 38, 96, 0.45);
+}
+.ruler-rail { position: relative; width: 2px; height: 100%; background: rgba(11, 38, 96, 0.22); border-radius: 1px; order: 2; }
+.ruler-mark {
+  position: absolute; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--verm);
+  transform: translateY(-50%); box-shadow: 0 0 0 3px rgba(250, 247, 239, 0.95);
+}
+.ruler ol { list-style: none; margin: 0; padding: 0; position: relative; width: 132px; height: 100%; order: 1; }
+.ruler li {
+  position: absolute; right: 0; top: calc(var(--at) * 100%); transform: translateY(-50%);
+  font-size: 13.5px; font-weight: 520; letter-spacing: -0.005em; color: rgba(11, 38, 96, 0.5); white-space: nowrap;
+  transition: color .3s ease, font-weight .3s ease;
+}
+.ruler li.now { color: #06265c; font-weight: 680; }
+.ruler li::after { content: ''; position: absolute; right: -19px; top: 50%; width: 6px; height: 1px; background: rgba(11, 38, 96, 0.4); }
+
+.scroll-cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; z-index: 4; font-size: 13px; font-weight: 550; color: #3d5583; }
+.scroll-cue::after { content: ''; display: block; width: 1px; height: 22px; margin: 8px auto 0; background: currentColor; animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+/* WebGL unavailable: the still frame, and nothing else */
+.no-webgl .approve, .no-webgl .ruler, .no-webgl .scroll-cue, .no-webgl .copy-reveal { display: none; }
+
+/* the review strip: replay buttons for one-shot moments, outside the design; shown only with ?review=1 (close.js) */
+.review[hidden] { display: none; }
+.review {
+  position: fixed; left: 10px; bottom: 10px; z-index: 50; display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(11, 38, 96, 0.25); background: rgba(250, 247, 239, 0.9);
+  color: rgba(11, 38, 96, 0.6); font: 500 11px/1 'Inter', system-ui, sans-serif; opacity: .7; transition: opacity .2s ease;
+}
+.review button {
+  display: none; font: inherit; color: #0b2660; background: none; border: 1px solid rgba(11, 38, 96, 0.3); border-radius: 999px;
+  padding: 5px 9px; cursor: pointer;
+}
+.review:hover, .review:focus-within { opacity: 1; padding-right: 5px; }
+.review:hover button, .review:focus-within button { display: inline-block; }
+.review button:hover { background: #0b2660; color: #f2ecdf; }
+.review button:focus-visible { outline: 2px solid #0b2660; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .track { height: 700vh; }
+  .copy-hero { left: 18px; right: 18px; top: 80px; max-width: none; }
+  .copy-hero h1 { font-size: clamp(34px, 10.4vw, 46px); }
+  .copy-hero .sub { font-size: 15.5px; margin-top: 12px; }
+  .copy-hero .actions { margin-top: 18px; }
+  .copy-reveal { top: 84px; left: 18px; right: 18px; padding: 0; max-width: none; }
+  .copy-reveal h2 { font-size: clamp(30px, 9vw, 42px); }
+  /* the phone: one caption pill at the foot, the stations as dots and the one reached spelled out */
+  .ruler {
+    right: auto; left: 50%; top: auto; bottom: 16px; height: auto; transform: translateX(-50%);
+    padding: 9px 14px; border-radius: 999px; gap: 0;
+  }
+  .ruler-rail { display: none; }
+  .ruler ol { position: static; width: auto; height: auto; display: flex; align-items: center; gap: 7px; }
+  .ruler li {
+    position: static; transform: none; width: 7px; height: 7px; border-radius: 50%; overflow: hidden;
+    font-size: 0; color: transparent; background: rgba(11, 38, 96, 0.25);
+  }
+  .ruler li::after { display: none; }
+  .ruler li.now { width: auto; height: auto; border-radius: 0; background: none; font-size: 14px; color: #06265c; padding: 0 3px; }
+  .approve button { font-size: 16px; height: 44px; min-width: 132px; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }

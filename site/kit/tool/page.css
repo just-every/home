@@ -1,0 +1,32 @@
+/* The generated tool pages (/<slug>/): only places kit components.
+   The tool's colour comes from --tool and --tool-pastel on <body>, set by build/tool-page.mjs. */
+
+.tool-features { list-style: none; }
+.tool-suits { margin-top: var(--s7); max-width: var(--narrow); }
+
+/* the header: a coming-soon tag beside the name; the front window opens the screen viewer */
+.tool-head-id .tag-soon { align-self: center; margin-left: var(--s2); }
+.tool-head .window-glass { display: block; cursor: zoom-in; }
+/* a coming-soon tool's headline is its one-line description: a sentence, set a step smaller and wider */
+.is-upcoming .tool-head .h1 { max-width: 19ch; font-size: clamp(1.9rem, 1.3rem + 1.7vw, 2.7rem); }
+.tool-head .window-glass:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* the film: its poster on the tool's field, playing only when pressed (kit/tool/film.js) */
+.tool-film { margin: 0; padding: clamp(var(--s4), 4vw, var(--s7)); }
+.tool-film .media-frame { max-width: 46rem; margin-inline: auto; }
+.tool-film video { aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-shade); }
+.tool-film-play { position: absolute; left: var(--s4); bottom: var(--s4); box-shadow: var(--edge-ink); }
+.tool-film figcaption { max-width: 46rem; margin: var(--s3) auto 0; font-size: var(--fs-small); color: var(--muted); }
+.tool-film + .tool-gallery { margin-top: var(--s6); }
+
+/* a job's tool name on the tool's own page is a label, not a link */
+span.job-tool { text-decoration: none; }
+.job-visual .screen { cursor: zoom-in; }
+
+.tool-leaving { margin-top: var(--s7); --art-h: 6.5rem; }
+.tool-more-link { margin-top: var(--s6); }
+
+@media (max-width: 760px) {
+  .tool-film { padding: var(--s3); }
+  .tool-head-id { flex-wrap: wrap; }
+}

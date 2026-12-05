@@ -5,6 +5,7 @@
 You need to add these secrets to your GitHub repository:
 
 1. **CLOUDFLARE_API_TOKEN**
+
    - Go to: https://dash.cloudflare.com/profile/api-tokens
    - Click "Create Token"
    - Use template: "Edit Cloudflare Workers"
@@ -33,22 +34,26 @@ You need to add these secrets to your GitHub repository:
 ## Workflows
 
 ### deploy-production.yml
+
 - **Triggers on**: Push to main branch
 - **Actions**:
   1. Checks for changes in public/video, public/images, or public/docs
   2. Uploads changed assets to R2
-  3. Builds the Next.js application
-  4. Deploys to Cloudflare Workers
+  3. Builds dist/ and the Worker (`npm run build:cloudflare`)
+  4. Deploys to Cloudflare Workers and purges the zone cache
 
 ### Manual Deployment
+
 You can also trigger deployment manually:
+
 1. Go to Actions tab
 2. Select "Deploy Production"
 3. Click "Run workflow"
 
 ## Local Testing
+
 To test the build locally:
+
 ```bash
-npm run build:open-next
-./scripts/post-build-cleanup.sh
+npm run build:cloudflare
 ```

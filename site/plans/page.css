@@ -1,0 +1,24 @@
+/* Pricing summary and comparison layout. */
+
+.pricing-summary { margin-top: var(--s6); }
+.pricing-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.billing { display: block; margin-top: var(--s2); }
+
+@media (max-width: 900px) {
+  .pricing-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 761px) {
+  .plan-comparison { table-layout: fixed; }
+  .plan-comparison col:first-child { width: 16%; }
+}
+
+@media (max-width: 760px) {
+  .plan-start td + td { margin-top: var(--s4); }
+  .plan-start td > :first-child { margin-top: var(--s2); }
+}
+
+.plan-art { width: auto; height: 6.75rem; margin-bottom: var(--s3); }
