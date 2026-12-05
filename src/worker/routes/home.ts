@@ -17,7 +17,8 @@ const DROPPED = [
 /**
  * Whether a new cookie's count may be taken: the assignment count is rate
  * limited per address (RATE_LIMITER), so a script cannot pad an arm. Over the
- * limit, the page is served with no cookie and the next visit tries again. A
+ * limit, the page is served, the cookie is left as it was and the next visit
+ * tries again. A
  * limiter that fails is logged and does not hold the visitor back.
  */
 async function admitted(
@@ -42,8 +43,8 @@ async function admitted(
  * (built with absolute addresses and control's head, so it works at either
  * and reads the same to search engines). A cookie is set only on a GET whose
  * count is admitted, and its count ('assigned' or 'forced') is written after
- * the answer, never failing the page; a HEAD or a rate-limited first visit
- * gets the page and no cookie. A prefetch or prerender is a GET like any
+ * the answer, never failing the page; a HEAD or a rate-limited visit gets
+ * the page and keeps whatever cookie it had. A prefetch or prerender is a GET like any
  * other. The answer is private and never stored, so no cache hands one visitor's
  * arm to another.
  */

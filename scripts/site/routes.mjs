@@ -26,6 +26,10 @@ export const MOVED = [
   ...['beacon', 'relay', 'ferry', 'lily', 'brook', 'delta', 'barrow', 'linen'].map(
     slug => [`/${slug}`, '/tools/']
   ),
+  // The talk page's first address (live 5 Dec 2026, on the first QR code) and
+  // its address typed without the hyphen.
+  ['/sydney', '/aie-sydney/'],
+  ['/aiesydney', '/aie-sydney/'],
   // Sign-up addresses: the product takes people from its waitlist (Dec 2026).
   ['/join', '/waitlist/'],
   // The 2025 site, removed 12 Dec 2025.

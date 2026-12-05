@@ -20,7 +20,7 @@ export const ARM_PAGES = 'h';
 export const CONTROL = 'control';
 
 /** Pages reached only by an address handed out in person (the talk's QR code): noindex, and not in the sitemap. */
-export const UNLISTED = new Set(['sydney/']);
+export const UNLISTED = new Set(['aie-sydney/']);
 export const readAbConfig = () => JSON.parse(readFileSync(ARMS_FILE, 'utf8'));
 export const readArms = () => readAbConfig().weights;
 

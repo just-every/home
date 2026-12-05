@@ -13,11 +13,10 @@ import { joinWaitlist } from '@/server/waitlist/service';
 /**
  * POST { email, company?, code?, page?, website (honeypot), utm_source?,
  * utm_medium?, utm_campaign?, utm_content?, utm_term?, gclid?, gbraid?,
- * wbraid?, ab_forced?, ab_arm? } -> 201 (new address) or 200 (already on the
- * list) { ok, priority, invite: 'none' | 'accepted' | 'unknown', returning }.
- * The arm comes from the je_arm cookie, or from the page for a tab that
- * landed on ?v= (signupArm); public/js/ab.js adds the ad parameters and
- * ab_forced/ab_arm. A new address with an arm counts as its arm's signup
+ * wbraid? } -> 201 (new address) or 200 (already on the list) { ok,
+ * priority, invite: 'none' | 'accepted' | 'unknown', returning }. The arm and
+ * whether it is forced come from the je_arm cookie (signupArm);
+ * public/js/ab.js adds the ad parameters. A new address with an arm counts as its arm's signup
  * (forced_signup when forced), after the answer: a saved sign-up is never
  * reported as a failure.
  */
@@ -29,7 +28,7 @@ export async function waitlist(
 ): Promise<Response> {
   try {
     const body = await readJsonObject(request);
-    const { arm, forced } = signupArm(ab, request, body);
+    const { arm, forced } = signupArm(ab, request);
     const joined = await joinWaitlist(env, body, clientAddress(request), {
       arm,
       forced,

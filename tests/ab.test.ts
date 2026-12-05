@@ -98,7 +98,7 @@ after(async () => {
   await proxy.dispose();
 });
 
-test('home: a browser holds a counted arm or none; ?v= is forced and counted apart; a stored arm sticks whatever its weight; crawlers are served alike and never stored', async () => {
+test('home: a browser holds a counted arm or none; ?v= locks any browser to its arm, counted apart; a stored arm sticks whatever its weight; crawlers are served alike and never stored', async () => {
   const seen = new Map<string, number>();
   for (let i = 0; i < 300; i += 1) {
     const first = await visit('/');
@@ -125,14 +125,18 @@ test('home: a browser holds a counted arm or none; ?v= is forced and counted apa
   const kept = await visit('/', { cookie: 'je_arm=dropped' });
   assert.deepEqual([kept.arm, kept.stored], ['dropped', null]);
 
-  // ?v= on a browser with no arm: forced from then on, never the experiment's.
+  // ?v= locks the browser to its arm, whatever it held: forced from then on,
+  // never the experiment's again; a plain cookie's 'assigned' is kept.
   const forced = await visit('/?v=gamma');
   assert.deepEqual([forced.arm, forced.stored], ['gamma', 'f.gamma']);
   const back = await visit('/', { cookie: 'je_arm=f.gamma' });
   assert.deepEqual([back.arm, back.stored], ['gamma', null]);
-  // ?v= on a browser in the experiment: shown, its own arm untouched.
-  const peek = await visit('/?v=gamma', { cookie: 'je_arm=alpha' });
-  assert.deepEqual([peek.arm, peek.stored], ['gamma', null]);
+  const again = await visit('/?v=gamma', { cookie: 'je_arm=f.gamma' });
+  assert.deepEqual([again.arm, again.stored], ['gamma', null]);
+  const plain = await visit('/?v=gamma', { cookie: 'je_arm=alpha' });
+  assert.deepEqual([plain.arm, plain.stored], ['gamma', 'f.gamma']);
+  const moved = await visit('/?v=beta', { cookie: 'je_arm=f.gamma' });
+  assert.deepEqual([moved.arm, moved.stored], ['beta', 'f.beta']);
   const unknown = await visit('/?v=nope', { cookie: 'je_arm=alpha' });
   assert.deepEqual([unknown.arm, unknown.stored], ['alpha', null]);
   const malformed = await visit('/', { cookie: 'je_arm=f.nope' });
@@ -172,7 +176,10 @@ test('home: a browser holds a counted arm or none; ?v= is forced and counted apa
       .reduce((total, row) => total + row.n, 0);
   assert.deepEqual(
     rows.filter(row => row.measure === 'forced'),
-    [{ arm: 'gamma', measure: 'forced', n: 1 }]
+    [
+      { arm: 'beta', measure: 'forced', n: 1 },
+      { arm: 'gamma', measure: 'forced', n: 2 },
+    ]
   );
   assert.equal(sum('assigned'), 1 + 1 + 10, 'one per plain cookie set');
 });
@@ -296,19 +303,9 @@ test('waitlist: a sign-up carries its arm, forced flag and ad parameters, and co
     (await join({ email: 'ann@example.com' }, 'je_arm=control')).status,
     200
   );
-  // A browser that came by ?v= (f. cookie) is forced, whatever the tab sends.
+  // A browser locked by ?v= (f. cookie) is forced, and keeps its landing's ad.
   assert.equal(
-    (await join({ email: 'fay@example.com' }, 'je_arm=f.gamma')).status,
-    201
-  );
-  // A ?v= tab in a browser assigned beta: forced, on the arm it was shown.
-  assert.equal(
-    (
-      await join(
-        { email: 'gil@example.com', ab_forced: true, ab_arm: 'alpha' },
-        'je_arm=beta'
-      )
-    ).status,
+    (await join({ email: 'fay@example.com', ...ad }, 'je_arm=f.gamma')).status,
     201
   );
   // Ad fields never cost a sign-up: not text is dropped, too long is cut.
@@ -329,7 +326,7 @@ test('waitlist: a sign-up carries its arm, forced flag and ad parameters, and co
     `SELECT email, arm, ab_forced, utm_source, utm_medium, utm_campaign, gclid,
             length(gbraid) AS gbraid, wbraid
        FROM waitlist
-      WHERE email IN ('ann@example.com', 'bo@example.com', 'fay@example.com', 'gil@example.com')
+      WHERE email IN ('ann@example.com', 'bo@example.com', 'fay@example.com')
       ORDER BY email`
   ).all();
   const none = {
@@ -350,11 +347,9 @@ test('waitlist: a sign-up carries its arm, forced flag and ad parameters, and co
       gbraid: 200,
       wbraid: 'w1',
     },
-    { email: 'fay@example.com', arm: 'gamma', ab_forced: 1, ...none },
-    { email: 'gil@example.com', arm: 'alpha', ab_forced: 1, ...none },
+    { email: 'fay@example.com', arm: 'gamma', ab_forced: 1, ...none, ...ad },
   ]);
   assert.deepEqual(await counts(), [
-    { arm: 'alpha', measure: 'forced_signup', n: 1 },
     { arm: 'beta', measure: 'signup', n: 1 },
     { arm: 'gamma', measure: 'forced_signup', n: 1 },
   ]);

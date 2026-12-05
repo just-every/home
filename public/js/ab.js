@@ -2,11 +2,9 @@
 // every page by scripts/site/head.mjs; the pages themselves are not edited.
 // - On every page: the ad parameters of the address a visitor lands on (utm_*, gclid, gbraid, wbraid) are kept for
 //   this tab in sessionStorage, never a cookie, and added to a waitlist sign-up (POST /api/waitlist), so a sign-up
-//   can be tied to the ad that brought it. A landing on /?v=<arm> marks the tab forced (sessionStorage too): its
-//   sign-up is sent with ab_forced and the arm the page showed (ab_arm), and it sends no measures, so a browser in
-//   the experiment that opens a ?v= link keeps its own arm and counts clean. (A browser that first came by ?v= holds
-//   an f.<arm> cookie, and the Worker keeps all it does out of the experiment.) The kit's form posts a fixed body, so
-//   this is added at fetch, for that one request.
+//   can be tied to the ad that brought it. The kit's form posts a fixed body, so this is added at fetch, for that one
+//   request. Whether a browser is in the experiment is the Worker's to decide, from the je_arm cookie alone: a /?v=
+//   landing locks it to an f.<arm> cookie, and the Worker keeps all it does out of the experiment.
 // - On the homepage (an arm served at /, named by <meta name="ab-arm">), once the page is visible (not
 //   prerendering): one view; the first use of the hero's main control ([data-ab-hero]: a click or tap on it, typing
 //   or choosing in it, Enter or Space on it, or a mouse or pen drag of 12px that starts in it; never a touch scroll);
@@ -17,7 +15,6 @@
 // Measurement never gets in the visitor's way: every failure is dropped.
 const AD_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid'];
 const AD_STORE = 'je-ad';
-const FORCED_STORE = 'je-ab-forced';
 const DRAG = 12;
 const HIDDEN_SEND_AFTER = 60_000;
 const send = window.fetch.bind(window);
@@ -31,14 +28,11 @@ function keepLanding() {
     if (value) found[key] = value.slice(0, 200);
   }
   if (Object.keys(found).length) sessionStorage.setItem(AD_STORE, JSON.stringify(found));
-  if (location.pathname === '/' && arm && params.get('v') === arm) sessionStorage.setItem(FORCED_STORE, arm);
 }
 
 function attribution() {
   const stored = JSON.parse(sessionStorage.getItem(AD_STORE) || '{}');
-  const ad = stored && typeof stored === 'object' ? stored : {};
-  const forced = sessionStorage.getItem(FORCED_STORE);
-  return forced ? { ...ad, ab_forced: true, ab_arm: forced } : ad;
+  return stored && typeof stored === 'object' ? stored : {};
 }
 
 function attributeSignups() {
@@ -186,7 +180,7 @@ function whenVisible(start) {
 for (const step of [
   keepLanding,
   attributeSignups,
-  () => arm && location.pathname === '/' && !sessionStorage.getItem(FORCED_STORE) && whenVisible(count),
+  () => arm && location.pathname === '/' && whenVisible(count),
 ]) {
   try {
     step();

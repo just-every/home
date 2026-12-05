@@ -4,10 +4,12 @@ import { isArm, pickArm, type AbConfig } from './arms';
 /**
  * The first-party cookie holding a browser's arm, and nothing else: `<id>`
  * for a browser assigned at random (in the experiment), `f.<id>` for one
- * first given its arm by ?v=<id> (kept out of it for as long as it holds the
- * cookie). One rule holds throughout: a browser has a counted 'assigned' if
- * and only if it holds a plain `<id>` cookie. An unknown or malformed value
- * is no cookie.
+ * locked to its arm by ?v=<id> (kept out of it for as long as it holds the
+ * cookie). One rule holds throughout: a cookie is set only with its count,
+ * one 'assigned' for each plain `<id>` and one 'forced' for each `f.<id>`, and
+ * no count is ever taken back. A plain cookie may become `f.` (leaving the
+ * experiment, its 'assigned' kept); an `f.` cookie never becomes plain. An
+ * unknown or malformed value is no cookie.
  */
 export const ARM_COOKIE = 'je_arm';
 const ARM_COOKIE_DAYS = 90;
@@ -24,7 +26,7 @@ export interface Assignment {
   /**
    * A cookie to set, and the measure that must be counted with it
    * ('assigned' for `<id>`, 'forced' for `f.<id>`); null when the browser
-   * keeps what it holds, is a crawler, or is shown a ?v= arm over its own.
+   * keeps what it holds or is a crawler.
    */
   store: { value: string; measure: 'assigned' | 'forced' } | null;
 }
@@ -47,10 +49,9 @@ export function storedArm(
 
 /**
  * The arm a request for / is shown, and what to store.
- * - ?v=<arm> (a known arm) shows that arm. A browser with no arm is stored
- *   `f.<arm>` (forced from then on); one already forced moves to `f.<arm>`;
- *   one assigned at random keeps its cookie untouched (its tab is marked
- *   forced by public/js/ab.js).
+ * - ?v=<arm> (a known arm) shows that arm and locks the browser to it,
+ *   whatever it held (none, `<id>` or `f.<other>`): it is stored `f.<arm>`
+ *   and forced from then on. One already holding `f.<arm>` keeps it.
  * - Otherwise a stored arm sticks, whatever its weight now, and a browser
  *   with none gets an arm at random by weight, stored as `<arm>`.
  * - Crawlers are served the same way and never stored.
@@ -61,13 +62,13 @@ export function assign(config: AbConfig, request: Request): Assignment {
   const asked = new URL(request.url).searchParams.get('v');
 
   if (isArm(config, asked)) {
-    const moves = !stored || (stored.forced && stored.arm !== asked);
+    const locked = stored?.forced && stored.arm === asked;
     return {
       arm: asked,
       store:
-        moves && !automated
-          ? { value: `${FORCED_PREFIX}${asked}`, measure: 'forced' }
-          : null,
+        locked || automated
+          ? null
+          : { value: `${FORCED_PREFIX}${asked}`, measure: 'forced' },
     };
   }
   if (stored) return { arm: stored.arm, store: null };
@@ -86,23 +87,11 @@ export function armCookie(value: string, secure: boolean): string {
   ].join('; ');
 }
 
-/**
- * A sign-up's arm and whether it is forced. A tab public/js/ab.js marked
- * forced (a ?v= landing) sends ab_forced and the arm its page showed
- * (ab_arm): the sign-up is forced, on that arm when it is one. Otherwise the
- * cookie decides: `f.<id>` is forced, `<id>` is the experiment's.
- */
+/** A sign-up's arm and whether it is forced, from the cookie: `f.<id>` is forced, `<id>` is the experiment's. */
 export function signupArm(
   config: AbConfig,
-  request: Request,
-  body: Record<string, unknown>
+  request: Request
 ): { arm: string | null; forced: boolean } {
   const stored = storedArm(config, request);
-  if (body.ab_forced === true) {
-    return {
-      arm: isArm(config, body.ab_arm) ? body.ab_arm : (stored?.arm ?? null),
-      forced: true,
-    };
-  }
   return { arm: stored?.arm ?? null, forced: stored?.forced ?? false };
 }

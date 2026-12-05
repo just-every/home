@@ -36,23 +36,43 @@ sticks whatever its weight: weight decides new assignments only, so an arm set
 to 0 gets no new visitors and keeps the ones it has. `/` is
 `Cache-Control: private, no-store`.
 
-One rule keeps the counts clean: a browser has a counted `assigned` if and
-only if it holds a plain `je_arm=<id>` cookie. A cookie is set only on a GET
-whose count is admitted (prefetch and prerender included); a HEAD, or a first
-visit over the assignment rate limit (10 a minute per address), gets the page
-and no cookie, and its next visit is assigned. An unknown or malformed value
-is no cookie.
+One rule keeps the counts clean: a cookie is set only with its count, one
+`assigned` for each plain `je_arm=<id>` and one `forced` for each
+`je_arm=f.<id>`, and no count is ever taken back. A plain cookie may become
+`f.` (the browser leaves the experiment and its `assigned` stays); an `f.`
+cookie never becomes plain. A cookie is set only on a GET whose count is
+admitted (prefetch and prerender included); a HEAD, or a visit over the
+assignment rate limit (10 cookies a minute per address), gets the page and
+keeps whatever cookie it had (one with none is assigned on its next visit).
+An unknown or malformed value is no cookie.
 
-`/?v=<id>` shows that arm (an unknown id is ignored), outside the experiment:
+`/?v=<id>` (a known arm; an unknown id is ignored) locks the browser to that
+arm: it is stored `je_arm=f.<id>` for 90 days whatever it held before (no
+cookie, a plain one, or another arm's `f.`), and from then on every visit to
+`/`, in any tab, with or without `?v=`, shows that arm. A later
+`/?v=<other>` moves the lock. A locked browser is outside the experiment:
+the Worker reads the cookie, so all it does counts only as `forced` and
+`forced_signup`, and its sign-ups are stored with `ab_forced = 1`. A
+`?v=` visit that sets no cookie (cookies blocked, or over the rate limit:
+opening more than ten of these links in a minute from one address does it)
+shows the arm for that page only and is judged by whatever cookie the browser
+already holds. Use these links to land an ad or a campaign on one homepage;
+`utm_*`, `gclid`, `gbraid` and `wbraid` added to them still reach the
+waitlist row:
 
-- A browser with no arm is stored `je_arm=f.<id>` and is forced from then on:
-  everything it does, in any tab, counts only as `forced` and
-  `forced_signup` (the Worker reads the cookie), and its sign-ups are stored
-  with `ab_forced = 1`. An ad landing on `?v=` gets the same page on every
-  visit. An `f.` cookie never becomes a plain one.
-- A browser already in the experiment keeps its cookie and its arm. Only that
-  tab is forced (sessionStorage): it sends no measures, and a sign-up from it
-  is forced on the arm the tab showed.
+- https://justevery.com/?v=control
+- https://justevery.com/?v=night-shift
+- https://justevery.com/?v=your-name
+- https://justevery.com/?v=powers-of-ten
+- https://justevery.com/?v=the-fold
+- https://justevery.com/?v=stop-paying-rent
+- https://justevery.com/?v=quiet-room
+- https://justevery.com/?v=hand-it-over
+- https://justevery.com/?v=one-take
+- https://justevery.com/?v=rain-room
+- https://justevery.com/?v=blank-week
+- https://justevery.com/?v=one-yes
+- https://justevery.com/?v=draws-itself
 
 Crawlers and link previewers (named crawlers and tools, never a phone model
 such as CUBOT) are served like anyone else, an arm at random, but get no
@@ -77,8 +97,8 @@ status; `/h/<id>/` stays `noindex` by header.
   deepest section reached (Chrome holds it with `fetchLater` and sends it when
   the page is left or closed or after a minute hidden; other browsers send it
   the first time the page is hidden). At most four counts per view. It keeps
-  the landing address's `utm_*`, `gclid`, `gbraid` and `wbraid`, and a `?v=`
-  tab's forced flag, in sessionStorage and adds them to a waitlist sign-up.
+  the landing address's `utm_*`, `gclid`, `gbraid` and `wbraid` in
+  sessionStorage and adds them to a waitlist sign-up.
 - D1 keeps counts only (`ab_counts`: day, arm, measure, count; one row write
   per count), and each waitlist row its arm, forced flag and ad parameters
   (migration 0007). Counting never fails a page or a sign-up: it happens after
@@ -104,7 +124,7 @@ status; `/h/<id>/` stays `noindex` by header.
 2. Set the waitlist's invite codes: `npx wrangler secret put
 WAITLIST_INVITE_CODES` (comma separated; the command replaces the whole
    list, so type every code that should keep working). The talk page
-   `/sydney/` (unlisted: noindex, not in the sitemap, `UNLISTED` in
+   `/aie-sydney/` (unlisted: noindex, not in the sitemap, `UNLISTED` in
    `scripts/site/paths.mjs`) sends the code in its hidden field; without that
    code in the secret its sign-ups join the ordinary queue.
 3. Then merge to `main`, which deploys.

@@ -7,8 +7,9 @@
  * (a view used the hero's control), cta (a view clicked a way to the
  * waitlist), depth:NN (a view's deepest section was the page's NNth, from
  * 00) and signup (a new address on the waitlist). Kept out of it: forced (a
- * browser given the arm by ?v=) and forced_signup (a new address that joined
- * in a ?v= session). Each write is one row.
+ * browser locked to the arm by ?v=, once each time its lock is set or moved)
+ * and forced_signup (a new address that joined from a locked browser). Each
+ * write is one row.
  */
 export type Measure =
   | 'assigned'
