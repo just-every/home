@@ -1,6 +1,6 @@
 # Token count
 
-The footer's "Made with care and N tokens." is measured, not estimated: these scripts
+The About page's "Made with care and N tokens." is measured, not estimated: these scripts
 read the Claude Code and Codex session logs on the owner's machines, count
 every API call once, and publish the total for the products to D1. The page
 counts on from the newest measurement at its measured rate
@@ -78,7 +78,7 @@ merged.
 
 `lib/scope.mjs` classifies each call by its working directory:
 
-- `products` (the footer): `~/www/runeditrun` (seeds, worktrees, site),
+- `products` (the About page): `~/www/runeditrun` (seeds, worktrees, site),
   `~/www/rer-consolidation`, `~/www/rer-fleet`, `~/www/review`,
   `~/www/happytohelp*`, `~/www/just-every/home*` (this site), the same under
   m1-runner's `~/dev`, and Claude Code scratchpads of sessions started in any
@@ -94,7 +94,7 @@ output), the same without cache reads, output only, by tool and machine, its
 first and last call, and its rate over the last 7 days. The machine is the one
 the cwd belongs to (m1-runner's homes hold copies of Mac sessions).
 
-The footer shows tokens processed. Cache reads are most of it (over 95%): every
+The page shows tokens processed. Cache reads are most of it (over 95%): every
 call re-reads the conversation so far, and both providers meter those tokens
 (OpenAI's `total_tokens` includes cached input). It is the work the models
 did, not the amount of text written; output alone is well under 1%.

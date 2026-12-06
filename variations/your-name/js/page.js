@@ -10,11 +10,9 @@ import { setupCredits } from './credits.js';
 import { setupClose } from './close.js';
 import { scrollParts } from './scroll.js';
 import { setupNav } from './nav.js';
-import { initFootTokens } from '/kit/js/tokens.js';
 
 setupNav();
 const close = setupClose();
-initFootTokens();
 setupTabs();
 const decision = setupDecision();
 scrollParts([setupSupport(), setupShred(), setupOwn(), setupCredits()]);

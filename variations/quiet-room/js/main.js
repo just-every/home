@@ -8,7 +8,6 @@ import { setupRuns } from './runs.js';
 import { setupClose } from './close.js';
 import { DEFS } from './desk-art.js';
 import { initWaitlists } from '/kit/js/waitlist.js';
-import { initFootTokens } from '/kit/js/tokens.js';
 
 document.body.insertAdjacentHTML('afterbegin', DEFS);
 const q = new URLSearchParams(location.search);
@@ -25,7 +24,6 @@ Promise.resolve(startRoom()).then(() => { window.__ready = true; });
 window.__room = ROOM;
 
 initWaitlists();
-initFootTokens();
 const closer = setupClose();
 // the Review pill is a reviewer's aid: it shows only with ?review=1
 document.getElementById('review').hidden = q.get('review') !== '1';

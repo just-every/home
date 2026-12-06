@@ -1,6 +1,6 @@
 /**
- * The footer's "Made with care and N tokens.": the contract of GET /api/tokens and the
- * live count the page derives from it. Shared by the route and the footer.
+ * The About page's "Made with care and N tokens.": the contract of GET /api/tokens and the
+ * live count the page derives from it. Shared by the route and the page.
  */
 
 /** GET /api/tokens 200: the newest measured snapshot. */
@@ -13,7 +13,7 @@ export interface TokenSnapshot {
   measuredAt: string;
 }
 
-/** What the footer says while the count is live. */
+/** What the page says while the count is live. */
 export const TOKENS_EXPLAINED =
   'Claude and Codex tokens spent building these products, measured from our own session logs and updated every few days.';
 
