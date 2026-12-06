@@ -1,5 +1,4 @@
-// Pointer and clicks: parallax, analytic desk picking on the drum (no per-instance raycast),
-// pinging any desk, and dropping sheets into a tray. Approve and reject are real buttons (controls.js).
+// Pointer and clicks: parallax, analytic desk picking on the drum (no per-instance raycast), and pinging any desk.
 import * as THREE from 'three';
 import { W, twistAt, districtOf, wrapS, sOf, phiOf } from './world.js';
 
@@ -54,15 +53,11 @@ function pickFloorBox(ray, twist){
     const z = W.Z0 - row * W.SPZ;
     if (z > o.z + 2) continue;
     if ((o.z - z - 1.2) / -d.z > best) break;     // rows further than the best hit cannot win
-    const own = row === 0;
     for (const col of FLOOR_COLS){
-      const isOwn = own && col === 0;
       const s = wrapS(col * W.SPS) + twistAt(twist, z);
       if (Math.abs(phiOf(s)) > 1e-3) continue;      // twisted off the level floor: the surface pick handles it
       const x = s + W.SOFF;
-      const hx = isOwn ? 0.95 * W.OWN : FOOT[0], hz = isOwn ? 0.65 * W.OWN : FOOT[1];
-      const top = isOwn ? W.DESK_TOP * W.OWN : W.DESK_TOP * DESK_H;
-      _lo.set(x - hx, -W.RW, z - hz); _hi.set(x + hx, -W.RW + top, z + hz);
+      _lo.set(x - FOOT[0], -W.RW, z - FOOT[1]); _hi.set(x + FOOT[0], -W.RW + W.DESK_TOP * DESK_H, z + FOOT[1]);
       const t = rayBox(o, d, _lo, _hi);
       if (t < best){ best = t; hit = _hitBox; hit.col = col; hit.row = row; hit.dist = t; }
     }
@@ -109,10 +104,9 @@ export function pickDesk(ray, twist){
   return _hitSurf;
 }
 
-export function setupInteraction({ canvas, camera, desk, shared, getTime }){
-  const st = { px: 0, py: 0, tx: 0, ty: 0, mouse: new THREE.Vector2(), has: false, hover: null, overSheet: false, overTray: -1, pin: null };
+export function setupInteraction({ canvas, camera, shared, getTime, inHall }){
+  const st = { px: 0, py: 0, tx: 0, ty: 0, mouse: new THREE.Vector2(), has: false, hover: null, pin: null };
   const ray = new THREE.Raycaster();
-  const hits = [], vis = [];
 
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
@@ -121,15 +115,10 @@ export function setupInteraction({ canvas, camera, desk, shared, getTime }){
   });
   canvas.addEventListener('pointerleave', () => { st.has = false; st.tx = 0; st.ty = 0; });
 
+  // desks can be picked only while the camera is inside the hall (from outside, the ray would meet the drum's back)
   function probe(){
+    if (!inHall()){ st.hover = null; return; }
     ray.setFromCamera(st.mouse, camera);
-    hits.length = 0;
-    st.overSheet = desk.waiting.visible && ray.intersectObject(desk.waiting, false, hits).length > 0;
-    st.overTray = -1;
-    vis.length = 0;
-    for (const t of desk.trays) if (t.visible && t.scale.y > 0.5) vis.push(t);
-    hits.length = 0;
-    if (vis.length && ray.intersectObjects(vis, false, hits).length) st.overTray = hits[0].object.userData.tray;
     st.hover = pickDesk(ray.ray, shared.uTwist.value);
   }
 
@@ -138,7 +127,6 @@ export function setupInteraction({ canvas, camera, desk, shared, getTime }){
     st.mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     probe();
     const time = getTime();
-    if (st.overTray >= 0){ desk.burst(st.overTray, time); return; }
     if (st.hover){
       shared.uPing.value.set(st.hover.col, st.hover.row, time, 0);
       st.pin = { ...st.hover, until: time + 3 };
@@ -151,10 +139,10 @@ export function setupInteraction({ canvas, camera, desk, shared, getTime }){
       const k = 1 - Math.exp(-dt * 3);
       st.px += (st.tx - st.px) * k;
       st.py += (st.ty - st.py) * k;
-      if (st.has) probe(); else { st.hover = null; st.overSheet = false; st.overTray = -1; }
+      if (st.has) probe(); else st.hover = null;
       const h = st.hover;
       shared.uHover.value.set(h ? h.col : -9, h ? h.row : -9, h ? 1 : 0);
-      canvas.style.cursor = st.overTray >= 0 ? 'pointer' : h ? 'crosshair' : 'default';
+      canvas.style.cursor = h ? 'crosshair' : 'default';
       if (st.pin && time > st.pin.until) st.pin = null;
     },
   };

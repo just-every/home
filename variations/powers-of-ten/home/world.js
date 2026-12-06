@@ -2,9 +2,9 @@
 // ~40k sheets advected along lanes, and the drum surface itself. One engraving material family.
 import * as THREE from 'three';
 import { builder, box, cylinder, toGeometry, sheet } from './geometry.js';
-import { deskVert, objVert, logoVert } from './shaders.js';
+import { deskVert, logoVert } from './shaders.js';
 import { drumVert, laneVert, railVert } from './shaders-lane.js';
-import { DESK_MODE } from './district-data.js';
+import { DESK_MODE, COLUMN_DISTRICT } from './district-data.js';
 import { inkFrag } from './inkfrag.js';
 import { buildMarkAtlas } from './marks.js';
 import { RUN } from './colour-glsl.js';
@@ -12,9 +12,9 @@ import { RING } from './ring-math.js';
 
 export const W = {
   F: 13, RW: 12, SOFF: 6, COLS: 45, ROWS: 280, SPZ: 3.0, Z0: -3.8, NEAR_ROWS: 110,
-  DESK_TOP: 0.78, LANE_X: -0.35, LANE_H: 1.03, OWN: 1.8,
+  DESK_TOP: 0.78, LANE_X: -0.35, LANE_H: 1.03,
   PER_LANE: 1000, SHEET_SP: 0.84, Z_START: 10, LANE_SPEED: 0.9, SEG_LEN: 26,
-  DISTRICTS: 9, DCOLS: 5, SHEET_W: 0.52, SHEET_D: 0.66,
+  SHEET_W: 0.52, SHEET_D: 0.66,
 };
 // the drum's cross-section is a stadium: a level floor 2F wide, walls of radius RW that close overhead
 W.PER = 4 * W.F + 2 * Math.PI * W.RW;
@@ -36,33 +36,28 @@ export function makeUniforms(){
     uCols: { value: W.COLS }, uSpZ: { value: W.SPZ },
     uZ0: { value: W.Z0 }, uRows: { value: W.ROWS }, uTwist: { value: TWIST_MAX }, uSpS: { value: W.SPS },
     uHover: { value: new THREE.Vector3(-9, -9, 0) }, uPing: { value: new THREE.Vector4(-9, -9, -99, 0) },
-    uRingFront: { value: -1 }, uRingAmp: { value: 0 }, uRailPx: { value: 1.3 },
-    uLaneT: { value: 0 }, uYourT: { value: 0 }, uSp: { value: W.SHEET_SP }, uLaneLen: { value: W.LANE_LEN },
+    uRailPx: { value: 1.3 },
+    uLaneT: { value: 0 }, uSp: { value: W.SHEET_SP }, uLaneLen: { value: W.LANE_LEN },
     uZStart: { value: W.Z_START }, uSpeed: { value: W.LANE_SPEED }, uLaneX: { value: W.LANE_X },
-    uLaneH: { value: W.LANE_H }, uDeskTop: { value: W.DESK_TOP }, uOwn: { value: W.OWN },
+    uLaneH: { value: W.LANE_H }, uDeskTop: { value: W.DESK_TOP },
     uPaper: { value: hex(PALETTE.paper) }, uSheetPaper: { value: hex(PALETTE.sheet) },
     uInk: { value: hex(PALETTE.ink) }, uInkDeep: { value: hex(PALETTE.deep) }, uVerm: { value: hex(PALETTE.verm) },
     uLight: { value: new THREE.Vector3(-0.16, 0.9, 0.24) },
     uPitch: { value: 3.4 }, uFadeDist: { value: 115 }, uRes: { value: new THREE.Vector2(1, 1) },
     uClearRect: { value: new THREE.Vector4(0, 0, 0, 0) }, uClearAmt: { value: 0 }, uClearLift: { value: 0.55 }, uNavBand: { value: 100 },
-    uTrays: { value: 0 },   // how far the policy trays have risen (desk.js)
-    uYourCut: { value: 1e4 },   // your lane's sheets past this axial z are not drawn (desk.js)
-    uTint: { value: 0 }, uLocal: { value: new THREE.Vector4(-1, 0, 0, 0) }, uCone: { value: 1 }, uReveal: { value: 1e4 },
-    uVP: { value: new THREE.Vector2(0, 0) }, uFocal: { value: 1000 },
-    uFocus: { value: new THREE.Vector2(-9, 0) },   // ?tool=<slug>: (column, amount), set by focus.js; 0 = off
+    uTint: { value: 0 }, uReveal: { value: 1e4 },
     uRuns: { value: Array.from({ length: RUN.slots }, () => new THREE.Vector4(-1, -1, 0, 0)) },   // the colour runs (colour-run.js)
     uRunCols: { value: Array.from({ length: Math.ceil(RUN.slots / 4) }, () => new THREE.Vector4(-9, -9, -9, -9)) },
     uRunRows: { value: new THREE.Vector2(1e9, -1e9) },   // the nearest and furthest row any run covers (colour-run.js)
-    uKeep: { value: 0 },
     uRingR: { value: RING.R }, uGround: { value: RING.G },   // the ring every flat point is wrapped round (ring-math.js)
-    uHop: { value: 0 }, uAir: { value: 1 },
+    uAir: { value: 1 },
   };
 }
 
 export function inkMaterial(shared, vertexShader, own = {}, opts = {}){
   return new THREE.ShaderMaterial({
     vertexShader, fragmentShader: inkFrag,
-    uniforms: { ...shared, uVermOn: { value: 0 }, uLaneSheet: { value: 0 }, ...own },
+    uniforms: { ...shared, uLaneSheet: { value: 0 }, ...own },
     defines: opts.defines || {},
     side: opts.side ?? THREE.FrontSide,
     transparent: !!opts.transparent,
@@ -265,11 +260,7 @@ export function deskAnchor(col, row, h, twist, target = new THREE.Vector3()){
   return drumPoint(wrapS(col * W.SPS) + twistAt(twist, z), h, z, target);
 }
 
-// nine districts of five columns, your lane at the centre of district 0 (mirrors districtOf in glsl-common.js)
+// the department a column's tool serves (mirrors districtOf in glsl-common.js)
 export function districtOf(col){
-  const d = Math.floor((col + 0.5 * W.DCOLS) / W.DCOLS);
-  return ((d % W.DISTRICTS) + W.DISTRICTS) % W.DISTRICTS;
+  return COLUMN_DISTRICT[((Math.floor(col + 0.5) % W.COLS) + W.COLS) % W.COLS];
 }
-export { DISTRICTS } from './district-data.js';
-
-export { objVert };

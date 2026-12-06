@@ -1,5 +1,5 @@
 /* The hero: one long sticky stage for the pull-back (home/main.js drives everything on it from scroll position). */
-.track { height: 760vh; }
+.track { height: 700vh; }
 body { overflow-x: hidden; }
 
 .copy-hero { left: var(--hpad); right: auto; top: max(calc(10.5 * var(--u)), 17vh); text-align: left; max-width: min(calc(50 * var(--u)), 720px); }
@@ -11,8 +11,9 @@ body { overflow-x: hidden; }
 .copy-hero .sub { max-width: 27em; font-size: clamp(16px, calc(1.32 * var(--u)), 28px); line-height: 1.38; margin-top: calc(1.6 * var(--u)); }
 .copy-hero .actions { justify-content: flex-start; margin-top: calc(2.2 * var(--u)); }
 
-/* the reveal: left of the ring on the desk */
-.copy-reveal { left: var(--hpad); top: max(calc(10.5 * var(--u)), 17vh); max-width: min(calc(40 * var(--u)), 600px); visibility: hidden; }
+/* the reveal: left of the ring on the desk. It and the button sit under the nav's paper scrim, so as the hero scrolls
+   away into the next section they pass under the nav rather than over it */
+.copy-reveal { left: var(--hpad); top: max(calc(10.5 * var(--u)), 17vh); max-width: min(calc(40 * var(--u)), 600px); visibility: hidden; z-index: 3; }
 .copy-reveal h2 {
   margin: 0; font-weight: 680; letter-spacing: -0.045em; line-height: 1.02; color: #06265c;
   font-size: clamp(36px, calc(5 * var(--u)), 100px); text-wrap: balance;
@@ -20,7 +21,7 @@ body { overflow-x: hidden; }
 .copy-reveal p { margin: calc(1.4 * var(--u)) 0 0; font-size: clamp(16px, calc(1.32 * var(--u)), 28px); color: #203c70; }
 
 /* the one Approve button, placed on whichever sheet carries it (approve.js) */
-.approve { position: absolute; left: 0; top: 0; z-index: 6; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.approve { position: absolute; left: 0; top: 0; z-index: 3; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
 .scene-on .approve.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
 .approve button {
   font: 600 17px/1 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; height: 46px; min-width: 150px; padding: 0 28px;
@@ -78,12 +79,12 @@ body { overflow-x: hidden; }
 .review button:focus-visible { outline: 2px solid #0b2660; outline-offset: 2px; }
 
 @media (max-width: 760px) {
-  .track { height: 700vh; }
+  .track { height: 650vh; }
   .copy-hero { left: 18px; right: 18px; top: 80px; max-width: none; }
   .copy-hero h1 { font-size: clamp(34px, 10.4vw, 46px); }
   .copy-hero .sub { font-size: 15.5px; margin-top: 12px; }
   .copy-hero .actions { margin-top: 18px; }
-  .copy-reveal { top: 84px; left: 18px; right: 18px; padding: 0; max-width: none; }
+  .copy-reveal { top: 96px; left: 18px; right: 18px; padding: 0; max-width: none; }
   .copy-reveal h2 { font-size: clamp(30px, 9vw, 42px); }
   /* the phone: one caption pill at the foot, the stations as dots and the one reached spelled out */
   .ruler {

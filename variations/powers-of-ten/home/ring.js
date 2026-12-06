@@ -1,5 +1,5 @@
-// The large scales: thirty-five lanes of paper tubes (your hall is one of them) on the inside of a paper band that
-// closes into a ring, and the giant desk the ring stands on with its one sheet. Built once; drawn with one
+// The large scales: thirty-five lanes of paper tubes (Nectar's hall, where the page opens, is one of them) on the
+// inside of a paper band that closes into a ring, and the giant desk the ring stands on with its one sheet. Built once; drawn with one
 // fragment stage (macro-frag.js).
 import * as THREE from 'three';
 import { RING } from './ring-math.js';
@@ -94,6 +94,7 @@ export function buildMacro(scene, shared){
     uLanes: { value: RING.LANES }, uLaneP: { value: RING.LANE_P }, uLaneK: { value: RING.LANE_K },
     uSegLen: { value: RING.SEG }, uMouth: { value: RING.MOUTH }, uTubeL: { value: RING.TUBE_L }, uTubePerim: { value: per },
     uFog: { value: 1000 }, uTintAmt: { value: 0.3 }, uFlood: { value: new THREE.Vector2(-99, 0) },
+    uSeal: { value: new THREE.Vector2(-99, 0) }, uSend: { value: new THREE.Vector2(0, 0) }, uPrint: { value: 1 },
     uPad: { value: new THREE.Vector4(0, 0, 0, 0) }, uMug: { value: new THREE.Vector3(0, 0, 0) }, uThick: { value: RING.THICK },
   };
   const mat = (vert, side = THREE.DoubleSide) => new THREE.ShaderMaterial({

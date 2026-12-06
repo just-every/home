@@ -2,8 +2,8 @@
 // mixes them in). At rest every mark is the white outlined cut-out. Three things colour it:
 // - the colour runs (colour-run.js): many columns at a time, the colour streams along the column, each mark lighting
 //   as the run reaches it and easing back to white a few desks behind it, so each run reads as a stream of colour
-// - what answers you at a desk (deskCall: hover, click, the approve ring), on the nearest desks only, at once
-// - the district view (uKeep, colour-run.js): every mark keeps its colours while the plates show
+// - what answers you at a desk (deskCall: hover, click), on the nearest desks only, at once
+// - the hall's own rows (wornOf, district-data.js): the middle rows and the rows beside them wear their colours always
 // The desk under a lit mark takes a wash of the mark's own colour as a pastel (uWash, marks.js) in step with it.
 // the runs' direction, pace and schedule (colour-run.js schedules them, the shader below lights them)
 export const RUN = {
@@ -19,7 +19,7 @@ export const RUN = {
   hold: 0.25,      // s it stays fully lit
   ease: 1.9,       // a mark is back to white this long after the run reached it: a stream about twelve desks long
   wash: 0.75,      // how far a lit desk's paper takes its mark's pastel (the pastel itself: WASH_S, WASH_L in marks.js)
-  keepWash: 0.55,  // the district view: how much wash every desk keeps (a run passing still lifts it to full)
+  wornWash: 0.85,  // how much wash a desk in the hall's own rows keeps (a run passing still lifts it to full)
 };
 
 export const colourGlsl = /* glsl */ `
@@ -28,13 +28,12 @@ export const colourGlsl = /* glsl */ `
 uniform vec4 uRuns[${RUN.slots}];
 uniform vec4 uRunCols[${Math.ceil(RUN.slots / 4)}];
 uniform vec2 uRunRows; // the nearest and furthest row any run covers
-uniform float uKeep;   // the district view: every mark keeps its colours (0..1)
 const float RUN_SPEED = ${RUN.speed.toFixed(2)};   // rows a second
 const float RUN_RISE = ${RUN.rise.toFixed(2)};
 const float RUN_HOLD = ${RUN.hold.toFixed(2)};
 const float RUN_EASE = ${RUN.ease.toFixed(2)};     // s after the run reached a mark, it is white again
 const bool RUN_AWAY = ${RUN.away};
-const float KEEP_WASH = ${RUN.keepWash.toFixed(2)};
+const float WORN_WASH = ${RUN.wornWash.toFixed(2)};
 
 // the runs at desk (col, row), dist m from the eye
 float runColour(float col, float row, float dist){
@@ -52,15 +51,16 @@ float runColour(float col, float row, float dist){
   // strong all the way up the column: the far marks are small already, so distance only takes a quarter off
   return k * (1.0 - 0.25 * smoothstep(20.0, 70.0, dist));
 }
-// a desk that answers you takes colour at once, within the first rows round yours: full by 8 m, none past 14 m
+// a desk that answers you takes colour at once, near the eye only: full by 8 m, none past 14 m
 float callColour(float col, float row, float dist){
   return smoothstep(0.02, 0.3, deskCall(col, row)) * (1.0 - smoothstep(8.0, 14.0, dist));
 }
 // x: how much of its true colours the mark shows; y: how much of its mark's pastel the desk under it takes
 vec2 markColour(float col, float row, float dist){
   float k = max(runColour(col, row, dist), callColour(col, row, dist));
-  if (k <= 0.0 && uKeep <= 0.0) return vec2(0.0);
+  float worn = wornOf(col);
+  if (k <= 0.0 && worn <= 0.0) return vec2(0.0);
   float tone = uWash[int(markFor(col, row))].w;   // 0 for a mark drawn in greys and ink: it keeps its white, its desk no wash
-  return vec2(max(k, uKeep * tone), max(k, KEEP_WASH * uKeep) * tone);
+  return vec2(max(k, worn) * tone, max(k, WORN_WASH * worn) * tone);
 }
 `;

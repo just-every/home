@@ -1,7 +1,7 @@
 // The seed tools' marks, rasterised once at load into mipmapped atlases that the desk shaders print and cut logos
 // from: the true colours (premultiplied RGBA) for the marks the colour run lights (colour-glsl.js), and the outline
 // fields (mark-outline.js) for the white cut-out each mark is at rest. Reds and oranges that would compete with the
-// vermilion tab on your sheet are toned down a little. `wash` is each mark's own colour as a pastel: the wash its desk
+// vermilion tab on the sheet are toned down a little. `wash` is each mark's own colour as a pastel: the wash its desk
 // takes as the mark lights up (colour-glsl.js). `masks` keeps each mark as ink density (alpha) for the
 // district plates.
 import * as THREE from 'three';

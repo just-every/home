@@ -21,21 +21,24 @@ export const TOOL_NAMES = {
 };
 // desks show either the standing logo where the lamp was (default) or a cylinder lamp with a flat printed mark
 export const DESK_MODE = new URLSearchParams(location.search).get('desk') === 'cylinder' ? 'cylinder' : 'logo';
-// atlas order: every district's tools in turn; MARK_START / MARK_COUNT index into it per district
+// atlas order: every district's tools in turn
 export const MARKS = DISTRICTS.flatMap((d) => d.tools);
-export const MARK_START = DISTRICTS.map((d, i) => DISTRICTS.slice(0, i).reduce((a, x) => a + x.tools.length, 0));
 export const MARK_COLS = 8, MARK_ROWS = 5, MARK_CELL = 128;
-// One tool per column of desks (45 columns, five per district). Inside a district the lead tool takes the centre
-// column and the others fill outward, so neighbouring columns always differ and every tool appears; the column
-// that runs to your desk (0, billing's centre) is Nectar, whose sheet is waiting.
-export const COLUMN_MARK = (() => {
-  const out = new Array(45);
-  const order = [4, 2, 0, 1, 3];            // column offsets -2..2 -> the k-th tool, cycling
-  DISTRICTS.forEach((d, i) => {
-    for (let o = -2; o <= 2; o++){
-      const col = ((5 * i + o) % 45 + 45) % 45;
-      out[col] = MARK_START[i] + order[o + 2] % d.tools.length;
-    }
-  });
-  return out;
-})();
+const deptOfTool = (slug) => DISTRICTS.findIndex((d) => d.tools.includes(slug));
+
+// The hall the page opens in is Nectar's (Billing's lead tool, the peach). Of its 45 columns of desks round the drum,
+// the floor carries columns -7..3 (its centre line falls at column -2.1); the middle three rows of the floor are
+// Nectar's and wear its colour, a couple of rows either side carry other tools in theirs, and every other column, the
+// outer floor and the shelves up the walls, carries Nectar again: the hall is predominantly its own tool.
+export const HALL = {
+  tool: 'nectar',
+  middle: [-3, -2, -1],
+  sides: { '-5': 'gauge', '-4': 'lamp', '0': 'pantry', '1': 'coffer' },   // distinct colours beside the peach
+};
+const colIndex = (c) => ((c % 45) + 45) % 45;
+export const COLUMN_MARK = new Array(45).fill(MARKS.indexOf(HALL.tool));
+export const COLUMN_WORN = new Array(45).fill(0);
+HALL.middle.forEach((c) => { COLUMN_WORN[colIndex(c)] = 1; });
+for (const [c, slug] of Object.entries(HALL.sides)){ COLUMN_MARK[colIndex(+c)] = MARKS.indexOf(slug); COLUMN_WORN[colIndex(+c)] = 1; }
+// the department each column's tool serves (its second ink, its sheet traffic, its jobs)
+export const COLUMN_DISTRICT = COLUMN_MARK.map((m) => deptOfTool(MARKS[m]));

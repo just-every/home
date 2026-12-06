@@ -27,13 +27,9 @@ void main(){
   float t = 0.5;
   vec3 paper = uPaper;
   float dist = length(vWorld - cameraPosition);
-  float rule = 0.0;      // extra ink drawn as solid rules (floor tiles, district boundaries)
+  float rule = 0.0;      // extra ink drawn as solid rules (floor tiles, the rules between tools)
   float dcol = vKind == 4 || vKind == 2 || vKind == 5 ? vCol : -1.0;   // column coordinate for the district tint, <0 = none
-  float ownRule = 0.0, ownClear = 0.0;                   // your desk's extra rules (ink) and highlights (paper)
-  float fWash = 0.0, fRule = 0.0, fStr = 1.0; vec4 fMark = vec4(0.0);  // ?tool=: the focused column as ruled into the drum surface (0 when off)
-  bool own = (vKind == 0 || vKind == 3) && abs(vDrum.y) < 1.8 && abs(vDrum.x - uZ0) < 1.6;   // your desk
-  // ?tool=<slug> (focus.js): that tool's column of desks prints lighter, in its district's own ink. 0 when off.
-  float fcol = (vKind == 0 || vKind == 3 || vKind == 5) && !own && vCol >= 0.0 ? uFocus.y * step(abs(vCol - uFocus.x), 0.5) : 0.0;
+  vec4 floorWash = vec4(0.0);   // the floor under the rows that wear their colours: (pastel, amount)
 
   if (vKind == 1){
     // drum surface: desk shadows and a tile grid on the floor
@@ -44,7 +40,7 @@ void main(){
     float row = floor((uZ0 - z) / uSpZ + 0.5);
     float dzr = z - (uZ0 - row * uSpZ);
     float inRow = step(-0.5, row) * step(row, uRows);
-    vec2 foot = (abs(col) < 0.5 && row < 0.5) ? vec2(uOwn) : DESK_FOOT;
+    vec2 foot = DESK_FOOT;
     vec2 q = abs(vec2(x, dzr)) - vec2(0.97, 0.66) * foot;
     float under = (1.0 - smoothstep(-0.05, 0.25, max(q.x, q.y))) * inRow * (1.0 - shelfCol(phiOf(colS(col)))) * (1.0 - bandCol(phiOf(colS(col))));
     t = 0.7 - 0.34 * under;
@@ -59,58 +55,41 @@ void main(){
     // the tile rules stay on the floor; the walls and the vault are a clean plate
     float flat0 = 1.0 - step(0.02, abs(phiOf(s)));
     rule = max(tcov.x, tcov.y) * 0.5 * flat0 * (1.0 - under);
-    // the ruled lines between districts, drawn in as the camera rises
-    float bd = abs(mod(s / uSpS, DCOLS) - 0.5 * DCOLS) * uSpS / max(fwidth(s), 1e-5);
-    rule = max(rule, (1.0 - smoothstep(uRailPx * 0.8 - 0.5, uRailPx * 0.8 + 0.7, bd)) * smoothstep(0.3, 0.8, uTint));
-    // ?tool=<slug> (focus.js): the focused column is ruled into the plate itself, so it reads wherever its desks are
-    // small, overhead or not drawn at all: a hand-laid wash across the column, a firm rule down each edge, and the
-    // tool's own mark printed in colour on every row. The mark's up is the way a reader looks along the hall.
-    if (uFocus.y > 0.0){
-      float dc = col - uFocus.x; dc -= uCols * floor(dc / uCols + 0.5);
-      float inCol = (1.0 - step(0.5, abs(dc))) * inRow;
-      float edge = (0.47 * uSpS - abs(x)) / max(fwidth(x), 1e-5);   // px from the column's edge rule
-      float rw = 1.7 * uRailPx;
-      fRule = (1.0 - smoothstep(0.5 * rw - 0.5, 0.5 * rw + 0.7, abs(edge))) * inCol;
-      float th = phiOf(vLocal.x);
-      vec2 mp = vec2(x * cos(th) + dzr * sin(th), x * sin(th) - dzr * cos(th)) / 1.25;
-      vec2 mgx = dFdx(mp), mgy = dFdy(mp);
-      float ext = 2.0 / max(max(abs(mgx.x) + abs(mgy.x), abs(mgx.y) + abs(mgy.y)), 1e-6);   // the mark's smaller extent on screen, px
-      vec4 m = markTex(markFor(uFocus.x, 0.0), mp, mgx, mgy);
-      // a column whose desks are drawn carries the mark on them already: the plate itself prints it only where no desk
-      // stands (the bare band where the floor turns into the wall, and the wall columns that carry no shelf)
-      float ph0 = phiOf(colS(uFocus.x));
-      float bare = max(bandCol(ph0), shelfCol(ph0) * step(0.5, mod(uFocus.x, 2.0)));
-      fMark = vec4(m.rgb / max(m.a, 1e-3), m.a * smoothstep(9.0, 22.0, ext) * inCol * bare);
-      fWash = inCol;
-      fStr = mix(1.0, 0.45, 1.0 - step(0.3, abs(ph0)));   // a floor column's desks read already: the plate only underlines it
+    // the rows that wear their tool's colour carry it on the floor too, a printed band down the whole hall: the
+    // hall's own tool strongest down the middle, the tools beside it lighter
+    float worn = wornOf(col) * (1.0 - step(0.3, abs(phiOf(s))));
+    if (worn > 0.0){
+      vec4 wc = uWash[int(markFor(col, 0.0))];
+      floorWash = vec4(wc.rgb, worn * wc.w * (markFor(col, 0.0) == HALL_MARK ? 0.9 : 0.55));
     }
+    // a ruled line wherever the tool changes from one column to the next, drawn in as the camera rises
+    float bnear = floor(s / uSpS) + 0.5;                 // the nearest boundary between two columns
+    float differs = step(0.5, abs(markFor(bnear - 0.5, 0.0) - markFor(bnear + 0.5, 0.0)));
+    float bd = abs(s / uSpS - bnear) * uSpS / max(fwidth(s), 1e-5);
+    rule = max(rule, (1.0 - smoothstep(uRailPx * 0.8 - 0.5, uRailPx * 0.8 + 0.7, bd)) * differs * smoothstep(0.3, 0.8, uTint));
   } else if (vKind == 2){
     t = 0.985;
     paper = uSheetPaper;
   } else if (vKind != 4 && vKind != 5){
-    t = faceTone(N, lam, own);
-    if (vCol >= 0.0 && !own) dcol = vCol;
-    if (own) ownDetail(N, t, ownRule, ownClear);
+    t = faceTone(N, lam);
+    if (vCol >= 0.0) dcol = vCol;
     // a shelf's underside takes its lamp's heartbeat and the signing ring
     if (vShelf > 0.5 && N.y > 0.5) t += 0.55 * max(vPool - 0.2, 0.0);
     if (vKind == 0 && N.y > 0.5 && vLocal.y > 0.7 && vShelf < 0.5){
       // the lamp pool: bare paper under the lamp, closer contours toward the desk's edges; when the desk's
       // heartbeat (or the signing ring) passes, the pool spreads over the whole top and fills back in
-      float d = length(vLocal.xz - (own ? vec2(0.55, -0.1) : vec2(0.2, -0.12)));
-      float pool = exp(-d * d / (own ? 0.12 : 0.16));
-      float wide = exp(-d * d / (own ? 0.3 : 0.9));
-      t += 0.3 * pool - 0.04 + (own ? 0.0 : 1.1 * max(vPool - 0.2, 0.0) * wide);
+      float d = length(vLocal.xz - vec2(0.2, -0.12));
+      float pool = exp(-d * d / 0.16);
+      float wide = exp(-d * d / 0.9);
+      t += 0.3 * pool - 0.04 + 1.1 * max(vPool - 0.2, 0.0) * wide;
       // the lane above casts a moving shadow of sheets on the desk top (offset along the light)
       if (vCol >= 0.0){
         vec2 off = (uLaneH - uDeskTop) * vec2(uLight.x, uLight.z) / uLight.y;
         float lc = laneCoord(vCol, vDrum.x + off.y);
         float along = abs(fract(lc) - 0.5) * uSp;
         float cover = (1.0 - smoothstep(0.22, 0.3, abs(vLocal.x + off.x - uLaneX))) * (1.0 - smoothstep(0.28, 0.36, along));
-        // your lane's sheets lie on your own desk, so they cast nothing across it; and a sheet past the cut (delivered,
-        // or stood in for by the waiting sheet) is not there to cast one anywhere
-        if (vCol < 0.5 && (own || vDrum.x > uZ0 - 0.6 || vDrum.x + off.y + (fract(lc) - 0.5) * uSp > uYourCut)) cover = 0.0;
-        // only where the lane above shows its sheets (near you only your own lane does; overhead every third)
-        if (vCol > 0.5) cover *= smoothstep(6.0, 14.0, dist) * laneShown(vCol);
+        // only where the lane above shows its sheets (from mid distance on; overhead only the chains)
+        cover *= smoothstep(6.0, 14.0, dist) * laneShown(vCol);
         t -= 0.3 * cover;
       }
     }
@@ -124,21 +103,7 @@ void main(){
   // aerial perspective: the hall lightens with distance, the far end is bare paper
   t += 0.42 * smoothstep(4.0 * uAir, 45.0 * uAir, dist) * (1.0 - (vKind == 1 ? 0.85 : 0.6) * vWall);
 
-  // the signing ring: a band of cleared lamp pools running out from your desk; its leading edge is a fine
-  // ink rule on the bare paper it leaves, so it reads all the way down the drum
-  float ringRule = 0.0;
-  if (uRingFront >= 0.0){
-    float d = length(vec2(wrapS(vDrum.y), vDrum.x - uZ0));
-    float bw = mix(3.0, 8.0, smoothstep(5.0, 60.0, uRingFront));
-    float x = (d - uRingFront) / bw;
-    t += uRingAmp * exp(-x * x) * mix(1.0, 1.7, smoothstep(8.0, 40.0, uRingFront));
-    float lead = abs(d - (uRingFront + 1.1 * bw)) / max(fwidth(d), 1e-4);
-    float rw = mix(1.0, 0.4, smoothstep(10.0, 60.0, uRingFront)) * uRailPx;   // thins as it travels away
-    ringRule = (1.0 - smoothstep(0.5 * rw, 0.5 * rw + 1.0, lead)) * smoothstep(0.02, 0.12, uRingAmp)
-             * smoothstep(2.0, 6.0, uRingFront);
-  }
-
-  // the first moments: the plate prints outward from your desk, lines thinning in from bare paper
+  // the first moments: the plate prints outward from the near floor, lines thinning in from bare paper
   float unprinted = 0.0;
   if (uReveal < 5e3){
     float d = length(vec2(wrapS(vDrum.y), vDrum.x - uZ0));
@@ -151,13 +116,6 @@ void main(){
   float vg = length((sp - 0.5) * vec2(1.0, 0.85));
   t -= 0.12 * smoothstep(0.45, 0.8, vg) * (1.0 - 0.7 * vWall);
 
-  // the vault: above the vanishing point, within ~35 deg of the view axis, the plate is left as bare paper
-  // with only faint lines (the quiet cream drum behind the headline)
-  vec2 dv = (gl_FragCoord.xy - (uVP * 0.5 + 0.5) * uRes) / uFocal;
-  // centred on the drum's axis, which rises up and to the left of the vanishing point (your lane is right of centre)
-  float cx = abs(dv.x + 0.55 * dv.y);
-  float cone = uCone * smoothstep(0.85 * dv.y + 0.1, 0.62 * dv.y + 0.03, cx) * smoothstep(0.0, 0.12, dv.y);
-  if (vKind != 2) t += 0.9 * cone;
 
   // paper behind the copy and under the nav: shown as light, the way an engraver does it,
   // by thinning the lines to bare paper rather than greying them
@@ -166,8 +124,7 @@ void main(){
   // a long soft feather, so the clearing under the nav never shows as an edge across the walls
   float navM = 1.0 - smoothstep(uNavBand - 20.0 * uRailPx / 1.25, uNavBand + 160.0 * uRailPx / 1.25, yTop);
   t += uClearLift * clr + 0.25 * navM;
-  t += fcol * (0.12 - 0.34 * uTint);   // lighter among the dark near desks, darker among the light risen walls
-  float clrAll = max(max(max(clr, 0.75 * navM), unprinted), cone);
+  float clrAll = max(max(clr, 0.75 * navM), unprinted);
   float lift = t - tBase;   // everything added on top of the face's own shading
   t = clamp(t, 0.0, 1.0);
 
@@ -179,9 +136,8 @@ void main(){
     // Small desks keep the same field and soften their individual facial tones.
     float det = smoothstep(1.2, 3.0, vPxM);
     float tFar = clamp(mix(tBase, 0.5, 0.5) + lift, 0.0, 1.0);
-    float pitch = uPitch * (own ? 0.8 : 1.0 + 0.55 * vWall);
+    float pitch = uPitch * (1.0 + 0.55 * vWall);
     ink = contourInk(vWorld, mix(tFar, t, det), pitch);
-    ink = max(ink * (1.0 - ownClear), ownRule);
     // engraver contour lines on box edges, dropped once a desk is under ~10 px
     vec2 fwu = max(fwidth(vUv), vec2(1e-6));
     vec2 ed = min(vUv, 1.0 - vUv) / fwu;
@@ -194,12 +150,12 @@ void main(){
       }
     }
     float faceBig = smoothstep(5.0, 14.0, min(1.0 / fwu.x, 1.0 / fwu.y)) * smoothstep(5.0, 10.0, vPxM);
-    ink = max(ink, (1.0 - smoothstep(0.35, 1.25, min(ed.x, ed.y))) * 0.9 * faceBig * (1.0 - 0.8 * clrAll) * (1.0 - cone));
+    ink = max(ink, (1.0 - smoothstep(0.35, 1.25, min(ed.x, ed.y))) * 0.9 * faceBig * (1.0 - 0.8 * clrAll));
 #ifdef MARK_FLAT
-    // the seed tool's mark on one face of every desk but yours (the face chosen per desk in deskVert): a white
+    // the seed tool's mark on one face of every desk (the face chosen per desk in deskVert): a white
     // outlined cut-out at rest, its true colours as the colour run or your hand reaches it (colour-glsl.js), fading
     // into the desk surface under ~18 px across
-    if (vKind == 0 && !own){
+    if (vKind == 0){
       bool shelf = vShelf > 0.5;
       bool fTop = N.y > 0.5 && (shelf || vLocal.y > 0.7);
       bool fZ = abs(N.z) > 0.5 && sign(N.z) == vMarkS.x && (shelf ? abs(vLocal.z) > 0.6 : abs(vLocal.z) < 0.6 && vLocal.y < 0.62);
@@ -209,7 +165,7 @@ void main(){
         vec2 gx = fTop ? gTx : fZ ? gZx : gXx, gy = fTop ? gTy : fZ ? gZy : gXy;
         float w = fTop ? vMarkW.x : fZ ? vMarkW.y : vMarkW.z;
         float px = 2.0 / max(abs(gx.x) + abs(gy.x), 1e-5);
-        float vis = w * smoothstep(12.0, 28.0, px) * (1.0 - 0.9 * clrAll) * (1.0 - cone);
+        float vis = w * smoothstep(12.0, 28.0, px) * (1.0 - 0.9 * clrAll);
         if (vis > 0.0){
           float ck = vLogoFlash.x;
           vec3 o = markOutline(vMark, mp, gx, gy, MARK_RULE);
@@ -224,7 +180,7 @@ void main(){
 #endif
   } else if (vKind == 1){
     ink = contourInk(vWorld, t, uPitch * (1.0 + 0.55 * vWall));
-    ruleInk = rule * (1.0 - 0.85 * max(max(clr, 0.75 * navM), unprinted)) * (1.0 - 0.75 * cone);
+    ruleInk = rule * (1.0 - 0.85 * max(max(clr, 0.75 * navM), unprinted));
     ink = max(ink, ruleInk);
   }
   float mean = contourWeight(t);

@@ -10,7 +10,7 @@ out vec2 vUv;
 out float vWall;
 out float vPxM;     // device px per metre at this vertex
 out vec2 vDrum;     // unrolled drum coordinate (axial z, arc s), continuous across desks and floor
-flat out int vKind; // 0 desk / tray, 1 drum, 2 sheet, 3 lamp, 4 rail
+flat out int vKind; // 0 desk, 1 drum, 2 sheet, 3 lamp, 4 rail
 flat out float vCol;   // desk column (lane above it)
 flat out float vShelf; // 1 on wall shelves
 flat out float vMark;  // the seed tool's mark this desk carries (atlas index)
@@ -24,7 +24,7 @@ float pxPerMetre(vec4 clip){ return 0.5 * uRes.y * projectionMatrix[1][1] / max(
 // where desk (col, row) stands: its frame on the drum, its footprint and scale, and how far a shelf is pushed
 // clear of the wall. Shared by the desks and by the standing logos that replace their lamps.
 export const deskFrame = /* glsl */ `
-struct Desk { vec3 C; vec3 N; vec3 T; vec3 U; float k; float sc; float d; vec2 foot; bool own; float wall; float s0; float zc; float ph0; };
+struct Desk { vec3 C; vec3 N; vec3 T; vec3 U; float k; float sc; float d; vec2 foot; float wall; float s0; float zc; float ph0; };
 Desk deskFrame(float col, float row){
   Desk F;
   F.zc = uZ0 - row * uSpZ;
@@ -41,9 +41,8 @@ Desk deskFrame(float col, float row){
   float al = mix(th, PI * sign(th), F.k);
   F.T = vec3(cos(al), sin(al), 0.0);
   F.U = vec3(-sin(al), cos(al), 0.0);
-  // your desk is the big one; every other desk is smaller; wall shelves have their own proportions
-  F.own = col < 0.5 && row < 0.5;
-  F.foot = F.own ? vec2(uOwn) : mix(DESK_FOOT, SHELF_FOOT, F.k);
+  // wall shelves have their own proportions
+  F.foot = mix(DESK_FOOT, SHELF_FOOT, F.k);
   // shelves are drawn large, as an engraver draws the stacks of a reading room: every other column of the
   // wall carries a tier of them, so bare paper shows between the tiers
   F.sc = mix(1.0, 2.0 * step(mod(col, 2.0), 0.5), F.k);

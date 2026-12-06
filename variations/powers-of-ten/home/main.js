@@ -1,18 +1,18 @@
 // Renderer, loop, scroll and capture contract (?p=, ?still=1, window.__scene / __ready) for the powers-of-ten hero:
-// one camera move from the Approve button on your sheet out to the ring of halls standing on your own desk.
+// one camera move from among the desks of Nectar's hall out to the ring of halls standing on your own desk, where one
+// sheet comes out of the ring for you.
 import * as THREE from 'three';
 import { makeUniforms, buildWorld, markAtlas } from './world.js';
-import { buildYourDesk } from './desk.js';
 import { setupInteraction } from './interact.js';
 import { setupLabels } from './labels.js';
 import { createPost } from './post.js';
-import { makeLens, updateLens } from './lens.js';
 import { setupColourRun } from './colour-run.js';
 import { buildMacro } from './ring.js';
 import { RING } from './ring-math.js';
-import { poseAt, makePose, applyPose, makeSpring, KEYS } from './zoom.js';
+import { poseAt, makePose, applyPose, makeSpring } from './zoom.js';
 import { setupHeroUI } from './hero-ui.js';
 import { setupApprove } from './approve.js';
+import { setupSend, sendAt } from './send.js';
 
 const q = new URLSearchParams(location.search);
 const STILL = q.get('still') === '1';
@@ -39,7 +39,6 @@ function start(){
   const camera = new THREE.PerspectiveCamera(50, 1.6, 0.05, 3000);
   const shared = makeUniforms();
   const world = buildWorld(scene, shared);
-  const desk = buildYourDesk(scene, shared, world.laneMat);
   // everything built so far is inside the hall: drawn only while the camera can see into it
   const hall = new THREE.Group();
   [...scene.children].forEach((o) => hall.add(o));
@@ -47,17 +46,19 @@ function start(){
   const macro = buildMacro(scene, shared);
   const post = createPost(renderer, shared);
   const labels = setupLabels(document.getElementById('labels'));
-  const lens = makeLens();
   let time = FROZEN ? STILL_TIME : 0;
-  const inter = setupInteraction({ canvas, camera, desk, shared, getTime: () => time });
+  let inHall = true;
+  const inter = setupInteraction({ canvas, camera, shared, getTime: () => time, inHall: () => inHall });
   const runs = setupColourRun(shared);
   const ui = setupHeroUI({ instant: FROZEN });
-  const approve = setupApprove({ root: document.getElementById('approve'), status: document.getElementById('approve-status'), desk, macro, getTime: () => time });
+  const send = setupSend(macro, { instant: FROZEN });
+  const approve = setupApprove({
+    root: document.getElementById('approve'), status: document.getElementById('approve-status'),
+    head: document.querySelector('[data-beat="reveal"] h2'), line: document.querySelector('[data-beat="reveal"] p'),
+    send, getTime: () => time,
+  });
   const spring = makeSpring(26);
   const pose = makePose();
-  // the landing looks at the waiting sheet wherever desk.js laid it
-  desk.update(0, time, { trays: 0, still: true });
-  KEYS.forEach((k) => { if (k.d < 2) k.t = desk.waiting.position.toArray(); });
 
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let W0 = 0, H0 = 0;
@@ -93,6 +94,7 @@ function start(){
     progress = FROZEN ? target : spring.step(target, Math.min(dt, 0.05));
     if (FROZEN) spring.set(target);
     shared.uTime.value = time;
+    shared.uLaneT.value = time;   // every lane runs on the scene clock
     const rv = FROZEN ? 1 : Math.min(time / 2.2, 1);
     shared.uReveal.value = rv >= 1 ? 1e4 : 3 + 260 * Math.pow(rv, 2.4);
     inter.update(dt, time);
@@ -104,7 +106,7 @@ function start(){
     // level of detail: the hall is drawn while the camera is in it or near its mouth; the city outside it once the
     // camera has left (from inside the hall none of it can be seen)
     const c = camera.position;
-    const inHall = c.z < RING.MOUTH && Math.abs(c.x) < 25 && Math.abs(c.y) < 13;
+    inHall = c.z < RING.MOUTH && Math.abs(c.x) < 25 && Math.abs(c.y) < 13;
     const nearHall = c.distanceTo(mouth) < 1400;
     hall.visible = inHall || nearHall;
     macro.meshes.forEach((m) => { m.visible = !inHall; });
@@ -112,25 +114,18 @@ function start(){
     macro.own.uFog.value = Math.max(pose.d * 7, 600);
     macro.own.uTintAmt.value = 0.45 + 0.5 * THREE.MathUtils.smoothstep(ld, 1.8, 3.4);
     shared.uTint.value = 0.05 + 0.95 * THREE.MathUtils.smoothstep(ld, 0.4, 1.4);
-    shared.uCone.value = 0;
     shared.uAir.value = THREE.MathUtils.clamp(pose.d / 7, 1, 3);
     shared.uFadeDist.value = 115 * Math.min(shared.uAir.value, 1.6);
-    if (!macro.own.uFlood.value.y || progress < 0.55) macro.own.uFlood.value.set(-99, 0);
-    // approved at the largest scale, the whole ring hops on your desk, twice, and settles
-    const fl = macro.own.uFlood.value, ft = time - fl.x;
-    shared.uHop.value = fl.y && ft < 3 ? 1100 * Math.abs(Math.sin(ft * 5.2)) * Math.exp(-ft * 1.9) : 0;
+    // the sheet comes out of the ring as the scroll runs on, and goes back in once approved (send.js)
+    send.update(sendAt(progress), time);
 
     world.cull(Math.min(c.z, RING.MOUTH), shared.uFadeDist.value / 115);
-    updateLens(lens, camera, shared.uRes.value.y);
-    shared.uVP.value.copy(lens.vp); shared.uFocal.value = lens.focal;
-    desk.update(FROZEN ? 0 : dt, time, { trays: 0, still: FROZEN });
 
-    const copyRect = ui.update(progress, target, pose, shared, W0, H0, canvas);
-    const cityTags = THREE.MathUtils.smoothstep(progress, 0.315, 0.335) * (1 - THREE.MathUtils.smoothstep(progress, 0.44, 0.47))
-      + THREE.MathUtils.smoothstep(progress, 0.9, 0.912) * (1 - THREE.MathUtils.smoothstep(progress, 0.925, 0.935));
-    labels.update(camera, W0, H0, { trays: 0, city: cityTags }, desk, inter, shared.uTwist.value, copyRect);
-    if (inHall || nearHall) runs.update(camera, W0, H0, time, copyRect, 0);
-    approve.update(camera, W0, H0, progress);
+    const copyRect = ui.update(progress, target, pose, shared, W0, H0, canvas, (scrollY - scrollMax()) / innerHeight);
+    const cityTags = THREE.MathUtils.smoothstep(ld, 2.2, 2.35) * (1 - THREE.MathUtils.smoothstep(ld, 3.35, 3.5));
+    labels.update(camera, W0, H0, { city: cityTags }, inter, shared.uTwist.value, copyRect);
+    if (inHall || nearHall) runs.update(camera, W0, H0, time, copyRect);
+    approve.update(camera, W0, H0, ui.revealUp());
     post.render(scene, camera);
   }
 
@@ -190,7 +185,7 @@ function start(){
   window.__scene = {
     setProgress(p){ forced = Math.min(Math.max(p, 0), 1); spring.set(forced); frame(0); },
     render(){ frame(0); },
-    camera, scene, renderer, macro, desk,
+    camera, scene, renderer, macro,
     approve(){ approve.press(); frame(0); },
     // { c: [x, y, z], yaw, pitch, d, fov } (sx, sy default 0); null releases the camera to the timeline
     look(o){
@@ -200,7 +195,7 @@ function start(){
       look = { pos: c, target: c.clone().addScaledVector(dir, o.d), dir, d: o.d, fov: o.fov, sx: o.sx || 0, sy: o.sy || 0 };
       frame(0);
     },
-    probe(){ return { p: progress, d: pose.d, dpr, cam: camera.position.toArray() }; },
+    probe(){ return { p: progress, d: pose.d, dpr, cam: camera.position.toArray(), t: time }; },
   };
   Promise.all([document.fonts.ready, markAtlas.ready]).then(warm).then(sync);
 }

@@ -16,7 +16,7 @@ flat out float vKind; // 0 tube shell, 1 tube end rim, 10 ground, 11 band outsid
 
 const laneGlsl = /* glsl */ `
 uniform float uLanes, uLaneP, uLaneK, uSegLen, uMouth;
-// each lane's tubes start at their own place along the ring, so the cross streets never line up (yours at 0)
+// each lane's tubes start at their own place along the ring, so the cross streets never line up (Nectar's at 0)
 float laneOff(float lane){ return abs(lane - uLaneK) < 0.5 ? 0.0 : floor(hash12(vec2(lane, 3.7)) * 6.0) / 6.0 * uSegLen; }
 `;
 
@@ -56,13 +56,17 @@ void main(){
 }
 `;
 
-// the giant desk and its sheet: ordinary meshes in world metres
+// the giant desk and its sheet: ordinary meshes in world metres. The sheet can lie curled into the ring's floor (uBend,
+// about an axis along its width, uBendR above it, in its own units) before it lifts out flat.
 export const giantVert = /* glsl */ `
 ${common}
 ${varyings}
 uniform float uPart;
+uniform float uBend, uBendR;
 void main(){
-  vec4 w = modelMatrix * vec4(position, 1.0);
+  vec3 p = position;
+  if (uBend > 0.0){ float th = p.z / uBendR; p = mix(p, vec3(p.x, uBendR * (1.0 - cos(th)), uBendR * sin(th)), uBend); }
+  vec4 w = modelMatrix * vec4(p, 1.0);
   vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vL = position; vF = normal; vUv = uv;   // vF: the desk's own normal
   vLane = 0.0; vSeg = 0.0; vKind = uPart;
   gl_Position = projectionMatrix * viewMatrix * w;
