@@ -1,0 +1,3 @@
+/* Head desk: the drawn desk with one sheet waiting, bare on the paper beside the page head (.page-head.has-figure). */
+.head-desk { margin: 0; }
+.head-desk > img { display: block; width: 100%; height: auto; }

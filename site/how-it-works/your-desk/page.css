@@ -1,7 +1,5 @@
 /* Your desk: placement only. The parts' own looks are in parts/. */
 
-/* the head picture names the desk with the sheet on it */
-.page-head .head-still { --pin-x: 40%; --pin-y: 59%; }
 /* the sheet runs wider than the words beside it */
 @media (min-width: 901px) {
   .question-split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
