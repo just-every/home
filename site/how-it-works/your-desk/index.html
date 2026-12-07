@@ -10,10 +10,12 @@
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
 <!-- /shell:head -->
-<link rel="stylesheet" href="parts/head-desk.css">
-<link rel="stylesheet" href="parts/question-desk.css">
+<link rel="stylesheet" href="../../kit/parts/head-desk.css">
+<link rel="stylesheet" href="../../kit/parts/question-desk.css">
 <link rel="stylesheet" href="parts/kinds.css">
-<link rel="stylesheet" href="parts/pause.css">
+<link rel="stylesheet" href="../../sections/desk/window.css">
+<link rel="stylesheet" href="parts/job-win.css">
+<link rel="stylesheet" href="../../kit/parts/pause.css">
 <link rel="stylesheet" href="parts/never-sheet.css">
 <link rel="stylesheet" href="page.css">
 </head>
@@ -36,7 +38,7 @@
       <p class="lede">Agents ask only when the answer is yours to give. Everything else they decide and record.</p>
     </div>
     <figure class="head-desk">
-      <img src="art/seat.svg" width="640" height="540" alt="A desk in the corner of a room with the lamp on, a plant, a mug and the chair pulled out. One sheet with a red tab is waiting on the desk.">
+      <img src="../../kit/art/seat.svg" width="640" height="540" alt="A desk in the corner of a room with the lamp on, a plant, a mug and the chair pulled out. One sheet with a red tab is waiting on the desk.">
     </figure>
   </header>
 
@@ -173,19 +175,19 @@
           <p class="job-work">Your agent checks what’s in stock against confirmed orders and drafts a purchase order for what’s missing.</p>
           <p class="job-say">You decide whether to place the order.</p>
         </div>
-        <figure class="job-visual"><span class="screen"><picture><source media="(max-width: 600px)" srcset="../../kit/screens/larder-needs-a-person-narrow.webp" width="405" height="186"><img src="../../kit/screens/larder-needs-a-person.webp" width="646" height="323" alt="Larder’s draft purchase order to replenish stock for confirmed orders, with Approve and Review actions." loading="lazy"></picture></span></figure>
+        <figure class="job-visual"><div class="job-win" role="img" aria-label="Larder compares stock with confirmed orders, shows two items running short and one covered, and holds a drafted purchase order for your approval."><div class="desk-win is-large" style="--tool:#e5261f;--tool-pastel:#ffc6bd" aria-hidden="true"><p class="win-bar"><span class="win-tile"><img src="../../marks/larder.svg" alt="" width="28" height="28" loading="lazy"></span>Larder<span class="win-view">Stock</span></p><div class="win-body"><div class="win-head"><span class="win-title">Stock for confirmed orders</span><span class="win-chip">3 orders</span></div><ul class="win-list"><li><span>Linen aprons<span class="win-meta">12 in stock · 40 needed</span></span><span class="win-meter" style="--v:30%"><i></i></span></li><li><span>Tote bags<span class="win-meta">5 in stock · 20 needed</span></span><span class="win-meter" style="--v:25%"><i></i></span></li><li><span>Mugs<span class="win-meta">24 in stock · 24 needed</span></span><span class="win-chip is-done">Covered</span></li></ul><p class="win-say">Purchase order · $600<b>Approve</b></p></div></div></div></figure>
       </article>
       <article class="job" style="--tool:#e02a21;--tool-pastel:#ffc6bd" aria-labelledby="job-lodge">
         <header class="job-head"><p class="job-id"><a class="job-tool" href="../../lodge/"><img class="tool-mark" src="../../marks/lodge.svg" alt="" width="36" height="36">Lodge</a><span class="job-area">People</span></p>
           <h3 class="job-title" id="job-lodge">Draft the job posting.</h3></header>
-        <figure class="job-visual"><span class="screen"><picture><source media="(max-width: 600px)" srcset="../../kit/screens/lodge-vacancy-narrow.webp" width="342" height="106"><img src="../../kit/screens/lodge-vacancy.webp" width="600" height="284" alt="Lodge’s proposed vacancy with the pay range, headcount and hiring manager listed." loading="lazy"></picture></span></figure>
+        <figure class="job-visual"><div class="job-win" role="img" aria-label="Lodge shows a drafted job posting with its pay range, headcount, hiring manager and interview stages, with pay and headcount waiting for your sign-off."><div class="desk-win" style="--tool:#e02a21;--tool-pastel:#ffc6bd" aria-hidden="true"><p class="win-bar"><span class="win-tile"><img src="../../marks/lodge.svg" alt="" width="28" height="28" loading="lazy"></span>Lodge<span class="win-view">Vacancies</span></p><div class="win-body"><div class="win-head"><span><span class="win-title">Operations coordinator</span><span class="win-meta">Full time</span></span><span class="win-chip">Draft posting</span></div><ul class="win-list"><li><span class="win-meta">Pay</span>$60,000–$75,000</li><li><span class="win-meta">Headcount</span>1</li><li><span class="win-meta">Hiring manager</span>Sam</li></ul><ol class="win-steps"><li><span class="win-chip">Apply</span></li><li><span class="win-chip">Screen</span></li><li><span class="win-chip">Interview</span></li><li><span class="win-chip">Offer</span></li></ol><p class="win-say">Pay and headcount<b>Sign off</b></p></div></div></div></figure>
         <div class="job-copy"><p class="job-work">Your agent turns the hiring brief into a job posting and lays out the interview stages.</p>
           <p class="job-say">You sign off on pay and headcount before the role goes live.</p></div>
       </article>
       <article class="job" style="--tool:#101a33;--tool-pastel:#c9d6f1" aria-labelledby="job-pantry">
         <header class="job-head"><p class="job-id"><a class="job-tool" href="../../pantry/"><img class="tool-mark" src="../../marks/pantry.svg" alt="" width="36" height="36">Pantry</a><span class="job-area">Finance</span></p>
           <h3 class="job-title" id="job-pantry">Find the bill holding up month-end.</h3></header>
-        <figure class="job-visual"><span class="screen"><img src="../../kit/screens/pantry-month-end.webp" width="414" height="234" alt="Pantry’s month-end checklist shows three checks passed and a bill still missing its source document." loading="lazy"></span></figure>
+        <figure class="job-visual"><div class="job-win" role="img" aria-label="Pantry’s month-end checklist shows three checks passed and one bill missing its receipt, with closing the month waiting for your sign-off."><div class="desk-win" style="--tool:#101a33;--tool-pastel:#c9d6f1" aria-hidden="true"><p class="win-bar"><span class="win-tile"><img src="../../marks/pantry.svg" alt="" width="28" height="28" loading="lazy"></span>Pantry<span class="win-view">Month-end</span></p><div class="win-body"><div class="win-head"><span><span class="win-title">October close</span><span class="win-meta">3 of 4 checks passed</span></span><span class="win-meter" style="--v:75%"><i></i></span></div><ul class="win-list"><li>Bank and card accounts reconciled<span class="win-chip is-done">Passed</span></li><li>Payments matched to invoices<span class="win-chip is-done">Passed</span></li><li>Trial balance balances<span class="win-chip is-done">Passed</span></li><li><span>Bills have receipts<span class="win-meta">Office supplies · $120 · no receipt</span></span><span class="win-chip is-open">1 missing</span></li></ul><p class="win-say">Sign off and close October<b>Close month</b></p></div></div></div></figure>
         <div class="job-copy"><p class="job-work">Your agent prepares the month-end checks and flags the bill that still needs a receipt.</p>
           <p class="job-say">You sign off on the entries and decide when to close the books.</p></div>
       </article>

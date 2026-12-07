@@ -1,0 +1,11 @@
+/* What reaches the desk: each job shows the tool's window as the homepage builds it (sections/desk/window.css)
+   on the job block's colour field (kit/job.css), in place of a screen crop. */
+.job-win { position: relative; isolation: isolate; width: 100%; max-width: 25rem; }
+.job.is-featured .job-win { max-width: 33rem; }
+
+/* the hatched edge behind the large window, as on the homepage */
+.job.is-featured .job-win::after {
+  content: ''; position: absolute; z-index: -1; inset: 9px -9px -9px 9px;
+  border: 1px solid rgba(11, 38, 96, .3); border-radius: 10px;
+  background: repeating-linear-gradient(132deg, transparent 0 3px, rgba(11, 38, 96, .28) 3px 4px);
+}
