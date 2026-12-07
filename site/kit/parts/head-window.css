@@ -1,0 +1,9 @@
+/* Head window: a still from a homepage scene, framed as a window beside the page head (.page-head.has-figure).
+   Markup: <figure class="head-window"><img src="art/x-1200.webp" srcset="… 720w, … 1200w" sizes="…" width height alt></figure>
+   Set --ratio on the figure when the picture is not 4 / 3. */
+.head-window {
+  margin: 0; overflow: hidden; aspect-ratio: var(--ratio, 4 / 3);
+  border: 1px solid var(--line); border-radius: var(--radius-field); background: var(--paper-lift);
+  box-shadow: var(--edge);
+}
+.head-window > img { display: block; width: 100%; height: 100%; object-fit: cover; }

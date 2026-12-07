@@ -1,7 +1,7 @@
 // The contact form, shared by /contact/ and /bring-your-project/.
 // Posts to /api/contact (topics: general, maker; honeypot "website"). When the endpoint is not there, or fails,
 // it shows the deck's error line and nothing else: no pretend success.
-const SUPPORT = 'support@runeditrun.com';
+const SUPPORT = 'support@justevery.com';
 
 const TOPICS = {
   question: { label: 'A question', api: 'general', placeholder: 'What would you like to know?' },
