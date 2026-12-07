@@ -1,0 +1,145 @@
+/* Question desk: an example desk with one sheet on its pad. Each sheet is one question from one tool: the options, what
+   each one means, and the default. Pressing an option signs the sheet and files it in the tray, and the next one comes
+   down the lane (question-desk.js). Lifted from night-shift's 7:00 sheets (paper, fine inner rule, vermilion tab) and
+   your-name's decision desk (what each answer means, the tray of what was decided), redrawn in the kit's hard edges.
+   Numbered pins (.qpin) tie the parts of a sheet to a list beside it. */
+
+.qdesk { display: grid; gap: var(--s4); margin: 0; padding: var(--s5) var(--s6) var(--s5); }
+.qdesk-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); position: relative; z-index: 1; }
+.qdesk-name { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+
+/* the pad on the desk: a double rule, as on the desks in the homepages' halls */
+.qdesk-pad {
+  position: relative; padding: 2.6rem 1.7rem 1.7rem; border: 1.2px solid var(--d-ink); border-radius: 6px;
+  background: color-mix(in srgb, #fffdf4 38%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--d-ink) 45%, transparent); outline-offset: -7px; box-shadow: var(--edge);
+}
+/* the paper lane the questions come down, from the hall to your pad */
+.qdesk-lane {
+  position: absolute; left: 50%; bottom: calc(100% - 2.3rem); width: 7.6rem; height: 5.7rem; translate: -50% 0; z-index: 0;
+  pointer-events: none; overflow: visible;
+}
+.qdesk-lane path { fill: #fffdf4; stroke: var(--d-ink); stroke-width: 1.1; stroke-linejoin: round; }
+.qdesk-lane .is-far { opacity: .55; }
+
+/* the stack is as tall as the sheet on top (question-desk.js eases it from one height to the next); waiting sheets lie
+   out of the flow */
+.qdesk-stack { position: relative; z-index: 1; display: grid; transition: height .45s cubic-bezier(.3, .7, .25, 1); }
+.qdesk-stack > * { grid-area: 1 / 1; min-width: 0; }
+
+/* the sheet */
+.qsheet {
+  position: relative; align-self: start; padding: 1.15rem 1.35rem 1.1rem 2.75rem; border-radius: 6px; color: var(--ink);
+  background: linear-gradient(170deg, #fffdf8, #fbf5e7); border: 1.5px solid var(--ink);
+  box-shadow: inset 0 0 0 4px #fffcf4, inset 0 0 0 5px rgba(11, 38, 96, .12), 0 2px 0 var(--ink),
+    5px 6px 0 -1.5px #fbf6ea, 5px 6px 0 0 #7d8aa0;
+  transition: transform .55s cubic-bezier(.2, .85, .25, 1), opacity .45s ease;
+}
+/* the vermilion tab: this one needs you */
+.qsheet::after { content: ''; position: absolute; top: -1.5px; right: 1.4rem; width: 15px; height: 22px; background: var(--vermilion); }
+.qsheet.is-waiting { position: absolute; inset: 0 0 auto; visibility: hidden; transition: none; }
+.qsheet.is-arriving { transform: translateY(-46%) scale(.5); opacity: 0; transition: none; }
+.qsheet.is-filed { transform: translate(34%, 62%) scale(.18) rotate(5deg); opacity: 0; pointer-events: none;
+  transition: transform .62s cubic-bezier(.55, 0, .45, 1), opacity .5s ease .12s; }
+
+.qsheet-from {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; padding: 0 2rem .7rem 0;
+  border-bottom: 1px solid rgba(11, 38, 96, .14); font-size: var(--fs-small); color: var(--muted);
+}
+.qsheet-from b { color: var(--ink); font-weight: 650; }
+.qsheet-mark {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: var(--radius-tile); flex: none;
+  border: 1.15px solid #33415c; background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 78%, #fffdf3));
+  box-shadow: inset 0 0 0 2px #fffefa85, 1px 1px #d9d7c9, 2px 2px #63718b;
+}
+.qsheet-mark img { width: 72%; height: 72%; object-fit: contain; }
+.qsheet-kind {
+  margin-left: auto; padding: .28rem .6rem; border-radius: var(--radius-pill); border: 1px solid var(--field-edge);
+  background: var(--field-a); color: var(--field-ink); font-size: var(--fs-micro); font-weight: 650; line-height: 1.2;
+}
+
+.qsheet-zone { position: relative; margin-top: .95rem; }
+.qsheet-ask { font-size: 1.36rem; line-height: 1.18; font-weight: 680; letter-spacing: -.028em; text-wrap: balance; }
+.qsheet-why { margin-top: .4rem; font-size: var(--fs-small); line-height: 1.5; color: var(--body); text-wrap: pretty; }
+
+/* the options: each button beside what it means, the buttons one width */
+.qsheet-options { list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem .9rem; align-items: center; }
+.qsheet-options > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.qsheet-options .btn { width: 100%; }
+.qsheet-means { font-size: var(--fs-small); line-height: 1.4; color: var(--body); }
+.qsheet-default-tag {
+  display: inline-block; margin-left: .3rem; padding: .12rem .45rem; border: 1px dashed var(--muted); border-radius: var(--radius-pill);
+  font-size: var(--fs-micro); font-weight: 650; color: var(--ink); white-space: nowrap; vertical-align: .05em;
+}
+.qsheet-default { padding-top: .7rem; border-top: 1px dashed rgba(11, 38, 96, .3); font-size: var(--fs-small); font-weight: 560; color: var(--ink); }
+
+/* answered: the chosen answer stays inked, the other fades, and the sheet is signed along its foot */
+.qsheet.is-signed .qsheet-options .btn:not(.is-chosen) { opacity: .35; }
+.qsheet .btn.is-chosen { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.qsheet-signed {
+  /* over the default line, which no longer applies once the sheet is answered */
+  position: absolute; left: 2.75rem; max-width: calc(100% - 4.1rem); bottom: 1.1rem; margin: 0; padding-bottom: .2rem;
+  font-size: var(--fs-small); font-weight: 650; color: var(--ink); opacity: 0; pointer-events: none;
+  background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 1.5px; background-repeat: no-repeat; background-position: 0 100%;
+  transition: opacity .2s ease, background-size .45s ease .1s;
+}
+.qsheet-default { transition: opacity .2s ease; }
+.qsheet.is-signed .qsheet-default { opacity: 0; }
+.qsheet.is-signed .qsheet-signed { opacity: 1; background-size: 100% 1.5px; }
+
+/* pins: a numbered dot in the sheet's margin, matched by the list beside the desk */
+.qpin {
+  display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--ink); background: #fffdf4; color: var(--ink);
+  font-size: .7rem; font-weight: 720; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.qsheet-zone > .qpin { position: absolute; left: -1.95rem; top: .12rem; }
+.bullets.qpins > li { display: flex; align-items: center; gap: .7rem; padding-left: 0; }
+.bullets.qpins > li::before { display: none; }
+
+/* the clear desk, once every question is answered */
+.qdesk-clear { align-self: center; justify-self: center; display: grid; justify-items: center; gap: var(--s4); padding: var(--s6) var(--s4); text-align: center; }
+.qdesk-clear[hidden] { display: none; }
+.qdesk-clear-big { font-size: var(--fs-h2); font-weight: 680; letter-spacing: -.036em; line-height: 1.1; color: var(--ink); }
+
+/* the tray: what has been answered on this desk */
+.qdesk-tray {
+  display: flex; align-items: center; gap: var(--s3); min-height: 3rem; padding: .45rem .55rem .45rem .9rem;
+  border: 1px dashed var(--field-edge); border-radius: var(--radius); background: color-mix(in srgb, #fffdf4 50%, transparent);
+}
+.qdesk-tray-name { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+.qdesk-filed { list-style: none; display: flex; flex: 1; min-width: 0; gap: .4rem; overflow: hidden; }
+.qdesk-filed > li {
+  display: inline-flex; align-items: center; gap: .35rem; min-width: 0; max-width: 12rem; padding: .25rem .55rem .25rem .3rem;
+  border-radius: 5px; border: 1px solid var(--line-card); background: #fffdf4; box-shadow: var(--edge);
+  font-size: var(--fs-micro); font-weight: 600; color: var(--ink); white-space: nowrap; animation: qdesk-in .35s ease both;
+}
+.qdesk-filed > li img { width: 1.1rem; height: 1.1rem; flex: none; }
+.qdesk-filed > li span { overflow: hidden; text-overflow: ellipsis; }
+@keyframes qdesk-in { from { opacity: 0; transform: translateY(-6px); } }
+.qdesk-count {
+  display: grid; place-items: center; min-width: 2rem; height: 2rem; margin-left: auto; border-radius: 6px; flex: none;
+  background: #fffdf4; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: var(--fs-small); color: var(--ink);
+}
+.qdesk > figcaption { font-size: var(--fs-small); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qsheet, .qsheet.is-filed, .qsheet-signed, .qdesk-stack { transition: none; }
+  .qdesk-filed > li { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .qdesk { padding: var(--s4) var(--s3); gap: var(--s3); }
+  .qdesk-pad { padding: 2.3rem .6rem .8rem; }
+  .qdesk-lane { width: 6.2rem; height: 4.6rem; bottom: calc(100% - 2rem); }
+  .qsheet { padding: 1rem .95rem 1rem 2.3rem; }
+  .qsheet::after { right: 1rem; }
+  .qsheet-zone > .qpin { left: -1.75rem; }
+  .qsheet-ask { font-size: 1.2rem; }
+  .qsheet-options { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .qsheet-options > li { gap: .3rem; }
+  .qsheet-options .btn { width: auto; justify-self: start; }
+  .qsheet-signed { left: 2.3rem; max-width: calc(100% - 3.25rem); bottom: 1rem; }
+  .qdesk-filed > li span { display: none; }
+  .qdesk-filed > li { padding: .25rem; }
+}

@@ -10,6 +10,11 @@
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="parts/head-still.css">
+<link rel="stylesheet" href="parts/question-desk.css">
+<link rel="stylesheet" href="parts/kinds.css">
+<link rel="stylesheet" href="parts/pause.css">
+<link rel="stylesheet" href="parts/never-sheet.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body data-focus="sage">
@@ -24,26 +29,101 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <p class="eyebrow">Your desk</p>
-    <h1 class="h1">What agents ask you about</h1>
-    <p class="lede">Agents ask only when the answer is yours to give. Everything else they decide and record.</p>
+  <header class="page-head has-figure">
+    <div class="page-head-text">
+      <p class="eyebrow">Your desk</p>
+      <h1 class="h1">What agents ask you about</h1>
+      <p class="lede">Agents ask only when the answer is yours to give. Everything else they decide and record.</p>
+    </div>
+    <figure class="head-still">
+      <img src="art/head-desk-1200.webp" srcset="art/head-desk-720.webp 720w, art/head-desk-900.webp 900w, art/head-desk-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 36rem" width="1200" height="900" decoding="async" alt="A hall of desks to the horizon, every one at work, with a lane of paper running down to the desk in front. One sheet, marked with a vermilion tab, lies on that desk.">
+      <span class="head-still-pin" aria-hidden="true">Your desk</span>
+    </figure>
   </header>
 
   <section class="section" id="question" aria-labelledby="question-h">
-    <div class="split">
+    <div class="split is-top question-split">
       <div class="stack">
         <h2 class="h2" id="question-h">How a question arrives</h2>
-        <ul class="bullets">
-          <li>One question at a time</li>
-          <li>The options, with what each one means</li>
-          <li>The default they will take if you do not answer</li>
+        <ul class="bullets qpins">
+          <li><span class="qpin" aria-hidden="true">1</span>One question at a time</li>
+          <li><span class="qpin" aria-hidden="true">2</span>The options, with what each one means</li>
+          <li><span class="qpin" aria-hidden="true">3</span>The default they will take if you do not answer</li>
         </ul>
       </div>
-      <figure class="duo wash desk-duo" id="fig-your-desk" aria-label="An agent’s work waits on your desk for you to approve or revise">
-        <svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk"/></svg>
-        <svg class="drawing" viewBox="0 0 266 170" aria-hidden="true"><use href="../../kit/draw/drawings.svg#approval"/></svg>
-        <figcaption>Work that needs your say waits on your desk. Approve it, or send it back with a note.</figcaption>
+      <figure class="qdesk wash" data-qdesk aria-labelledby="qdesk-cap">
+        <p class="qdesk-top"><span class="qdesk-name">Your desk</span><span class="tag">Example</span></p>
+        <div class="qdesk-pad">
+          <svg class="qdesk-lane" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+            <path class="is-far" d="M46.5 6H73.5L74.5 11.5H45.5Z"/><path class="is-far" d="M45 14H75L76.5 22H43.5Z"/>
+            <path d="M43 25H77L79 37H41Z"/><path d="M40.5 40H79.5L82 58H38Z"/><path d="M37 62H83L86 90H34Z"/>
+          </svg>
+          <div class="qdesk-stack">
+            <article class="qsheet" style="--tool:#fc5450;--tool-pastel:#ffc6c0" aria-labelledby="q-nectar">
+              <header class="qsheet-from"><span class="qsheet-mark"><img src="../../marks/nectar.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>Nectar</b> · Billing</span><span class="qsheet-kind">Money</span></header>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">1</span>
+                <h3 class="qsheet-ask" id="q-nectar">Refund the second charge?</h3>
+                <p class="qsheet-why">A customer was charged twice.</p></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">2</span>
+                <ol class="qsheet-options">
+                <li><button type="button" class="btn btn-ink btn-sm" data-answer>Refund it</button><span class="qsheet-means">Nectar sends the refund.</span></li>
+                <li class="is-default"><button type="button" class="btn btn-sm" data-answer>Do not refund</button><span class="qsheet-means">The second charge stays, and no money moves. <span class="qsheet-default-tag">Default</span></span></li>
+                </ol></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">3</span>
+                <p class="qsheet-default">If you do not answer, Nectar takes the default: no refund is sent.</p></div>
+              <p class="qsheet-signed" aria-hidden="true"></p>
+            </article>
+            <article class="qsheet" style="--tool:#f4c25c;--tool-pastel:#fbde9c" aria-labelledby="q-lamp" hidden>
+              <header class="qsheet-from"><span class="qsheet-mark"><img src="../../marks/lamp.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>Lamp</b> · Status page</span><span class="qsheet-kind">What customers see</span></header>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">1</span>
+                <h3 class="qsheet-ask" id="q-lamp">Approve a change to the public page?</h3>
+                <p class="qsheet-why">Lamp has drafted a checkout outage update, with a preview of the public page.</p></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">2</span>
+                <ol class="qsheet-options">
+                <li><button type="button" class="btn btn-ink btn-sm" data-answer>Publish it</button><span class="qsheet-means">Customers see the update, with an undo ready.</span></li>
+                <li class="is-default"><button type="button" class="btn btn-sm" data-answer>Keep it a draft</button><span class="qsheet-means">The public page stays as it is. <span class="qsheet-default-tag">Default</span></span></li>
+                </ol></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">3</span>
+                <p class="qsheet-default">If you do not answer, Lamp takes the default: the public page does not change.</p></div>
+              <p class="qsheet-signed" aria-hidden="true"></p>
+            </article>
+            <article class="qsheet" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed" aria-labelledby="q-happytohelp" hidden>
+              <header class="qsheet-from"><span class="qsheet-mark"><img src="../../marks/happytohelp.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>HappyToHelp</b> · Support</span><span class="qsheet-kind">Anything against your own words</span></header>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">1</span>
+                <h3 class="qsheet-ask" id="q-happytohelp">Refund Grace in full, outside your returns policy?</h3>
+                <p class="qsheet-why">Her order arrived after the event she bought it for, and she has opened it. Your policy says no refunds on opened orders.</p></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">2</span>
+                <ol class="qsheet-options">
+                <li><button type="button" class="btn btn-ink btn-sm" data-answer>Approve the refund</button><span class="qsheet-means">Nectar refunds her, HappyToHelp tells her, Pantry records it.</span></li>
+                <li class="is-default"><button type="button" class="btn btn-sm" data-answer>Send it back</button><span class="qsheet-means">HappyToHelp offers her a replacement instead. <span class="qsheet-default-tag">Default</span></span></li>
+                </ol></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">3</span>
+                <p class="qsheet-default">If you do not answer, HappyToHelp keeps to your policy: she is offered a replacement.</p></div>
+              <p class="qsheet-signed" aria-hidden="true"></p>
+            </article>
+            <article class="qsheet" style="--tool:#e5261f;--tool-pastel:#ffc6bd" aria-labelledby="q-larder" hidden>
+              <header class="qsheet-from"><span class="qsheet-mark"><img src="../../marks/larder.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>Larder</b> · Operations</span><span class="qsheet-kind">Money</span></header>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">1</span>
+                <h3 class="qsheet-ask" id="q-larder">Place PO-0003 with Paper &amp; Parcel for $640.00?</h3>
+                <p class="qsheet-why">A draft purchase, due 22 Oct 2026, to replenish workshop stock for confirmed orders.</p></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">2</span>
+                <ol class="qsheet-options">
+                <li><button type="button" class="btn btn-ink btn-sm" data-answer>Place the order</button><span class="qsheet-means">The order goes to Paper &amp; Parcel.</span></li>
+                <li class="is-default"><button type="button" class="btn btn-sm" data-answer>Review it first</button><span class="qsheet-means">The order stays a draft for your changes. <span class="qsheet-default-tag">Default</span></span></li>
+                </ol></div>
+              <div class="qsheet-zone"><span class="qpin" aria-hidden="true">3</span>
+                <p class="qsheet-default">If you do not answer, Larder takes the default: nothing is ordered.</p></div>
+              <p class="qsheet-signed" aria-hidden="true"></p>
+            </article>
+            <div class="qdesk-clear" hidden>
+              <p class="qdesk-clear-big">Your desk is clear.</p>
+              <button type="button" class="btn btn-sm" data-again>Show the questions again</button>
+            </div>
+          </div>
+        </div>
+        <div class="qdesk-tray"><span class="qdesk-tray-name">Answered</span><ol class="qdesk-filed" aria-label="Answered on this example desk"></ol><b class="qdesk-count">0</b></div>
+        <p class="sr-only" data-qdesk-status aria-live="polite"></p>
+        <figcaption id="qdesk-cap">An example desk. Press an answer: the sheet is signed and filed, and the next question arrives. Nothing here reaches a real tool.</figcaption>
       </figure>
     </div>
   </section>
@@ -53,14 +133,32 @@
       <h2 class="h2" id="ask-h">They ask about</h2>
       <p class="lede">Six kinds of thing. They keep working on everything else while they wait.</p>
     </div>
-    <div class="cols-3 is-ruled">
-      <div class="feature"><h3 class="h3">Money.</h3><p>Anything that spends it.</p></div>
-      <div class="feature"><h3 class="h3">What customers see.</h3><p>Any switch a customer would notice, with an undo.</p></div>
-      <div class="feature"><h3 class="h3">Where data lives.</h3><p>Which account and which place your company's records are kept.</p></div>
-      <div class="feature"><h3 class="h3">A new grant of access.</h3><p>Every new kind of access is yours to approve.</p></div>
-      <div class="feature"><h3 class="h3">An acceptance that looks wrong.</h3><p>When a tool passes its checks but something about it does not look right.</p></div>
-      <div class="feature"><h3 class="h3">Anything against your own words.</h3><p>When a request would go against what you have already told them.</p></div>
-    </div>
+    <ul class="kinds" role="list">
+      <li class="kind" style="--tool:#fc5450;--tool-pastel:#ffc6c0">
+        <span class="kind-face"><span class="kind-tile"><img src="../../marks/nectar.svg" alt="" width="44" height="44"></span><span class="kind-tile is-back"><img src="../../marks/larder.svg" alt="" width="44" height="44"></span></span>
+        <h3 class="h3">Money.</h3><p>Anything that spends it.</p>
+      </li>
+      <li class="kind" style="--tool:#f4c25c;--tool-pastel:#fbde9c">
+        <span class="kind-face"><span class="kind-tile"><img src="../../marks/lamp.svg" alt="" width="44" height="44"></span></span>
+        <h3 class="h3">What customers see.</h3><p>Any switch a customer would notice, with an undo.</p>
+      </li>
+      <li class="kind" data-focus="sage">
+        <span class="kind-face is-drawing"><svg class="drawing" viewBox="0 0 281 179" aria-hidden="true"><use href="../../kit/draw/drawings.svg#cloudflare"/></svg></span>
+        <h3 class="h3">Where data lives.</h3><p>Which account and which place your company's records are kept.</p>
+      </li>
+      <li class="kind" data-focus="gold">
+        <span class="kind-face is-drawing"><svg class="drawing" viewBox="0 0 260 123" aria-hidden="true"><use href="../../kit/draw/drawings.svg#key"/></svg></span>
+        <h3 class="h3">A new grant of access.</h3><p>Every new kind of access is yours to approve.</p>
+      </li>
+      <li class="kind" data-focus="ink">
+        <span class="kind-face is-drawing"><svg class="drawing" viewBox="0 0 131 162" aria-hidden="true"><use href="../../kit/draw/drawings.svg#shield"/></svg></span>
+        <h3 class="h3">An acceptance that looks wrong.</h3><p>When a tool passes its checks but something about it does not look right.</p>
+      </li>
+      <li class="kind" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed">
+        <span class="kind-face"><span class="kind-tile"><img src="../../marks/happytohelp.svg" alt="" width="44" height="44"></span></span>
+        <h3 class="h3">Anything against your own words.</h3><p>When a request would go against what you have already told them.</p>
+      </li>
+    </ul>
   </section>
 
   <section class="section" id="examples" aria-labelledby="examples-h">
@@ -106,10 +204,30 @@
         <div><dt>Agents</dt><dd><p>Ask one question at a time, with the options, what each one means, and what they will do if you do not answer. Keep working on everything else while they wait.</p></dd></div>
         <div><dt>You see</dt><dd><p>Needs on your desk, each with its options and its default.</p></dd></div>
       </dl>
-      <div class="callout is-say" id="pause">
-        <h3 class="h3">Pause stops all agent work</h3>
-        <p>Press Pause at any time. A paused Business refuses all agent work until you resume it. Nothing is lost.</p>
-      </div>
+      <figure class="pause wash is-paper" id="pause" data-pause aria-labelledby="pause-h">
+        <div class="pause-side">
+          <div class="pause-say">
+            <h3 class="h3" id="pause-h">Pause stops all agent work</h3>
+            <p>Press Pause at any time. A paused Business refuses all agent work until you resume it. Nothing is lost.</p>
+          </div>
+          <div class="pause-control">
+            <button type="button" class="pause-switch" data-pause-toggle aria-describedby="pause-state">
+              <span class="pause-plate" aria-hidden="true"><span class="pause-lever"></span></span>
+              <span class="pause-word">Pause</span>
+            </button>
+            <p class="pause-state" id="pause-state" data-pause-state aria-live="polite">Running</p>
+          </div>
+        </div>
+        <div class="pause-floor" aria-hidden="true">
+          <div class="pause-lane" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed" data-jobs="Ticket answered|Refund replied|Bug found"><span class="pause-desk"><img src="../../marks/happytohelp.svg" alt="" width="30" height="30"></span><span class="pause-track"></span><span class="pause-done"><b>0</b>done</span></div>
+          <div class="pause-lane" style="--tool:#fc5450;--tool-pastel:#ffc6c0" data-jobs="Invoice sent|Card retried|Plan changed"><span class="pause-desk"><img src="../../marks/nectar.svg" alt="" width="30" height="30"></span><span class="pause-track"></span><span class="pause-done"><b>0</b>done</span></div>
+          <div class="pause-lane" style="--tool:#101a33;--tool-pastel:#c9d6f1" data-jobs="Payment matched|Receipt filed|Export saved"><span class="pause-desk"><img src="../../marks/pantry.svg" alt="" width="30" height="30"></span><span class="pause-track"></span><span class="pause-done"><b>0</b>done</span></div>
+          <div class="pause-lane" style="--tool:#e5261f;--tool-pastel:#ffc6bd" data-jobs="Boxes reordered|Courier booked"><span class="pause-desk"><img src="../../marks/larder.svg" alt="" width="30" height="30"></span><span class="pause-track"></span><span class="pause-done"><b>0</b>done</span></div>
+          <div class="pause-lane" style="--tool:#e02a21;--tool-pastel:#ffc6bd" data-jobs="Applicants shortlisted|Interviews set"><span class="pause-desk"><img src="../../marks/lodge.svg" alt="" width="30" height="30"></span><span class="pause-track"></span><span class="pause-done"><b>0</b>done</span></div>
+          <span class="pause-hold"></span>
+        </div>
+        <figcaption>An example of agents’ work on its way through five tools. Press Pause: every piece stops where it is. Resume: it carries on from there.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -117,8 +235,8 @@
     <div class="section-head">
       <h2 class="h2" id="never-h">What agents never do without you</h2>
     </div>
-    <div class="section-body measure">
-      <ul class="checklist">
+    <div class="section-body">
+      <ul class="checklist never-sheet">
         <li>Spend money.</li>
         <li>Change what customers see without your yes, and without an undo ready.</li>
         <li>Change where your data lives.</li>
@@ -129,7 +247,7 @@
         <li>Switch customers over to a new tool, or retire an old one.</li>
         <li>Change your DNS records, your billing or your Cloudflare members. The access they hold cannot reach these.</li>
       </ul>
-      <p class="btn-row"><a class="btn btn-ink" href="../control/">See how you set the limits</a></p>
+      <p class="btn-row"><a class="btn btn-ink" href="../../how-it-works/control/">See how you set the limits</a></p>
     </div>
   </section>
 
@@ -158,5 +276,6 @@
 <!-- /shell:foot -->
 </div>
 <script type="module" src="../../kit/js/kit.js"></script>
+<script type="module" src="page.js"></script>
 </body>
 </html>

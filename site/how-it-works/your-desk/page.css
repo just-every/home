@@ -1,6 +1,8 @@
-/* Your desk: placement only. The duo takes room to breathe beside the words. */
-.desk-duo { padding: var(--s6) var(--s7); }
+/* Your desk: placement only. The parts' own looks are in parts/. */
 
-@media (max-width: 760px) {
-  .desk-duo { padding: var(--s5) var(--s4); }
+/* the head picture names the desk with the sheet on it */
+.page-head .head-still { --pin-x: 40%; --pin-y: 59%; }
+/* the sheet runs wider than the words beside it */
+@media (min-width: 901px) {
+  .question-split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 }

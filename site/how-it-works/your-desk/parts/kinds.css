@@ -1,0 +1,50 @@
+/* Kinds: a short list as slips of paper, each with a face on a wash: the mark of the tool that would ask (on its
+   tile, in its colour), or a kit drawing for what belongs to the platform (set data-focus or --tool/--tool-pastel on
+   the slip). On phones each slip lies on its side: face left, words right. */
+.kinds { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s5); }
+.kind {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr; align-content: start; min-width: 0;
+  border: 1px solid var(--line-card); border-radius: var(--radius); background: #fffdf4; overflow: hidden;
+  box-shadow: 1px 1px #d9d7c9, 2px 2px #63718b, 3px 3px #ced1c9, 4px 4px #7c8ba0, 6px 6px 1px #152a4418;
+}
+.kind:nth-child(3n + 1) { rotate: -.5deg; }
+.kind:nth-child(3n + 2) { rotate: .4deg; translate: 0 .35rem; }
+.kind:nth-child(3n) { rotate: -.2deg; }
+
+.kind-face {
+  position: relative; isolation: isolate; display: grid; place-items: center; height: 7.4rem; padding: var(--s4);
+  background: var(--field); border-bottom: 1px solid var(--field-edge);
+}
+/* the faint contour lines of a wash, at the foot of the face */
+.kind-face::after {
+  content: ''; position: absolute; z-index: -1; inset: auto -2% 0; height: 60%; background: var(--d-line); opacity: .55;
+  -webkit-mask: url(../../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat; mask: url(../../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat;
+}
+.kind-tile {
+  grid-area: 1 / 1; display: grid; place-items: center; width: 3.7rem; aspect-ratio: 1.09; border-radius: var(--radius-tile);
+  border: 1.15px solid #33415c; background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 78%, #fffdf3));
+  box-shadow: inset 0 0 0 2px #fffefa85, inset 0 0 0 3px #677b9023, var(--edge-key);
+}
+.kind-tile > img { width: 72%; height: 72%; object-fit: contain; }
+.kind-tile.is-back { z-index: -1; translate: 2.1rem -.7rem; rotate: 7deg; --tool-pastel: #ffc6bd; }
+.kind-tile:not(.is-back):has(+ .is-back) { translate: -1rem .35rem; rotate: -4deg; }
+.kind-face.is-drawing .drawing { width: auto; max-width: 9.5rem; height: 5.4rem; }
+
+.kind > .h3 { padding: var(--s4) var(--s5) 0; font-size: 1.1rem; }
+.kind > p { padding: var(--s2) var(--s5) var(--s5); color: var(--body); }
+
+@media (max-width: 1100px) {
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kind:nth-child(n) { rotate: none; translate: none; }
+}
+@media (max-width: 600px) {
+  .kinds { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .kind { grid-template-columns: 6.2rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .kind-face { grid-row: 1 / -1; height: auto; min-height: 6.6rem; padding: var(--s3); border-bottom: 0; border-right: 1px solid var(--field-edge); }
+  .kind-tile { width: 3rem; }
+  .kind-tile.is-back { translate: 1.3rem -.5rem; }
+  .kind-tile:not(.is-back):has(+ .is-back) { translate: -.6rem .3rem; }
+  .kind-face.is-drawing .drawing { max-width: 4.8rem; height: 3.6rem; }
+  .kind > .h3 { padding: var(--s3) var(--s4) 0; font-size: 1.02rem; }
+  .kind > p { padding: var(--s1) var(--s4) var(--s3); font-size: var(--fs-small); }
+}
