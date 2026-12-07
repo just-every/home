@@ -1,9 +1,11 @@
 // The tools directory: search filters the grid as you type; chips narrow it to a part of the business and to
 // released or coming soon; Ask sends the query to the match service; the suggestion form posts to /api/suggest.
 // Addresses: ?q=<words> prefills the search, ?c=<area> picks a part of the business, ?s=out|soon a status,
-// ?tool=<slug> marks that tool's card and brings it into view (the homepage links here that way).
+// ?tool=<slug> marks that tool's card and brings it into view (the homepage links here that way). The head's ring of
+// marks shows what the search and chips leave, and choosing a mark finds its card the same way.
 import { TOOLS } from '../data/tools.js';
 import { prepare, match } from '../kit/js/tool-search.js';
+import { wireRing } from './parts/ring.js';
 
 const $ = (s) => document.querySelector(s);
 const bySlug = new Map(TOOLS.map((t) => [t.slug, t]));
@@ -16,7 +18,8 @@ const input = $('#q'), status = $('#search-status');
 const askForm = $('#tool-search');
 const askButton = askForm.querySelector('button[type=submit]');
 const params = new URLSearchParams(location.search);
-const targetCard = cards.find((card) => card.dataset.slug === params.get('tool'));
+const cardOf = (slug) => cards.find((card) => card.dataset.slug === slug);
+const targetCard = cardOf(params.get('tool'));
 const state = {
   q: params.get('q') || '',
   area: params.get('c') || '',
@@ -50,9 +53,13 @@ function apply() {
     card.hidden = !on;
     if (on) shown++;
   }
-  if (state.tool) {
-    targetCard.classList.toggle('is-target', !targetCard.hidden);
-    if (targetCard.hidden) state.tool = '';
+  if (state.tool && cardOf(state.tool).hidden) state.tool = '';
+  for (const card of cards) {
+    const on = !card.hidden, target = card.dataset.slug === state.tool;
+    card.classList.toggle('is-target', target);
+    const mark = ringMarks.get(card.dataset.slug);
+    mark.classList.toggle('is-off', !on);
+    mark.classList.toggle('is-target', target);
   }
   groups.forEach((g) => { g.hidden = !g.querySelector('.tool-card:not([hidden])'); });
   areaChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.area === state.area)));
@@ -72,6 +79,19 @@ function apply() {
   }
   keepAddress();
 }
+
+// the head's ring: choosing a mark finds its card (clearing the search and chips if they hide it)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const ringMarks = wireRing($('[data-tool-ring]'), (slug) => {
+  const card = cardOf(slug);
+  if (card.hidden) {
+    state.q = ''; input.value = ''; state.area = ''; state.status = '';
+  }
+  state.tool = slug;
+  apply();
+  card.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+  card.querySelector('.tool-card-name a').focus({ preventScroll: true });
+});
 
 input.value = state.q;
 input.addEventListener('input', () => { state.q = input.value; apply(); });

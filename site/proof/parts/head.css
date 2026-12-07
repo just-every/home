@@ -1,0 +1,16 @@
+/* Results head: the words left, and the thirty-five lanes (a still from the one-yes homepage's "Thirty-five tools,
+   one push") on the paper beside them. On phones the still is a nearer crop of the first lanes. */
+@media (min-width: 901px) { .proof-head.has-figure { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.proof-lanes { margin: 0; }
+.proof-lanes img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask: radial-gradient(120% 140% at 50% 50%, #000 62%, transparent 76%);
+  mask: radial-gradient(120% 140% at 50% 50%, #000 62%, transparent 76%);
+}
+@media (max-width: 760px) {
+  .proof-lanes { margin-inline: calc(var(--pad) * -1); }
+  .proof-lanes img {
+    -webkit-mask: linear-gradient(90deg, #000 78%, transparent);
+    mask: linear-gradient(90deg, #000 78%, transparent);
+  }
+}

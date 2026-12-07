@@ -1,0 +1,20 @@
+/* "Run. Edit. Run again.": a small drawing over each of the three, in the kit's thin ink on the page's wash:
+   a laptop with a prompt (run), the tool's written requirements with one line changed (edit), and the release line
+   carried into your changed copy, checked (run again). */
+.os-loop .loop-face {
+  position: relative; isolation: isolate; display: grid; place-items: center; height: 8rem; margin-bottom: var(--s4);
+  border: 1px solid var(--field-edge); border-radius: var(--radius); background: var(--field); overflow: hidden;
+}
+.os-loop .loop-face::after {
+  content: ''; position: absolute; z-index: -1; inset: auto -2% 0; height: 60%; background: var(--d-line); opacity: .5;
+  -webkit-mask: url(../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat; mask: url(../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat;
+}
+.loop-face svg { width: auto; height: 6.4rem; overflow: visible; fill: none; stroke: var(--d-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.loop-face .lf-paper { fill: var(--d-paper); }
+.loop-face .lf-back { fill: var(--d-mist); stroke: var(--d-soft); }
+.loop-face .lf-shade { fill: var(--d-shade); stroke: none; }
+.loop-face .lf-tint { fill: var(--d-tint); stroke: var(--d-line); stroke-width: 1.2; }
+.loop-face .lf-soft { stroke: var(--d-soft); stroke-width: 1.3; }
+.loop-face .lf-thin { stroke: var(--d-soft); stroke-width: 1; }
+.loop-face .lf-pencil { fill: var(--d-paper); }
+.loop-face .lf-ink { stroke-width: 1.8; }

@@ -1,0 +1,124 @@
+/* "Your last receipt.": the monthly receipt for rented software over a shredder, beside the last receipt (rented
+   tools struck through, each beside the JustEvery tool that replaces it). Lifted from the stop-paying-rent homepage's
+   shredder and last receipt, drawn small in DOM and SVG; parts/receipt.js plays it. States on [data-shred]:
+   (none) the last receipt complete, as it reads without script · .bill-out the monthly bill on the machine ·
+   .is-due the last receipt not yet filled in · .is-shredding while the machine runs */
+
+.shred-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "machine receipt" "controls receipt";
+  gap: var(--s5) clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+.shred-cap { margin-top: var(--s4); max-width: var(--measure); font-size: var(--fs-small); color: var(--muted); }
+
+/* ---- the machine: the bill shows through a window that ends at the shredder's slot ---- */
+.shred-machine { grid-area: machine; position: relative; width: min(100%, 24rem); justify-self: center; --sw: 100%; }
+.shred-window { position: relative; z-index: 1; margin-inline: 9%; overflow: hidden; padding: 10px 6px 0; margin-bottom: -2.2%; }
+.shred-bill {
+  padding: 1.1rem 1.25rem 1.3rem; color: #172d63; font-size: .86rem; line-height: 1.5; font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, #f3eee2, #fffdf6 7%, #fffdf6 93%, #f3eee2);
+  box-shadow: 0 0 0 1px #172d632e;
+  transition: transform 1.7s cubic-bezier(.55, 0, .45, 1);
+}
+.sb-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .55rem; margin-bottom: .7rem; border-bottom: 2px solid #172d63; font-size: .74rem; font-weight: 600; color: #50688e; }
+.sb-title { font-size: 1.05rem; font-weight: 720; letter-spacing: -.02em; color: var(--ink); }
+.sb-month { font-weight: 700; color: var(--ink); margin-bottom: .25rem; }
+.shred-bill ul { list-style: none; }
+.shred-bill li, .sb-due { display: flex; align-items: flex-end; gap: .7rem; }
+.shred-bill li i, .sb-due i { flex: 1; min-width: 2rem; margin-bottom: .38rem; border-bottom: 2px dotted #a3adbf; }
+.sb-due { margin-top: .5rem; padding-top: .45rem; border-top: 1.5px dashed #b4bccb; font-weight: 700; color: var(--ink); }
+.sb-due i { border-bottom: 2px solid #172d63; }
+
+.shredder { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; }
+.sh-back, .sh-foot { fill: #172d63; }
+.sh-body { fill: #fffdf6; stroke: #172d63; stroke-width: 2.4; }
+.sh-shade { fill: #ece5d4; }
+.sh-edge { stroke: #172d63; stroke-width: 1.4; opacity: .45; }
+.sh-slot { fill: #0c2152; }
+.sh-teeth rect { fill: #8796b0; }
+.sh-vents rect { fill: #e9e2d0; stroke: #172d63; stroke-width: 1.4; }
+.sh-switch { fill: #fffdf6; stroke: #172d63; stroke-width: 2; }
+.sh-rocker { stroke: #172d63; stroke-width: 2.4; stroke-linecap: round; transform-origin: 417px 94px; transform: rotate(-12deg); transition: transform .25s ease; }
+.sh-led { fill: #c9cfd6; stroke: #172d63; stroke-width: 2; transition: fill .25s ease; }
+.is-shredding .sh-rocker { transform: rotate(12deg); }
+.is-shredding .sh-led { fill: #3fbf6a; }
+
+/* the strips: the bill comes out in the colours of the tools that replace it */
+.shred-strips { position: relative; height: 5rem; margin: -1.2% 13% 0; display: flex; justify-content: space-between; pointer-events: none; }
+.shred-strips i {
+  width: 8%; height: 100%; background: var(--c); border: 1px solid #172d6340; border-top: 0;
+  transform-origin: 50% 0; transform: scaleY(0); opacity: 0;
+}
+.is-shredding .shred-strips i { animation: strip 2.6s cubic-bezier(.4, 0, .6, 1) both; animation-delay: calc(var(--n) * 45ms); }
+@keyframes strip {
+  0% { transform: scaleY(0); opacity: 1; }
+  58% { transform: scaleY(1); opacity: 1; }
+  100% { transform: translateY(2.5rem) scaleY(1) rotate(calc((var(--n) - 3.5) * 2deg)); opacity: 0; }
+}
+
+/* before: the bill is out on the machine; after: it has gone through */
+.shred-bill { transform: translateY(105%); }
+.bill-out .shred-bill { transform: none; }
+.is-resetting, .is-resetting * { transition: none !important; }
+
+/* ---- the last receipt ---- */
+.last-receipt { grid-area: receipt; position: relative; width: min(100%, 31rem); justify-self: center; filter: drop-shadow(0 2px 0 #c9c2b0); }
+.lr-paper {
+  position: relative; padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.25rem, 3vw, 2.4rem) clamp(1.4rem, 2.5vw, 2rem);
+  background: #fffdf6; color: #172d63; box-shadow: 1px 0 0 #c9cbc8, -1px 0 0 #c9cbc8;
+}
+.lr-paper::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -11px; height: 12px;
+  background: linear-gradient(135deg, transparent 50%, #fffdf6 50%) 0 0 / 16px 12px repeat-x, linear-gradient(225deg, transparent 50%, #fffdf6 50%) 8px 0 / 16px 12px repeat-x;
+}
+.lr-tear { height: 12px; background: linear-gradient(45deg, transparent 50%, #fffdf6 50%) 0 0 / 16px 12px repeat-x, linear-gradient(-45deg, transparent 50%, #fffdf6 50%) 8px 0 / 16px 12px repeat-x; }
+.lr-brand { font-weight: 750; letter-spacing: -.03em; font-size: 1.05rem; color: var(--ink); }
+.lr-title {
+  margin: .3rem 0 1.1rem; padding-bottom: 1rem; border-bottom: 1.5px dashed #9aa3b5; color: var(--ink);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 690; line-height: .98; letter-spacing: -.05em;
+}
+.lr-lines { list-style: none; display: grid; gap: .3rem; font-size: .92rem; }
+.lr-lines li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: .7rem; align-items: baseline; }
+.lr-lines s { color: #8e99ad; text-decoration-thickness: 1.5px; }
+.lr-own { font-weight: 650; color: var(--ink); white-space: nowrap; }
+.lr-own::before { content: '\2192'; margin-right: .55rem; font-weight: 500; color: #9aa3b5; }
+.lr-own img { display: inline-block; width: 18px; height: 18px; margin-right: .4rem; vertical-align: -4px; }
+.lr-lines b { font-weight: 700; color: #1e7a45; font-size: .8rem; }
+.lr-rent { position: relative; display: flex; align-items: flex-end; gap: .85rem; margin-top: 1.1rem; padding-top: .85rem; border-top: 1.5px dashed #9aa3b5; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+.lr-rent i { flex: 1; height: 2px; margin-bottom: .38rem; background: #172d63; }
+/* the rent line, struck through in vermilion once it is paid off */
+.lr-rent::after {
+  content: ''; position: absolute; left: -6px; right: -6px; top: calc(.85rem + .62em); height: 4px; border-radius: 2px; background: var(--vermilion);
+  transform: rotate(-1.5deg); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.6, 0, .2, 1);
+}
+
+/* the last receipt before the shredding: the rented names still standing, nothing in their place yet */
+.lr-lines s { text-decoration-color: currentColor; transition: color .3s ease, text-decoration-color .3s ease; transition-delay: calc(var(--n) * 110ms); }
+.lr-own, .lr-lines b { transition: opacity .3s ease, transform .3s ease; transition-delay: calc(var(--n) * 110ms + 120ms); }
+.is-due .lr-lines s { color: var(--ink); text-decoration-color: transparent; transition-delay: 0s; }
+.is-due .lr-own, .is-due .lr-lines b { opacity: 0; transform: translateX(-.4rem); transition-delay: 0s; }
+.is-due .lr-rent::after { transform: scaleX(0) rotate(-1.5deg); transition-delay: 0s; }
+.lr-rent::after { transition-delay: 1.05s; }
+
+/* ---- controls ---- */
+.shred-controls { grid-area: controls; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+
+@media (max-width: 900px) {
+  .shred-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "machine" "controls" "receipt"; }
+  .shred-machine { width: min(100%, 20rem); }
+  .shred-strips { height: 4rem; }
+}
+@media (max-width: 520px) {
+  .shred-stage { padding-inline: .75rem; }
+  .lr-paper { padding-inline: 1rem; }
+  .lr-lines { font-size: .82rem; }
+  .lr-lines li { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) auto; gap: .4rem; }
+  .lr-own::before { margin-right: .3rem; }
+  .lr-own img { width: 16px; height: 16px; margin-right: .3rem; vertical-align: -3px; }
+  .lr-lines b { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shred-bill, .lr-lines s, .lr-own, .lr-lines b, .lr-rent::after, .sh-rocker, .sh-led { transition: none !important; }
+  .is-shredding .shred-strips i { animation: none; }
+}

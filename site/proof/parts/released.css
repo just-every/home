@@ -1,0 +1,18 @@
+/* "What is released": each part of the business, its count as written, then its released tools as marks on tiles
+   (the kit's .tile-row of .app-tile.is-small), each opening the tool's page. */
+.released { list-style: none; margin-top: var(--s4); display: grid; }
+.released-area {
+  display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--s3) var(--s6); align-items: center;
+  padding: var(--s4) 0; border-top: 1px solid var(--rule);
+}
+.released-area:first-child { border-top: 0; padding-top: var(--s2); }
+.released-count { color: var(--ink); font-weight: 600; }
+.released-tiles { grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: var(--s3) var(--s2); }
+.released-tiles .app-tile b { font-size: var(--fs-micro); }
+@media (max-width: 760px) {
+  .released-area { grid-template-columns: minmax(0, 1fr); }
+  .released-tiles { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); }
+  .released-tiles .app-tile b { overflow-wrap: normal; }
+}
+/* a tall mark (Willow) must not stretch its tile */
+.released-tiles .app-key > img { height: auto; aspect-ratio: 1; }

@@ -10,6 +10,8 @@
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="parts/receipt.css">
+<link rel="stylesheet" href="parts/loop.css">
 <!-- /shell:head -->
 <link rel="icon" type="image/svg+xml" href="../kit/logo.svg">
 </head>
@@ -83,6 +85,76 @@
       </div>
     </div>
     <p class="sr-only" data-announcement aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <section class="section shred" id="last-receipt" aria-labelledby="last-receipt-h" data-shred>
+    <div class="shred-stage wash is-paper">
+      <div class="shred-machine" aria-hidden="true">
+        <div class="shred-window">
+          <div class="shred-bill">
+            <p class="sb-head"><span class="sb-title">Receipt</span><span>Software, rented</span></p>
+            <p class="sb-month">Every month</p>
+            <ul>
+              <li><span>HubSpot</span><i></i></li>
+              <li><span>Zendesk</span><i></i></li>
+              <li><span>Mailchimp</span><i></i></li>
+              <li><span>Expensify</span><i></i></li>
+              <li><span>Sentry</span><i></i></li>
+              <li><span>Airtable</span><i></i></li>
+              <li><span>Typeform</span><i></i></li>
+              <li><span>Stripe Billing</span><i></i></li>
+            </ul>
+            <p class="sb-due"><span>Due</span><i></i></p>
+          </div>
+        </div>
+        <svg class="shredder" viewBox="0 0 520 150" focusable="false">
+          <path class="sh-back" d="M28 40h464v20H28z"/>
+          <rect class="sh-foot" x="52" y="132" width="44" height="14" rx="5"/><rect class="sh-foot" x="424" y="132" width="44" height="14" rx="5"/>
+          <rect class="sh-body" x="10" y="52" width="500" height="88" rx="18"/>
+          <path class="sh-shade" d="M11.5 116h497v6a16.5 16.5 0 0 1-16.5 16.5H28a16.5 16.5 0 0 1-16.5-16.5z"/>
+          <path class="sh-edge" d="M12 116h496"/>
+          <rect class="sh-slot" x="50" y="44" width="420" height="16" rx="5"/>
+          <g class="sh-teeth"><rect x="58" y="58" width="8" height="7" rx="1.5"/><rect x="74" y="58" width="8" height="7" rx="1.5"/><rect x="90" y="58" width="8" height="7" rx="1.5"/><rect x="106" y="58" width="8" height="7" rx="1.5"/><rect x="122" y="58" width="8" height="7" rx="1.5"/><rect x="138" y="58" width="8" height="7" rx="1.5"/><rect x="154" y="58" width="8" height="7" rx="1.5"/><rect x="170" y="58" width="8" height="7" rx="1.5"/><rect x="186" y="58" width="8" height="7" rx="1.5"/><rect x="202" y="58" width="8" height="7" rx="1.5"/><rect x="218" y="58" width="8" height="7" rx="1.5"/><rect x="234" y="58" width="8" height="7" rx="1.5"/><rect x="250" y="58" width="8" height="7" rx="1.5"/><rect x="266" y="58" width="8" height="7" rx="1.5"/><rect x="282" y="58" width="8" height="7" rx="1.5"/><rect x="298" y="58" width="8" height="7" rx="1.5"/><rect x="314" y="58" width="8" height="7" rx="1.5"/><rect x="330" y="58" width="8" height="7" rx="1.5"/><rect x="346" y="58" width="8" height="7" rx="1.5"/><rect x="362" y="58" width="8" height="7" rx="1.5"/><rect x="378" y="58" width="8" height="7" rx="1.5"/><rect x="394" y="58" width="8" height="7" rx="1.5"/><rect x="410" y="58" width="8" height="7" rx="1.5"/><rect x="426" y="58" width="8" height="7" rx="1.5"/><rect x="442" y="58" width="8" height="7" rx="1.5"/><rect x="458" y="58" width="8" height="7" rx="1.5"/></g>
+          <g class="sh-vents"><rect x="58" y="78" width="320" height="7" rx="3.5"/><rect x="58" y="90" width="320" height="7" rx="3.5"/><rect x="58" y="102" width="240" height="7" rx="3.5"/></g>
+          <rect class="sh-switch" x="404" y="78" width="26" height="32" rx="6"/><path class="sh-rocker" d="M409 94h16"/>
+          <circle class="sh-led" cx="466" cy="94" r="9"/>
+        </svg>
+        <div class="shred-strips">
+          <i style="--c:#febba9;--n:0"></i>
+          <i style="--c:#a9e5ed;--n:1"></i>
+          <i style="--c:#ffca9c;--n:2"></i>
+          <i style="--c:#b5e4b7;--n:3"></i>
+          <i style="--c:#f7e890;--n:4"></i>
+          <i style="--c:#d8ea99;--n:5"></i>
+          <i style="--c:#fed07c;--n:6"></i>
+          <i style="--c:#ffc6c0;--n:7"></i>
+        </div>
+      </div>
+      <div class="last-receipt">
+        <div class="lr-paper">
+          <p class="lr-brand">JustEvery_</p>
+          <h2 class="lr-title" id="last-receipt-h">Your last receipt.</h2>
+          <ul class="lr-lines" role="list">
+            <li style="--n:0"><s>HubSpot</s><span class="lr-own"><img src="../marks/orbit.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Orbit</span><b>Yours</b></li>
+            <li style="--n:1"><s>Zendesk</s><span class="lr-own"><img src="../marks/happytohelp.svg" alt="" width="18" height="18" loading="lazy" decoding="async">HappyToHelp</span><b>Yours</b></li>
+            <li style="--n:2"><s>Mailchimp</s><span class="lr-own"><img src="../marks/mango.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Mango</span><b>Yours</b></li>
+            <li style="--n:3"><s>Expensify</s><span class="lr-own"><img src="../marks/coaster.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Coaster</span><b>Yours</b></li>
+            <li style="--n:4"><s>Sentry</s><span class="lr-own"><img src="../marks/spool.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Spool</span><b>Yours</b></li>
+            <li style="--n:5"><s>Airtable</s><span class="lr-own"><img src="../marks/cradle.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Cradle</span><b>Yours</b></li>
+            <li style="--n:6"><s>Typeform</s><span class="lr-own"><img src="../marks/pencil.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Pencil</span><b>Yours</b></li>
+            <li style="--n:7"><s>Stripe Billing</s><span class="lr-own"><img src="../marks/nectar.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Nectar</span><b>Yours</b></li>
+          </ul>
+          <p class="lr-rent"><span>Rent</span><i></i></p>
+        </div>
+        <div class="lr-tear" aria-hidden="true"></div>
+      </div>
+      <div class="shred-controls" hidden>
+        <button type="button" class="btn btn-say" data-shred-go>Shred it</button>
+        <button type="button" class="btn btn-quiet" data-shred-again hidden>Print it again</button>
+      </div>
+    </div>
+    <p class="sr-only" data-shred-status aria-live="polite"></p>
+    <p class="shred-cap">An example. Press Shred it: the monthly receipt goes through, and each rented tool on your last receipt is struck through beside the JustEvery tool that replaces it. Nothing here cancels a real subscription.</p>
   </section>
 
   <section class="section" id="licence" aria-labelledby="licence-h">
@@ -166,17 +238,34 @@
       <p class="eyebrow">Yours to change</p>
       <h2 class="h2" id="run-edit-run-again-h">Run. Edit. Run again.</h2>
     </div>
-    <div class="cols-3 is-ruled">
+    <div class="cols-3 is-ruled os-loop">
       <article class="feature">
+        <span class="loop-face" aria-hidden="true"><svg viewBox="0 0 200 110" focusable="false">
+          <path class="lf-shade" d="M38 92h124l12 10H26z"/><path d="M38 92h124l12 10H26z"/>
+          <rect class="lf-paper" x="46" y="14" width="108" height="76" rx="6"/><rect class="lf-tint" x="52" y="20" width="96" height="64" rx="3"/>
+          <path class="lf-ink" d="M62 38l8 6-8 6M76 50h18"/><path class="lf-soft" d="M62 62h52M62 72h36"/>
+          <path class="lf-thin" d="M30 106h140"/></svg></span>
         <h3 class="h3">Run.</h3>
         <p>Start any tool on your own computer with one command. It clones the code, installs it and starts it with you as the owner. It deploys nothing.</p>
         <a class="link-more" href="#run">Choose a tool</a>
       </article>
       <article class="feature">
+        <span class="loop-face" aria-hidden="true"><svg viewBox="0 0 200 110" focusable="false">
+          <rect class="lf-back" x="68" y="10" width="84" height="94" rx="4"/>
+          <rect class="lf-paper" x="58" y="6" width="84" height="94" rx="4"/>
+          <path class="lf-soft" d="M70 24h60M70 36h52M70 48h60"/>
+          <rect class="lf-tint" x="66" y="57" width="68" height="12" rx="2"/><path class="lf-ink" d="M70 63h48"/>
+          <path class="lf-soft" d="M70 80h56M70 90h40"/>
+          <path class="lf-pencil" d="M138 66l3-13 34-34 10 10-34 34z"/><path class="lf-ink" d="M141 53l10 10"/></svg></span>
         <h3 class="h3">Edit.</h3>
         <p>Ask your agent, or ours, to change any part of it: the screens, the core logic, the data model, the infrastructure. Each change is written down, in the tool’s own record of how your copy differs and in its <button type="button" class="term" data-term="Requirement">requirements</button>, so it is never a silent fork.</p>
       </article>
       <article class="feature">
+        <span class="loop-face" aria-hidden="true"><svg viewBox="0 0 200 110" focusable="false">
+          <path class="lf-soft" d="M22 30h150"/><circle class="lf-paper" cx="44" cy="30" r="5"/><circle class="lf-paper" cx="78" cy="30" r="5"/><circle class="lf-paper" cx="112" cy="30" r="5"/>
+          <path class="lf-ink" d="M22 78h128"/><circle class="lf-tint" cx="44" cy="78" r="6"/><circle class="lf-tint" cx="70" cy="78" r="6"/>
+          <path class="lf-ink" d="M112 35l14 37"/><path class="lf-ink" d="M118 66l8 7 3-10"/>
+          <circle class="lf-paper" cx="162" cy="78" r="12"/><path class="lf-ink" d="M156 78l4 4 8-9"/></svg></span>
         <h3 class="h3">Run again.</h3>
         <p>When we improve a tool, the improvement is carried into your version and then checked against what you asked for. A clean merge is not enough: the update is accepted when your own changes still do what you wanted.</p>
       </article>
@@ -258,5 +347,6 @@
 <script type="module" src="../kit/js/kit.js"></script>
 <script type="module" src="page.js"></script>
 <script type="module" src="opening/stacks.js"></script>
+<script type="module" src="parts/receipt.js"></script>
 </body>
 </html>

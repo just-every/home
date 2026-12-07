@@ -6,17 +6,6 @@
   border-top: 1px solid var(--rule-strong);
 }
 
-.released-list {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s2) var(--s6);
-}
-
-@media (max-width: 760px) {
-  .released-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .results {
   border-top: 1px solid var(--rule-strong);
 }

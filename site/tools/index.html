@@ -10,6 +10,7 @@
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="directory.css">
+<link rel="stylesheet" href="parts/ring.css">
 <!-- /shell:head -->
 </head>
 <body data-focus="ink">
@@ -25,11 +26,75 @@
 <!-- /shell:nav -->
 <main id="main" class="wrap directory">
 
-  <header class="page-head dir-head">
+  <header class="page-head has-figure dir-head">
+    <div class="page-head-text">
     <p class="eyebrow">Tools</p>
     <h1 class="h1">Own the software your business runs on.</h1>
     <p class="lede"><!-- build:counts -->Thirty-five tools are out now and fourteen more are coming soon.<!-- /build:counts --> Each one runs a part of your business from your own Cloudflare account. Agents set it up, change it to fit the way you work and look after it.</p>
     <ul class="meta"><li>Open source</li><li>Code on GitHub</li><li>A demo for every tool</li><li>Written promises for every tool</li></ul>
+    </div>
+    <!-- build:ring -->
+    <figure class="tool-ring" data-tool-ring aria-labelledby="ring-cap">
+      <div class="ring-face">
+        <ol class="ring is-out" role="list">
+          <li style="--a:3.21deg"><a class="ring-mark" href="?tool=happytohelp" data-tool="happytohelp" data-fn="Support desk" style="--tool-pastel:#a9e5ed"><img src="../marks/happytohelp.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">HappyToHelp</span></a></li>
+          <li style="--a:12.40deg"><a class="ring-mark" href="?tool=orbit" data-tool="orbit" data-fn="CRM" style="--tool-pastel:#febba9"><img src="../marks/orbit.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Orbit</span></a></li>
+          <li style="--a:21.58deg"><a class="ring-mark" href="?tool=mango" data-tool="mango" data-fn="Newsletters" style="--tool-pastel:#ffca9c"><img src="../marks/mango.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Mango</span></a></li>
+          <li style="--a:30.77deg"><a class="ring-mark" href="?tool=dial" data-tool="dial" data-fn="Booking pages" style="--tool-pastel:#e4d4b5"><img src="../marks/dial.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Dial</span></a></li>
+          <li style="--a:39.95deg"><a class="ring-mark" href="?tool=penny" data-tool="penny" data-fn="Feature requests" style="--tool-pastel:#e7b99e"><img src="../marks/penny.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Penny</span></a></li>
+          <li style="--a:49.13deg"><a class="ring-mark" href="?tool=coffer" data-tool="coffer" data-fn="Donations" style="--tool-pastel:#f6cda6"><img src="../marks/coffer.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Coffer</span></a></li>
+          <li style="--a:58.32deg"><a class="ring-mark" href="?tool=buoy" data-tool="buoy" data-fn="Renewals" style="--tool-pastel:#eac7fb"><img src="../marks/buoy.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Buoy</span></a></li>
+          <li style="--a:73.93deg"><a class="ring-mark" href="?tool=nook" data-tool="nook" data-fn="Team chat" style="--tool-pastel:#fbc2c4"><img src="../marks/nook.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Nook</span></a></li>
+          <li style="--a:83.11deg"><a class="ring-mark" href="?tool=cradle" data-tool="cradle" data-fn="Records and forms" style="--tool-pastel:#d8ea99"><img src="../marks/cradle.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Cradle</span></a></li>
+          <li style="--a:92.30deg"><a class="ring-mark" href="?tool=vector" data-tool="vector" data-fn="Issue tracking" style="--tool-pastel:#b1c8fe"><img src="../marks/vector.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Vector</span></a></li>
+          <li style="--a:101.48deg"><a class="ring-mark" href="?tool=slate" data-tool="slate" data-fn="Wiki" style="--tool-pastel:#b6dbca"><img src="../marks/slate.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Slate</span></a></li>
+          <li style="--a:110.66deg"><a class="ring-mark" href="?tool=pencil" data-tool="pencil" data-fn="Forms" style="--tool-pastel:#fed07c"><img src="../marks/pencil.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Pencil</span></a></li>
+          <li style="--a:119.85deg"><a class="ring-mark" href="?tool=chest" data-tool="chest" data-fn="File storage" style="--tool-pastel:#d4d0ff"><img src="../marks/chest.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Chest</span></a></li>
+          <li style="--a:135.46deg"><a class="ring-mark" href="?tool=uptime" data-tool="uptime" data-fn="Uptime alerts" style="--tool-pastel:#cfccf4"><img src="../marks/uptime.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Uptime</span></a></li>
+          <li style="--a:144.64deg"><a class="ring-mark" href="?tool=lamp" data-tool="lamp" data-fn="Status page" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Lamp</span></a></li>
+          <li style="--a:153.83deg"><a class="ring-mark" href="?tool=oncall" data-tool="oncall" data-fn="On-call rota" style="--tool-pastel:#bfd1ea"><img src="../marks/oncall.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Oncall</span></a></li>
+          <li style="--a:163.01deg"><a class="ring-mark" href="?tool=spool" data-tool="spool" data-fn="Error tracking" style="--tool-pastel:#f7e890"><img src="../marks/spool.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Spool</span></a></li>
+          <li style="--a:178.62deg"><a class="ring-mark" href="?tool=coaster" data-tool="coaster" data-fn="Expense claims" style="--tool-pastel:#b5e4b7"><img src="../marks/coaster.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Coaster</span></a></li>
+          <li style="--a:187.81deg"><a class="ring-mark" href="?tool=easel" data-tool="easel" data-fn="Budgets and forecasts" style="--tool-pastel:#ffc4cf"><img src="../marks/easel.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Easel</span></a></li>
+          <li style="--a:196.99deg"><a class="ring-mark" href="?tool=nectar" data-tool="nectar" data-fn="Subscription billing" style="--tool-pastel:#ffc6c0"><img src="../marks/nectar.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Nectar</span></a></li>
+          <li style="--a:206.17deg"><a class="ring-mark" href="?tool=pantry" data-tool="pantry" data-fn="Bookkeeping" style="--tool-pastel:#c9d6f1"><img src="../marks/pantry.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Pantry</span></a></li>
+          <li style="--a:215.36deg"><a class="ring-mark" href="?tool=purse" data-tool="purse" data-fn="Purchasing" style="--tool-pastel:#bdd8ff"><img src="../marks/purse.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Purse</span></a></li>
+          <li style="--a:230.97deg"><a class="ring-mark" href="?tool=beam" data-tool="beam" data-fn="Training" style="--tool-pastel:#d3dbb4"><img src="../marks/beam.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Beam</span></a></li>
+          <li style="--a:240.15deg"><a class="ring-mark" href="?tool=gauge" data-tool="gauge" data-fn="Agency time" style="--tool-pastel:#ade1e5"><img src="../marks/gauge.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Gauge</span></a></li>
+          <li style="--a:249.34deg"><a class="ring-mark" href="?tool=lodge" data-tool="lodge" data-fn="Hiring" style="--tool-pastel:#ffc6bd"><img src="../marks/lodge.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Lodge</span></a></li>
+          <li style="--a:258.52deg"><a class="ring-mark" href="?tool=willow" data-tool="willow" data-fn="People register" style="--tool-pastel:#ffc4cf"><img src="../marks/willow.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Willow</span></a></li>
+          <li style="--a:267.70deg"><a class="ring-mark" href="?tool=lanyard" data-tool="lanyard" data-fn="Rosters" style="--tool-pastel:#bbe2bf"><img src="../marks/lanyard.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Lanyard</span></a></li>
+          <li style="--a:283.32deg"><a class="ring-mark" href="?tool=balm" data-tool="balm" data-fn="Clinical practices" style="--tool-pastel:#b5e3d7"><img src="../marks/balm.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Balm</span></a></li>
+          <li style="--a:292.50deg"><a class="ring-mark" href="?tool=cabin" data-tool="cabin" data-fn="Short-stay rentals" style="--tool-pastel:#bedfd1"><img src="../marks/cabin.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Cabin</span></a></li>
+          <li style="--a:301.68deg"><a class="ring-mark" href="?tool=gasket" data-tool="gasket" data-fn="Equipment upkeep" style="--tool-pastel:#c3d6ff"><img src="../marks/gasket.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Gasket</span></a></li>
+          <li style="--a:310.87deg"><a class="ring-mark" href="?tool=glove" data-tool="glove" data-fn="Field service" style="--tool-pastel:#ffc7b7"><img src="../marks/glove.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Glove</span></a></li>
+          <li style="--a:320.05deg"><a class="ring-mark" href="?tool=larder" data-tool="larder" data-fn="Makers' stock" style="--tool-pastel:#ffc6bd"><img src="../marks/larder.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Larder</span></a></li>
+          <li style="--a:329.23deg"><a class="ring-mark" href="?tool=locket" data-tool="locket" data-fn="Contracts" style="--tool-pastel:#ffc4ca"><img src="../marks/locket.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Locket</span></a></li>
+          <li style="--a:338.42deg"><a class="ring-mark" href="?tool=pier" data-tool="pier" data-fn="Stock and orders" style="--tool-pastel:#c2d6fe"><img src="../marks/pier.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Pier</span></a></li>
+          <li style="--a:347.60deg"><a class="ring-mark" href="?tool=terrace" data-tool="terrace" data-fn="Tenancies" style="--tool-pastel:#cdd5f1"><img src="../marks/terrace.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Terrace</span></a></li>
+        </ol>
+        <ol class="ring is-soon" role="list">
+          <li style="--a:9.70deg"><a class="ring-mark" href="?tool=pane" data-tool="pane" data-fn="Business website" style="--tool-pastel:#ffc4cf"><img src="https://justevery.com/seeds/pane/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Pane</span></a></li>
+          <li style="--a:31.26deg"><a class="ring-mark" href="?tool=platter" data-tool="platter" data-fn="Proposals" style="--tool-pastel:#b9dbf5"><img src="https://justevery.com/seeds/platter/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Platter</span></a></li>
+          <li style="--a:52.81deg"><a class="ring-mark" href="?tool=stall" data-tool="stall" data-fn="Online shop" style="--tool-pastel:#ffc8b1"><img src="https://justevery.com/seeds/stall/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Stall</span></a></li>
+          <li style="--a:74.37deg"><a class="ring-mark" href="?tool=vane" data-tool="vane" data-fn="Website visits" style="--tool-pastel:#c2d6fe"><img src="https://justevery.com/seeds/vane/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Vane</span></a></li>
+          <li style="--a:115.33deg"><a class="ring-mark" href="?tool=auth" data-tool="auth" data-fn="Sign-in" style="--tool-pastel:#bcdbec"><img src="https://justevery.com/seeds/auth/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Auth</span></a></li>
+          <li style="--a:136.89deg"><a class="ring-mark" href="?tool=crank" data-tool="crank" data-fn="Workflow automation" style="--tool-pastel:#c7d7f3"><img src="https://justevery.com/seeds/crank/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Crank</span></a></li>
+          <li style="--a:177.84deg"><a class="ring-mark" href="?tool=blotter" data-tool="blotter" data-fn="Accounting practices" style="--tool-pastel:#dfccfa"><img src="https://justevery.com/seeds/blotter/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Blotter</span></a></li>
+          <li style="--a:199.40deg"><a class="ring-mark" href="?tool=evidence" data-tool="evidence" data-fn="Audit evidence" style="--tool-pastel:#c1d9ef"><img src="https://justevery.com/seeds/evidence/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Evidence</span></a></li>
+          <li style="--a:220.96deg"><a class="ring-mark" href="?tool=inkwell" data-tool="inkwell" data-fn="PDF signatures" style="--tool-pastel:#b3e3ca"><img src="https://justevery.com/seeds/inkwell/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Inkwell</span></a></li>
+          <li style="--a:242.51deg"><a class="ring-mark" href="?tool=mallet" data-tool="mallet" data-fn="Workshop repairs" style="--tool-pastel:#b3dcf9"><img src="https://justevery.com/seeds/mallet/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Mallet</span></a></li>
+          <li style="--a:264.07deg"><a class="ring-mark" href="?tool=placemat" data-tool="placemat" data-fn="Restaurant bookings" style="--tool-pastel:#c0dfce"><img src="https://justevery.com/seeds/placemat/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Placemat</span></a></li>
+          <li style="--a:285.63deg"><a class="ring-mark" href="?tool=plinth" data-tool="plinth" data-fn="Builders" style="--tool-pastel:#fdc5ca"><img src="https://justevery.com/seeds/plinth/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Plinth</span></a></li>
+          <li style="--a:307.19deg"><a class="ring-mark" href="?tool=satchel" data-tool="satchel" data-fn="Law firms" style="--tool-pastel:#b8dee4"><img src="https://justevery.com/seeds/satchel/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Satchel</span></a></li>
+          <li style="--a:328.74deg"><a class="ring-mark" href="?tool=strap" data-tool="strap" data-fn="Studio classes" style="--tool-pastel:#f7c6d8"><img src="https://justevery.com/seeds/strap/mark.svg" alt="" width="40" height="40" decoding="async"><span class="ring-name">Strap</span></a></li>
+        </ol>
+        <p class="ring-key" aria-hidden="true"><span class="is-out">35 out now</span><span class="is-soon">14 coming soon</span></p>
+        <p class="ring-read" aria-hidden="true" hidden><b></b><span></span><span class="ring-read-state"></span></p>
+      </div>
+      <figcaption class="sr-only" id="ring-cap">Every tool, as a ring of marks: 35 out now on the outer ring and 14 coming soon inside it, by part of the business. Choose a mark to find its card below.</figcaption>
+    </figure>
+    <!-- /build:ring -->
   </header>
 
   <div class="dir-browse" id="browse">

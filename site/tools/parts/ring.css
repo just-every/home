@@ -1,0 +1,64 @@
+/* The directory's head picture: every tool as a ring of marks on tiles (markup from build/directory.mjs ringHtml).
+   Released tools on the outer ring, coming soon on dashed tiles inside it. Sizes follow the ring's own width. */
+
+@media (min-width: 901px) { .dir-head.has-figure { grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr); } }
+.tool-ring { margin: 0; justify-self: end; width: min(100%, 33rem); }
+.ring-face { position: relative; aspect-ratio: 1; container-type: inline-size; }
+
+.ring { list-style: none; position: absolute; inset: 0; margin: 0; padding: 0; pointer-events: none; --r: 43cqi; --t: 7cqi; }
+.ring.is-soon { --r: 28.5cqi; --t: 6.6cqi; }
+/* the ring's own line, through the tiles' centres */
+.ring::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; border: 1.5px solid var(--ink); opacity: .55;
+}
+.ring.is-soon::before { border: 1.5px dashed var(--rule-strong); opacity: 1; }
+
+.ring > li {
+  position: absolute; left: 50%; top: 50%; width: var(--t); height: var(--t);
+  margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2);
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));
+}
+.ring-mark {
+  pointer-events: auto;
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 15%;
+  border: 1.4px solid #273650; border-radius: var(--radius-tile);
+  background: linear-gradient(128deg, #fffdf2, color-mix(in srgb, var(--tool-pastel) 66%, #fcfaf5));
+  box-shadow: inset 0 0 0 1.5px #fffcf0, 1px 1px #cfd0c2, 2px 2px #67758a;
+  transition: transform var(--quick) ease, opacity var(--quick) ease;
+}
+.ring-mark > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.is-soon .ring-mark { border: 1.4px dashed #56657e; background: var(--paper-lift); box-shadow: none; }
+.ring-name {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.ring-mark:hover, .ring-mark:focus-visible { z-index: 2; transform: scale(1.22); }
+.ring-mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* the card it found in the grid */
+.ring-mark.is-target { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+/* a search or a chip leaves only its tools in colour on the ring */
+.ring-mark.is-off { opacity: .2; }
+.ring-mark.is-off:hover, .ring-mark.is-off:focus-visible { opacity: .7; }
+
+/* the middle: the key, or the name of the mark pointed at */
+.ring-key, .ring-read {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 38cqi; margin: 0;
+  display: grid; justify-items: center; gap: 1.6cqi; text-align: center; color: var(--ink);
+}
+.ring-key span { display: inline-flex; align-items: center; gap: .5em; font-size: clamp(.78rem, 3.4cqi, 1rem); font-weight: 620; letter-spacing: -.01em; }
+.ring-key span::before {
+  content: ''; width: 1.05em; aspect-ratio: 1; border-radius: var(--radius-tile);
+  border: 1.4px solid #273650; background: linear-gradient(128deg, #fffdf2, #e3e9dc);
+}
+.ring-key .is-soon::before { border-style: dashed; border-color: #56657e; background: var(--paper-lift); }
+.ring-read b { font-size: clamp(1.05rem, 5.4cqi, 1.6rem); line-height: 1.1; font-weight: 660; letter-spacing: -.03em; }
+.ring-read span { font-size: clamp(.78rem, 3.3cqi, .95rem); color: var(--muted); line-height: 1.3; }
+.ring-read .ring-read-state { font-size: var(--fs-micro); font-weight: 620; color: var(--ink); }
+.ring-face.is-reading .ring-key { visibility: hidden; }
+
+@media (max-width: 900px) {
+  .tool-ring { justify-self: center; width: min(100%, 24rem); margin-top: var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-mark:hover, .ring-mark:focus-visible { transform: none; }
+}

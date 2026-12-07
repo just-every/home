@@ -9,6 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="parts/head.css">
+<link rel="stylesheet" href="parts/released.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
 </head>
@@ -24,10 +26,18 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <p class="eyebrow">Results</p>
-    <h1 class="h1">What the harness has done</h1>
-    <p class="lede">The measured figures from the harness, and what each one means for your company.</p>
+  <header class="page-head has-figure proof-head">
+    <div class="page-head-text">
+      <p class="eyebrow">Results</p>
+      <h1 class="h1">What the harness has done</h1>
+      <p class="lede">The measured figures from the harness, and what each one means for your company.</p>
+    </div>
+    <figure class="proof-lanes">
+      <picture>
+        <source media="(max-width: 760px)" srcset="art/lanes-narrow.webp" width="720" height="564">
+        <img src="art/lanes.webp" width="1400" height="518" alt="Thirty-five lanes of cards running into the distance, one lane for each released tool, every card carrying that tool's mark in its colours.">
+      </picture>
+    </figure>
   </header>
 
   <section class="section" id="catalogue" aria-labelledby="catalogue-h">
@@ -41,13 +51,60 @@
     </figure>
     <div class="feature result-means">
       <h3 class="h3">What is released</h3>
-      <ul class="bullets released-list">
-        <li>Operations: 8 tools</li>
-        <li>Customers and sales: 7</li>
-        <li>Teamwork: 6</li>
-        <li>People: 5</li>
-        <li>Finance: 5</li>
-        <li>Engineering: 4</li>
+      <ul class="released" role="list">
+        <li class="released-area"><p class="released-count">Operations: 8 tools</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../balm/" style="--tool-pastel:#b5e3d7"><span class="app-key"><img src="../marks/balm.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Balm</b></a></li>
+            <li><a class="app-tile is-small" href="../cabin/" style="--tool-pastel:#bedfd1"><span class="app-key"><img src="../marks/cabin.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Cabin</b></a></li>
+            <li><a class="app-tile is-small" href="../gasket/" style="--tool-pastel:#c3d6ff"><span class="app-key"><img src="../marks/gasket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Gasket</b></a></li>
+            <li><a class="app-tile is-small" href="../glove/" style="--tool-pastel:#ffc7b7"><span class="app-key"><img src="../marks/glove.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Glove</b></a></li>
+            <li><a class="app-tile is-small" href="../larder/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/larder.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Larder</b></a></li>
+            <li><a class="app-tile is-small" href="../locket/" style="--tool-pastel:#ffc4ca"><span class="app-key"><img src="../marks/locket.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Locket</b></a></li>
+            <li><a class="app-tile is-small" href="../pier/" style="--tool-pastel:#c2d6fe"><span class="app-key"><img src="../marks/pier.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Pier</b></a></li>
+            <li><a class="app-tile is-small" href="../terrace/" style="--tool-pastel:#cdd5f1"><span class="app-key"><img src="../marks/terrace.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Terrace</b></a></li>
+          </ul></li>
+        <li class="released-area"><p class="released-count">Customers and sales: 7</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../happytohelp/" style="--tool-pastel:#a9e5ed"><span class="app-key"><img src="../marks/happytohelp.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>HappyToHelp</b></a></li>
+            <li><a class="app-tile is-small" href="../orbit/" style="--tool-pastel:#febba9"><span class="app-key"><img src="../marks/orbit.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Orbit</b></a></li>
+            <li><a class="app-tile is-small" href="../mango/" style="--tool-pastel:#ffca9c"><span class="app-key"><img src="../marks/mango.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Mango</b></a></li>
+            <li><a class="app-tile is-small" href="../dial/" style="--tool-pastel:#e4d4b5"><span class="app-key"><img src="../marks/dial.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Dial</b></a></li>
+            <li><a class="app-tile is-small" href="../penny/" style="--tool-pastel:#e7b99e"><span class="app-key"><img src="../marks/penny.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Penny</b></a></li>
+            <li><a class="app-tile is-small" href="../coffer/" style="--tool-pastel:#f6cda6"><span class="app-key"><img src="../marks/coffer.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Coffer</b></a></li>
+            <li><a class="app-tile is-small" href="../buoy/" style="--tool-pastel:#eac7fb"><span class="app-key"><img src="../marks/buoy.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Buoy</b></a></li>
+          </ul></li>
+        <li class="released-area"><p class="released-count">Teamwork: 6</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../nook/" style="--tool-pastel:#fbc2c4"><span class="app-key"><img src="../marks/nook.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Nook</b></a></li>
+            <li><a class="app-tile is-small" href="../cradle/" style="--tool-pastel:#d8ea99"><span class="app-key"><img src="../marks/cradle.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Cradle</b></a></li>
+            <li><a class="app-tile is-small" href="../vector/" style="--tool-pastel:#b1c8fe"><span class="app-key"><img src="../marks/vector.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Vector</b></a></li>
+            <li><a class="app-tile is-small" href="../slate/" style="--tool-pastel:#b6dbca"><span class="app-key"><img src="../marks/slate.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Slate</b></a></li>
+            <li><a class="app-tile is-small" href="../pencil/" style="--tool-pastel:#fed07c"><span class="app-key"><img src="../marks/pencil.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Pencil</b></a></li>
+            <li><a class="app-tile is-small" href="../chest/" style="--tool-pastel:#d4d0ff"><span class="app-key"><img src="../marks/chest.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Chest</b></a></li>
+          </ul></li>
+        <li class="released-area"><p class="released-count">People: 5</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../beam/" style="--tool-pastel:#d3dbb4"><span class="app-key"><img src="../marks/beam.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Beam</b></a></li>
+            <li><a class="app-tile is-small" href="../gauge/" style="--tool-pastel:#ade1e5"><span class="app-key"><img src="../marks/gauge.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Gauge</b></a></li>
+            <li><a class="app-tile is-small" href="../lodge/" style="--tool-pastel:#ffc6bd"><span class="app-key"><img src="../marks/lodge.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lodge</b></a></li>
+            <li><a class="app-tile is-small" href="../willow/" style="--tool-pastel:#ffc4cf"><span class="app-key"><img src="../marks/willow.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Willow</b></a></li>
+            <li><a class="app-tile is-small" href="../lanyard/" style="--tool-pastel:#bbe2bf"><span class="app-key"><img src="../marks/lanyard.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lanyard</b></a></li>
+          </ul></li>
+        <li class="released-area"><p class="released-count">Finance: 5</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../coaster/" style="--tool-pastel:#b5e4b7"><span class="app-key"><img src="../marks/coaster.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Coaster</b></a></li>
+            <li><a class="app-tile is-small" href="../easel/" style="--tool-pastel:#ffc4cf"><span class="app-key"><img src="../marks/easel.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Easel</b></a></li>
+            <li><a class="app-tile is-small" href="../nectar/" style="--tool-pastel:#ffc6c0"><span class="app-key"><img src="../marks/nectar.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Nectar</b></a></li>
+            <li><a class="app-tile is-small" href="../pantry/" style="--tool-pastel:#c9d6f1"><span class="app-key"><img src="../marks/pantry.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Pantry</b></a></li>
+            <li><a class="app-tile is-small" href="../purse/" style="--tool-pastel:#bdd8ff"><span class="app-key"><img src="../marks/purse.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Purse</b></a></li>
+          </ul></li>
+        <li class="released-area"><p class="released-count">Engineering: 4</p>
+          <ul class="tile-row released-tiles" role="list">
+            <li><a class="app-tile is-small" href="../uptime/" style="--tool-pastel:#cfccf4"><span class="app-key"><img src="../marks/uptime.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Uptime</b></a></li>
+            <li><a class="app-tile is-small" href="../lamp/" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Lamp</b></a></li>
+            <li><a class="app-tile is-small" href="../oncall/" style="--tool-pastel:#bfd1ea"><span class="app-key"><img src="../marks/oncall.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Oncall</b></a></li>
+            <li><a class="app-tile is-small" href="../spool/" style="--tool-pastel:#f7e890"><span class="app-key"><img src="../marks/spool.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><b>Spool</b></a></li>
+          </ul></li>
       </ul>
     </div>
   </section>
