@@ -9,8 +9,11 @@
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-desk.css">
+<link rel="stylesheet" href="parts/keyrun.css">
+<link rel="stylesheet" href="parts/key-tags.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body data-focus="gold">
 <div class="page">
@@ -24,7 +27,8 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
+  <header class="page-head has-figure keys-head">
+    <div class="page-head-text">
     <p class="eyebrow">For careful companies</p>
     <h1 class="h1">Keys, data and recovery</h1>
     <p class="lede">Agents never hold a standing key to your accounts. Each command gets a key that lasts minutes and reaches only what you granted. You can run tools in your own account. Agents prepare an undo before making changes, and the decisions that matter stay yours.</p>
@@ -38,6 +42,10 @@
       <a class="link-more" href="#wrong">When an agent gets something wrong</a>
       <a class="link-more" href="questions/">Every question, answered</a>
     </nav>
+    </div>
+    <figure class="head-desk keys-head-art">
+      <img src="../kit/art/keys.svg" width="360" height="270" alt="A key ring with three keys and a stitched tag, resting in a shallow dish.">
+    </figure>
   </header>
 
   <section class="section" id="keys-lifetimes" aria-labelledby="keys-lifetimes-h">
@@ -46,22 +54,33 @@
       <h2 class="h2" id="keys-lifetimes-h">Keys that last minutes</h2>
       <p class="lede">Agents never see a long-lived key. When a command needs access, it is given a <button type="button" class="term" data-term="Short-lived key">short-lived key</button> for that job, and the key is masked in anything the agent prints.</p>
     </div>
-    <figure class="sequence wash" style="--art-h:7rem" aria-label="Each command gets one short-lived key, which reaches your Cloudflare account or your GitHub repository for a short time and then expires">
-      <ol class="sequence-steps">
-        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 262 124" aria-hidden="true"><use href="../kit/draw/drawings.svg#key"/></svg></span><b>One key per command</b><span>Short-lived, and masked in the output.</span></li>
-        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>Your Cloudflare account</b><span>A key lasts 15 minutes at most.</span></li>
-        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#github"/></svg></span><b>Your GitHub repository</b><span>A key lasts one hour at most.</span></li>
-        <li class="sequence-step is-later"><span class="sequence-art"><svg class="drawing" viewBox="0 0 136 168" aria-hidden="true"><use href="../kit/draw/drawings.svg#shield"/></svg></span><b>Access expires</b><span>Agents never see a key.</span></li>
-      </ol>
+    <figure class="keyrun wash" data-keyrun aria-labelledby="keyrun-cap">
+      <p class="keyrun-top"><span class="keyrun-name">One command, one key</span><span class="tag">Example</span></p>
+      <div class="keyrun-lane">
+        <ol class="sequence-steps" style="--art-h:7rem">
+          <li class="sequence-step" data-at="issue"><span class="sequence-art"><svg class="keyrun-ghost" viewBox="0 0 170 62" aria-hidden="true"><use href="art/key.svg#key-ghost"/></svg></span><b>One key per command</b><span>Short-lived, and masked in the output.</span></li>
+          <li class="sequence-step" data-at="cloudflare"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>Your Cloudflare account</b><span>A key lasts 15 minutes at most.</span></li>
+          <li class="sequence-step" data-at="github"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#github"/></svg></span><b>Your GitHub repository</b><span>A key lasts one hour at most.</span></li>
+          <li class="sequence-step" data-at="expire"><span class="sequence-art"><svg class="drawing" viewBox="0 0 136 168" aria-hidden="true"><use href="../kit/draw/drawings.svg#shield"/></svg></span><b>Access expires</b><span>Agents never see a key.</span></li>
+        </ol>
+        <svg class="keyrun-key" viewBox="0 0 170 62" aria-hidden="true"><use href="art/key.svg#key"/></svg>
+      </div>
+      <div class="keyrun-print">
+        <div class="keyrun-print-head"><p>What the agent prints</p><button type="button" class="btn btn-ink btn-sm" data-keyrun-go>Run a command</button></div>
+        <ol class="keyrun-lines" data-keyrun-lines><li class="is-hint">Nothing yet. No key exists until a command needs one.</li></ol>
+        <p class="keyrun-count"><span>Commands run <b data-count="run">0</b></span><span>Keys issued <b data-count="issued">0</b></span><span>Keys live <b data-count="live">0</b></span></p>
+      </div>
+      <p class="sr-only" data-keyrun-status aria-live="polite"></p>
+      <figcaption id="keyrun-cap">An example of two commands an agent might run. Press Run a command: a key is issued for that command alone, masked in what the agent prints, and then it expires. Nothing here reaches a real account.</figcaption>
     </figure>
-    <div class="cols-3 is-ruled lifetime-facts" id="plate-keys">
-      <div class="feature"><h3 class="h3">Cloudflare.</h3><p>A key lasts at most 15 minutes.</p></div>
-      <div class="feature"><h3 class="h3">A single isolated request.</h3><p>A key lasts at most 60 seconds.</p></div>
-      <div class="feature"><h3 class="h3">GitHub.</h3><p>A key lasts at most 1 hour.</p></div>
-      <div class="feature"><h3 class="h3">Connection to the Business for agent tools (MCP).</h3><p>A key lasts at most 5 minutes.</p></div>
-      <div class="feature"><h3 class="h3">DNS, billing, members: never requested.</h3><p>Agents reach only what each command needs.</p></div>
-      <div class="feature"><h3 class="h3">A paired computer.</h3><p>Its connection lapses after 30 days without use, and you can disconnect it at any time from Business &gt; Computers.</p></div>
-    </div>
+    <ul class="key-tags lifetime-facts" id="plate-keys" role="list">
+      <li class="key-tag"><h3 class="h3">Cloudflare.</h3><p>A key lasts at most 15 minutes.</p></li>
+      <li class="key-tag"><h3 class="h3">A single isolated request.</h3><p>A key lasts at most 60 seconds.</p></li>
+      <li class="key-tag"><h3 class="h3">GitHub.</h3><p>A key lasts at most 1 hour.</p></li>
+      <li class="key-tag"><h3 class="h3">Connection to the Business for agent tools (MCP).</h3><p>A key lasts at most 5 minutes.</p></li>
+      <li class="key-tag is-never"><svg class="key-tag-lock" viewBox="0 0 16 16" aria-hidden="true"><use href="../kit/draw/drawings.svg#lock"/></svg><h3 class="h3">DNS, billing, members: never requested.</h3><p>Agents reach only what each command needs.</p></li>
+      <li class="key-tag"><h3 class="h3">A paired computer.</h3><p>Its connection lapses after 30 days without use, and you can disconnect it at any time from Business &gt; Computers.</p></li>
+    </ul>
   </section>
 
   <section class="section is-ruled" id="access" aria-labelledby="access-h">
@@ -263,5 +282,6 @@
 <!-- /shell:foot -->
 </div>
 <script type="module" src="../kit/js/kit.js"></script>
+<script type="module" src="page.js"></script>
 </body>
 </html>

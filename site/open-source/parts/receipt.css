@@ -1,21 +1,31 @@
 /* "Your last receipt.": the monthly receipt for rented software over a shredder, beside the last receipt (rented
    tools struck through, each beside the JustEvery tool that replaces it). Lifted from the stop-paying-rent homepage's
    shredder and last receipt, drawn small in DOM and SVG; parts/receipt.js plays it. States on [data-shred]:
-   (none) the last receipt complete, as it reads without script · .bill-out the monthly bill on the machine ·
-   .is-due the last receipt not yet filled in · .is-shredding while the machine runs */
+   (none) the end picture, as it reads without script and under reduced motion: the bill gone and its window closed,
+   eight strips hanging from the shredder in the replacing tools' colours, the last receipt complete ·
+   .bill-out the monthly bill on the machine, no strips yet · .is-feeding the bill going through, its window held
+   open · .is-due the last receipt not yet filled in · .is-shredding while the machine runs */
 
 .shred-stage {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  grid-template-areas: "machine receipt" "controls receipt";
-  gap: var(--s5) clamp(2rem, 5vw, 4.5rem); align-items: start;
+  gap: var(--s5) clamp(2rem, 5vw, 4.5rem); align-items: stretch;
   padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
 }
 .shred-cap { margin-top: var(--s4); max-width: var(--measure); font-size: var(--fs-small); color: var(--muted); }
 
-/* ---- the machine: the bill shows through a window that ends at the shredder's slot ---- */
-.shred-machine { grid-area: machine; position: relative; width: min(100%, 24rem); justify-self: center; --sw: 100%; }
-.shred-window { position: relative; z-index: 1; margin-inline: 9%; overflow: hidden; padding: 10px 6px 0; margin-bottom: -2.2%; }
+/* ---- the machine: the bill shows through a window that ends at the shredder's slot. Once the bill has gone
+   through, the window closes, so nothing stands empty above the shredder; the left column stays centred beside the
+   receipt as it does. ---- */
+.shred-left { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s5); min-width: 0; }
+.shred-machine { position: relative; width: min(100%, 24rem); }
+.shred-window {
+  position: relative; z-index: 1; margin-inline: 9%; margin-bottom: -2.2%;
+  display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.5, 0, .3, 1);
+}
+.bill-out .shred-window, .is-feeding .shred-window { grid-template-rows: 1fr; }
+.shred-feed { min-height: 0; overflow: hidden; padding-inline: 6px; }
 .shred-bill {
+  margin-top: 10px;
   padding: 1.1rem 1.25rem 1.3rem; color: #172d63; font-size: .86rem; line-height: 1.5; font-variant-numeric: tabular-nums;
   background: linear-gradient(90deg, #f3eee2, #fffdf6 7%, #fffdf6 93%, #f3eee2);
   box-shadow: 0 0 0 1px #172d632e;
@@ -44,18 +54,20 @@
 .is-shredding .sh-rocker { transform: rotate(12deg); }
 .is-shredding .sh-led { fill: #3fbf6a; }
 
-/* the strips: the bill comes out in the colours of the tools that replace it */
-.shred-strips { position: relative; height: 5rem; margin: -1.2% 13% 0; display: flex; justify-content: space-between; pointer-events: none; }
+/* the strips: the bill comes out in the colours of the tools that replace it, and they stay hanging from the slot,
+   each a little longer or shorter, carrying the faint lines of what was printed on it, torn at the foot */
+.shred-strips { position: relative; height: 6.5rem; margin: -1.4% 13% 0; display: flex; justify-content: space-between; pointer-events: none; }
 .shred-strips i {
-  width: 8%; height: 100%; background: var(--c); border: 1px solid #172d6340; border-top: 0;
-  transform-origin: 50% 0; transform: scaleY(0); opacity: 0;
+  width: 8.5%; height: calc(100% * var(--k, 1));
+  background: repeating-linear-gradient(180deg, transparent 0 .42rem, #172d6324 .42rem calc(.42rem + 1px)), var(--c);
+  border: 1px solid #172d6355; border-top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 80% 100%, 55% 94%, 30% 99%, 0 95%);
+  transform-origin: 50% 0; transform: rotate(calc((var(--n) - 3.5) * -1.1deg)) scaleY(1);
+  transition: transform 1.25s cubic-bezier(.35, .1, .3, 1) calc(.2s + var(--n) * 70ms);
 }
-.is-shredding .shred-strips i { animation: strip 2.6s cubic-bezier(.4, 0, .6, 1) both; animation-delay: calc(var(--n) * 45ms); }
-@keyframes strip {
-  0% { transform: scaleY(0); opacity: 1; }
-  58% { transform: scaleY(1); opacity: 1; }
-  100% { transform: translateY(2.5rem) scaleY(1) rotate(calc((var(--n) - 3.5) * 2deg)); opacity: 0; }
-}
+.shred-strips i:nth-child(2) { --k: .84; } .shred-strips i:nth-child(3) { --k: .95; } .shred-strips i:nth-child(4) { --k: .78; }
+.shred-strips i:nth-child(6) { --k: .9; } .shred-strips i:nth-child(7) { --k: .81; } .shred-strips i:nth-child(8) { --k: .97; }
+.bill-out .shred-strips i { transform: rotate(0deg) scaleY(0); transition-delay: 0s; }
 
 /* before: the bill is out on the machine; after: it has gone through */
 .shred-bill { transform: translateY(105%); }
@@ -63,7 +75,7 @@
 .is-resetting, .is-resetting * { transition: none !important; }
 
 /* ---- the last receipt ---- */
-.last-receipt { grid-area: receipt; position: relative; width: min(100%, 31rem); justify-self: center; filter: drop-shadow(0 2px 0 #c9c2b0); }
+.last-receipt { position: relative; align-self: center; width: min(100%, 31rem); justify-self: center; filter: drop-shadow(0 2px 0 #c9c2b0); }
 .lr-paper {
   position: relative; padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.25rem, 3vw, 2.4rem) clamp(1.4rem, 2.5vw, 2rem);
   background: #fffdf6; color: #172d63; box-shadow: 1px 0 0 #c9cbc8, -1px 0 0 #c9cbc8;
@@ -102,12 +114,12 @@
 .lr-rent::after { transition-delay: 1.05s; }
 
 /* ---- controls ---- */
-.shred-controls { grid-area: controls; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+.shred-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
 
 @media (max-width: 900px) {
-  .shred-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "machine" "controls" "receipt"; }
+  .shred-stage { grid-template-columns: minmax(0, 1fr); }
   .shred-machine { width: min(100%, 20rem); }
-  .shred-strips { height: 4rem; }
+  .shred-strips { height: 5rem; }
 }
 @media (max-width: 520px) {
   .shred-stage { padding-inline: .75rem; }
@@ -119,6 +131,5 @@
   .lr-lines b { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shred-bill, .lr-lines s, .lr-own, .lr-lines b, .lr-rent::after, .sh-rocker, .sh-led { transition: none !important; }
-  .is-shredding .shred-strips i { animation: none; }
+  .shred-window, .shred-bill, .shred-strips i, .lr-lines s, .lr-own, .lr-lines b, .lr-rent::after, .sh-rocker, .sh-led { transition: none !important; }
 }

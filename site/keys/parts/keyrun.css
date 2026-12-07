@@ -1,0 +1,66 @@
+/* Key run (keyrun.js): the kit's sequence of a key's life, made to run. Press Run a command: a key is issued at the
+   first station, rides the lane to the account its command reaches, then to Access expires, where it is gone. What the
+   agent prints runs beside it, with the key masked. The key is lifted from kit/art/keys.svg (art/key.svg). */
+.keyrun { margin: 0; padding: var(--s5) var(--s5) var(--s5); display: grid; gap: var(--s5); }
+.keyrun-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.keyrun-name { font-weight: 650; color: var(--ink); letter-spacing: -.015em; }
+
+.keyrun-lane { position: relative; padding-top: var(--s3); }
+/* the stations: the kit's sequence, lit where the key is and faint where this command never goes */
+.keyrun .sequence-step { transition: opacity .35s ease; }
+.keyrun .sequence-step.is-off { opacity: .45; }
+.keyrun .sequence-step b::after { content: ''; display: block; width: 1.6rem; height: 2px; margin: .35rem auto 0; background: var(--focus); opacity: 0; transition: opacity .35s ease; }
+.keyrun .sequence-step.is-on b::after { opacity: 1; }
+.keyrun-ghost { display: block; width: 100%; max-width: 8.6rem; height: auto; align-self: center; }
+
+/* the key that runs: placed by keyrun.js at a station's drawing (--x, --y in px from the lane's corner) */
+.keyrun-key {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 8.2rem; height: auto; overflow: visible; pointer-events: none;
+  translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%); opacity: 0; scale: .6;
+  filter: drop-shadow(0 1px 0 #fffdf6);
+  transition: translate .8s cubic-bezier(.45, .05, .25, 1), opacity .35s ease, scale .4s cubic-bezier(.3, 1.6, .5, 1), rotate .4s ease;
+}
+.keyrun-key.is-held { opacity: 1; scale: 1; }
+.keyrun-key.is-turned { rotate: -9deg; }
+.keyrun-key.is-gone { opacity: 0; scale: .8; transition-duration: .8s, .6s, .6s, .4s; }
+.keyrun-key.is-jump { transition: none; }
+
+/* below the lane: what the agent prints, with the button that runs the next command */
+.keyrun-print {
+  min-width: 0; border: 1px solid var(--line-card); border-radius: var(--radius); background: var(--paper-lift); box-shadow: var(--edge);
+}
+.keyrun-print-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap;
+  padding: .5rem .6rem .5rem 1rem; border-bottom: 1px solid var(--rule); font-size: var(--fs-small); font-weight: 600; color: var(--ink);
+}
+.keyrun-print-head .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.keyrun-print-head .btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+.keyrun-lines {
+  list-style: none; display: grid; align-content: start; gap: .3rem; min-height: 8.4rem; padding: .8rem 1rem;
+  font-family: var(--mono); font-size: .82rem; line-height: 1.45; color: var(--ink);
+}
+.keyrun-lines li { animation: keyrun-line .3s ease both; overflow-wrap: anywhere; }
+.keyrun-lines li::before { content: '› '; color: var(--muted); }
+.keyrun-lines li.is-hint { color: var(--muted); }
+.keyrun-lines li.is-hint::before { content: none; }
+.keyrun-lines li.is-end { font-weight: 700; }
+.keyrun-mask { letter-spacing: .08em; color: var(--muted); }
+@keyframes keyrun-line { from { opacity: 0; translate: 0 .3rem; } }
+.keyrun-count {
+  display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; padding: .55rem 1rem; border-top: 1px solid var(--rule);
+  font-size: var(--fs-small); color: var(--muted);
+}
+.keyrun-count b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.keyrun figcaption { font-size: var(--fs-small); color: var(--body); max-width: 46rem; }
+
+@media (max-width: 760px) {
+  .keyrun { padding: var(--s4); gap: var(--s4); }
+  .keyrun-key { width: 4.9rem; }
+  .keyrun-ghost { max-width: 4.9rem; }
+  .keyrun .sequence-step.is-on b::after { margin-inline: 0; }
+  .keyrun-lines { min-height: 9.6rem; font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyrun-key, .keyrun .sequence-step, .keyrun .sequence-step b::after { transition: none; }
+  .keyrun-lines li { animation: none; }
+}

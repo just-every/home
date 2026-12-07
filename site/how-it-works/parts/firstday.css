@@ -1,0 +1,122 @@
+/* The first day: the page's four stations, made into an example you walk through. The two presses that are yours
+   (sign in, grant access) are buttons; then the agents' part runs by itself: each tool's tab closes in a small browser
+   and falls onto a drawn desk in your account (quiet-room's "Close all thirty-five tabs.", three tabs instead of 35);
+   then the one thing that needs you lands on your desk, and you answer it (firstday.js). */
+
+.firstday { display: grid; gap: var(--s5); margin: 0; padding: var(--s5) var(--s6) var(--s5); }
+.firstday-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.firstday-name { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+
+.fd-steps { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); }
+/* the lane behind the stations, as in the kit's sequence */
+.fd-steps::before {
+  content: ''; position: absolute; z-index: 0; left: 6%; right: 6%; top: 5rem; height: 7px;
+  border-block: 1px solid #8290a3b0; background: #fffdf6b0;
+}
+.fd-step {
+  position: relative; z-index: 1; display: grid; grid-template-rows: 8.4rem auto auto 1fr; justify-items: center; align-content: start;
+  gap: .3rem; min-width: 0; text-align: center; transition: opacity var(--fade) ease;
+}
+.fd-step.is-later { opacity: .55; }
+.fd-step:focus { outline: none; }
+.fd-art { display: grid; place-items: end center; width: 100%; height: 100%; min-height: 0; }
+.fd-art .drawing { width: auto; max-width: 100%; height: 100%; max-height: 8rem; }
+.fd-step > b { margin-top: var(--s3); color: var(--ink); font-size: 1rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+.fd-step > span:not(.fd-art) { max-width: 22ch; font-size: var(--fs-small); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+.fd-step.is-say > b { color: var(--vermilion-deep); }
+.fd-step.is-say > b::before {
+  content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; vertical-align: .1em; border-radius: 50%; background: var(--vermilion);
+}
+
+/* what you press, and what is left once it is done */
+.fd-act { display: grid; justify-items: center; align-content: start; gap: var(--s2); min-height: 2.6rem; margin-top: var(--s3); }
+.fd-act [hidden] { display: none !important; }
+.fd-did { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+.fd-did::before {
+  content: '✓'; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--ink); color: var(--paper);
+  font-size: .7rem; font-weight: 700;
+}
+.fd-note { font-size: var(--fs-micro); font-weight: 600; color: var(--muted); text-wrap: balance; }
+.fd-step.is-now .fd-note { color: var(--ink); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* station 3: a small browser with one tab per tool, and the desks the tabs become */
+.fd-setup { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: end; gap: .5rem; }
+.fd-browser {
+  display: flex; align-items: flex-end; gap: .45rem; width: min(100%, 12.5rem); height: 1.75rem; padding: .3rem .45rem 0;
+  border: 1.4px solid var(--d-ink); border-radius: 8px 8px 0 0; background: #e6e8e6; box-shadow: 0 2px 0 #243c60cc;
+}
+.fd-dots { flex: none; display: flex; gap: 3px; margin-bottom: .45rem; }
+.fd-dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--d-ink); }
+.fd-dots i:nth-child(1) { background: #f08f7a; } .fd-dots i:nth-child(2) { background: #f1d27a; } .fd-dots i:nth-child(3) { background: #9fd3a5; }
+.fd-tabs { flex: 1; display: flex; min-width: 0; height: 1.3rem; align-items: flex-end; }
+.fd-tab {
+  position: relative; flex: 1 1 0; min-width: 0; height: 1.2rem; border: 1.2px solid var(--d-ink); border-bottom: 0; border-radius: 5px 5px 0 0;
+  background: #f4f2ec; transition: flex-grow .3s ease, background .12s ease, opacity .2s ease;
+}
+.fd-tab img { position: absolute; left: 50%; top: 50%; width: .8rem; height: .8rem; translate: -50% -50%; }
+.fd-tab.is-press { background: var(--c); }
+.fd-tab.is-shut { flex-grow: 0; flex-basis: 0; border-width: 0; opacity: 0; }
+.fd-field { display: flex; justify-content: center; align-items: end; gap: .2rem; width: 100%; }
+.fd-desk { position: relative; width: min(31%, 5.2rem); aspect-ratio: 160 / 132; --l: 0; --lb: 0; }
+.fd-desk svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* an empty desk is drawn in ink on bare paper; it takes its tool's colour, its things and its mark when its tab lands */
+.fd-desk .top, .fd-desk .face, .fd-desk .ped, .fd-desk .leg { fill: color-mix(in srgb, var(--c) calc(var(--l) * 100%), #f8f3e6); transition: fill .45s ease; }
+.fd-desk .hat { fill: url(#fd-hatch-lg); }
+.fd-desk .body { opacity: calc(.55 + .45 * var(--l)); }
+.fd-desk .floor, .fd-desk .under { opacity: calc(.3 + .7 * var(--l)); }
+.fd-desk .prop, .fd-desk .sheet, .fd-desk .wear { opacity: var(--l); transition: opacity .35s ease; }
+.fd-desk .mk { transform-box: view-box; transform-origin: 50px 64px; opacity: var(--l); transform: translateY(calc((1 - var(--l)) * -18px)) scale(calc(.5 + .5 * var(--l)));
+  transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .3s ease; }
+.fd-desk.is-up { --l: 1; }
+/* the card a tab becomes on its way down */
+.fd-chip {
+  position: absolute; left: 0; top: 0; z-index: 4; width: 1.9rem; height: 1.2rem; border: 1.3px solid var(--d-ink); border-radius: 5px 5px 2px 2px;
+  background: var(--c); box-shadow: 0 2px 0 #243c60bf; pointer-events: none;
+}
+.fd-chip img { position: absolute; left: .25rem; top: 50%; width: .7rem; height: .7rem; translate: 0 -50%; }
+
+/* station 4: the one need, on your desk */
+.fd-need {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .55rem; align-items: center; width: min(100%, 15rem); padding: .55rem .65rem;
+  border-radius: 6px; border: 1.5px solid var(--ink); background: #fffdf8; box-shadow: 0 2px 0 var(--ink); text-align: left; position: relative;
+}
+.fd-need::after { content: ''; position: absolute; top: -1.5px; right: .8rem; width: 10px; height: 15px; background: var(--vermilion); }
+.fd-need img { grid-row: 1 / span 2; width: 1.6rem; height: 1.6rem; }
+.fd-need small { font-size: var(--fs-micro); font-weight: 650; color: var(--vermilion-deep); }
+.fd-need p { font-size: var(--fs-small); font-weight: 620; line-height: 1.3; color: var(--ink); padding-right: .6rem; }
+.fd-need .btn { grid-column: 1 / -1; justify-self: start; margin-top: .45rem; }
+.fd-need.is-arriving { transform: translateY(-1rem); opacity: 0; transition: none; }
+.fd-need { transition: transform .45s cubic-bezier(.2, .85, .25, 1), opacity .35s ease; }
+.fd-clear { font-size: 1.05rem; font-weight: 680; letter-spacing: -.02em; color: var(--ink); }
+
+.firstday-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
+.firstday-cap { max-width: 48rem; font-size: var(--fs-small); color: var(--muted); }
+.firstday-again[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-step, .fd-tab, .fd-desk .top, .fd-desk .face, .fd-desk .ped, .fd-desk .leg, .fd-desk .prop, .fd-desk .sheet, .fd-desk .wear, .fd-desk .mk, .fd-need { transition: none; }
+}
+
+@media (max-width: 1100px) {
+  .fd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s6); }
+  .fd-steps::before { display: none; }
+}
+@media (max-width: 760px) {
+  .firstday { padding: var(--s4) var(--s3); gap: var(--s4); }
+  .fd-steps { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .fd-steps::before { display: block; left: calc(3.25rem - 3px); right: auto; top: 2rem; bottom: 2rem; width: 7px; height: auto; border-block: 0; border-inline: 1px solid #8290a3b0; }
+  .fd-step { grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; justify-items: start; text-align: left; column-gap: var(--s4); row-gap: .15rem; }
+  .fd-art { grid-row: 1 / span 3; height: 5rem; place-items: center; align-self: start; }
+  .fd-art .drawing { max-height: 4.8rem; }
+  .fd-step > b { margin-top: .2rem; }
+  .fd-act { justify-items: start; margin-top: var(--s2); min-height: 0; }
+  /* the setup station needs the width: its browser and desks run across the top, the words below */
+  .fd-step.is-setup { grid-template-columns: minmax(0, 1fr); }
+  .fd-step.is-setup .fd-art { grid-row: auto; height: 7.4rem; width: 100%; padding-left: 0; background: var(--paper-lift); border: 1px solid var(--line-card); border-radius: var(--radius); padding: .5rem; }
+  /* its words sit in the same column as the other stations' words, clear of the lane */
+  .fd-step.is-setup > :not(.fd-art) { margin-left: calc(6.5rem + var(--s4)); }
+  .fd-browser { width: min(100%, 14rem); }
+  .fd-desk { width: min(30%, 4.8rem); }
+  .fd-need { width: 100%; }
+}

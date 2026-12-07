@@ -10,6 +10,9 @@
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-window.css">
+<link rel="stylesheet" href="../kit/parts/send-steps.css">
+<link rel="stylesheet" href="page.css">
 <link rel="icon" type="image/svg+xml" href="../kit/logo.svg">
 </head>
 <body data-focus="ink">
@@ -24,11 +27,16 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
+  <header class="page-head has-figure">
+    <div class="page-head-text">
     <p class="eyebrow">Open source</p>
     <h1 class="h1">If you build a tool others run</h1>
     <p class="lede">Build a tool that others run, and share in what it earns: half of the monthly management fees we collect for paid installations of your project. The creator programme is coming soon.</p>
     <div class="btn-row"><a class="btn" href="../creator-terms/">Read the creator terms</a></div>
+    </div>
+    <figure class="head-window" style="--ratio: 8 / 5">
+      <img src="art/drawn-1200.webp" srcset="art/drawn-720.webp 720w, art/drawn-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 2rem), 36rem" width="1200" height="750" alt="A tool's window drawn out from its construction lines, each column measured: a support inbox with a list of conversations and a reply drafted.">
+    </figure>
   </header>
 
   <section class="section" aria-labelledby="parts-h">
@@ -56,6 +64,11 @@
       <h2 class="h2" id="send-h">Send a project</h2>
       <p>Send us a Cloudflare Workers project of your own. We assess each one by hand and reply by email.</p>
     </div>
+    <ol class="send-steps creators-steps" aria-label="How a project reaches us">
+      <li><span class="send-art"><svg viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><span>Your Cloudflare Workers project</span></li>
+      <li><span class="send-art"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#checklist"/></svg></span><span>Assessed by hand</span></li>
+      <li><span class="send-art"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#envelope"/></svg></span><span>A reply by email</span></li>
+    </ol>
     <div class="btn-row"><a class="btn" href="../bring-your-project/">Bring your project</a><a class="btn" href="../open-source/">Open source</a></div>
   </section>
 

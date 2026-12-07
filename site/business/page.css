@@ -33,3 +33,9 @@
   justify-content: space-between;
   gap: var(--s5) var(--s7);
 }
+
+/* the head: the building stands on the paper beside the words, no taller than they are */
+.head-building { justify-self: center; width: min(100%, 25rem); }
+@media (max-width: 900px) {
+  .head-building { width: min(100%, 20rem); }
+}

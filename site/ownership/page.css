@@ -21,3 +21,9 @@
 @media (max-width: 900px) {
   .steps.is-row.own-managed-steps, .steps.is-row.own-steps-3 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* the head's drawing; the wall, then the owned and rented facts it stands for */
+.own-head-art { width: 100%; max-width: 34rem; justify-self: center; }
+.own-facts { margin-top: var(--s5); }
+.own-facts > .wash { grid-template-rows: auto 1fr; }
+@media (max-width: 760px) { .own-head-art { max-width: 20rem; } }

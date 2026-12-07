@@ -2,12 +2,6 @@
 
 .first-day .onward { margin-top: var(--s5); }
 
-/* the three tiles of the first-day figure share a phone-width column with their words */
-@media (max-width: 760px) {
-  .first-day .sequence-art.is-tiles .app-tile { --key: 1.5rem; }
-  .first-day .sequence-art.is-tiles { gap: .25rem; }
-}
-
 /* the steps, with a rail that follows the reader (page.js marks the step being read) */
 .steps-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s7); align-items: start; }
 .rail { position: sticky; top: var(--s5); }
@@ -25,10 +19,11 @@
 .rail a.is-current .n { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .steps .step { scroll-margin-top: var(--s5); }
 .steps .link-row { margin-top: var(--s4); }
+/* each step's You / Agents / You see on a sheet of lifted paper, so the ten read as ten, and the step being read is ringed */
+.steps .step > .defs { padding: var(--s4) var(--s5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-lift); transition: border-color var(--fade) ease, box-shadow var(--fade) ease; }
+.steps .step.is-current > .defs { border-color: var(--rule-strong); box-shadow: var(--edge); }
 
-/* what "done" means */
-.done-rule { list-style: none; }
-.done-rule .feature p { font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
+/* what "done" means: its slips are in parts/done.css */
 .done-close { margin-top: var(--s6); }
 
 @media (max-width: 1100px) {
@@ -54,4 +49,8 @@
   }
   .rail a.is-current { border-color: var(--ink); }
   .steps .step { scroll-margin-top: 4rem; }
+}
+
+@media (max-width: 760px) {
+  .steps .step > .defs { padding: var(--s3) var(--s4); }
 }

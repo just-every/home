@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-window.css">
+<link rel="stylesheet" href="parts/plan-run.css">
 </head>
 <body data-focus="sage">
 <div class="page">
@@ -24,31 +26,44 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <p class="eyebrow">Self-host, Assisted, Managed</p>
-    <h1 class="h1">Plans</h1>
-    <p class="lede">Every tool is free to run yourself. When you want us to look after it, there are two plans, priced per <button type="button" class="term" data-term="Installation">installation</button>, both in <button type="button" class="term" data-term="Early access">early access</button> with hands-on onboarding. Self-host and Assisted run in your own cloud account; Managed includes hosting.</p>
+  <header class="page-head has-figure">
+    <div class="page-head-text">
+      <p class="eyebrow">Self-host, Assisted, Managed</p>
+      <h1 class="h1">Plans</h1>
+      <p class="lede">Every tool is free to run yourself. When you want us to look after it, there are two plans, priced per <button type="button" class="term" data-term="Installation">installation</button>, both in <button type="button" class="term" data-term="Early access">early access</button> with hands-on onboarding. Self-host and Assisted run in your own cloud account; Managed includes hosting.</p>
+    </div>
+    <figure class="head-window" style="--ratio:16 / 10">
+      <img src="art/night-1200.webp" srcset="art/night-720.webp 720w, art/night-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 36rem" width="1200" height="750" decoding="async" alt="A hall of desks at night, every desk's lamp lit and the work going on to the horizon. In front, your own desk with its lamp on and one sheet waiting.">
+    </figure>
   </header>
 
   <section class="pricing-summary stack-lg" id="plans-plate" aria-label="Plans at a glance">
+    <div class="plan-stop-row">
+      <button type="button" class="plan-stop" data-plan-stop aria-pressed="false"><span class="plan-stop-track" aria-hidden="true"></span>If you stop paying</button>
+      <p class="plan-stop-note">Lamp, as an example tool on each plan. Press to see what happens to it if you stop paying.</p>
+      <p class="sr-only" data-plan-stop-status aria-live="polite"></p>
+    </div>
     <div class="cols-3 pricing-cards" id="plate-plans">
       <article class="card">
         <svg class="drawing plan-art" viewBox="0 0 270 172" role="img" aria-label="Your GitHub repository"><use href="../kit/draw/drawings.svg#github"/></svg>
         <h2 class="h3">Self-host.</h2>
         <p><strong class="h2 num">US$0</strong><span class="small">, for good.</span></p>
         <p class="measure">The full source, on your own Cloudflare account, run by you or your own agent.</p>
+        <p class="plan-run" data-plan="Self-host" data-who="You run it." data-where="Your own Cloudflare account." data-who-off="Nothing happens. There is no account with us to close." data-where-off="Keep running in your accounts."><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
       </article>
       <article class="card is-wash">
         <svg class="drawing plan-art" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         <h2 class="h3">Assisted.</h2>
         <p><strong class="h2 num">US$10</strong> <span class="small billing">a month per installation, with US$5 a month of AI credit.</span></p>
         <p class="measure">We set up and look after the tool in your accounts.</p>
+        <p class="plan-run" data-plan="Assisted" data-who="We look after it." data-where="Your Cloudflare account." data-who-off="Our management stops." data-where-off="Keep running in your Cloudflare account." data-changed><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
       </article>
       <article class="card">
         <svg class="drawing plan-art" viewBox="0 0 290 156" role="img" aria-label="Our server"><use href="../kit/draw/drawings.svg#server"/></svg>
         <h2 class="h3">Managed.</h2>
         <p><strong class="h2 num">US$100</strong> <span class="small billing">a month per installation, with US$50 a month of AI credit for management and updates.</span></p>
         <p class="measure">We run the tool for you, under our roof.</p>
+        <p class="plan-run" data-plan="Managed" data-who="We run it for you." data-where="Our Cloudflare account." data-who-off="Your tools go offline at once." data-where-off="Your data is kept for 30 days for you to take." data-changed data-offline><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
       </article>
     </div>
     <div class="callout">
@@ -187,5 +202,6 @@
 <!-- /shell:foot -->
 </div>
 <script type="module" src="../kit/js/kit.js"></script>
+<script type="module" src="page.js"></script>
 </body>
 </html>

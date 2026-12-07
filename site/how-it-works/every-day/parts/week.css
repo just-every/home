@@ -1,0 +1,64 @@
+/* Week: the example week as a floor plan of three rooms (week-plan.js), the days along the top with the now line,
+   and your desk beside it where the one job that needs you lands (week.js). */
+.week { display: grid; gap: var(--s5); margin: 0; padding: var(--s6) var(--s6) var(--s5); }
+.week-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); }
+.week-title { font-weight: 650; color: var(--ink); }
+.week-note { font-size: var(--fs-small); color: var(--muted); }
+
+.week-body { display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 2.6fr); gap: var(--s5) var(--s6); align-items: end; }
+.week-floor { display: grid; gap: var(--s4); min-width: 0; }
+
+/* the days: five buttons over the plan, the week filled in to now */
+.week-days { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: .55rem; }
+.week-days button {
+  padding: .35rem .2rem .5rem; border: 0; border-left: 1px solid var(--field-edge); background: none; cursor: pointer;
+  font: inherit; font-size: var(--fs-small); font-weight: 620; color: var(--muted); text-align: left; padding-left: .55rem;
+}
+.week-days button:first-child { border-left: 0; padding-left: 0; }
+.week-days button[aria-current="date"] { color: var(--ink); }
+.week-days button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.week-days button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+.week-rail { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--field-edge) 35%, transparent); pointer-events: none; }
+.week-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: var(--ink); }
+.week-now { position: absolute; bottom: -.3rem; left: 0; width: 2px; height: 1.1rem; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.week-now::after {
+  content: 'Now'; position: absolute; left: 50%; top: 100%; translate: -50% .2rem; padding: .05rem .4rem; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font-size: var(--fs-micro); font-weight: 650; white-space: nowrap;
+}
+
+.week-now.is-end::after { left: 100%; translate: -100% .2rem; }
+.week-now.is-start::after { left: 0; translate: 0 .2rem; }
+.week-plan { display: block; width: 100%; height: auto; margin-top: .9rem; overflow: visible; }
+.week-tag rect:first-child { fill: #fffdf4; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2.5; opacity: .62; }
+.week-tag text { fill: var(--muted); }
+.week-tick { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.week-tag.is-done rect:first-child { stroke-dasharray: none; opacity: 1; }
+.week-tag.is-done text { fill: var(--ink); }
+.week-tag.is-done .week-tick { opacity: 1; }
+.week-tag.is-say.is-done .week-tick { opacity: 0; }
+.week-tab { fill: var(--vermilion); stroke: #0b2660; stroke-width: .6; }
+.week-tag .week-tab { opacity: 0; }
+.week-tag.is-say.is-done .week-tab { opacity: 1; }
+
+/* your desk: the kit's desk drawing, and the card that lands on it */
+.week-desk { display: grid; justify-items: start; gap: var(--s2); }
+.week-desk .drawing { width: 100%; max-width: 15rem; height: auto; }
+.week-desk-name { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+.week-say.flow-item { position: relative; left: auto; top: auto; width: 100%; max-width: 14rem; }
+.week-say { opacity: .35; transform: translateY(-.6rem); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .8, .25, 1); }
+.week-say:not(.is-landed) { border-style: dashed; box-shadow: none; }
+.week-say.is-landed { opacity: 1; transform: none; }
+.week-cap { font-size: var(--fs-small); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .week-say { transition: none; }
+}
+@media (max-width: 1100px) {
+  .week-body { grid-template-columns: minmax(0, 1fr); }
+  .week-desk { grid-template-columns: 9rem minmax(0, 1fr); align-items: center; column-gap: var(--s4); }
+  .week-desk .drawing { grid-row: 1 / 3; }
+}
+@media (max-width: 760px) {
+  .week { padding: var(--s5) var(--s3) var(--s4); }
+  .week-desk { grid-template-columns: 6.5rem minmax(0, 1fr); }
+}

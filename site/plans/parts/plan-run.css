@@ -1,0 +1,42 @@
+/* What runs where: one example tool (Lamp) at the foot of each plan card, with who runs it and where. A switch above
+   the cards shows what happens to that tool on each plan if you stop paying, in the words of the ownership page and
+   the plan questions (plan-run.js). On Managed the tool leaves its place; on the other two it stays where it is. */
+
+.plan-stop-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.plan-stop {
+  display: inline-flex; align-items: center; gap: var(--s3); padding: .3rem 1rem .3rem .3rem; border: 1px solid var(--ink); border-radius: var(--radius-pill);
+  background: var(--paper-lift); color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 650; cursor: pointer; box-shadow: var(--edge-ink);
+}
+.plan-stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.plan-stop-track {
+  position: relative; width: 2.9rem; height: 1.6rem; border-radius: var(--radius-pill); border: 1.4px solid var(--ink); background: #fffdf4; flex: none;
+  transition: background var(--fade) ease;
+}
+.plan-stop-track::after {
+  content: ''; position: absolute; top: .16rem; left: .16rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--ink);
+  transition: transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+.plan-stop[aria-pressed="true"] .plan-stop-track { background: var(--vermilion-wash); }
+.plan-stop[aria-pressed="true"] .plan-stop-track::after { transform: translateX(1.3rem); background: var(--vermilion); }
+.plan-stop-note { font-size: var(--fs-small); color: var(--muted); max-width: 40rem; }
+
+/* the tool on each card */
+.plan-run {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem var(--s3); align-items: center; margin-top: auto; padding-top: var(--s4);
+  border-top: 1px dashed var(--rule-strong);
+}
+.pricing-cards > .card { display: flex; flex-direction: column; }
+.plan-run-key { position: relative; grid-row: 1 / span 2; width: 2.7rem; aspect-ratio: 1.09; }
+.plan-run-key .app-key { --key: 2.7rem; margin: 0; transition: opacity var(--fade) ease, transform .4s cubic-bezier(.5, 0, .7, .4); }
+.plan-run-key::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius-tile); border: 1.4px dashed var(--line-card); opacity: 0; transition: opacity var(--fade) ease;
+}
+.plan-run-who { font-size: var(--fs-small); font-weight: 650; color: var(--ink); line-height: 1.3; }
+.plan-run-where { font-size: var(--fs-small); color: var(--body); line-height: 1.35; }
+.plan-run.is-changed .plan-run-who { color: var(--vermilion-deep); }
+.plan-run.is-offline .app-key { opacity: 0; transform: translateY(.6rem) scale(.8); }
+.plan-run.is-offline .plan-run-key::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-stop-track, .plan-stop-track::after, .plan-run-key .app-key, .plan-run-key::before { transition: none; }
+}

@@ -1,0 +1,149 @@
+/* Moving in: an example move from an old, rented tool to a new one, told in the page's three stations.
+   A floor where customers' tickets ride a lane to the old tool; the new tool comes up beside it and records come
+   across through its import door; then a sheet on your desk asks for the switch, and your answer sends the lane to
+   the new tool (or keeps it where it is). The lanes and slips come from stop-paying-rent's status lanes by way of
+   kit/parts/pause; the sheet is kit/parts/question-desk's (movein.js runs it). */
+
+.movein { display: grid; gap: var(--s5); margin: 0; padding: var(--s5) var(--s6) var(--s5); }
+.movein-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.movein-name { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+
+/* the three stations, in the page's own words: the one under way is ringed, the ones behind it ticked */
+.movein-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); counter-reset: mstep; }
+.movein-step {
+  position: relative; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); column-gap: .7rem; align-content: start;
+  padding: .75rem .9rem .8rem .75rem; border-radius: var(--radius); border: 1px solid transparent; transition: background var(--fade) ease, border-color var(--fade) ease, opacity var(--fade) ease;
+  opacity: .62;
+}
+.movein-step::before {
+  counter-increment: mstep; content: counter(mstep); grid-row: 1 / span 2; display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+  border-radius: 50%; border: 1.5px solid var(--ink); background: #fffdf4; color: var(--ink); font-size: .74rem; font-weight: 720;
+}
+.movein-step b { color: var(--ink); font-size: .98rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
+.movein-step span { margin-top: .2rem; font-size: var(--fs-small); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+.movein-step.is-now { opacity: 1; background: color-mix(in srgb, #fffdf4 70%, transparent); border-color: var(--field-edge); box-shadow: var(--edge); }
+.movein-step.is-done { opacity: 1; }
+.movein-step.is-done::before { content: '✓'; background: var(--ink); color: var(--paper); }
+.movein-step.is-say.is-now { border-color: var(--vermilion); box-shadow: inset 2px 0 0 var(--vermilion), var(--edge); }
+.movein-step.is-say.is-now b { color: var(--vermilion-deep); }
+
+.movein-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); align-items: start; }
+
+/* the floor: customers at the left, the old and the new tool at the right, the lane between */
+.movein-floor {
+  position: relative; display: grid; grid-template-columns: 5.6rem minmax(5rem, 1fr) 8.6rem; grid-template-rows: 1fr auto 1fr;
+  align-items: center; min-height: 19rem; padding: var(--s4); border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line-card); background: #fffdf4; box-shadow: var(--edge-tile);
+}
+.movein-rails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.movein-rails path { fill: none; stroke-linecap: round; transition: opacity var(--fade) ease; }
+.movein-rails .rail-bed { stroke: #8290a3; stroke-width: 9; }
+.movein-rails .rail-top { stroke: #fffdf6; stroke-width: 6.6; }
+.movein-rails .rail-ties { stroke: #8290a3; stroke-width: 6.6; stroke-dasharray: 1 12; opacity: .55; }
+.movein-rails g { transition: opacity var(--fade) ease; }
+.movein-rails g.is-off { opacity: .28; }
+.movein-rails g.is-gone { opacity: 0; }
+
+.movein-from { grid-column: 1; grid-row: 1 / -1; position: relative; z-index: 2; display: grid; justify-items: center; gap: .35rem; text-align: center; }
+.movein-pile { position: relative; width: 3.2rem; height: 2.5rem; }
+.movein-pile i {
+  position: absolute; inset: auto 0 0; height: 1.55rem; border-radius: 4px; border: 1px solid #33415c; background: #fffdf4;
+  box-shadow: 0 2px 0 #33415c;
+}
+.movein-pile i:nth-child(1) { translate: -4px -12px; rotate: -6deg; }
+.movein-pile i:nth-child(2) { translate: 3px -6px; rotate: 4deg; }
+.movein-pile i:nth-child(3)::after { content: ''; position: absolute; left: .45rem; right: .9rem; top: .45rem; height: 2px; border-radius: 1px; background: #8290a3; box-shadow: 0 .3rem 0 #b6bfca; }
+.movein-from b, .movein-tool b { font-size: var(--fs-small); font-weight: 650; color: var(--ink); line-height: 1.2; }
+
+/* the two tools, one above the other, the import door between them */
+.movein-tool { grid-column: 3; position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: .15rem; }
+.movein-tool.is-old { grid-row: 1; align-self: end; }
+.movein-tool.is-new { grid-row: 3; align-self: start; }
+.movein-tool .app-key { --key: 3rem; margin-bottom: .3rem; }
+.movein-state { min-height: 2.3em; max-width: 9rem; font-size: var(--fs-micro); line-height: 1.25; color: var(--muted); text-wrap: balance; }
+.movein-tool.is-hit .app-key { animation: movein-hit .32s ease; }
+@keyframes movein-hit { 50% { transform: translateY(2px); } }
+/* the new tool before it is up: an empty place drawn in dashes */
+.movein-tool.is-new .app-key { transition: opacity var(--fade) ease, transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.movein-floor:not(.is-up) .movein-tool.is-new .app-key { opacity: 0; transform: translateY(-.6rem) scale(.7); }
+.movein-tool.is-new .movein-slot {
+  position: absolute; top: 0; left: 50%; width: 3rem; aspect-ratio: 1.09; translate: -50% 0; border-radius: var(--radius-tile);
+  border: 1.4px dashed var(--line-card); transition: opacity var(--fade) ease;
+}
+.movein-floor.is-up .movein-slot { opacity: 0; }
+.movein-floor:not(.is-up) .movein-tool.is-new b { color: var(--muted); }
+
+/* the import door: records cross from the old tool down to the new one while it comes up */
+.movein-door { grid-column: 3; grid-row: 2; position: relative; z-index: 1; justify-self: center; display: grid; justify-items: center; height: 4.2rem; width: 100%; }
+.movein-door::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 7px; translate: -50% 0; border-inline: 1px solid #8290a3; background: #fffdf6; }
+.movein-door-name {
+  position: absolute; top: 50%; right: calc(50% + .75rem); translate: 0 -50%; padding: .1rem .45rem; border-radius: var(--radius-pill);
+  background: #fffdf4; border: 1px solid var(--line-card); font-size: .66rem; font-weight: 650; color: var(--muted); white-space: nowrap;
+  transition: opacity var(--fade) ease;
+}
+.movein-door i {
+  position: absolute; top: 0; left: 50%; width: 1.15rem; height: .8rem; margin-left: -.575rem; border-radius: 2px; opacity: 0;
+  border: 1px solid #33415c; background: #fffdf4; box-shadow: 0 1.5px 0 #33415c;
+}
+.movein-floor:not(.is-up) .movein-door { opacity: .35; }
+.movein-floor:not(.is-up) .movein-door-name { opacity: 0; }
+.movein-floor.is-importing .movein-door i { animation: movein-record 1.5s linear infinite; }
+.movein-floor.is-importing .movein-door i:nth-of-type(2) { animation-delay: -.5s; }
+.movein-floor.is-importing .movein-door i:nth-of-type(3) { animation-delay: -1s; }
+@keyframes movein-record { 0% { transform: translateY(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateY(3.4rem); opacity: 0; } }
+
+/* the tickets on the lane */
+.movein-slip {
+  position: absolute; left: 0; top: 0; z-index: 3; display: inline-flex; align-items: center; height: 1.45rem; padding: 0 .45rem 0 .35rem;
+  border-radius: 4px; border: 1px solid #33415c; border-left: 3px solid #f0a44a; background: #fffdf4; box-shadow: 0 2px 0 #33415c;
+  font-size: .68rem; font-weight: 640; color: var(--ink); white-space: nowrap; will-change: transform; transition: opacity .25s ease;
+}
+.movein-slip.is-in { opacity: 0; }
+
+/* your desk: where the sheet comes to you */
+.movein-desk {
+  position: relative; display: grid; align-content: start; gap: var(--s3); min-height: 19rem; padding: 2.3rem 1rem 1rem; border-radius: 6px;
+  border: 1.2px solid var(--d-ink); background: color-mix(in srgb, #fffdf4 38%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--d-ink) 45%, transparent); outline-offset: -7px; box-shadow: var(--edge);
+}
+.movein-desk-name { position: absolute; top: .9rem; left: 1rem; font-size: var(--fs-micro); font-weight: 650; color: var(--muted); }
+.movein-desk-empty { margin-top: var(--s7); align-self: center; justify-self: center; padding: var(--s6) var(--s3); font-size: var(--fs-small); color: var(--muted); text-align: center; }
+.movein-desk .qsheet { padding-left: 1.35rem; }
+.movein-desk .qsheet[hidden], .movein-desk-empty[hidden], .movein-again[hidden] { display: none; }
+.movein-desk .qsheet.is-arriving { transform: translateY(-1.4rem) scale(.92); opacity: 0; transition: none; }
+.movein-desk .qsheet-ask { font-size: 1.2rem; }
+.movein-desk .qsheet-signed { left: 1.35rem; max-width: calc(100% - 2.7rem); }
+.movein-desk .qsheet-options { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.movein-desk .qsheet-options > li { gap: .3rem; }
+.movein-desk .qsheet-options .btn { width: auto; justify-self: start; }
+.movein-again { justify-self: start; }
+
+.movein > figcaption { font-size: var(--fs-small); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .movein-step, .movein-rails g, .movein-tool.is-new .app-key, .movein-slip { transition: none; }
+  .movein-tool.is-hit .app-key { animation: none; }
+  .movein-floor.is-importing .movein-door i { animation: none; opacity: 1; }
+  .movein-floor.is-importing .movein-door i:nth-of-type(2) { transform: translateY(1.5rem); }
+  .movein-floor.is-importing .movein-door i:nth-of-type(3) { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .movein-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .movein { padding: var(--s4) var(--s3); gap: var(--s4); }
+  .movein-steps { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .movein-step { padding: .5rem .6rem; }
+  .movein-floor { grid-template-columns: 4.2rem minmax(3rem, 1fr) 6.4rem; min-height: 15rem; padding: var(--s3) var(--s2); }
+  .movein-pile { width: 2.6rem; height: 2.1rem; }
+  .movein-tool .app-key, .movein-tool.is-new .movein-slot { --key: 2.5rem; width: 2.5rem; }
+  .movein-from b, .movein-tool b { font-size: var(--fs-micro); }
+  .movein-state { max-width: 6.4rem; font-size: .68rem; }
+  .movein-door-name { display: none; }
+  .movein-desk { min-height: 0; padding: 2.1rem .6rem .7rem; }
+  .movein-desk-empty { margin-top: 0; padding: var(--s5) var(--s3); }
+  .movein-desk .qsheet { padding: 1rem .95rem; }
+  .movein-desk .qsheet::after { right: 1rem; }
+  .movein-desk .qsheet-signed { left: .95rem; max-width: calc(100% - 1.9rem); }
+}

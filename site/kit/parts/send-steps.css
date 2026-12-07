@@ -1,0 +1,32 @@
+/* Send steps: how a project reaches us, as three drawn stations on a dashed lane: your Workers project (#cloudflare),
+   looked at by hand (a checklist slip), a reply by email (an envelope slip). Used by bring-your-project/ and creators/.
+   Markup: <ol class="send-steps [is-stack]" aria-label="…"><li><span class="send-art"><svg …/></span><span>Label</span></li> ×3</ol>
+   .is-stack stands the stations in a column from 901px (beside a form); on narrower screens they always run in a row. */
+.send-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4);
+}
+.send-steps > li { position: relative; display: grid; grid-template-rows: 4.75rem auto; justify-items: center; gap: var(--s3); text-align: center; min-width: 0; }
+.send-steps > li:not(:last-child)::after {
+  content: ''; position: absolute; top: 2.375rem; left: calc(50% + 2.9rem); width: calc(100% + var(--s4) - 5.8rem);
+  border-top: 1.5px dashed var(--rule-strong);
+}
+.send-art { position: relative; width: 100%; height: 100%; min-height: 0; }
+/* the drawing is taken out of flow so its height is the slot's, never its own aspect ratio's; it scales to fit and centres */
+.send-art > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.send-steps > li > span:last-child { max-width: 15ch; font-size: var(--fs-small); font-weight: 600; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+/* the first drawing (the wide Cloudflare card) is wider than the slips, so its lane starts a little further out */
+.send-steps > li:first-child:not(:last-child)::after { left: calc(50% + 4.4rem); width: calc(100% + var(--s4) - 7.3rem); }
+
+@media (min-width: 901px) {
+  .send-steps.is-stack { grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-top: var(--s6); }
+  .send-steps.is-stack > li { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: 4.5rem; justify-items: start; align-items: center; gap: var(--s4); text-align: left; }
+  .send-steps.is-stack > li:not(:last-child)::after { top: calc(100% + .35rem); left: 2.75rem; width: 0; height: calc(var(--s5) - .7rem); border-top: 0; border-left: 1.5px dashed var(--rule-strong); }
+  .send-steps.is-stack > li > span:last-child { max-width: 18ch; }
+}
+@media (max-width: 760px) {
+  .send-steps { gap: var(--s3); }
+  .send-steps > li { grid-template-rows: 3.75rem auto; }
+  .send-steps > li:not(:last-child)::after { top: 1.875rem; left: calc(50% + 2.4rem); width: calc(100% + var(--s3) - 4.8rem); }
+  .send-steps > li:first-child:not(:last-child)::after { left: calc(50% + 3.4rem); width: calc(100% + var(--s3) - 5.8rem); }
+}

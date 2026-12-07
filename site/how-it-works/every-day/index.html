@@ -10,6 +10,8 @@
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../../kit/parts/head-window.css">
+<link rel="stylesheet" href="parts/week.css">
 </head>
 <body data-focus="ink">
 <div class="page">
@@ -23,37 +25,45 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <p class="eyebrow">Every day after</p>
-    <h1 class="h1">A normal week</h1>
-    <p class="lede">A manager for each live tool keeps it healthy, up to date, backed up and inside its limits. Your part is to answer the needs that reach your desk.</p>
+  <header class="page-head has-figure">
+    <div class="page-head-text">
+      <p class="eyebrow">Every day after</p>
+      <h1 class="h1">A normal week</h1>
+      <p class="lede">A manager for each live tool keeps it healthy, up to date, backed up and inside its limits. Your part is to answer the needs that reach your desk.</p>
+    </div>
+    <figure class="head-window">
+      <img src="art/never-1200.webp" srcset="art/never-720.webp 720w, art/never-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 2rem), 36rem" width="1200" height="900" alt="A hall of desks running to the horizon in coloured ink, and a drawing pen still drawing in the next row.">
+    </figure>
   </header>
 
   <section class="section" id="week" aria-labelledby="week-h">
     <div class="section-head">
       <h2 class="h2" id="week-h">This is the week they run.</h2>
     </div>
-    <figure class="flow wash" data-flow id="fig-every-day" style="--tool:#587a52;--tool-pastel:#c9dcbf" aria-label="A normal week: health checks, updates and backups run on schedule; one update waits for you">
-      <figcaption class="flow-head"><span class="flow-title">An example week</span><span class="flow-note">The jobs agents repeat, on schedule, and the one that needs you</span></figcaption>
-      <div class="flow-body">
-        <div class="flow-map" style="--now:58">
-          <ol class="flow-scale" aria-hidden="true"><li style="--at:4"><span>Mon</span></li><li style="--at:27"><span>Tue</span></li><li style="--at:50"><span>Wed</span></li><li style="--at:73"><span>Thu</span></li><li style="--at:96"><span>Fri</span></li></ol>
-          <span class="flow-now" data-label="Now" aria-hidden="true"></span>
-          <div class="flow-lane"><p class="flow-lane-name">Health checks</p><ol class="flow-items">
-            <li class="flow-item" style="--at:14"><img src="../../marks/uptime.svg" alt="" width="32" height="32" decoding="async"><span><small>Uptime</small>All checks passing</span></li>
-            <li class="flow-item is-later" style="--at:78"><img src="../../marks/spool.svg" alt="" width="32" height="32" decoding="async"><span><small>Spool</small>Daily watch</span></li></ol></div>
-          <div class="flow-lane has-say" style="--say-at:44"><p class="flow-lane-name">Updates</p><ol class="flow-items">
-            <li class="flow-item" style="--at:20"><img src="../../marks/orbit.svg" alt="" width="32" height="32" decoding="async"><span><small>Orbit</small>Restore point made</span></li></ol></div>
-          <div class="flow-lane"><p class="flow-lane-name">Backups</p><ol class="flow-items">
-            <li class="flow-item" style="--at:30"><img src="../../marks/pantry.svg" alt="" width="32" height="32" decoding="async"><span><small>Pantry</small>Export saved to R2</span></li>
-            <li class="flow-item is-later" style="--at:88"><img src="../../marks/locket.svg" alt="" width="32" height="32" decoding="async"><span><small>Locket</small>Backup saved</span></li></ol></div>
+    <figure class="week wash" data-week id="fig-every-day" style="--tool:#587a52;--tool-pastel:#c9dcbf" aria-label="A normal week: health checks, updates and backups run on schedule; one update waits for you">
+      <figcaption class="week-head"><span class="week-title">An example week</span><span class="week-note">The jobs agents repeat, on schedule, and the one that needs you</span></figcaption>
+      <div class="week-body">
+        <div class="week-floor">
+          <div class="week-days" role="group" aria-label="Show a day of the example week">
+            <button type="button" data-day="0">Mon</button><button type="button" data-day="1">Tue</button><button type="button" data-day="2">Wed</button><button type="button" data-day="3">Thu</button><button type="button" data-day="4">Fri</button>
+            <span class="week-rail" aria-hidden="true"><span class="week-fill"></span></span>
+            <span class="week-now" aria-hidden="true"></span>
+          </div>
+          <svg class="week-plan" role="img" aria-label="A floor plan of three rooms, Health checks, Updates and Backups, each with its tools at desks and paper moving along a conveyor."></svg>
+          <ul class="sr-only">
+            <li>Health checks: Uptime, All checks passing. Spool, Daily watch.</li>
+            <li>Updates: Orbit, Restore point made.</li>
+            <li>Backups: Pantry, Export saved to R2. Locket, Backup saved.</li>
+          </ul>
         </div>
-        <div class="flow-desk">
+        <div class="week-desk">
           <svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../../kit/draw/drawings.svg#desk"/></svg>
-          <p class="flow-desk-name">Your desk</p>
-          <div class="flow-item is-say"><img src="../../marks/lamp.svg" alt="" width="32" height="32" decoding="async"><span><small>Lamp · needs you</small>Approve a change to the public page</span></div>
+          <p class="week-desk-name">Your desk</p>
+          <div class="flow-item is-say week-say"><img src="../../marks/lamp.svg" alt="" width="32" height="32" decoding="async"><span><small>Lamp · needs you</small>Approve a change to the public page</span></div>
         </div>
       </div>
+      <p class="sr-only" data-week-status aria-live="polite"></p>
+      <p class="week-cap">An example week. Press a day to see what ran by then; the update that needs you waits on your desk. Nothing here reaches a real tool.</p>
     </figure>
   </section>
 
@@ -114,5 +124,6 @@
 <!-- /shell:foot -->
 </div>
 <script type="module" src="../../kit/js/kit.js"></script>
+<script type="module" src="page.js"></script>
 </body>
 </html>

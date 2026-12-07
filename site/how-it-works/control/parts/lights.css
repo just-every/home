@@ -1,0 +1,72 @@
+/* Lights: Pause as night-shift's master switch. A hall of desks at night, each lamp lit in its tool's colour; the
+   switch sends the hall dark lamp by lamp, from the front row back, and Resume lights it again (lights.js). The plate
+   is lifted from night-shift's master switch (cream plate, slot, lever, vermilion knob), with the kit's hard edges;
+   the hall is the homepage's lamp-lit floor seen from above, laid back in perspective. */
+.lights {
+  display: grid; gap: var(--s5); margin: 0; padding: var(--s6); border-radius: var(--radius-field);
+  background: var(--close); color: var(--close-text); box-shadow: var(--edge-ink);
+}
+.lights-say .h3 { color: #fff; }
+.lights-say p { margin-top: var(--s2); color: var(--close-text); }
+
+.lights-control { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; margin-top: var(--s5); }
+.lights-switch {
+  display: inline-flex; align-items: center; gap: var(--s4); padding: .3rem 1.1rem .3rem .3rem; border: 0; border-radius: 16px;
+  background: none; color: #fff; font: inherit; cursor: pointer;
+}
+.lights-switch:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.lights-plate {
+  position: relative; display: block; width: 4.4rem; height: 6.6rem; border-radius: 14px; flex: none;
+  border: 1.5px solid #6d5e43; background: linear-gradient(160deg, #f8ecd2, #dccaa4 70%, #c9b48a);
+  box-shadow: inset 0 1px 0 #ffffffb3, 0 2px 0 #00000059, 0 0 2.5rem #ffbe6e40; transition: transform var(--quick) ease, box-shadow .4s ease;
+}
+.lights-plate::before {
+  content: ''; position: absolute; left: 50%; top: 1.4rem; bottom: 1.4rem; width: 1rem; margin-left: -.5rem; border-radius: .5rem;
+  background: #1b2240; box-shadow: inset 0 2px 4px #00000099;
+}
+.lights-lever {
+  position: absolute; left: 50%; top: 50%; width: .7rem; height: 2.4rem; margin: -2.4rem 0 0 -.35rem; border-radius: .35rem;
+  background: linear-gradient(90deg, #8a8f9e, #e6e8ee 45%, #9aa0ae); transform-origin: 50% 100%; transform: rotate(-12deg);
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.lights-lever::after {
+  content: ''; position: absolute; left: 50%; top: -.8rem; width: 1.6rem; height: 1.6rem; margin-left: -.8rem; border-radius: 50%;
+  background: var(--vermilion); border: 1.5px solid #7e2614; box-shadow: inset 0 -2px 0 #0000002e;
+}
+.lights.is-paused .lights-lever { transform: rotate(192deg); }
+.lights.is-paused .lights-plate { box-shadow: inset 0 1px 0 #ffffffb3, 0 2px 0 #00000059; }
+.lights-switch:hover .lights-plate { transform: translateY(-1px); }
+.lights-switch:active .lights-plate { transform: translateY(1px); }
+.lights-word { font-size: 1.45rem; font-weight: 680; letter-spacing: -.03em; }
+.lights-state { font-size: var(--fs-small); font-weight: 600; color: var(--close-text); }
+
+/* the hall: a floor of desks laid back in perspective, a lamp on each, fading into the dark at the back */
+.lights-hall {
+  position: relative; height: 14rem; overflow: hidden; border-radius: 8px; perspective: 340px; perspective-origin: 50% -30%;
+  -webkit-mask: linear-gradient(transparent, #000 38%); mask: linear-gradient(transparent, #000 38%);
+}
+.lights-floor {
+  position: absolute; left: -45%; right: -45%; bottom: -1rem; height: 40rem; display: grid;
+  grid-template-columns: repeat(var(--cols, 13), minmax(0, 1fr)); align-content: end; gap: 1.5rem .9rem; padding: 0 .8rem 1rem;
+  transform: rotateX(62deg); transform-origin: 50% 100%;
+  background:
+    linear-gradient(90deg, #e1e7f11a 1px, transparent 1px) -.45rem 0 / calc(100% / var(--cols, 13)) 100%,
+    linear-gradient(#e1e7f11a 1px, transparent 1px) 0 .2rem / 100% 3.7rem;
+}
+.lights-desk { position: relative; height: 2.2rem; border: 1.2px solid #e1e7f18c; border-radius: 2px; background: #1a2c57; box-shadow: 0 .5rem 0 -.1rem #0c1a3d; }
+.lights-lamp {
+  position: absolute; left: 22%; top: 22%; width: .75rem; height: .75rem; border-radius: 50%; background: var(--lamp, #fbde9c);
+  box-shadow: 0 0 .5rem .25rem color-mix(in srgb, var(--lamp, #fbde9c) 80%, transparent), 0 0 2.6rem 1.4rem color-mix(in srgb, var(--lamp, #fbde9c) 32%, transparent);
+  transition: box-shadow .25s ease var(--delay, 0s), background .25s ease var(--delay, 0s);
+}
+.lights.is-paused .lights-lamp { background: #3a4a72; box-shadow: none; }
+.lights > figcaption { font-size: var(--fs-small); color: color-mix(in srgb, var(--close-text) 82%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lights-lamp, .lights-lever, .lights-plate { transition: none; }
+}
+@media (max-width: 760px) {
+  .lights { padding: var(--s5) var(--s4); }
+  .lights-hall { height: 11rem; }
+  .lights-floor { --cols: 9; }
+}

@@ -1,0 +1,34 @@
+/* Connect: step 4 as a sheet on the desk's paper (the kit's .qsheet look, question-desk.css): what this computer may
+   do, as boxes to tick, and Approve. Beside it the seven steps; the current one is inked (connect.js). */
+.connect-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s6); align-items: start; }
+.connect { display: grid; gap: var(--s4); margin: 0; padding: var(--s5); position: sticky; top: 5.5rem; }
+.connect .qsheet { padding-left: 1.35rem; }
+.connect-mark { width: 72%; height: 72%; }
+.connect-may { margin-top: .9rem; border: 0; padding: 0; }
+.connect-may legend { margin-bottom: .55rem; font-size: var(--fs-small); color: var(--body); }
+.connect-may ul { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; }
+.connect-may label {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .45rem; border: 1px solid var(--line-card);
+  border-radius: var(--radius-pill); background: #fffdf4; font-size: var(--fs-small); font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.connect-may input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); }
+.connect-may label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.connect-may label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.connect-go { display: flex; align-items: center; gap: var(--s3); margin-top: 1rem; padding-bottom: 1.7rem; }
+.connect .qsheet.is-signed .connect-may label { opacity: .6; cursor: default; }
+.connect .qsheet.is-signed [data-approve] { background: var(--ink); color: var(--paper); border-color: var(--ink); }   /* inked as the one chosen, and dimmed like any disabled button (kit .btn[disabled]) */
+.connect .qsheet:focus { outline: none; }
+.connect .qsheet-signed { left: 1.35rem; max-width: calc(100% - 2.7rem); }
+.connect [data-again][hidden] { display: none; }
+.connect > figcaption { font-size: var(--fs-small); color: var(--muted); }
+.steps .step-n { transition: background var(--quick) ease, color var(--quick) ease; }
+
+@media (max-width: 1100px) {
+  .connect-split { grid-template-columns: minmax(0, 1fr); }
+  .connect { position: relative; max-width: 34rem; }
+}
+@media (max-width: 760px) {
+  .connect { padding: var(--s4) var(--s3); }
+  .connect .qsheet { padding-left: .95rem; }
+  .connect .qsheet-signed { left: .95rem; }
+}

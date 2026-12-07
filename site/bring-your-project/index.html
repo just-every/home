@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="../contact/page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-window.css">
+<link rel="stylesheet" href="../kit/parts/send-steps.css">
 <link rel="icon" type="image/svg+xml" href="../kit/logo.svg">
 </head>
 <body data-focus="ink">
@@ -31,12 +33,19 @@
       <h1 class="h1">Bring your project</h1>
       <p class="lede">Have a Cloudflare Workers project of your own? Send it to us. We look at each one by hand and reply by email.</p>
     </div>
-    <figure class="page-head-art wash"><svg class="drawing" viewBox="0 0 270 172" role="img" aria-label="A Cloudflare account running Workers, a database and storage"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></figure>
+    <figure class="head-window">
+      <img src="art/desks-1200.webp" srcset="art/desks-720.webp 720w, art/desks-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 2rem), 36rem" width="1200" height="900" alt="A browser's tabs closing one by one, each falling onto a desk of its own, with rows of empty desks still waiting below.">
+    </figure>
   </header>
 
   <section class="section is-aside" id="send" aria-labelledby="send-title">
     <div class="section-head">
       <h2 class="h2" id="send-title">Send a project</h2>
+      <ol class="send-steps is-stack" aria-label="How a project reaches us">
+        <li><span class="send-art"><svg viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><span>Your Cloudflare Workers project</span></li>
+        <li><span class="send-art"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#checklist"/></svg></span><span>Looked at by hand</span></li>
+        <li><span class="send-art"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#envelope"/></svg></span><span>A reply by email</span></li>
+      </ol>
     </div>
     <div class="section-body">
       <div class="card measure">

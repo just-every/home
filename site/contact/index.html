@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="parts/head-slips.css">
 <link rel="icon" type="image/svg+xml" href="../kit/logo.svg">
 </head>
 <body data-focus="ink">
@@ -25,9 +26,19 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
+  <header class="page-head has-figure contact-head">
+    <div class="page-head-text">
     <h1 class="h1">Contact</h1>
     <p class="lede">Tell us what you need: a question about a plan, a bug in a tool or a project you would like us to run. We answer by email.</p>
+    </div>
+    <figure class="head-slips">
+      <ul class="slips" aria-label="Write to us about">
+        <li style="--tilt:-7deg"><a class="slip" href="?topic=question#write" data-topic="question"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#sticky-note"/></svg><span>A question</span></a></li>
+        <li style="--tilt:3deg"><a class="slip" href="?topic=made#write" data-topic="made"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#index-card"/></svg><span>Something I made</span></a></li>
+        <li style="--tilt:-2deg"><a class="slip" href="?topic=project#write" data-topic="project"><svg viewBox="0 0 96 128" aria-hidden="true"><use href="../kit/art/slips.svg#envelope"/></svg><span>Bring your project</span></a></li>
+      </ul>
+      <figcaption>Pick one and the form below starts on it.</figcaption>
+    </figure>
   </header>
 
   <section class="section is-ruled" aria-labelledby="routes-h">

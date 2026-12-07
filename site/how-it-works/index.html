@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-window.css">
+<link rel="stylesheet" href="parts/firstday.css">
+<link rel="stylesheet" href="parts/done.css">
 </head>
 <body data-focus="sage">
 <div class="page">
@@ -24,21 +27,45 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap how">
-  <header class="page-head">
-    <p class="eyebrow">How it works</p>
-    <h1 class="h1">From sign-in to a normal week.</h1>
-    <p class="lede">Your part is a few clicks: create the account, say what you need, grant access, answer questions when they come. Agents do the setting up and the looking after. Here is every step, with what you do, what agents do and what you see.</p>
+  <header class="page-head has-figure">
+    <div class="page-head-text">
+      <p class="eyebrow">How it works</p>
+      <h1 class="h1">From sign-in to a normal week.</h1>
+      <p class="lede">Your part is a few clicks: create the account, say what you need, grant access, answer questions when they come. Agents do the setting up and the looking after. Here is every step, with what you do, what agents do and what you see.</p>
+    </div>
+    <figure class="head-window">
+      <img src="art/week-1200.webp" srcset="art/week-720.webp 720w, art/week-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 36rem" width="1200" height="900" decoding="async" alt="A week of work as a sheet of coloured blocks, each a job with its tool's mark: payroll, invoices, refunds, rotas, month-end, follow-ups. The blocks lift off the sheet and stream away into a hall of desks.">
+    </figure>
   </header>
 
   <section class="section first-day" aria-labelledby="first-day-h">
     <h2 class="sr-only" id="first-day-h">The first day</h2>
-    <figure class="sequence wash" id="fig-first-day" aria-label="The first day: you sign in, grant access, agents set up your tools, and anything that needs you comes to your desk">
-      <ol class="sequence-steps">
-        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 290 186" aria-hidden="true"><use href="../kit/draw/drawings.svg#sign-in"/></svg></span><b>You sign in</b><span>By emailed link or GitHub.</span></li>
-        <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>You grant access</b><span>On Cloudflare’s and GitHub’s own pages.</span></li>
-        <li class="sequence-step"><span class="sequence-art is-tiles"><span class="app-tile is-small" style="--tool-pastel:#fbde9c"><span class="app-key"><img src="../marks/lamp.svg" alt="" width="32" height="32" decoding="async"></span></span><span class="app-tile is-small" style="--tool-pastel:#cfccf4"><span class="app-key"><img src="../marks/uptime.svg" alt="" width="32" height="32" decoding="async"></span></span><span class="app-tile is-small" style="--tool-pastel:#a9e5ed"><span class="app-key"><img src="../marks/happytohelp.svg" alt="" width="32" height="32" decoding="async"></span></span></span><b>Agents set up your tools</b><span>One helper per tool, in your own account.</span></li>
-        <li class="sequence-step is-say"><span class="sequence-art"><svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk"/></svg></span><b>Your desk</b><span>Anything that needs your say comes here.</span></li>
+    <figure class="firstday wash" id="fig-first-day" data-firstday aria-label="The first day: you sign in, grant access, agents set up your tools, and anything that needs you comes to your desk" aria-describedby="firstday-cap">
+      <p class="firstday-top"><span class="firstday-name">The first day</span><span class="tag">Example</span></p>
+      <ol class="fd-steps">
+        <li class="fd-step"><span class="fd-art"><svg class="drawing" viewBox="0 0 290 186" aria-hidden="true"><use href="../kit/draw/drawings.svg#sign-in"/></svg></span><b>You sign in</b><span>By emailed link or GitHub.</span>
+          <div class="fd-act"><button type="button" class="btn btn-ink btn-sm" data-fd="sign-in">Sign in</button><span class="fd-did" hidden>Signed in</span></div></li>
+        <li class="fd-step"><span class="fd-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>You grant access</b><span>On Cloudflare’s and GitHub’s own pages.</span>
+          <div class="fd-act"><button type="button" class="btn btn-ink btn-sm" data-fd="grant">Approve</button><span class="fd-did" hidden>Access granted</span></div></li>
+        <li class="fd-step is-setup"><span class="fd-art fd-setup" aria-hidden="true" data-clip-ok>
+            <span class="fd-browser"><span class="fd-dots"><i></i><i></i><i></i></span><span class="fd-tabs">
+              <span class="fd-tab" data-name="Lamp" style="--c:#fbde9c"><img src="../marks/lamp.svg" alt="" width="14" height="14"></span>
+              <span class="fd-tab" data-name="Uptime" style="--c:#cfccf4"><img src="../marks/uptime.svg" alt="" width="14" height="14"></span>
+              <span class="fd-tab" data-name="HappyToHelp" style="--c:#a9e5ed"><img src="../marks/happytohelp.svg" alt="" width="14" height="14"></span></span></span>
+            <span class="fd-field"><span class="fd-desk" data-slug="lamp" data-pastel="#fbde9c" style="--c:#fbde9c"></span><span class="fd-desk" data-slug="uptime" data-pastel="#cfccf4" style="--c:#cfccf4"></span><span class="fd-desk" data-slug="happytohelp" data-pastel="#a9e5ed" style="--c:#a9e5ed"></span></span>
+          </span><b>Agents set up your tools</b><span>One helper per tool, in your own account.</span>
+          <div class="fd-act"><span class="fd-note">Waiting for your access</span></div></li>
+        <li class="fd-step is-say"><span class="fd-art"><svg class="drawing" viewBox="0 0 300 216" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk"/></svg></span><b>Your desk</b><span>Anything that needs your say comes here.</span>
+          <div class="fd-act">
+            <div class="fd-need" hidden><img src="../marks/lamp.svg" alt="" width="26" height="26"><small>Lamp · needs you</small><p>Approve a change to the public page</p><button type="button" class="btn btn-ink btn-sm" data-fd="need">Approve</button></div>
+            <p class="fd-clear" hidden>Your desk is clear.</p>
+          </div></li>
       </ol>
+      <div class="firstday-foot">
+        <p class="firstday-cap" id="firstday-cap">An example first day. Press the three buttons that are yours; agents set up the tools, and the one thing that needs you comes to your desk. Nothing here signs you in or grants access.</p>
+        <button type="button" class="btn btn-sm firstday-again" data-fd-again hidden>Show the first day again</button>
+      </div>
+      <p class="sr-only" data-fd-status aria-live="polite"></p>
     </figure>
     <p class="small onward">The path goes on past the first day. <a class="link" href="#step-9">Step 9, day to day</a> continues in <a class="link" href="every-day/">A normal week</a>, and <a class="link" href="#step-10">step 10, decide or pause</a> in <a class="link" href="your-desk/">What agents ask you about</a>.</p>
   </section>
@@ -178,10 +205,10 @@
       <h2 class="h2" id="done-h">What "done" means</h2>
       <p class="lede">A tool is done when the people who use it can use it, not when the code deploys.</p>
     </div>
-    <ol class="cols-3 done-rule">
-      <li class="feature"><span class="feature-n">1</span><p>You, signed in under your company's name, can find everything you said you must keep.</p></li>
-      <li class="feature"><span class="feature-n">2</span><p>A customer who is not signed in can read what is meant to be public.</p></li>
-      <li class="feature"><span class="feature-n">3</span><p>Someone who did not build it has walked through it and agrees.</p></li>
+    <ol class="done-rule">
+      <li class="done-slip" data-focus="sage"><span class="done-face"><svg class="drawing" viewBox="0 0 290 186" aria-hidden="true"><use href="../kit/draw/drawings.svg#sign-in"/></svg></span><span class="feature-n">1</span><p>You, signed in under your company's name, can find everything you said you must keep.</p></li>
+      <li class="done-slip" style="--tool:#f4c25c;--tool-pastel:#fbde9c"><span class="done-face"><span class="done-tile"><img src="../marks/lamp.svg" alt="" width="44" height="44"></span><span class="done-public">Public page</span></span><span class="feature-n">2</span><p>A customer who is not signed in can read what is meant to be public.</p></li>
+      <li class="done-slip" data-focus="ink"><span class="done-face"><svg class="drawing" viewBox="0 0 196 214" aria-hidden="true"><use href="../kit/draw/drawings.svg#sheet"/></svg></span><span class="feature-n">3</span><p>Someone who did not build it has walked through it and agrees.</p></li>
     </ol>
     <p class="measure done-close">All of this happens in a browser, at the tool's own address, before an agent calls the tool done.</p>
   </section>

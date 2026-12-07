@@ -9,8 +9,11 @@
 <link rel="icon" type="image/svg+xml" href="../../kit/favicon.svg">
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
-<link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../../kit/parts/head-window.css">
+<link rel="stylesheet" href="../../kit/parts/question-desk.css">
+<link rel="stylesheet" href="parts/connect.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body data-focus="ink">
 <div class="page">
@@ -24,7 +27,8 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
+  <header class="page-head has-figure">
+    <div class="page-head-text">
     <p class="eyebrow">How it works</p>
     <h1 class="h1">The harness</h1>
     <p class="lede">A business harness is the skills, instructions and roles that let agents set up a company's software and then look after it. Ours is plain text in a public repository: your own agent can work from it, and you can read every rule it follows.</p>
@@ -33,6 +37,10 @@
       <li>MIT</li>
       <li>Version 5, published 1 December 2026</li>
     </ul>
+    </div>
+    <figure class="head-window">
+      <img src="art/line-1200.webp" srcset="art/line-720.webp 720w, art/line-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 2rem), 36rem" width="1200" height="900" alt="A technical drawing: desks drawn in ink and colour out of their blue construction lines, under a red rule.">
+    </figure>
   </header>
 
   <section class="section is-ruled" id="in-it" aria-labelledby="in-h">
@@ -159,15 +167,40 @@
       <h2 class="h2" id="use-h">Using it with your own agent</h2>
     </div>
     <div class="section-body">
-      <ol class="steps measure">
-        <li class="step"><span class="step-n" aria-hidden="true">1</span><p>In your Business, copy the connect prompt.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">2</span><p>Paste it into Claude Code or Codex on your computer.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">3</span><p>Your agent runs <code>rer business connect</code>, which prints a code and a link.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">4</span><p>Open the link, tick what this computer may do (read, domains, import, set up, deploy), and press <b>Approve</b>.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">5</span><p>Your agent reads the handover and the harness rules, then starts work. It starts a helper for each tool.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">6</span><p>Each session ends with a one-line report in your Business and a line in the log in your own repository.</p></li>
-        <li class="step"><span class="step-n" aria-hidden="true">7</span><p>When it needs you, a need appears on your desk.</p></li>
-      </ol>
+      <div class="connect-split">
+        <ol class="steps measure">
+          <li class="step"><span class="step-n" aria-hidden="true">1</span><p>In your Business, copy the connect prompt.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">2</span><p>Paste it into Claude Code or Codex on your computer.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">3</span><p>Your agent runs <code>rer business connect</code>, which prints a code and a link.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">4</span><p>Open the link, tick what this computer may do (read, domains, import, set up, deploy), and press <b>Approve</b>.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">5</span><p>Your agent reads the handover and the harness rules, then starts work. It starts a helper for each tool.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">6</span><p>Each session ends with a one-line report in your Business and a line in the log in your own repository.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">7</span><p>When it needs you, a need appears on your desk.</p></li>
+        </ol>
+        <figure class="connect wash" data-connect aria-labelledby="connect-cap">
+          <p class="qdesk-top"><span class="qdesk-name">Step 4, in your browser</span><span class="tag">Example</span></p>
+          <article class="qsheet" aria-labelledby="connect-ask">
+            <header class="qsheet-from"><span class="qsheet-mark"><img class="connect-mark" src="../../kit/favicon.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>Your Business</b></span><span class="qsheet-kind">A new grant of access</span></header>
+            <div class="qsheet-zone">
+              <h3 class="qsheet-ask" id="connect-ask">Connect this computer?</h3>
+              <fieldset class="connect-may">
+                <legend>Tick what this computer may do</legend>
+                <ul>
+                  <li><label><input type="checkbox" value="read" data-may checked>read</label></li>
+                  <li><label><input type="checkbox" value="domains" data-may>domains</label></li>
+                  <li><label><input type="checkbox" value="import" data-may>import</label></li>
+                  <li><label><input type="checkbox" value="set up" data-may>set up</label></li>
+                  <li><label><input type="checkbox" value="deploy" data-may>deploy</label></li>
+                </ul>
+              </fieldset>
+              <p class="connect-go"><button type="button" class="btn btn-ink btn-sm" data-approve>Approve</button><button type="button" class="btn btn-sm" data-again hidden>Show it again</button></p>
+            </div>
+            <p class="qsheet-signed" aria-hidden="true"></p>
+          </article>
+          <p class="sr-only" data-connect-status aria-live="polite"></p>
+          <figcaption id="connect-cap">An example of step 4. Tick, then press Approve: the steps after it light up in turn. Nothing here connects a computer.</figcaption>
+        </figure>
+      </div>
       <div class="stack measure">
         <p class="eyebrow">The guide your agent reads</p>
         <div class="cmd"><code>app.runeditrun.com/agents/business.md</code><button type="button" data-copy>Copy</button></div>
@@ -212,11 +245,14 @@
       <h2 class="h2" id="code-h">Where the code is</h2>
     </div>
     <div class="section-body">
-      <ul class="bullets">
-        <li>The harness: <a class="link-more" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></li>
-        <li>Every tool: <code>github.com/just-every/run-&lt;tool&gt;</code></li>
-        <li>The command-line tool: npm package <code>@runeditrun/rer</code>. 135 versions were published in its first 42 days.</li>
-      </ul>
+      <div class="code-split">
+        <ul class="bullets">
+          <li>The harness: <a class="link-more" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a></li>
+          <li>Every tool: <code>github.com/just-every/run-&lt;tool&gt;</code></li>
+          <li>The command-line tool: npm package <code>@runeditrun/rer</code>. 135 versions were published in its first 42 days.</li>
+        </ul>
+        <img class="code-art" src="../../kit/art/code.svg" width="360" height="270" loading="lazy" alt="An open laptop with code on its screen, books beside it, and a tag hanging from it that marks it as yours.">
+      </div>
     </div>
   </section>
 

@@ -1,0 +1,103 @@
+/* Pull the plug (plug.js), lifted from stop-paying-rent's "Pull the plug. Watch nothing go dark.": lanes of tools at
+   work on a board beside a wall socket marked Subscription with the plug in it, then the leaving stations. Pulled, a
+   shadow starts across the lanes and falls back, and the work runs on. Restyled to the kit: a wash, 1px lines, hard
+   edges, no glow. */
+.plug { margin: 0; padding: var(--s5); display: grid; gap: var(--s5); }
+.plug-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.plug-name { font-weight: 650; color: var(--ink); letter-spacing: -.015em; }
+
+.plug-scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 38%); align-items: center; gap: var(--s4); }
+/* the scare: the field dims for a moment as the plug comes out, and comes straight back */
+.plug-scene::after {
+  content: ''; position: absolute; inset: -1rem; pointer-events: none; z-index: 2; border-radius: var(--radius-field);
+  background: radial-gradient(120% 120% at 85% 50%, rgba(8, 22, 60, .42), rgba(8, 22, 60, .22)); opacity: 0;
+}
+.plug.is-tested .plug-scene::after { animation: pl-dim 1.5s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pl-dim { 0% { opacity: 0; } 22% { opacity: 1; } 48% { opacity: .9; } 100% { opacity: 0; } }
+
+/* the board: the tools at work in your account */
+.plug-board {
+  position: relative; z-index: 3; display: grid; gap: .5rem; padding: .7rem .8rem .9rem; overflow: hidden;
+  border: 1px solid var(--line-card); border-radius: var(--radius); background: var(--paper-lift); box-shadow: var(--edge);
+}
+.plug-board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem var(--s3); padding: 0 .2rem .2rem; }
+.plug-board-head b { font-size: var(--fs-small); font-weight: 650; color: var(--ink); }
+.plug-mgmt { font-size: var(--fs-micro); font-weight: 600; color: var(--muted); }
+.plug.is-pulled .plug-mgmt { color: var(--ink); }
+.pl-lane {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 6.2em) 1fr auto; align-items: center; gap: .7rem;
+  padding: .35rem .7rem .35rem .4rem; border-radius: 8px; border: 1px solid var(--line-card);
+  background: color-mix(in srgb, var(--tool-pastel) 58%, #fffdf4);
+}
+.pl-tile { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border-radius: var(--radius-tile); background: #fffdf4; border: 1px solid #33415c; box-shadow: var(--edge-key); }
+.pl-tile img { width: 72%; height: 72%; object-fit: contain; }
+.pl-name { font-weight: 650; font-size: .9rem; letter-spacing: -.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-track { position: relative; display: flex; gap: .5rem; overflow: hidden; height: 1.85rem; padding: 0 2px; white-space: nowrap; }
+.pl-card {
+  position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; height: 1.6rem; margin-top: 1px; padding: 0 .65rem;
+  border-radius: 6px; background: #fffdf6; border: 1px solid #33415c; box-shadow: 0 2px 0 #33415c;
+  font-size: .76rem; font-weight: 560; color: var(--ink);
+}
+.pl-card::before { content: ''; width: .42rem; height: .42rem; margin-right: .45rem; border-radius: 50%; background: var(--focus); }
+/* each lane's lamp: lit while the tool runs, which it always is */
+.pl-lamp { width: .8rem; height: .8rem; border-radius: 50%; background: #f6d36a; border: 1.3px solid var(--ink); }
+.pl-shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(270deg, rgba(5, 12, 36, .82), rgba(5, 12, 36, .6) 60%, rgba(5, 12, 36, 0)); transform: translateX(105%); }
+.plug.is-tested .pl-shade { animation: pl-scare 1.4s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pl-scare { 0% { transform: translateX(105%); } 38% { transform: translateX(62%); } 52% { transform: translateX(64%); } 100% { transform: translateX(105%); } }
+
+/* the wall: the inked socket and plug, reaching the field's right edge so the cable leaves through it; an invisible
+   button sits on the plug's body and travels with it (plug-pull.js) */
+.plug-wall { position: relative; z-index: 3; align-self: center; margin-right: calc(-1 * var(--s5) - 1px); }
+.plug-svg { display: block; width: 100%; height: auto; }
+.plug-art #spark { opacity: 0; }
+.plug-wall.is-sparked #spark { animation: pl-spark .7s cubic-bezier(.2, .8, .4, 1) both; }
+@keyframes pl-spark { 0% { opacity: 0; } 12% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.plug-art .socket-name { font: 750 6.4px 'Inter', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; fill: var(--ink); transition: fill .4s ease; }
+.plug.is-pulled .plug-art .socket-name { fill: #9aa3b5; }
+.plug-grab {
+  position: absolute; left: 26%; top: 19%; width: 31%; height: 40%; padding: 0; border: 0; border-radius: 22%;
+  background: none; cursor: grab; touch-action: none;
+}
+.plug-grab:active { cursor: grabbing; }
+.plug-grab:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.plug.is-pulled .plug-grab { cursor: default; }
+/* while it waits, the plug gives a small tug of its own along its axis */
+.plug:not(.is-pulled) .plug-art #plug { animation: plug-tug 2.8s ease-in-out infinite; }
+@keyframes plug-tug { 0%, 76%, 100% { translate: 0 0; } 83% { translate: 7px 3.9px; } 90% { translate: 2px 1.1px; } }
+/* the plug's tug and the vendor tag's sway (inline in the drawing) run only while the figure is on screen (plug.js) */
+.plug:not(.is-live) .plug-art #plug, .plug:not(.is-live) .plug-art #vendor-tag-swing { animation-play-state: paused; }
+/* the one cue, along its pull, gone once it is out */
+.plug-cue {
+  position: absolute; left: 60%; top: 27%; white-space: nowrap; pointer-events: none;
+  font-size: var(--fs-small); font-weight: 650; letter-spacing: -.01em; color: var(--vermilion-deep); transition: opacity .3s ease;
+}
+.plug-cue::after { content: '\00a0\2198'; }
+.plug.is-pulled .plug-cue { opacity: 0; }
+
+/* the stations: what leaving does, lit in turn once the plug is out */
+.plug .sequence-steps { padding-top: var(--s2); }
+.plug .sequence-step { transition: opacity .35s ease; }
+.plug .sequence-step b::after { content: ''; display: block; width: 1.6rem; height: 2px; margin: .35rem auto 0; background: var(--focus); opacity: 0; transition: opacity .35s ease; }
+.plug .sequence-step.is-on b::after { opacity: 1; }
+
+.plug-foot { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--s3) var(--s5); }
+.plug-foot figcaption { font-size: var(--fs-small); color: var(--body); max-width: 46rem; }
+.plug-foot .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .plug-scene { grid-template-columns: minmax(0, 1fr); }
+  .plug-wall { width: min(100%, 26rem); justify-self: end; }
+}
+@media (max-width: 760px) {
+  .plug { padding: var(--s4); gap: var(--s4); }
+  .plug-wall { margin-right: calc(-1 * var(--s4) - 1px); }
+  .pl-lane { grid-template-columns: auto 1fr auto; gap: .5rem; padding: .3rem .5rem; }
+  .pl-name { display: none; }
+  .pl-tile { width: 1.7rem; height: 1.7rem; }
+  .pl-card { font-size: .72rem; padding: 0 .5rem; }
+  .plug .sequence-step b::after { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plug:not(.is-pulled) .plug-art #plug, .plug.is-tested .plug-scene::after, .plug.is-tested .pl-shade, .plug-wall.is-sparked #spark { animation: none; }
+  .plug .sequence-step, .plug .sequence-step b::after, .plug-cue { transition: none; }
+}

@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../kit/parts/head-desk.css">
+<link rel="stylesheet" href="../kit/parts/question-desk.css">
+<link rel="stylesheet" href="parts/movein.css">
 </head>
 <body data-focus="sage">
 <div class="page">
@@ -31,7 +34,9 @@
       <p class="lede">The Business is your company's account. It holds your details, your people, your tools and the access you have granted. Agents work inside it, and you see and steer everything from it.</p>
       <div class="btn-row"><a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a><a class="btn" href="../plans/">See plans</a></div>
     </div>
-    <figure class="page-head-art wash"><svg class="drawing" viewBox="0 0 300 216" role="img" aria-label="A desk with a laptop and one sheet waiting for you"><use href="../kit/draw/drawings.svg#desk"/></svg></figure>
+    <figure class="head-desk head-building">
+      <img src="../kit/art/building.svg" width="620" height="760" alt="An office building drawn in section: a department to every floor, each floor in its own colour with desks in every room, a flag on the roof and trees at the door.">
+    </figure>
   </header>
 
   <section class="section" id="what" aria-labelledby="what-h">
@@ -215,12 +220,46 @@
       <p class="lede">Your old tools keep running while the new ones come up. You switch when you are ready.</p>
     </div>
     <div class="stack-lg">
-      <figure class="sequence wash" aria-label="Moving in: your old tools keep running, the new ones come up beside them, and you say when to switch" style="--art-h:7rem">
-        <ol class="sequence-steps">
-          <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 290 156" aria-hidden="true"><use href="../kit/draw/drawings.svg#server"/></svg></span><b>Your old tools keep running</b><span>Agents read them and never write to them.</span></li>
-          <li class="sequence-step"><span class="sequence-art"><svg class="drawing" viewBox="0 0 270 172" aria-hidden="true"><use href="../kit/draw/drawings.svg#cloudflare"/></svg></span><b>The new ones come up beside them</b><span>Records come across through each tool's own import door.</span></li>
-          <li class="sequence-step is-say"><span class="sequence-art"><svg class="drawing" viewBox="0 0 266 170" aria-hidden="true"><use href="../kit/draw/drawings.svg#approval"/></svg></span><b>You say when to switch</b><span>Agents prepare each switch and wait for your yes.</span></li>
+      <figure class="movein wash" data-movein aria-label="Moving in: your old tools keep running, the new ones come up beside them, and you say when to switch" aria-describedby="movein-cap">
+        <p class="movein-top"><span class="movein-name">Moving in</span><span class="tag">Example</span></p>
+        <ol class="movein-steps">
+          <li class="movein-step"><b>Your old tools keep running</b><span>Agents read them and never write to them.</span></li>
+          <li class="movein-step"><b>The new ones come up beside them</b><span>Records come across through each tool's own import door.</span></li>
+          <li class="movein-step is-say"><b>You say when to switch</b><span>Agents prepare each switch and wait for your yes.</span></li>
         </ol>
+        <div class="movein-main">
+          <div class="movein-floor" data-clip-ok>
+            <svg class="movein-rails" aria-hidden="true" focusable="false">
+              <g data-route="old"><path class="rail-bed"/><path class="rail-top"/><path class="rail-ties"/></g>
+              <g data-route="new"><path class="rail-bed"/><path class="rail-top"/><path class="rail-ties"/></g>
+            </svg>
+            <div class="movein-from"><span class="movein-pile" aria-hidden="true"><i></i><i></i><i></i></span><b>Customers</b></div>
+            <div class="movein-tool is-old app-tile is-rented"><span class="app-key"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="../kit/draw/drawings.svg#lock"/></svg></span><b>Zendesk</b><span class="movein-state">Running</span></div>
+            <div class="movein-door" aria-hidden="true"><i></i><i></i><i></i><span class="movein-door-name">Import door</span></div>
+            <div class="movein-tool is-new app-tile" style="--tool-pastel:#a9e5ed"><span class="movein-slot" aria-hidden="true"></span><span class="app-key"><img src="../marks/happytohelp.svg" alt="" width="40" height="40"></span><b>HappyToHelp</b><span class="movein-state">Not here yet</span></div>
+          </div>
+          <div class="movein-desk" tabindex="-1">
+            <p class="movein-desk-name">Your desk</p>
+            <p class="movein-desk-empty">The switch comes here when it is ready.</p>
+            <article class="qsheet" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed" aria-labelledby="q-switch">
+              <header class="qsheet-from"><span class="qsheet-mark"><img src="../marks/happytohelp.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>HappyToHelp</b> · Support desk</span><span class="qsheet-kind">What customers see</span></header>
+              <div class="qsheet-zone">
+                <h3 class="qsheet-ask" id="q-switch">Switch customers over to HappyToHelp?</h3>
+                <p class="qsheet-why">It is running beside Zendesk with your records in it. Agents have prepared the switch.</p></div>
+              <div class="qsheet-zone">
+                <ol class="qsheet-options">
+                <li><button type="button" class="btn btn-ink btn-sm" data-answer="switch">Switch over</button><span class="qsheet-means">New tickets reach HappyToHelp. Zendesk keeps running, so you can switch back.</span></li>
+                <li class="is-default"><button type="button" class="btn btn-sm" data-answer="wait">Not yet</button><span class="qsheet-means">Customers stay on Zendesk while you check HappyToHelp. <span class="qsheet-default-tag">Default</span></span></li>
+                </ol></div>
+              <div class="qsheet-zone">
+                <p class="qsheet-default">If you do not answer, nothing switches: customers stay on Zendesk.</p></div>
+              <p class="qsheet-signed" aria-hidden="true"></p>
+            </article>
+            <button type="button" class="btn btn-sm movein-again" data-again>Show the move again</button>
+          </div>
+        </div>
+        <p class="sr-only" data-movein-status aria-live="polite"></p>
+        <figcaption id="movein-cap">An example move from Zendesk to HappyToHelp. The new tool comes up beside the old one; then the switch waits on your desk for your answer. Nothing here reaches a real tool.</figcaption>
       </figure>
       <div class="cols-2">
         <ul class="checklist">

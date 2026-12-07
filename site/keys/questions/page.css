@@ -26,3 +26,6 @@
 @media (max-width: 900px) {
   .q-browser { grid-template-columns: minmax(0, 1fr); }
 }
+
+.q-head-art { width: 100%; max-width: 30rem; justify-self: center; }
+@media (max-width: 760px) { .q-head-art { max-width: 19rem; } }

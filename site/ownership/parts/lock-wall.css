@@ -1,0 +1,68 @@
+/* Lock wall (lock-wall.js), lifted from stop-paying-rent's "Every lock opens.": every released tool on a rented tile,
+   grey behind a padlock and carrying the name of the subscription it replaces (plain text, no logo, no price). Moving
+   across the wall, or pressing the button, springs the locks in one wave from that point: each shackle flips, the lock
+   drops away, and the tile takes the tool's own colours, mark and name. */
+.lw { margin: 0; display: grid; gap: var(--s4); }
+.lw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.lw-top p { font-weight: 650; color: var(--ink); letter-spacing: -.015em; }
+.lw-top .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.lw-wall {
+  list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem;
+  touch-action: pan-y; cursor: crosshair;
+}
+.lw-tile {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: .45rem; min-width: 0;
+  padding: .85rem .5rem .75rem; border-radius: var(--radius-field); text-align: center;
+  border: 1px solid var(--rent-line); background: var(--rent); box-shadow: 0 2px 0 var(--rent-line);
+  transition: background .5s ease var(--d, 0ms), border-color .5s ease var(--d, 0ms), box-shadow .5s ease var(--d, 0ms), translate .45s cubic-bezier(.3, 1.8, .5, 1) var(--d, 0ms);
+}
+/* the key: a grey tile with the padlock; open, the tool's mark on its own washed tile */
+.lw-key {
+  position: relative; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: var(--radius-tile);
+  border: 1.15px solid var(--rent-line); background: #eef0ed; box-shadow: inset 0 0 0 2px #fffefa85;
+  transition: background .5s ease var(--d, 0ms), border-color .5s ease var(--d, 0ms), box-shadow .5s ease var(--d, 0ms);
+}
+.lw-key > img { width: 70%; height: 70%; object-fit: contain; opacity: 0; scale: .7; transition: opacity .35s ease calc(var(--d, 0ms) + 180ms), scale .45s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d, 0ms) + 180ms); }
+.lw-lock {
+  position: absolute; left: 50%; top: 50%; width: 62%; overflow: visible; translate: -50% -46%;
+  transition: translate .55s cubic-bezier(.5, 0, .9, .5) calc(var(--d, 0ms) + 200ms), rotate .55s ease calc(var(--d, 0ms) + 200ms), opacity .3s ease calc(var(--d, 0ms) + 400ms);
+}
+.lw-shackle { transform-box: view-box; transform-origin: 35px 28px; transition: transform .28s cubic-bezier(.3, 2, .5, 1) var(--d, 0ms); }
+
+/* the words: the subscription's name, then the tool's, in one place */
+.lw-words { display: grid; width: 100%; min-width: 0; }
+.lw-rented, .lw-yours { grid-area: 1 / 1; display: grid; gap: .1rem; align-content: start; transition: opacity .35s ease calc(var(--d, 0ms) + 150ms); }
+.lw-words b { font-size: .9rem; font-weight: 650; line-height: 1.2; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.lw-words span > span { font-size: var(--fs-micro); line-height: 1.3; }
+.lw-rented b { color: var(--rent-ink); }
+.lw-rented > span { color: var(--rent-ink); }
+.lw-yours { opacity: 0; }
+.lw-yours b { color: var(--ink); }
+.lw-yours > span { color: var(--body); }
+
+/* open */
+.lw-wall.is-open .lw-tile {
+  border-color: var(--line-card); background: var(--field); box-shadow: 0 2px 0 var(--ink); translate: 0 -3px;
+}
+.lw-wall.is-open .lw-key { border-color: #33415c; background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 78%, #fffdf3)); box-shadow: inset 0 0 0 2px #fffefa85, var(--edge-key); }
+.lw-wall.is-open .lw-key > img { opacity: 1; scale: 1; }
+.lw-wall.is-open .lw-shackle { transform: translateY(-9px) rotate(38deg); }
+.lw-wall.is-open .lw-lock { translate: 10% 220%; rotate: 28deg; opacity: 0; }
+.lw-wall.is-open .lw-rented { opacity: 0; }
+.lw-wall.is-open .lw-yours { opacity: 1; }
+
+.lw figcaption { font-size: var(--fs-small); color: var(--body); max-width: 46rem; }
+
+@media (max-width: 1100px) { .lw-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .lw-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+  .lw-tile { padding: .6rem .25rem .55rem; gap: .3rem; border-radius: var(--radius); }
+  .lw-key { width: 2.3rem; height: 2.3rem; }
+  .lw-words b { font-size: .7rem; letter-spacing: -.03em; overflow-wrap: normal; }
+  .lw-words span > span { display: none; }
+}
+@media (max-width: 360px) { .lw-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .lw-tile, .lw-key, .lw-key > img, .lw-lock, .lw-shackle, .lw-rented, .lw-yours { transition: none; }
+}

@@ -1,0 +1,42 @@
+/* What "done" means: the three tests as slips of paper, each with a face on a wash: the sign-in for you, the public
+   page (Lamp, the status page) for a customer, the checked sheet for someone who did not build it. The slips are
+   your-desk's "They ask about" slips (copied, not shared), with the rule's number kept beside the words. */
+.done-rule { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.done-slip {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start;
+  min-width: 0; border: 1px solid var(--line-card); border-radius: var(--radius); background: #fffdf4; overflow: hidden;
+  box-shadow: 1px 1px #d9d7c9, 2px 2px #63718b, 3px 3px #ced1c9, 4px 4px #7c8ba0, 6px 6px 1px #152a4418;
+}
+.done-slip:nth-child(1) { rotate: -.4deg; }
+.done-slip:nth-child(2) { rotate: .3deg; translate: 0 .3rem; }
+.done-slip:nth-child(3) { rotate: -.2deg; }
+.done-face {
+  grid-column: 1 / -1; position: relative; isolation: isolate; display: grid; place-items: center; gap: .3rem; height: 7.4rem; padding: var(--s4);
+  background: var(--field); border-bottom: 1px solid var(--field-edge);
+}
+.done-face::after {
+  content: ''; position: absolute; z-index: -1; inset: auto -2% 0; height: 60%; background: var(--d-line); opacity: .55;
+  -webkit-mask: url(../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat; mask: url(../../kit/draw/contours.svg) center bottom / 100% 100% no-repeat;
+}
+.done-face .drawing { width: auto; max-width: 9.5rem; height: 5.4rem; }
+.done-tile {
+  display: grid; place-items: center; width: 3.7rem; aspect-ratio: 1.09; border-radius: var(--radius-tile);
+  border: 1.15px solid #33415c; background: linear-gradient(140deg, #fffdf3, color-mix(in srgb, var(--tool-pastel) 78%, #fffdf3));
+  box-shadow: inset 0 0 0 2px #fffefa85, inset 0 0 0 3px #677b9023, var(--edge-key);
+}
+.done-tile > img { width: 72%; height: 72%; object-fit: contain; }
+.done-public { margin-top: .35rem; padding: .15rem .55rem; border-radius: var(--radius-pill); border: 1px solid var(--field-edge); background: #fffdf4b8; font-size: var(--fs-micro); font-weight: 650; color: var(--field-ink); }
+.done-face:has(.done-tile) { grid-template-rows: auto auto; align-content: center; }
+.done-slip .feature-n { padding: var(--s4) 0 var(--s5) var(--s5); font-size: 1.05rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.done-slip p { padding: var(--s4) var(--s5) var(--s5) var(--s3); font-size: 1.05rem; line-height: 1.45; color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .done-rule { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .done-slip:nth-child(n) { rotate: none; translate: none; grid-template-columns: 6.2rem auto minmax(0, 1fr); grid-template-rows: auto; }
+  .done-face { grid-column: 1; height: auto; min-height: 6.4rem; padding: var(--s3); border-bottom: 0; border-right: 1px solid var(--field-edge); }
+  .done-face .drawing { max-width: 4.8rem; height: 3.6rem; }
+  .done-tile { width: 2.9rem; }
+  .done-public { font-size: .66rem; padding: .1rem .4rem; white-space: nowrap; }
+  .done-slip .feature-n { align-self: center; padding: var(--s3) 0 var(--s3) var(--s4); }
+  .done-slip p { align-self: center; padding: var(--s3) var(--s4) var(--s3) var(--s3); font-size: var(--fs-body); }
+}

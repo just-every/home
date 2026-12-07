@@ -1,3 +1,8 @@
+// How it works: the first-day example, and the step rail.
+import { setupFirstDay } from './parts/firstday.js';
+
+document.querySelectorAll('[data-firstday]').forEach(setupFirstDay);
+
 // How it works: the step rail. The step being read is marked in the rail (its number filled) and in the list,
 // and the rail's rule fills as you go.
 const steps = [...document.querySelectorAll('.steps-layout .step')];

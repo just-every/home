@@ -42,3 +42,15 @@
   #fig-harness .feature { grid-template-rows: auto; }
   #fig-harness .drawing { margin-bottom: var(--s2); }
 }
+
+/* where the code is: the list beside the laptop drawing (kit/art/code.svg) */
+.code-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: var(--s5) var(--s6); align-items: center; }
+.code-art { display: block; width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .code-split { grid-template-columns: minmax(0, 1fr); }
+  .code-art { max-width: 15rem; }
+}
+
+/* the head's facts each stay on one line beside the picture */
+.page-head .meta > li { display: inline-block; }

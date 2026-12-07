@@ -6,3 +6,5 @@
 .where-processing { margin-top: var(--s7); }
 .owner-decisions { margin-block: var(--s5); }
 .keys-problem { margin-top: var(--s6); max-width: 44rem; }
+.keys-head-art { width: 100%; max-width: 34rem; justify-self: center; }
+@media (max-width: 760px) { .keys-head-art { max-width: 20rem; } }

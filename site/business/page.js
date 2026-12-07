@@ -1,3 +1,8 @@
+// The Business: the plan columns in "Three ways to run each tool" light up together, and the moving-in example runs.
+import { setupMoveIn } from './parts/movein.js';
+
+document.querySelectorAll('[data-movein]').forEach(setupMoveIn);
+
 const table = document.querySelector("[data-plan-choices]");
 
 if (table) {

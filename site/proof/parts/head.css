@@ -1,11 +1,20 @@
 /* Results head: the words left, and the thirty-five lanes (a still from the one-yes homepage's "Thirty-five tools,
-   one push") on the paper beside them. On phones the still is a nearer crop of the first lanes. */
-@media (min-width: 901px) { .proof-head.has-figure { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+   one push") filling the rest of the head and running on into the right margin, so the still is as large as the head
+   allows. The words keep their two-line width; the catalogue below closes up by what the taller head adds, so the
+   numeral stays where it was. On phones the still is a nearer crop of the first lanes. */
 .proof-lanes { margin: 0; }
-.proof-lanes img {
-  display: block; width: 100%; height: auto;
-  -webkit-mask: radial-gradient(120% 140% at 50% 50%, #000 62%, transparent 76%);
-  mask: radial-gradient(120% 140% at 50% 50%, #000 62%, transparent 76%);
+.proof-lanes img { display: block; width: 100%; height: auto; }
+@media (min-width: 901px) and (max-width: 1199px) {
+  .proof-head.has-figure { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (min-width: 1200px) {
+  .proof-head.has-figure { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); column-gap: var(--s6); }
+  .proof-lanes { margin-right: calc(-1 * clamp(0px, (100vw - 70rem) / 2 - 1.25rem, 7rem)); }
+  .proof-lanes img {
+    -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 96%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 3%, #000 96%, transparent);
+  }
+  .proof-head + #catalogue { margin-top: calc(var(--section) - 2.3rem); }
 }
 @media (max-width: 760px) {
   .proof-lanes { margin-inline: calc(var(--pad) * -1); }

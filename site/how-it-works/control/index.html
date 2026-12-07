@@ -9,8 +9,13 @@
 <link rel="icon" type="image/svg+xml" href="../../kit/favicon.svg">
 <link rel="preload" href="../../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../kit/kit.css">
-<link rel="stylesheet" href="page.css">
 <!-- /shell:head -->
+<link rel="stylesheet" href="../../kit/parts/head-window.css">
+<link rel="stylesheet" href="../../kit/parts/question-desk.css">
+<link rel="stylesheet" href="parts/policy.css">
+<link rel="stylesheet" href="parts/levels.css">
+<link rel="stylesheet" href="parts/lights.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body data-focus="sage">
 <div class="page">
@@ -24,10 +29,15 @@
 </header>
 <!-- /shell:nav -->
 <main id="main" class="wrap">
-  <header class="page-head">
-    <p class="eyebrow">Control</p>
-    <h1 class="h1">You stay in charge.</h1>
-    <p class="lede">For each kind of action, your company decides what agents do alone, what a person reviews, what waits for approval and what is never done. Every agent acts for a named person, and every act is recorded.</p>
+  <header class="page-head has-figure">
+    <div class="page-head-text">
+      <p class="eyebrow">Control</p>
+      <h1 class="h1">You stay in charge.</h1>
+      <p class="lede">For each kind of action, your company decides what agents do alone, what a person reviews, what waits for approval and what is never done. Every agent acts for a named person, and every act is recorded.</p>
+    </div>
+    <figure class="head-window">
+      <img src="art/lights-1200.webp" srcset="art/lights-720.webp 720w, art/lights-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 2rem), 36rem" width="1200" height="900" alt="A hall of desks at night, a lamp lit on every one, and in front a single wall switch with its lever up.">
+    </figure>
   </header>
 
   <section class="section" id="map" aria-labelledby="read-h">
@@ -39,25 +49,64 @@
         <p><a class="link" href="#layer-two">Layer two</a><br>The policy layer: a level for every kind of action</p>
       </nav>
     </div>
-    <figure class="flow wash is-paper control-fig" id="fig-control" aria-label="Your policy decides, for each class of action, what agents do alone, what you review, what waits for approval and what is blocked">
-      <figcaption class="flow-head"><span class="flow-title">Your policy for each action</span><span class="flow-note">Pause all agents at any time</span></figcaption>
-      <div class="flow-body">
-        <div class="flow-map" style="--now:100">
-          <div class="flow-lane"><p class="flow-lane-name">Alone</p><ol class="flow-items">
-            <li class="flow-item" style="--at:30"><img src="../../marks/happytohelp.svg" alt="" width="32" height="32" decoding="async"><span><small>Runs</small>Reply to a refund question</span></li></ol></div>
-          <div class="flow-lane"><p class="flow-lane-name">Review</p><ol class="flow-items">
-            <li class="flow-item" style="--at:45"><img src="../../marks/orbit.svg" alt="" width="32" height="32" decoding="async"><span><small>Runs, then in your review feed</small>Follow-up sent</span></li></ol></div>
-          <div class="flow-lane has-say" style="--say-at:58"><p class="flow-lane-name">Approval</p><ol class="flow-items">
-            <li class="flow-item is-later" style="--at:30"><img src="../../marks/purse.svg" alt="" width="32" height="32" decoding="async"><span><small>Saved, waiting</small>Parts order</span></li></ol></div>
-          <div class="flow-lane"><p class="flow-lane-name">Blocked</p><ol class="flow-items">
-            <li class="flow-item is-later" style="--at:30"><img src="../../marks/willow.svg" alt="" width="32" height="32" decoding="async"><span><small>Refused</small>Delete a record</span></li></ol></div>
-        </div>
-        <div class="flow-desk">
-          <svg class="drawing" viewBox="0 0 266 170" aria-hidden="true"><use href="../../kit/draw/drawings.svg#approval"/></svg>
-          <p class="flow-desk-name">Your say</p>
-          <div class="flow-item is-say"><img src="../../marks/purse.svg" alt="" width="32" height="32" decoding="async"><span><small>Purse · needs you</small>Approve the parts order</span></div>
+    <figure class="policy wash is-paper" id="fig-control" data-policy aria-label="Your policy decides, for each class of action, what agents do alone, what you review, what waits for approval and what is blocked">
+      <figcaption class="policy-head"><span class="policy-title">Your policy for each action</span><span class="policy-note">Pause all agents at any time</span></figcaption>
+      <div class="policy-body">
+        <ol class="policy-lanes" aria-label="An example of each level">
+          <li class="policy-lane" data-level="alone" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed">
+            <p class="policy-level">Alone</p>
+            <span class="policy-desk"><img src="../../marks/happytohelp.svg" alt="HappyToHelp" width="28" height="28"></span>
+            <div class="policy-track"><span class="policy-slip"><small>Runs</small>Reply to a refund question</span></div>
+            <p class="policy-end"><b>0</b>done</p>
+          </li>
+          <li class="policy-lane" data-level="review" style="--tool:#e85b1e;--tool-pastel:#febba9">
+            <p class="policy-level">Review</p>
+            <span class="policy-desk"><img src="../../marks/orbit.svg" alt="Orbit" width="28" height="28"></span>
+            <div class="policy-track"><span class="policy-slip"><small>Runs, then in your review feed</small>Follow-up sent</span></div>
+            <p class="policy-end"><b>0</b>to review</p>
+          </li>
+          <li class="policy-lane" data-level="approval" style="--tool:#0067db;--tool-pastel:#bdd8ff">
+            <p class="policy-level">Approval</p>
+            <span class="policy-desk"><img src="../../marks/purse.svg" alt="Purse" width="28" height="28"></span>
+            <div class="policy-track"><span class="policy-gate"></span><span class="policy-slip"><small>Saved, waiting</small>Parts order</span></div>
+            <p class="policy-end"><b>0</b>placed</p>
+          </li>
+          <li class="policy-lane" data-level="blocked" style="--tool:#b1054f;--tool-pastel:#ffc4cf">
+            <p class="policy-level">Blocked</p>
+            <span class="policy-desk"><img src="../../marks/willow.svg" alt="Willow" width="28" height="28"></span>
+            <div class="policy-track"><span class="policy-wall"></span><span class="policy-slip"><small>Refused</small>Delete a record</span></div>
+            <p class="policy-end"><b>0</b>refused</p>
+          </li>
+        </ol>
+        <div class="policy-say qdesk" data-qdesk>
+          <p class="qdesk-top"><span class="qdesk-name">Your say</span><span class="tag">Example</span></p>
+          <div class="qdesk-pad">
+            <div class="qdesk-stack">
+              <article class="qsheet" style="--tool:#0067db;--tool-pastel:#bdd8ff" aria-labelledby="q-purse">
+                <header class="qsheet-from"><span class="qsheet-mark"><img src="../../marks/purse.svg" alt="" width="26" height="26"></span><span class="qsheet-who"><b>Purse</b> · needs you</span><span class="qsheet-kind">Approval</span></header>
+                <div class="qsheet-zone">
+                  <h3 class="qsheet-ask" id="q-purse">Approve the parts order</h3>
+                  <p class="qsheet-why">Purse saved the exact order and stopped. It stays pending until you answer.</p></div>
+                <div class="qsheet-zone">
+                  <ol class="qsheet-options">
+                  <li><button type="button" class="btn btn-ink btn-sm" data-answer data-choice="approve">Approve</button><span class="qsheet-means">Purse places the parts order.</span></li>
+                  <li><button type="button" class="btn btn-sm" data-answer data-choice="back">Send it back</button><span class="qsheet-means">Nothing is ordered.</span></li>
+                  </ol></div>
+                <div class="qsheet-zone">
+                  <p class="qsheet-default">If you do not answer, the order stays pending and nothing is bought.</p></div>
+                <p class="qsheet-signed" aria-hidden="true"></p>
+              </article>
+              <div class="qdesk-clear" hidden>
+                <p class="qdesk-clear-big">Nothing waits for your say.</p>
+                <button type="button" class="btn btn-sm" data-again>Show the parts order again</button>
+              </div>
+            </div>
+          </div>
+          <div class="qdesk-tray"><span class="qdesk-tray-name">Answered</span><ol class="qdesk-filed" aria-label="Answered in this example"></ol><b class="qdesk-count">0</b></div>
+          <p class="sr-only" data-qdesk-status aria-live="polite"></p>
         </div>
       </div>
+      <p class="policy-cap">An example policy at work. Alone and Review work runs on, Blocked work is refused, and the parts order waits at the line until you answer. Nothing here reaches a real tool.</p>
     </figure>
   </section>
 
@@ -106,10 +155,10 @@
       <div class="stack" id="levels">
         <h3 class="h3">Four levels for every kind of action</h3>
         <div class="cols-4 is-ruled">
-          <div class="feature"><h4 class="h4">Alone</h4><p>The agent does it.</p></div>
-          <div class="feature"><h4 class="h4">Review</h4><p>The agent does it, and it appears in a review feed. A person marks it reviewed, flags it, or undoes it where it can be undone.</p></div>
-          <div class="feature"><h4 class="h4">Approval</h4><p>The agent saves the exact action and stops. It stays pending until a named person approves it, signed in, in their own browser.</p></div>
-          <div class="feature"><h4 class="h4">Blocked</h4><p>The action is refused.</p></div>
+          <div class="feature"><span class="level-face" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed" aria-hidden="true"><span class="level-tile"><img src="../../marks/happytohelp.svg" alt="" width="28" height="28"></span><span class="level-slip">Runs</span></span><h4 class="h4">Alone</h4><p>The agent does it.</p></div>
+          <div class="feature"><span class="level-face" style="--tool:#e85b1e;--tool-pastel:#febba9" aria-hidden="true"><span class="level-tile"><img src="../../marks/orbit.svg" alt="" width="28" height="28"></span><span class="level-slip">In your review feed</span></span><h4 class="h4">Review</h4><p>The agent does it, and it appears in a review feed. A person marks it reviewed, flags it, or undoes it where it can be undone.</p></div>
+          <div class="feature"><span class="level-face" style="--tool:#0067db;--tool-pastel:#bdd8ff" aria-hidden="true"><span class="level-tile"><img src="../../marks/purse.svg" alt="" width="28" height="28"></span><span class="level-slip is-say">Saved, waiting</span></span><h4 class="h4">Approval</h4><p>The agent saves the exact action and stops. It stays pending until a named person approves it, signed in, in their own browser.</p></div>
+          <div class="feature"><span class="level-face" style="--tool:#b1054f;--tool-pastel:#ffc4cf" aria-hidden="true"><span class="level-tile"><img src="../../marks/willow.svg" alt="" width="28" height="28"></span><span class="level-slip is-refused">Refused</span></span><h4 class="h4">Blocked</h4><p>The action is refused.</p></div>
         </div>
       </div>
 
@@ -181,10 +230,21 @@
         <h2 class="h2" id="doors-h">Agents use the same doors as your staff</h2>
         <p>Every job a person can do in a tool is also open to agents, with the same permissions and the same record. No side doors.</p>
       </div>
-      <div class="callout is-say" id="pause">
-        <h2 class="h3">Pause</h2>
-        <p>One press stops all agent work in your Business. While paused, the Business refuses agent work. Resume when you are ready; nothing is lost.</p>
-      </div>
+      <figure class="lights" id="pause" data-lights aria-labelledby="pause-h">
+        <div class="lights-say">
+          <h2 class="h3" id="pause-h">Pause</h2>
+          <p>One press stops all agent work in your Business. While paused, the Business refuses agent work. Resume when you are ready; nothing is lost.</p>
+          <div class="lights-control">
+            <button type="button" class="lights-switch" data-lights-toggle aria-describedby="lights-state">
+              <span class="lights-plate" aria-hidden="true"><span class="lights-lever"></span></span>
+              <span class="lights-word">Pause</span>
+            </button>
+            <p class="lights-state" id="lights-state" data-lights-state aria-live="polite">Running</p>
+          </div>
+        </div>
+        <div class="lights-hall" aria-hidden="true"><div class="lights-floor"></div></div>
+        <figcaption>An example hall of agents at work. Press Pause: every lamp goes out, front row first. Nothing here reaches a real Business.</figcaption>
+      </figure>
     </div>
   </section>
 
