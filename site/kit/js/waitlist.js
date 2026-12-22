@@ -4,6 +4,8 @@
 // and leaves the form as it was: nobody is told they joined unless the server stored them.
 // ?code=XYZ in the address fills in the invite code (the conference link).
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// the plan request form: what a company wants set up, on which plan and when
+const PLAN_REQUEST = 'https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/plan-request';
 
 // the page a visitor joined from: the waitlist page reports the site page that sent them there
 function fromPage(form) {
@@ -83,6 +85,14 @@ function answer(form, sent, joined) {
       : `We email ${email} as soon as your place comes up. Have an invite code? Add it to move to the front of the queue.`;
     done.append(title, text, retry(form, sent, joined.invite === 'unknown'));
   }
+
+  const next = document.createElement('p');
+  const link = document.createElement('a');
+  link.className = 'link';
+  link.href = PLAN_REQUEST;
+  link.textContent = 'Tell us which tools to set up first';
+  next.append(link, ' (seven short questions).');
+  done.append(next);
 
   if (old) old.replaceWith(done);
   else { form.hidden = true; form.after(done); }
