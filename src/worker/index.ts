@@ -7,6 +7,7 @@
 import { AB_CONFIG, type AbConfig } from '@/server/ab/arms';
 
 import { contact } from './routes/contact';
+import { deskUsage } from './routes/desk';
 import { events } from './routes/events';
 import { home } from './routes/home';
 import { match } from './routes/match';
@@ -24,6 +25,7 @@ type Handler = (
 const ROUTES: Record<string, { method: string; handler: Handler }> = {
   '/': { method: 'GET', handler: home },
   '/api/contact': { method: 'POST', handler: contact },
+  '/api/desk/usage': { method: 'GET', handler: deskUsage() },
   '/api/events': { method: 'POST', handler: events },
   '/api/match': { method: 'POST', handler: match },
   '/api/suggest': { method: 'POST', handler: suggest },

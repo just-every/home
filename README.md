@@ -179,6 +179,9 @@ data and change only that way.
   holders (the front of the queue) first, then by when each address joined.
 - `npm run usage [-- --remote] [-- --days 7]` — page views, the share with an
   event, and each event's counts and top details.
+- `GET /api/desk/usage` — the usage log as counts, script errors included,
+  for requests signed by the company's manager (`src/server/desk/service.ts`,
+  which holds only the public half of the key). Anyone else gets 401.
 - `npm run tokens:publish` — measures the tokens spent building the products
   and stores the footer's count (`scripts/token-count/README.md`).
 

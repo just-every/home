@@ -69,10 +69,10 @@ const [totals, devices, paths, sources, engaged, events, details] = query([
   `SELECT path AS label, COUNT(*) AS views FROM ${VIEWS}
      GROUP BY path ORDER BY views DESC LIMIT 10`,
   `SELECT COALESCE(LOWER(utm_source), '(none)') AS label, COUNT(*) AS views,
-          SUM(view_id IN (SELECT view_id FROM events)) AS engaged
+          SUM(view_id IN (SELECT view_id FROM events WHERE name != 'script_error')) AS engaged
      FROM ${VIEWS} GROUP BY label ORDER BY views DESC LIMIT 10`,
   `SELECT COUNT(DISTINCT v.view_id) AS views FROM ${VIEWS} v
-     JOIN events e ON e.view_id = v.view_id`,
+     JOIN events e ON e.view_id = v.view_id AND e.name != 'script_error'`,
   `SELECT name, COUNT(*) AS count,
           COUNT(DISTINCT IIF(view_id IN (SELECT view_id FROM ${VIEWS}), view_id, NULL)) AS views
      FROM ${EVENTS} GROUP BY name ORDER BY count DESC`,

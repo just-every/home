@@ -7,7 +7,8 @@
 /**
  * The events recorded. Two belong to the hero: `hero_pick` is a pick in its
  * rented-tool picker and `hero_cta` a click on its "Switch to <Seed>" button
- * or one of its seed rows.
+ * or one of its seed rows. `script_error` is an error in one of the site's own
+ * scripts: its type, file, line and column, never its message.
  */
 export const USAGE_EVENTS = [
   'search',
@@ -20,6 +21,7 @@ export const USAGE_EVENTS = [
   'contact_sent',
   'hero_pick',
   'hero_cta',
+  'script_error',
 ] as const;
 
 export type UsageEventName = (typeof USAGE_EVENTS)[number];
