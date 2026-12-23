@@ -1,7 +1,7 @@
 // What every page of justevery.com carries that the synced pages leave out: its canonical address, robots
 // directive, share cards (Open Graph and X, with an image and its alt text), structured data (structured.mjs),
 // early-fetch hints (preload.mjs), the usage log script and the A/B test's script (public/js/ab.js; on the
-// homepage's arms also the arm's name, <meta name="ab-arm">). An arm's page (/h/<id>/) is also served at / by the
+// homepage's arms also the arm's name, <meta name="ab-arm">, and the way to a tool's film, films.mjs). An arm's page (/h/<id>/) is also served at / by the
 // Worker, so its head is control's: canonical /, the same robots directive, share tags and structured data
 // (scripts/site/arms.mjs checks it tag by tag). At /h/<id>/ itself the X-Robots-Tag: noindex header (headers.mjs)
 // keeps it out of search, the stricter directive winning; the Worker drops that header at /. Also points the pages'
@@ -10,6 +10,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { toFilm } from './films.mjs';
 import { ARM_PAGES, CONTROL, DIST, ORIGIN, PUBLIC, UNLISTED } from './paths.mjs';
 import { deferScene, preloads } from './preload.mjs';
 import { structuredData } from './structured.mjs';
@@ -73,7 +74,7 @@ function toolImage(slug) {
 
 const textOf = html => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-function headTags(page, html, tool, listing) {
+function headTags(page, html, tool, listing, films) {
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(
     / \| JustEvery$/,
     ''
@@ -89,6 +90,7 @@ function headTags(page, html, tool, listing) {
   const image = tool ? toolImage(tool.slug) : SITE_IMAGE;
   const imageAlt = tool ? `${tool.name}, one of JustEvery's open-source tools` : SITE_IMAGE.alt;
   const tags = [
+    arm && toFilm(films),
     `<link rel="canonical" href="${meta.url}">`,
     '<link rel="apple-touch-icon" href="/img/favicon-192x192.png">',
     `<meta name="robots" content="${UNLISTED.has(page) ? 'noindex' : 'index,follow,max-image-preview:large'}">`,
@@ -124,7 +126,7 @@ function insertBefore(html, marker, text, page) {
 }
 
 /** Adds the head tags, the usage script and the A/B test's script to every page. */
-export function decoratePages(pages, tools, listings) {
+export function decoratePages(pages, tools, listings, films) {
   const toolBySlug = new Map(tools.map(tool => [`${tool.slug}/`, tool]));
   const listingBySlug = new Map(listings.map(listing => [listing.slug, listing]));
   if (!existsSync(join(PUBLIC, SITE_IMAGE.path))) {
@@ -134,7 +136,7 @@ export function decoratePages(pages, tools, listings) {
     const path = join(DIST, page, 'index.html');
     const tool = toolBySlug.get(page);
     let html = readFileSync(path, 'utf8');
-    const tags = [headTags(page, html, tool, tool && listingBySlug.get(tool.slug)), ...preloads(html, page)].join('\n');
+    const tags = [headTags(page, html, tool, tool && listingBySlug.get(tool.slug), films), ...preloads(html, page)].join('\n');
     html = deferScene(html, page);
     html = insertBefore(html, '</head>', `<!-- justevery.com (scripts/site/head.mjs) -->\n${tags}`, page);
     html = insertBefore(
