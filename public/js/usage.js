@@ -1,6 +1,7 @@
 // The site's first-party usage log (POST /api/events; report: npm run usage).
 // One record per page view, one per click that leaves for a tool (its code on
-// GitHub, its demo or site) and one per copied command. A
+// GitHub, its demo or site), one per copied command and one per error in the
+// site's own scripts (its type, file, line and column; never its message). A
 // page view is a random id minted here: no cookie, nothing else about the
 // visitor. Added to every page by scripts/site/head.mjs. Measurement never
 // gets in the visitor's way: every failure is dropped.
@@ -49,3 +50,20 @@ document.addEventListener('click', e => {
   if (e.target.closest?.('[data-copy]')) event('command_copied', tool());
 });
 
+
+// Errors in our own files only: a browser extension's are not ours to fix.
+let errorsSent = 0;
+function scriptError(error) {
+  if (errorsSent >= 3 || !(error instanceof Error)) return;
+  const frame = String(error.stack)
+    .split('\n')
+    .find(line => /^\s*at\s|@/.test(line) && /:\d+:\d+\)?$/.test(line.trim()));
+  const [, address, line, column] =
+    /(https?:\/\/[^\s()]+?):(\d+):(\d+)\)?$/.exec(frame?.trim() ?? '') ?? [];
+  if (!address || !address.startsWith(`${location.origin}/`)) return;
+  errorsSent += 1;
+  const type = /^[A-Za-z]{1,40}$/.test(error.name) ? error.name : 'Error';
+  event('script_error', `${type} ${new URL(address).pathname}:${line}:${column}`);
+}
+addEventListener('error', e => scriptError(e.error));
+addEventListener('unhandledrejection', e => scriptError(e.reason));

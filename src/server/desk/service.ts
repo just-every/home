@@ -1,0 +1,85 @@
+import { requireDb } from '../env';
+
+/**
+ * The public half of the key the company's manager signs its reads with. It is
+ * not a secret: it can only check a signature. To close the reads for good,
+ * empty this string or remove the routes.
+ */
+export const DESK_PUBLIC_KEY = 'YbFAwgrjp35FX_E7oFzP334dNu8xpONieCWLB6yJi68';
+
+/** How far a request's time may be from ours. */
+export const DESK_WINDOW_MS = 5 * 60 * 1000;
+
+function fromBase64Url(value: string): Uint8Array<ArrayBuffer> | null {
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) return null;
+  try {
+    const text = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(text, char => char.charCodeAt(0));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether the request is signed by the manager's key, now: an Ed25519
+ * signature, in x-desk-signature, of "GET", the path and the query, whose
+ * `at` is the time in milliseconds.
+ */
+export async function isSignedByDesk(
+  request: Request,
+  publicKey = DESK_PUBLIC_KEY,
+  now = Date.now()
+): Promise<boolean> {
+  const url = new URL(request.url);
+  const at = Number(url.searchParams.get('at') || NaN);
+  if (!(Math.abs(now - at) <= DESK_WINDOW_MS)) return false;
+  const raw = fromBase64Url(publicKey);
+  const signature = fromBase64Url(
+    request.headers.get('x-desk-signature') ?? ''
+  );
+  if (raw?.length !== 32 || signature?.length !== 64) return false;
+  const key = await crypto.subtle.importKey('raw', raw, 'Ed25519', false, [
+    'verify',
+  ]);
+  const signed = new TextEncoder().encode(`GET\n${url.pathname}${url.search}`);
+  return crypto.subtle.verify('Ed25519', key, signature, signed);
+}
+
+/** Days of counts in one answer. */
+export const DESK_DAYS = 30;
+
+const SINCE = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${DESK_DAYS} days')`;
+const VIEWS = `FROM page_views WHERE device != 'bot' AND created_at >= ${SINCE}`;
+
+const COUNTS = {
+  days: `SELECT substr(created_at, 1, 10) AS day, device, COUNT(*) AS views
+    ${VIEWS} GROUP BY day, device ORDER BY day, device`,
+  paths: `SELECT path, COUNT(*) AS views ${VIEWS}
+    GROUP BY path ORDER BY views DESC, path LIMIT 100`,
+  sources: `SELECT LOWER(utm_source) AS source, COUNT(*) AS views ${VIEWS}
+    AND utm_source IS NOT NULL GROUP BY source ORDER BY views DESC LIMIT 50`,
+  events: `SELECT substr(created_at, 1, 10) AS day, name, detail,
+      COUNT(*) AS count, MAX(created_at) AS last
+    FROM events WHERE created_at >= ${SINCE}
+      AND view_id NOT IN (SELECT view_id FROM page_views WHERE device = 'bot')
+    GROUP BY day, name, detail ORDER BY last DESC LIMIT 500`,
+} as const;
+
+/**
+ * The usage log as counts, bots left out: page views by day, path and source,
+ * and events (script errors among them) by day. No visitor's row is in it.
+ */
+export async function readDeskCounts(
+  env: CloudflareEnv
+): Promise<Record<keyof typeof COUNTS, Record<string, unknown>[]>> {
+  const db = requireDb(env);
+  const [days, paths, sources, events] = await db.batch<
+    Record<string, unknown>
+  >(Object.values(COUNTS).map(sql => db.prepare(sql)));
+  return {
+    days: days.results,
+    paths: paths.results,
+    sources: sources.results,
+    events: events.results,
+  };
+}
