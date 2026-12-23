@@ -27,7 +27,7 @@
   <header class="page-head">
     <p class="eyebrow">For careful companies</p>
     <h1 class="h1">Security</h1>
-    <p class="lede">Agents work with keys that last minutes, reach only what you grant, and never touch your DNS, billing or members. Every tool's code is public, so you can read exactly what runs. If you find a problem, tell us privately at <a class="link" href="mailto:security@justevery.com">security@justevery.com</a>.</p>
+    <p class="lede">Agents work with short-lived keys that reach only what you grant, and never your billing or members. Every tool's code is public, so you can read exactly what runs. If you find a problem, tell us privately at <a class="link" href="mailto:security@justevery.com">security@justevery.com</a>.</p>
   </header>
 
   <div class="security-layout" id="document">
@@ -51,8 +51,8 @@
         <div class="section-head"><h2 class="h2" id="access-title">How access works</h2></div>
         <div class="stack">
           <div class="cols-2 is-ruled">
-            <div class="feature"><h3 class="h3">Keys that last minutes</h3><p>Agents never see a long-lived key. Each command gets a short-lived key for that job: Cloudflare at most 15 minutes, GitHub at most an hour, a single isolated request at most 60 seconds. Keys are masked in anything an agent prints.</p></div>
-            <div class="feature"><h3 class="h3">You approve each grant</h3><p>You approve access on each provider's own page. Cloudflare access reaches Workers, D1, R2, Queues and KV, and never DNS, billing or members. GitHub access reaches only the repositories you approve, and new repositories are private.</p></div>
+            <div class="feature"><h3 class="h3">Short-lived keys</h3><p>Each command gets a short-lived key for that job: Cloudflare at most 14 minutes, or up to a day when a job asks for a longer one; GitHub at most an hour; a single isolated request at most 60 seconds. Keys are masked in anything an agent prints. The access behind them lasts until you remove it.</p></div>
+            <div class="feature"><h3 class="h3">You approve each grant</h3><p>You approve access on each provider's own page. Cloudflare access reaches Workers, D1, R2, Queues and KV, and never billing or members. The consent page lists every right, including any for DNS or mail. GitHub access reaches only the repositories you approve, and new repositories are private.</p></div>
             <div class="feature"><h3 class="h3">No passwords</h3><p>Sign-in is by emailed link or GitHub, so there is no password to manage. Connection credentials for the accounts you link are stored encrypted.</p></div>
             <div class="feature"><h3 class="h3">Connections that lapse</h3><p>A paired computer's connection lapses after 30 days without use, and you can disconnect it at any time.</p></div>
           </div>
