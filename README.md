@@ -161,6 +161,12 @@ npm run build:cloudflare
 the other providers' prices were read: change prices and that date together. The same script writes `/llms.txt`.
 The `public/<32 hex characters>.txt` file is the site's IndexNow key, which is public by design.
 
+## Tools to run yourself before they are in the plans
+
+`scripts/site/run-now.mjs` lists the coming tools that already have a public release. The build says on their pages,
+the directory, the suggestion page, the register and `/llms.txt` that anyone can run them with one command. Take a tool
+out of the list when it moves to the released ones.
+
 ## Keeping the site current
 
 A seed sync (`npm run seeds:sync -- --apply`, then `npm run listings`) updates

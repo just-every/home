@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { COMPARISONS, READ } from './compare-data.mjs';
 import { block } from './not-found.mjs';
 import { ARM_PAGES, DIST, ORIGIN, UNLISTED } from './paths.mjs';
+import { RUN_NOW } from './run-now.mjs';
 
 export const COMPARE = 'compare/';
 const SHELL_PAGE = 'about/index.html';
@@ -216,9 +217,13 @@ ${group(page => slugs.get(page)?.released)}
 
 ${group(page => page.startsWith(COMPARE))}
 
+## Tools you can run yourself today, not in the plans yet
+
+${group(page => RUN_NOW.includes(slugs.get(page)?.slug))}
+
 ## Tools coming soon
 
-${group(page => slugs.has(page) && !slugs.get(page).released)}
+${group(page => slugs.has(page) && !slugs.get(page).released && !RUN_NOW.includes(slugs.get(page).slug))}
 
 ## About JustEvery
 

@@ -24,9 +24,11 @@ import { applyListings, readListings, readSiteTools } from './listings.mjs';
 import { writeNotFound } from './not-found.mjs';
 import { DIST, filesUnder, pagePaths, readArms } from './paths.mjs';
 import { isStub, removeStubs, writeRoutes } from './routes.mjs';
+import { markRunNow } from './run-now.mjs';
 
 const copied = assemble();
 const fresh = applyListings();
+const runNow = markRunNow(readSiteTools());
 const comparisons = writeComparisons(readSiteTools());
 const allPages = pagePaths(filesUnder(DIST));
 const stubs = new Set(
@@ -63,6 +65,7 @@ console.log(
     `comparisons: ${comparisons} pages, linked from ${compareLinks} footers`,
     `films: ${films.length} tool pages, reached from the READMEs' /#vol-<slug>`,
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
+    `run it yourself: ${runNow} tools that are not in the plans yet`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
     `_redirects: ${routes.redirects} rules; sitemap.xml: ${routes.sitemap} pages`,

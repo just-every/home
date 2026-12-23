@@ -68,5 +68,5 @@ export const seedLimits: Readonly<Record<string, string>> = {
   nectar:
     'It never collects payments, holds cards or retries charges, and sends no invoices or reminders; no merchant-of-record service, revenue recognition, multiple entities or currencies, and tax only for one declared US state policy.',
   pantry:
-    'One US business in USD: no payment initiation, tax filing or advice, payroll, multi-currency, multi-entity consolidation or inventory valuation.',
+    'One business in one currency, chosen at set-up; US tax forms, state sales tax, check printing and card payments through Stripe are for US businesses in USD. No payment initiation, tax filing or advice, conversion between currencies, multi-entity consolidation or inventory valuation, and it does not run payroll (Gusto does).',
 };
