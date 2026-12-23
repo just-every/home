@@ -132,9 +132,9 @@ export const GLOSSARY = {
   "term": "Threshold",
   "def": "An amount that moves an action from one level to another, such as approval above a set sum."
  },
- "pause": {
-  "term": "Pause",
-  "def": "One press that stops all agent work in your Business until you resume it."
+ "stop": {
+  "term": "Stop",
+  "def": "One press that refuses agents' changes and ends their Cloudflare keys until you resume. Access a tool has already given can last until it expires."
  },
  "record": {
   "term": "Record",

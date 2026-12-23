@@ -239,7 +239,7 @@ export const upcoming: UpcomingSeed[] = [
     category: 'Online shop',
     replaces: ['Shopify', 'Squarespace Commerce', 'BigCommerce'],
     primaryReplace: 'Shopify',
-    line: 'An online shop with checkout, sales tax, shipping labels and returns.',
+    line: 'An online shop with checkout, parcel tracking and returns, selling the stock you keep in Pier.',
     repo: 'https://github.com/just-every/run-stall',
     homepage: homepage('stall'),
     homepageShot: shot('stall'),
