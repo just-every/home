@@ -22,9 +22,9 @@ const MAIN = `<main id="main" class="wrap">
   </p>
 </main>`;
 
-function block(html, name) {
+export function block(html, name) {
   const found = html.match(new RegExp(`<!-- shell:${name} -->[^]*?<!-- /shell:${name} -->`));
-  if (!found) throw new Error(`${SHELL_PAGE} has no shell:${name} block`);
+  if (!found) throw new Error(`the page has no shell:${name} block`);
   return found[0];
 }
 
