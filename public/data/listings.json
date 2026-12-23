@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T16:54:58.460Z",
+  "generatedAt": "2026-12-23T19:27:19.726Z",
   "listings": [
     {
       "slug": "auth",
@@ -15,6 +15,13 @@
         "Microsoft Entra"
       ],
       "primaryReplace": "Auth0",
+      "movesFrom": [
+        "Google Workspace",
+        "Microsoft Entra",
+        "Auth0",
+        "Okta",
+        "JumpCloud"
+      ],
       "accent": "#14536e",
       "ink": "#1f2428",
       "paper": "#fbf8f2",
@@ -36,6 +43,12 @@
         "Jane"
       ],
       "primaryReplace": "WebPT",
+      "movesFrom": [
+        "WebPT",
+        "SimplePractice",
+        "Jane",
+        "Cliniko"
+      ],
       "accent": "#16403d",
       "ink": "#17323a",
       "paper": "#faf7f2",
@@ -57,6 +70,17 @@
         "Docebo"
       ],
       "primaryReplace": "TalentLMS",
+      "movesFrom": [
+        "TalentLMS",
+        "Trainual",
+        "Docebo",
+        "iSpring Learn",
+        "360Learning",
+        "Sana",
+        "Arist",
+        "SCORM course files",
+        "BambooHR"
+      ],
       "accent": "#191d29",
       "ink": "#191d29",
       "paper": "#fbfaf7",
@@ -78,6 +102,14 @@
         "Canopy"
       ],
       "primaryReplace": "Karbon",
+      "movesFrom": [
+        "Karbon",
+        "TaxDome",
+        "Canopy",
+        "Financial Cents",
+        "Double",
+        "Client list (CSV)"
+      ],
       "accent": "#111111",
       "ink": "#111111",
       "paper": "#ffffff",
@@ -99,6 +131,14 @@
         "Totango"
       ],
       "primaryReplace": "Gainsight",
+      "movesFrom": [
+        "Gainsight",
+        "ChurnZero",
+        "Totango",
+        "Planhat",
+        "Vitally",
+        "Velaris"
+      ],
       "accent": "#0b0b1f",
       "ink": "#0b0b1f",
       "paper": "#ffffff",
@@ -120,6 +160,11 @@
         "OwnerRez"
       ],
       "primaryReplace": "Guesty",
+      "movesFrom": [
+        "Guesty",
+        "Hostaway",
+        "OwnerRez"
+      ],
       "accent": "#0f3d2e",
       "ink": "#03221e",
       "paper": "#faf7f3",
@@ -141,6 +186,15 @@
         "Box"
       ],
       "primaryReplace": "Google Drive",
+      "movesFrom": [
+        "Google Drive",
+        "Dropbox",
+        "Box",
+        "OneDrive and SharePoint",
+        "Egnyte",
+        "LucidLink",
+        "Nextcloud"
+      ],
       "accent": "#181818",
       "ink": "#181818",
       "paper": "#fdfcf8",
@@ -162,6 +216,14 @@
         "Emburse"
       ],
       "primaryReplace": "Expensify",
+      "movesFrom": [
+        "Expensify",
+        "SAP Concur",
+        "Emburse",
+        "Ramp",
+        "Brex",
+        "Navan"
+      ],
       "accent": "#1e9e3a",
       "ink": "#14171b",
       "paper": "#ffffff",
@@ -183,6 +245,12 @@
         "Neon CRM"
       ],
       "primaryReplace": "Bloomerang",
+      "movesFrom": [
+        "Little Green Light",
+        "Bloomerang",
+        "Raiser's Edge NXT",
+        "Stripe"
+      ],
       "accent": "#6d4df5",
       "ink": "#14194a",
       "paper": "#f7f8fc",
@@ -203,6 +271,13 @@
         "Smartsheet"
       ],
       "primaryReplace": "Airtable",
+      "movesFrom": [
+        "Airtable",
+        "Smartsheet",
+        "Quickbase",
+        "Excel and Google Sheets workbooks",
+        "CSV files"
+      ],
       "accent": "#d7f25b",
       "ink": "#12372e",
       "paper": "#f3f3ee",
@@ -224,6 +299,11 @@
         "Workato"
       ],
       "primaryReplace": "Zapier",
+      "movesFrom": [
+        "Zapier",
+        "Make",
+        "Workato"
+      ],
       "accent": "#011646",
       "ink": "#061943",
       "paper": "#f3f8fd",
@@ -235,7 +315,7 @@
       "slug": "dial",
       "name": "Dial",
       "status": "released",
-      "version": "v0.5.24",
+      "version": "v0.5.26",
       "category": "Scheduling",
       "line": "Booking pages that check your live calendar.",
       "headline": "Pick a time. That's it.",
@@ -245,6 +325,14 @@
         "SavvyCal"
       ],
       "primaryReplace": "Calendly",
+      "movesFrom": [
+        "Calendly",
+        "Acuity Scheduling",
+        "Microsoft Bookings",
+        "Cal.com",
+        "SavvyCal",
+        "Doodle"
+      ],
       "accent": "#dcab3c",
       "ink": "#1d1c1a",
       "paper": "#f4f1ea",
@@ -266,6 +354,15 @@
         "Anaplan"
       ],
       "primaryReplace": "Workday Adaptive Planning",
+      "movesFrom": [
+        "Excel budget workbooks",
+        "General-ledger CSV exports",
+        "Workday Adaptive Planning",
+        "Planful",
+        "Anaplan",
+        "Runway",
+        "Pigment"
+      ],
       "accent": "#f30270",
       "ink": "#121010",
       "paper": "#ffffff",
@@ -287,6 +384,11 @@
         "Secureframe"
       ],
       "primaryReplace": "Vanta",
+      "movesFrom": [
+        "Vanta",
+        "Drata",
+        "Secureframe"
+      ],
       "accent": "#16181d",
       "ink": "#080c1a",
       "paper": "#f4f9fe",
@@ -308,6 +410,13 @@
         "Fiix"
       ],
       "primaryReplace": "MaintainX",
+      "movesFrom": [
+        "MaintainX",
+        "UpKeep",
+        "Fiix",
+        "Limble",
+        "Spreadsheets"
+      ],
       "accent": "#1a40e2",
       "ink": "#0e1630",
       "paper": "#ffffff",
@@ -329,6 +438,16 @@
         "Scoro"
       ],
       "primaryReplace": "Kantata",
+      "movesFrom": [
+        "Harvest",
+        "Harvest Forecast",
+        "Kantata",
+        "Scoro",
+        "Teamwork.com",
+        "Productive",
+        "Rocketlane",
+        "Float"
+      ],
       "accent": "#01b2bd",
       "ink": "#0e1a2b",
       "paper": "#ffffff",
@@ -340,7 +459,7 @@
       "slug": "glove",
       "name": "Glove",
       "status": "released",
-      "version": "v0.1.11",
+      "version": "v0.1.14",
       "category": "Field service",
       "line": "Quotes, bookings, dispatch and invoices for trades, with each job on the technician’s phone.",
       "headline": null,
@@ -350,6 +469,14 @@
         "ServiceTitan"
       ],
       "primaryReplace": "Jobber",
+      "movesFrom": [
+        "Jobber",
+        "Housecall Pro",
+        "ServiceTitan",
+        "FieldPulse",
+        "Workiz",
+        "ServiceM8"
+      ],
       "accent": "#fd4b07",
       "ink": "#0c1631",
       "paper": "#f8fafd",
@@ -361,7 +488,7 @@
       "slug": "happytohelp",
       "name": "HappyToHelp",
       "status": "released",
-      "version": "v0.4.121",
+      "version": "v0.4.123",
       "category": "Customer support",
       "line": "Your Codex or Claude fixes the problem and writes the reply.",
       "headline": "Knows what your customer needs before they do.",
@@ -372,6 +499,12 @@
         "Freshdesk"
       ],
       "primaryReplace": "Zendesk",
+      "movesFrom": [
+        "Zendesk",
+        "Help Scout",
+        "Intercom",
+        "Freshdesk"
+      ],
       "accent": "#8fe3ee",
       "ink": "#141414",
       "paper": "#f6f2ea",
@@ -393,6 +526,13 @@
         "Dropbox Sign"
       ],
       "primaryReplace": "Docusign",
+      "movesFrom": [
+        "Docusign",
+        "Adobe Acrobat Sign",
+        "Dropbox Sign",
+        "Documenso",
+        "DocuSeal"
+      ],
       "accent": "#0a9e6c",
       "ink": "#0b0d12",
       "paper": "#ffffff",
@@ -404,7 +544,7 @@
       "slug": "lamp",
       "name": "Lamp",
       "status": "released",
-      "version": "v1.11.114",
+      "version": "v1.11.118",
       "category": "Status page",
       "line": "The status page that never leaves your customers in the dark.",
       "headline": "When something breaks, turn the light on.",
@@ -414,6 +554,12 @@
         "Better Stack"
       ],
       "primaryReplace": "Atlassian Statuspage",
+      "movesFrom": [
+        "Atlassian Statuspage",
+        "Better Stack",
+        "Instatus",
+        "Sorry"
+      ],
       "accent": "#f4c25c",
       "ink": "#182d24",
       "paper": "#f8f6f0",
@@ -435,6 +581,15 @@
         "Homebase"
       ],
       "primaryReplace": "Deputy",
+      "movesFrom": [
+        "Staff list spreadsheet (CSV)",
+        "Deputy",
+        "When I Work",
+        "Homebase",
+        "7shifts",
+        "Connecteam",
+        "Legion"
+      ],
       "accent": "#167a33",
       "ink": "#22252a",
       "paper": "#ffffff",
@@ -456,6 +611,14 @@
         "Fishbowl"
       ],
       "primaryReplace": "Katana",
+      "movesFrom": [
+        "Katana",
+        "MRPeasy",
+        "Fishbowl",
+        "Odoo",
+        "Fulcrum",
+        "DOSS"
+      ],
       "accent": "#e5261f",
       "ink": "#1c1c1c",
       "paper": "#f4f4f4",
@@ -477,6 +640,16 @@
         "Agiloft"
       ],
       "primaryReplace": "Ironclad",
+      "movesFrom": [
+        "Ironclad",
+        "DocuSign archive",
+        "Icertis",
+        "Agiloft",
+        "SpotDraft",
+        "Juro",
+        "PandaDoc",
+        "Adobe Acrobat Sign"
+      ],
       "accent": "#8e0f34",
       "ink": "#111111",
       "paper": "#ffffff",
@@ -498,6 +671,13 @@
         "Lever"
       ],
       "primaryReplace": "Greenhouse",
+      "movesFrom": [
+        "Workable",
+        "Greenhouse",
+        "Lever",
+        "JazzHR",
+        "Ashby"
+      ],
       "accent": "#e02a21",
       "ink": "#161e28",
       "paper": "#f3f8fe",
@@ -519,6 +699,17 @@
         "Mitchell 1 Manager SE"
       ],
       "primaryReplace": "Tekmetric",
+      "movesFrom": [
+        "Tekmetric",
+        "Shopmonkey",
+        "Mitchell 1 Manager SE",
+        "Shop-Ware",
+        "AutoLeap",
+        "RepairShopr",
+        "RepairDesk",
+        "Orderry",
+        "Fixably"
+      ],
       "accent": "#2a0a2b",
       "ink": "#22061f",
       "paper": "#f3f7fa",
@@ -530,7 +721,7 @@
       "slug": "mango",
       "name": "Mango",
       "status": "released",
-      "version": "v0.5.45",
+      "version": "v0.5.48",
       "category": "Newsletters",
       "line": "Newsletters that go only to people who said yes.",
       "headline": "Newsletters people are glad to get.",
@@ -539,6 +730,13 @@
         "Klaviyo"
       ],
       "primaryReplace": "Mailchimp",
+      "movesFrom": [
+        "Mailchimp",
+        "Klaviyo",
+        "ActiveCampaign",
+        "Kit (ConvertKit)",
+        "CSV files"
+      ],
       "accent": "#f6b828",
       "ink": "#1d1b17",
       "paper": "#fbf7ee",
@@ -550,7 +748,7 @@
       "slug": "nectar",
       "name": "Nectar",
       "status": "released",
-      "version": "v0.1.42",
+      "version": "v0.1.44",
       "category": "Subscription billing",
       "line": "Plans, seats and usage turned into invoices you can explain.",
       "headline": null,
@@ -560,6 +758,14 @@
         "Recurly"
       ],
       "primaryReplace": "Stripe Billing",
+      "movesFrom": [
+        "Stripe Billing",
+        "Chargebee",
+        "Recurly",
+        "Maxio",
+        "Orb",
+        "Metronome"
+      ],
       "accent": "#fc5450",
       "ink": "#1c1a17",
       "paper": "#fffcf5",
@@ -580,6 +786,14 @@
         "Microsoft Teams"
       ],
       "primaryReplace": "Slack",
+      "movesFrom": [
+        "Slack",
+        "Microsoft Teams",
+        "Google Chat",
+        "Campfire",
+        "Zulip",
+        "Mattermost"
+      ],
       "accent": "#c24e5b",
       "ink": "#2a1d21",
       "paper": "#faf5ef",
@@ -591,7 +805,7 @@
       "slug": "oncall",
       "name": "Oncall",
       "status": "released",
-      "version": "v0.5.89",
+      "version": "v0.5.92",
       "category": "On-call rotas",
       "line": "Who's on now, who's next, and when they hand over.",
       "headline": "Everyone knows who's on call.",
@@ -600,6 +814,12 @@
         "Opsgenie"
       ],
       "primaryReplace": "PagerDuty",
+      "movesFrom": [
+        "PagerDuty",
+        "Opsgenie",
+        "Splunk On-Call",
+        "Better Stack"
+      ],
       "accent": "#d48f7f",
       "ink": "#1d2a35",
       "paper": "#f8f0e3",
@@ -611,7 +831,7 @@
       "slug": "orbit",
       "name": "Orbit",
       "status": "released",
-      "version": "v0.4.61",
+      "version": "v0.4.63",
       "category": "Sales CRM",
       "line": "A CRM that shows which deal to work next, and why.",
       "headline": "Your next deal finds you.",
@@ -621,6 +841,13 @@
         "Salesforce"
       ],
       "primaryReplace": "HubSpot",
+      "movesFrom": [
+        "HubSpot Sales Hub",
+        "Pipedrive",
+        "CSV files",
+        "Gmail and Google Calendar",
+        "Outlook mail and calendar"
+      ],
       "accent": "#e85b1e",
       "ink": "#16171d",
       "paper": "#f5f1ea",
@@ -642,6 +869,15 @@
         "WordPress.com"
       ],
       "primaryReplace": "Squarespace",
+      "movesFrom": [
+        "Squarespace",
+        "Wix",
+        "WordPress.com",
+        "Webflow",
+        "Framer",
+        "Durable",
+        "Site export file"
+      ],
       "accent": "#e8176e",
       "ink": "#1f0717",
       "paper": "#ffffff",
@@ -653,7 +889,7 @@
       "slug": "pantry",
       "name": "Pantry",
       "status": "released",
-      "version": "v0.3.28",
+      "version": "v0.3.32",
       "category": "Small-business accounting",
       "line": "Bank and card feeds, receipts, invoices and a monthly close for US small businesses.",
       "headline": null,
@@ -663,6 +899,11 @@
         "FreshBooks"
       ],
       "primaryReplace": "QuickBooks Online",
+      "movesFrom": [
+        "QuickBooks Online",
+        "Xero",
+        "FreshBooks"
+      ],
       "accent": "#101a33",
       "ink": "#101a33",
       "paper": "#f7f6fb",
@@ -674,7 +915,7 @@
       "slug": "pencil",
       "name": "Pencil",
       "status": "released",
-      "version": "v0.7.40",
+      "version": "v0.7.44",
       "category": "Form builder",
       "line": "Forms that ask only what fits the last answer.",
       "headline": "Ask like you're listening.",
@@ -684,6 +925,12 @@
         "Jotform"
       ],
       "primaryReplace": "Typeform",
+      "movesFrom": [
+        "Typeform",
+        "Google Forms",
+        "SurveyMonkey",
+        "Jotform"
+      ],
       "accent": "#f2b33d",
       "ink": "#1e2124",
       "paper": "#fbfaf6",
@@ -695,7 +942,7 @@
       "slug": "penny",
       "name": "Penny",
       "status": "released",
-      "version": "v0.2.27",
+      "version": "v0.2.28",
       "category": "Customer feedback",
       "line": "Collect requests, and tell everyone who asked when it ships.",
       "headline": "Every customer, heard.",
@@ -705,6 +952,13 @@
         "Productboard"
       ],
       "primaryReplace": "Canny",
+      "movesFrom": [
+        "Canny",
+        "UserVoice",
+        "Productboard",
+        "Aha! Ideas",
+        "Featurebase"
+      ],
       "accent": "#c85d2f",
       "ink": "#20211f",
       "paper": "#faf7ef",
@@ -716,7 +970,7 @@
       "slug": "pier",
       "name": "Pier",
       "status": "released",
-      "version": "v0.1.7",
+      "version": "v0.1.10",
       "category": "Wholesale inventory",
       "line": "Stock across warehouses, orders from channel to carrier, and reordering.",
       "headline": null,
@@ -726,6 +980,11 @@
         "Fishbowl"
       ],
       "primaryReplace": "Cin7",
+      "movesFrom": [
+        "Cin7 Core",
+        "inFlow Inventory",
+        "Fishbowl Warehouse"
+      ],
       "accent": "#0b1020",
       "ink": "#0b1020",
       "paper": "#f9f8f4",
@@ -747,6 +1006,16 @@
         "SevenRooms"
       ],
       "primaryReplace": "OpenTable",
+      "movesFrom": [
+        "OpenTable",
+        "Resy",
+        "SevenRooms",
+        "Tock",
+        "Eat App",
+        "Loman AI",
+        "Tablein",
+        "Guest and visit history spreadsheet (CSV)"
+      ],
       "accent": "#16583d",
       "ink": "#0b2a20",
       "paper": "#fbf8f2",
@@ -768,6 +1037,14 @@
         "Better Proposals"
       ],
       "primaryReplace": "PandaDoc",
+      "movesFrom": [
+        "Client list spreadsheet (CSV)",
+        "PandaDoc",
+        "Proposify",
+        "Better Proposals",
+        "Qwilr",
+        "Ignition"
+      ],
       "accent": "#1f2121",
       "ink": "#1c1c24",
       "paper": "#ffffff",
@@ -789,6 +1066,16 @@
         "Houzz Pro"
       ],
       "primaryReplace": "Buildertrend",
+      "movesFrom": [
+        "Accepted jobs spreadsheet (CSV)",
+        "Buildertrend",
+        "Procore",
+        "Houzz Pro",
+        "JobTread",
+        "Ressio",
+        "Autodesk project archives",
+        "Excel and CSV estimates and costs"
+      ],
       "accent": "#801030",
       "ink": "#061320",
       "paper": "#ffffff",
@@ -810,6 +1097,12 @@
         "Precoro"
       ],
       "primaryReplace": "Procurify",
+      "movesFrom": [
+        "Procurify",
+        "Coupa",
+        "Precoro",
+        "Spreadsheets (CSV)"
+      ],
       "accent": "#0067db",
       "ink": "#040404",
       "paper": "#ffffff",
@@ -831,6 +1124,15 @@
         "Smokeball"
       ],
       "primaryReplace": "Clio",
+      "movesFrom": [
+        "Clio contacts spreadsheet (CSV)",
+        "Clio Manage and Grow",
+        "MyCase",
+        "Smokeball",
+        "PracticePanther",
+        "Filevine",
+        "Eve work exports"
+      ],
       "accent": "#0f5c66",
       "ink": "#0e333c",
       "paper": "#f4f7f6",
@@ -852,6 +1154,12 @@
         "Guru"
       ],
       "primaryReplace": "Notion",
+      "movesFrom": [
+        "Notion",
+        "Confluence",
+        "Guru",
+        "Markdown, HTML and Word files"
+      ],
       "accent": "#526f62",
       "ink": "#1b1b18",
       "paper": "#f6f3e8",
@@ -863,7 +1171,7 @@
       "slug": "spool",
       "name": "Spool",
       "status": "released",
-      "version": "v0.7.83",
+      "version": "v0.7.85",
       "category": "Error tracking",
       "line": "JavaScript errors, traced to the exact line in your source.",
       "headline": "See exactly what broke.",
@@ -873,6 +1181,12 @@
         "Rollbar"
       ],
       "primaryReplace": "Sentry",
+      "movesFrom": [
+        "Sentry",
+        "Datadog Error Tracking",
+        "Rollbar",
+        "Bugsnag"
+      ],
       "accent": "#f9d357",
       "ink": "#1c1c1b",
       "paper": "#f3f0e6",
@@ -894,6 +1208,13 @@
         "BigCommerce"
       ],
       "primaryReplace": "Shopify",
+      "movesFrom": [
+        "Shopify (products, customers, orders and redirects)",
+        "Squarespace Commerce",
+        "BigCommerce",
+        "WooCommerce",
+        "Medusa, Saleor and Fourthwall"
+      ],
       "accent": "#ff6a13",
       "ink": "#0e0e10",
       "paper": "#fefefe",
@@ -915,6 +1236,15 @@
         "Vagaro"
       ],
       "primaryReplace": "Mindbody",
+      "movesFrom": [
+        "Member list spreadsheet (CSV)",
+        "Mindbody",
+        "WellnessLiving",
+        "Vagaro",
+        "Momence",
+        "Arketa",
+        "PushPress"
+      ],
       "accent": "#6e1041",
       "ink": "#1d1a2a",
       "paper": "#f5f8fb",
@@ -936,6 +1266,9 @@
         "Rent Manager"
       ],
       "primaryReplace": "AppFolio",
+      "movesFrom": [
+        "Tenancy spreadsheet (CSV)"
+      ],
       "accent": "#12163a",
       "ink": "#12163a",
       "paper": "#f6f5fd",
@@ -947,7 +1280,7 @@
       "slug": "uptime",
       "name": "Uptime",
       "status": "released",
-      "version": "v0.5.96",
+      "version": "v0.5.99",
       "category": "Uptime monitoring",
       "line": "Alerts you only when a failure is confirmed.",
       "headline": "Sleep through the night.",
@@ -957,6 +1290,12 @@
         "Better Stack"
       ],
       "primaryReplace": "Pingdom",
+      "movesFrom": [
+        "Pingdom",
+        "UptimeRobot",
+        "Better Stack Uptime",
+        "Site24x7"
+      ],
       "accent": "#e8894f",
       "ink": "#14204a",
       "paper": "#f7f6fb",
@@ -978,6 +1317,15 @@
         "Matomo"
       ],
       "primaryReplace": "Plausible",
+      "movesFrom": [
+        "Google Analytics 4",
+        "Plausible Analytics",
+        "Fathom Analytics",
+        "Matomo",
+        "Umami",
+        "Simple Analytics",
+        "PostHog"
+      ],
       "accent": "#1d58f0",
       "ink": "#0b0d14",
       "paper": "#f5f9fd",
@@ -999,6 +1347,14 @@
         "Asana"
       ],
       "primaryReplace": "Linear",
+      "movesFrom": [
+        "Linear",
+        "Jira",
+        "GitHub Issues and Projects",
+        "Plane",
+        "Huly",
+        "Shortcut"
+      ],
       "accent": "#2446dc",
       "ink": "#171a20",
       "paper": "#f4f0e6",
@@ -1020,6 +1376,14 @@
         "HiBob"
       ],
       "primaryReplace": "BambooHR",
+      "movesFrom": [
+        "BambooHR",
+        "Rippling",
+        "HiBob",
+        "Gusto HR",
+        "Factorial",
+        "Deel HR"
+      ],
       "accent": "#b1054f",
       "ink": "#2a0b28",
       "paper": "#faf8f6",

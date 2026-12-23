@@ -1,7 +1,8 @@
 // Keeps the tool pages current with the repository's listings
 // (public/data/listings.json, which `npm run seeds:sync -- --apply` and
 // `npm run listings` keep up to date, and CI checks): each tool's version on
-// its page, its directory card and the change register, and its mark. What a
+// its page, its directory card and the change register, its mark, and the
+// products it brings records in from, which the directory's search finds. What a
 // sync cannot change by itself (a new tool, a tool released or withdrawn)
 // stops the build with what to do, rather than publishing a stale site.
 import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -111,10 +112,51 @@ function applyMarks() {
   return { marks: marks.length, changed };
 }
 
+/** "SurveyMonkey" is also typed "survey monkey", and "Better Stack" "betterstack". */
+function spellings(name) {
+  const plain = name.replace(/[()]/g, ' ');
+  return [
+    plain,
+    plain.replace(/([a-z])([A-Z])/g, '$1 $2'),
+    ...(/^\S+ \S+$/.test(plain) ? [plain.replace(' ', '')] : []),
+  ];
+}
+
+/**
+ * The directory's search box asks for the tool a visitor uses now, so it also
+ * finds a tool by the products it brings records in from (never shown there).
+ */
+function applyMovesFrom(listings) {
+  const path = join(DIST, 'data/tools.js');
+  const source = readFileSync(path, 'utf8');
+  const found = source.match(/^export const TOOLS = (\[.*\]);$/m);
+  if (!found) throw new Error('data/tools.js: expected one TOOLS list');
+  const from = new Map(
+    listings.map(({ slug, replaces, movesFrom }) => [
+      slug,
+      [...replaces, ...movesFrom].flatMap(spellings),
+    ])
+  );
+  const tools = JSON.parse(found[1]).map(tool => ({
+    ...tool,
+    searchLine: [
+      ...new Set([tool.searchLine, ...(from.get(tool.slug) ?? [])]),
+    ]
+      .filter(Boolean)
+      .join(' '),
+  }));
+  writeFileSync(
+    path,
+    source.replace(found[0], () => `export const TOOLS = ${JSON.stringify(tools)};`)
+  );
+  return tools.length;
+}
+
 export function applyListings() {
   const listings = readListings();
   compare(listings, readSiteTools());
   const versions = applyVersions(listings);
   const marks = applyMarks();
-  return { tools: listings.length, versions, marks };
+  const searchable = applyMovesFrom(listings);
+  return { tools: listings.length, versions, marks, searchable };
 }
