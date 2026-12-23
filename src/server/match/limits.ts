@@ -15,7 +15,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
     'Its checks are scheduled HTTP(S), keyword, port, DNS, certificate, domain-expiry, heartbeat and browser-flow checks, and it alerts by email, signed webhook or Slack. It never phones, texts or pages anyone itself, has no on-call escalation, does not connect to databases itself and publishes no status page.',
   happytohelp:
     'Email and website chat; its phone support is unfinished. AI replies are off, wait as drafts or go out by themselves, as the owner chooses.',
-  nook: 'It notifies people by email only, for mentions, urgent requests and commitments; it never pages anyone.',
+  nook: 'It notifies people by email and browser push only, both off by default. It sends no text messages or native mobile push, and never pages anyone.',
   lamp: 'It does not monitor or probe services, schedule on-call or page anyone, phone anyone, or host private status pages. Texts to subscribers go through your own Twilio account.',
   cradle:
     'It does not sync two ways with spreadsheets or other tools, track general tasks, run content calendars or feedback tracking, publish public views, or ship native mobile apps.',
@@ -33,7 +33,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   penny:
     'It is not a support inbox, survey or NPS tool, community chat or forum, and it has no AI classification or scoring, Gantt charts or sprint planning.',
   oncall:
-    'Paging is off: it never calls, texts or pages anyone, and it runs beside your existing pager. Escalation policies are configuration you can read, not live timers.',
+    'Paging is off until you set it up, and your existing pager stays in charge. A hosted copy with a mail sender can page responders by email, and its owner by text through Run Edit Run. It makes no phone calls, sends no push alerts and does not watch sites or services itself: it needs a monitor that sends it alerts.',
   spool:
     'It handles errors only (other Sentry telemetry is counted and discarded), and it never pages anyone.',
   cabin:

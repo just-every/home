@@ -243,7 +243,7 @@ export const seedPageContent: SeedPageContent[] = [
       },
       {
         id: 'NOOK-014',
-        text: 'Email is off for everyone until they turn it on, goes only to your own sign-in address, and covers only mentions, urgent requests and commitments.',
+        text: 'Email goes only to your own sign-in address and stays off until you turn it on, unless your workspace owner starts new members with it on. You choose what it covers.',
         category: 'alerts',
       },
       {
@@ -992,12 +992,12 @@ export const seedPageContent: SeedPageContent[] = [
     promises: [
       {
         id: 'OC-012',
-        text: 'Oncall sends no texts, calls or push alerts, so your existing pager stays in charge while you use it.',
+        text: 'Paging is off until you set it up, and your existing pager stays in charge. Oncall can page responders by email and its owner by text, never by phone call or push alert.',
         category: 'alerts',
       },
       {
         id: 'OC-006',
-        text: 'Oncall sends signed response events only to endpoints an administrator approves; paging stays off, and email is for sign-in links only.',
+        text: 'Oncall sends signed response events only to endpoints an administrator approves; it calls no AI model and takes no action in your production systems.',
         category: 'security',
       },
       {

@@ -79,7 +79,7 @@ How to write each reason:
   Good: "Booking pages that check your live calendar."
   Good: "Booking pages where your customers pick a time from your live calendar."
   Bad: "Booking pages that check your live calendar, so clients book without back-and-forth emails." (a benefit clause)
-  Bad: "Shows who's on call now, for getting paged when the database fails." (its limits say it never pages anyone)
+  Bad: "Shows who's on call now, for getting paged when the database fails." (a benefit clause, and its entry says it does not watch services itself)
   Bad: "Alerts you when a failure hits your Postgres database." (its entry never says it checks databases)
 - Say only what it does. Never mention what it lacks, does not support or leaves to other tools.
 - Describe the product's work, not the catalogue: never write that it "is listed as" anything.
