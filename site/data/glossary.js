@@ -142,7 +142,7 @@ export const GLOSSARY = {
  },
  "short-lived key": {
   "term": "Short-lived key",
-  "def": "Access given to one command for minutes, never a standing key."
+  "def": "A key given to one command, which expires by itself: usually within minutes, a day at most."
  },
  "restore point": {
   "term": "Restore point",

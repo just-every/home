@@ -139,10 +139,10 @@
           <dl class="defs is-cols">
             <div><dt>You</dt><dd><p>Approve each kind of access on the provider's own page.</p>
               <ul class="bullets">
-              <li><b>Cloudflare:</b> connect on Cloudflare's own consent page. That page is the approval. It grants Workers, D1, R2, Queues and KV write, and account read. It never grants DNS, billing or members.</li>
+              <li><b>Cloudflare:</b> connect on Cloudflare's own consent page. That page is the approval. It grants Workers, D1, R2, Queues and KV write, and account read. It lists every right, including any for DNS or mail, and never grants billing or members.</li>
               <li><b>GitHub:</b> your agent asks for up to ten repositories and says why. You approve. Repositories it creates are private.</li>
               <li><b>Your domain (optional):</b> add one DNS record to prove the domain is yours.</li>
-              <li><b>Mail:</b> each tool gets a relay sender that needs no DNS changes and sends only to you. Sending from your own domain, through Cloudflare Email Service, is a decision you make later.</li>
+              <li><b>Mail:</b> each tool gets a relay sender that needs no DNS changes. It writes to you, your team and your subscribers, and to anyone else only once you turn that on. Sending from your own domain, through Cloudflare Email Service, is a decision you make later.</li>
               </ul></dd></div>
             <div><dt>Agents</dt><dd><p>Wait for each grant, then use it with short-lived keys only (see <a class="link" href="../security/">Security</a>).</p></dd></div>
             <div><dt>You see</dt><dd><p>Each grant on the provider's page, then on your Setup page.</p></dd></div>

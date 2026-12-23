@@ -70,21 +70,21 @@
               <a class="small link num" href="#q-1" aria-label="Link to question 1">1</a>
               <span>Do agents hold our passwords or long-lived keys?</span>
             </span></th>
-            <td class="a"><p class="measure">No. Each command gets a short-lived key for that one job: Cloudflare at most 15 minutes, GitHub at most an hour. Keys are masked in anything the agent prints.</p></td>
+            <td class="a"><p class="measure">Not passwords. Each command gets a short-lived key for that one job: Cloudflare at most 14 minutes, or up to a day when a job asks for a longer one; GitHub at most an hour. The access behind those keys lasts until you remove it. Keys are masked in anything the agent prints.</p></td>
           </tr>
           <tr id="q-2">
             <th scope="row"><span class="q-prompt">
               <a class="small link num" href="#q-2" aria-label="Link to question 2">2</a>
               <span>What can agents reach in our Cloudflare account?</span>
             </span></th>
-            <td class="a"><p class="measure">Workers, D1, R2, Queues and KV, to write; the account itself, to read. Never DNS, billing or members.</p></td>
+            <td class="a"><p class="measure">Workers, D1, R2, Queues and KV, to write; the account itself, to read. Never billing or members. Cloudflare's consent page lists every right before you approve it, including any for DNS or mail.</p></td>
           </tr>
           <tr id="q-3">
             <th scope="row"><span class="q-prompt">
               <a class="small link num" href="#q-3" aria-label="Link to question 3">3</a>
               <span>Can agents change our DNS?</span>
             </span></th>
-            <td class="a"><p class="measure">No, by design: DNS is left out of the grant. You add the one record that proves your domain is yours, and the rest of your DNS stays untouched.</p></td>
+            <td class="a"><p class="measure">Only if you grant it. Cloudflare's consent page lists every right before you approve it. If DNS is among them, agents can add the records your tools need. Without it, you add the one record that proves your domain is yours, and the rest of your DNS stays untouched.</p></td>
           </tr>
           <tr id="q-4">
             <th scope="row"><span class="q-prompt">
@@ -129,7 +129,7 @@
               <a class="small link num" href="#q-9" aria-label="Link to question 9">9</a>
               <span>Where does our data live?</span>
             </span></th>
-            <td class="a"><p class="measure">In your tools: in your own Cloudflare account on Self-host and Assisted, or in ours on Managed. Records are not copied into the Business.</p></td>
+            <td class="a"><p class="measure">In your tools: in your own Cloudflare account on Self-host and Assisted, or in ours on Managed. A reply that waits for your yes is copied into the Business with its recipients and text, and your subscribers' addresses are held there too.</p></td>
           </tr>
           <tr id="q-10">
             <th scope="row"><span class="q-prompt">
@@ -306,7 +306,7 @@
               <a class="small link num" href="#q-33" aria-label="Link to question 33">33</a>
               <span>Are our tools backed up?</span>
             </span></th>
-            <td class="a"><p class="measure">Yes. Point-in-time recovery (30 days on Workers Paid, 7 on the free plan), exports to your own R2 storage, a restore point before every change, and a test restore every month.</p></td>
+            <td class="a"><p class="measure">Yes. Point-in-time recovery (30 days on Workers Paid, 7 on the free plan) and a restore point before every change.</p></td>
           </tr>
           <tr id="q-34">
             <th scope="row"><span class="q-prompt">
