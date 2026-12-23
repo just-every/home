@@ -46,6 +46,9 @@ export const COMPARISONS = [
     stays:
       'People in copy, followers, custom status labels, links between merged tickets and past SLA records stay in Zendesk. Rules arrive as drafts and forms arrive switched off.',
     proof: 'So far this move has been tested on made-up accounts, not on a customer’s. Keep Zendesk until you have checked yours.',
+    preview:
+      'Once your old tickets are in, your agent writes the answer it would have given to customers’ messages from up to the last 90 days, without seeing what your people wrote. You then read both side by side, wrong answers first. No customer hears anything.',
+    previewLimit: 'Your agent judges its own answers, so read the wrong ones and the ones about money yourself.',
     sources: [['Zendesk pricing', 'https://www.zendesk.com/pricing/']],
   },
   {
@@ -90,6 +93,9 @@ export const COMPARISONS = [
     stays:
       'Private pages, IP restrictions and Slack subscribers do not come across. Old links to a statuspage.io address stop when you close that page, so move your own domain name over.',
     proof: 'So far this move has been tested on a made-up page, not on a customer’s. Only one page should send updates at a time.',
+    preview:
+      'Your agent runs up to 92 days of your old page’s incidents and maintenance through Lamp’s own rules. For each event you see what both pages would have shown, when, and how many people each would have told. Nothing is published and nobody is told.',
+    previewLimit: 'It says where the old page did better and what it could not compare.',
     sources: [['Statuspage pricing', 'https://www.atlassian.com/software/statuspage/pricing']],
   },
   {
@@ -184,9 +190,69 @@ export const COMPARISONS = [
     stays:
       'Traces, replays, profiles, logs and dashboards stay in Sentry. Apps people have already installed keep sending to the old address, so keep Sentry until they are gone.',
     proof: 'The SDK switch is tested on every release. The import has been tested on made-up data, not yet on a customer’s export.',
+    preview:
+      'Your agent replays up to 500 past problems through Spool’s grouping, filters and alert rules in a temporary copy. For each one you see what both services did, whom each told and when, and which did better. It sends nothing.',
+    previewLimit: 'Connect the app and set your alert rules first, or the answer is that nobody would have been told. It has not been tried with a real Sentry export yet.',
     sources: [
       ['Sentry pricing', 'https://sentry.io/pricing/'],
       ['Self-hosted Sentry', 'https://develop.sentry.dev/self-hosted/'],
     ],
+  },
+  {
+    slug: 'uptimerobot',
+    tool: 'uptime',
+    rival: 'UptimeRobot',
+    job: 'uptime monitoring',
+    description:
+      'UptimeRobot’s free plan covers 50 monitors every five minutes. Uptime is open source monitoring you run yourself. What each costs, what Uptime cannot do, and how to move.',
+    lede: 'UptimeRobot’s free plan is generous, and for many small sites it is enough. Uptime is open source monitoring in your own account: checks every minute, no monitor plan, and fewer ways to reach you.',
+    rows: [
+      [
+        'Price',
+        'Free for 50 monitors checked every 5 minutes. Billed yearly: US$9 a month for 10 monitors every minute, US$35 for 100 every 30 seconds and US$65 for 200 every 15 seconds.',
+        'The software is free and has no monitor plan. You pay Cloudflare (its paid plan starts at US$5 a month) and your email sender.',
+      ],
+      [
+        'How often it checks',
+        'Every 5 minutes on Free, down to every 15 seconds on Scale.',
+        'At most once a minute on Cloudflare. A runner on a machine of your own can check every 5 seconds.',
+      ],
+      [
+        'Where it checks from',
+        'Its own data centers, with four regions to choose from: North America, Europe, Asia and Australia.',
+        'Cloudflare’s network, with no choice of region. Add runners of your own for more places.',
+      ],
+      [
+        'What it can check',
+        'Websites, keywords, APIs, ports, ping, UDP, DNS, certificates, domain expiry and scheduled jobs.',
+        'Websites, keywords, ports, DNS, certificates, domain expiry and scheduled jobs. Ping needs a runner of your own.',
+      ],
+      [
+        'How it tells you',
+        'Email, text message, voice call and app integrations, more of them on the bigger plans.',
+        'Email, Slack and signed webhooks. No text messages, calls, Teams or Discord.',
+      ],
+      ['Status page', 'Included, basic on Free.', 'Not included. Lamp, our status page, is a separate tool.'],
+      ['Code and data', 'UptimeRobot’s, in its cloud.', 'MIT licence. The code is in your GitHub and the data in your Cloudflare account.'],
+    ],
+    stay: [
+      'A check every five minutes is enough and you fit in the free plan.',
+      'You need a phone call or a text message when something breaks.',
+      'You need to know whether your site is down in one part of the world only.',
+    ],
+    choose: [
+      'You want checks every minute on more sites than the small plans cover.',
+      'You want every check result and incident kept in your own account.',
+      'You want an agent to set up the checks and read the evidence.',
+    ],
+    preview:
+      'Your agent sets up to a year of outages from your old service, 300 at a time, beside Uptime’s own checks and alert rules. For each one you see whether Uptime would have opened an incident and when it would have alerted. It alerts nobody.',
+    previewLimit: 'A replay cannot find outages the old service missed. Run both side by side for that.',
+    moves:
+      'Website, keyword, port, ping, DNS and heartbeat monitors, with their tags, status codes and certificate reminders. You see every difference first, everything arrives paused, and you can undo the import.',
+    stays:
+      'Alert contacts, status pages, regions, maintenance windows, API checks with their secrets, and the addresses your scheduled jobs call: each job gets a new one.',
+    proof: 'This move has not been tried with a real UptimeRobot account yet. Keep UptimeRobot running until the new checks have proved themselves.',
+    sources: [['UptimeRobot pricing', 'https://uptimerobot.com/pricing/']],
   },
 ];

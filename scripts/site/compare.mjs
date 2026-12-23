@@ -13,6 +13,8 @@ export const COMPARE = 'compare/';
 const SHELL_PAGE = 'about/index.html';
 const FORM = 'https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/plan-request';
 
+const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+
 const esc = text =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = items => `<ul class="bullets">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
@@ -45,6 +47,16 @@ ${place(block(page, 'foot'))}
 <script type="module" src="${up}kit/js/kit.js"></script>
 </body>
 </html>
+`;
+}
+
+/** What the tool would have done with the old service's own history, where the tool can show that. */
+function previewSection(entry) {
+  return `  <section class="section" aria-labelledby="see-h">
+    <div class="section-head"><h2 class="h2" id="see-h">See it before you switch</h2><p class="lede">${esc(entry.preview)}</p></div>
+    <p class="small">${esc(entry.previewLimit)}</p>
+  </section>
+
 `;
 }
 
@@ -85,7 +97,7 @@ ${rows}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="move-h">
+${entry.preview ? previewSection(entry) : ''}  <section class="section" aria-labelledby="move-h">
     <div class="section-head"><h2 class="h2" id="move-h">Moving from ${esc(rival)}</h2><p class="lede">${esc(entry.proof)}</p></div>
     <div class="cols-2 is-ruled">
       <div class="feature"><h3 class="h3">What comes across</h3><p>${esc(entry.moves)}</p></div>
@@ -108,6 +120,7 @@ ${rows}
 }
 
 function hubPage(entries) {
+  const previewed = entries.filter(({ entry }) => entry.preview);
   const cards = entries
     .map(
       ({ entry, tool }) =>
@@ -121,11 +134,15 @@ function hubPage(entries) {
   <section class="section" aria-label="Comparisons"><div class="cols-2">
 ${cards}
   </div></section>
+  <section class="section" aria-labelledby="see-h">
+    <div class="section-head"><h2 class="h2" id="see-h">See it before you switch</h2><p class="lede">${COUNT[previewed.length]} of these tools can go through your old service’s history and show you, case by case, what they would have done and where the old service did better. Nobody outside hears anything while they do it.</p></div>
+    <p>${previewed.map(({ entry, tool }) => `<a class="link" href="${entry.slug}/#see-h">${esc(tool.name)} beside ${esc(entry.rival)}</a>`).join(' · ')}</p>
+  </section>
   <p class="section">Looking for something else? <a class="link" href="../tools/">See every tool</a> or <a class="link" href="../tools/suggest/">tell us what you use now</a>.</p>`;
   return shell({
     depth: 1,
     title: 'Compare: open source or the tool you rent',
-    description: 'JustEvery’s open source tools beside Zendesk, Statuspage, Typeform and Sentry: prices, honest limits, and what moves across when you switch.',
+    description: 'JustEvery’s open source tools beside Zendesk, Statuspage, Typeform, Sentry and UptimeRobot: prices, honest limits, and what moves across when you switch.',
     main,
   });
 }
