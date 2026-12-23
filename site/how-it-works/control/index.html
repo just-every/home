@@ -43,14 +43,14 @@
   <section class="section" id="map" aria-labelledby="read-h">
     <div class="stack measure">
       <h2 class="h2" id="read-h">Two layers keep agents in check</h2>
-      <p>The first is a short set of rules written into the harness every agent works from: your spending cap, Pause, old tools left alone, and a record of every act. The second is the policy you set: a level for every kind of action, in every tool.</p>
+      <p>The first is a short set of rules written into the harness every agent works from: your spending cap, Stop, old tools left alone, and a record of every act. The second is the policy you set: a level for every kind of action, in every tool.</p>
       <nav class="stack" aria-label="Control layers">
         <p><a class="link" href="#layer-one">Layer one</a><br>Rules in the harness every agent works from</p>
         <p><a class="link" href="#layer-two">Layer two</a><br>The policy layer: a level for every kind of action</p>
       </nav>
     </div>
     <figure class="policy wash is-paper" id="fig-control" data-policy aria-label="Your policy decides, for each class of action, what agents do alone, what you review, what waits for approval and what is blocked">
-      <figcaption class="policy-head"><span class="policy-title">Your policy for each action</span><span class="policy-note">Pause all agents at any time</span></figcaption>
+      <figcaption class="policy-head"><span class="policy-title">Your policy for each action</span><span class="policy-note">Stop agents at any time</span></figcaption>
       <div class="policy-body">
         <ol class="policy-lanes" aria-label="An example of each level">
           <li class="policy-lane" data-level="alone" style="--tool:#8fe3ee;--tool-pastel:#a9e5ed">
@@ -124,7 +124,7 @@
         <div><dt>No deletion on a redeploy.</dt><dd><p>Agents delete nothing as part of putting a new version live.</p></dd></div>
         <div><dt>No unrouted keys.</dt><dd><p>Agents use only the access you granted, through short-lived keys.</p></dd></div>
         <div><dt>Customer notices wait for your yes.</dt><dd><p>Anything customers would notice goes live only when you approve it.</p></dd></div>
-        <div><dt>Pause.</dt><dd><p class="measure">One press stops all agent work in your Business. A paused Business refuses agent work until you resume it.</p></dd></div>
+        <div><dt>Stop.</dt><dd><p class="measure">One press refuses agents' changes and ends their Cloudflare keys until you resume. Your tools keep running, and access a tool has already given can last until it expires.</p></dd></div>
         <div><dt>A record.</dt><dd><p class="measure">The Business keeps a row for every agent action and each session's report. Agents also write a log into your own repository.</p></dd></div>
       </dl>
 
@@ -217,7 +217,7 @@
       <p class="lede">These hold whatever your policy says.</p>
     </div>
     <ul class="checklist is-2">
-      <li><b>People set policy, and people can pause agents.</b> An agent cannot set or change policy.</li>
+      <li><b>People set policy, and people can stop agents.</b> An agent cannot set or change policy.</li>
       <li><b>An agent never widens its own authority.</b></li>
       <li><b>An agent acts for a named person, within that person's role.</b> It can do only what that person could do.</li>
       <li><b>Every act is attributed truthfully.</b> The record reads "agent, for person", never just the person.</li>
@@ -232,18 +232,18 @@
       </div>
       <figure class="lights" id="pause" data-lights aria-labelledby="pause-h">
         <div class="lights-say">
-          <h2 class="h3" id="pause-h">Pause</h2>
-          <p>One press stops all agent work in your Business. While paused, the Business refuses agent work. Resume when you are ready; nothing is lost.</p>
+          <h2 class="h3" id="pause-h">Stop</h2>
+          <p>One press refuses agents' changes and ends their Cloudflare keys. Resume when you are ready. Your tools keep running, and access a tool has already given can last until it expires.</p>
           <div class="lights-control">
             <button type="button" class="lights-switch" data-lights-toggle aria-describedby="lights-state">
               <span class="lights-plate" aria-hidden="true"><span class="lights-lever"></span></span>
-              <span class="lights-word">Pause</span>
+              <span class="lights-word">Stop</span>
             </button>
             <p class="lights-state" id="lights-state" data-lights-state aria-live="polite">Running</p>
           </div>
         </div>
         <div class="lights-hall" aria-hidden="true"><div class="lights-floor"></div></div>
-        <figcaption>An example hall of agents at work. Press Pause: every lamp goes out, front row first. Nothing here reaches a real Business.</figcaption>
+        <figcaption>An example hall of agents at work. Press Stop: the lamps go out, front row first. Nothing here reaches a real Business.</figcaption>
       </figure>
     </div>
   </section>

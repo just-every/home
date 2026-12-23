@@ -34,9 +34,9 @@ export function setupLights(root){
 
   btn.addEventListener('click', () => {
     const paused = root.classList.toggle('is-paused');
-    word.textContent = paused ? 'Resume' : 'Pause';
+    word.textContent = paused ? 'Resume' : 'Stop';
     state.textContent = paused
-      ? 'Paused. The Business refuses agent work until you resume.'
+      ? 'Stopped. The Business refuses agents’ changes until you resume.'
       : 'Running. Agents carry on, and nothing was lost.';
   });
 }

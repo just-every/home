@@ -89,10 +89,10 @@ export function setupPause(root){
   btn.addEventListener('click', () => {
     running = !running;
     root.classList.toggle('is-paused', !running);
-    word.textContent = running ? 'Pause' : 'Resume';
+    word.textContent = running ? 'Stop' : 'Resume';
     const held = lanes.reduce((n, l) => n + l.slips.filter((s) => !s.gone && s.x > -s.w).length, 0);
     if (running){ state.textContent = 'Running. Every piece of work carries on from where it stopped.'; go(); }
-    else { halt(); state.textContent = `Paused. ${held} pieces of work held where they stopped.`; }
+    else { halt(); state.textContent = `Stopped. ${held} pieces of work held.`; }
   });
 
   const refill = () => lanes.forEach(fill);

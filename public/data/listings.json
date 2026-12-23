@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:11:33.382Z",
+  "generatedAt": "2026-12-23T16:54:58.460Z",
   "listings": [
     {
       "slug": "auth",
@@ -28,7 +28,7 @@
       "status": "released",
       "version": "v0.2.10",
       "category": "Clinic management",
-      "line": "Schedule, intake, notes and reminders, with insurance and patient billing through to paid.",
+      "line": "Schedule, intake, notes, reminders and patient billing through to paid, for therapy clinics.",
       "headline": null,
       "replaces": [
         "WebPT",
@@ -112,7 +112,7 @@
       "status": "released",
       "version": "v0.1.11",
       "category": "Vacation rental management",
-      "line": "Syncs your booking channels, answers guests, sends the cleaner and builds owner statements.",
+      "line": "Syncs channel calendars, drafts guest replies, sends the cleaner and builds owner statements.",
       "headline": null,
       "replaces": [
         "Guesty",
@@ -133,7 +133,7 @@
       "status": "released",
       "version": "v0.2.10",
       "category": "File storage",
-      "line": "Team file storage that syncs to every device and files what arrives.",
+      "line": "Team file storage you share and search in the browser, and that files what arrives.",
       "headline": null,
       "replaces": [
         "Google Drive",
@@ -342,7 +342,7 @@
       "status": "released",
       "version": "v0.1.11",
       "category": "Field service",
-      "line": "Answers your calls, books and dispatches the job, and takes payment on site.",
+      "line": "Quotes, bookings, dispatch and invoices for trades, with each job on the technician’s phone.",
       "headline": null,
       "replaces": [
         "Jobber",
@@ -886,7 +886,7 @@
       "status": "coming-soon",
       "version": "",
       "category": "Online shop",
-      "line": "An online shop with checkout, sales tax, shipping labels and returns.",
+      "line": "An online shop with checkout, parcel tracking and returns, selling the stock you keep in Pier.",
       "headline": null,
       "replaces": [
         "Shopify",
