@@ -2,6 +2,7 @@
    tool's real screen on its own colour field (--tool, --tool-pastel on the card), then its name, function and line. */
 
 .dir-head .meta { margin-top: var(--s5); }
+.dir-ask { margin-top: var(--s5); }
 
 /* ---- the bar: search and filters, held at the top while the grid scrolls ---- */
 .dir-browse { margin-top: var(--s7); }
