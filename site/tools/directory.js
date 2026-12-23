@@ -139,7 +139,10 @@ askForm.addEventListener('submit', async (e) => {
       return li;
     }));
     $('#ask-answer').hidden = !list.children.length;
-    status.textContent = list.children.length ? '' : 'No suggestions for that search.';
+    status.textContent = list.children.length ? ''
+      : match(query, prepared)?.length && cards.some((c) => !c.hidden)
+        ? 'None of the tools out now is a clear fit. The ones below match your words.'
+        : 'No suggestions for that search.';
   } catch {
     if (!request.signal.aborted) {
       status.textContent = 'Suggestions are not available right now. The instant results below still work.';

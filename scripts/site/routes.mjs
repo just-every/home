@@ -30,6 +30,10 @@ export const MOVED = [
   // its address typed without the hyphen.
   ['/sydney', '/aie-sydney/'],
   ['/aiesydney', '/aie-sydney/'],
+  // Typed wrongly by visitors in December 2026 (the site's own counts).
+  ['/aieisydney', '/aie-sydney/'],
+  ['/aiei-sydney', '/aie-sydney/'],
+  ['/running', '/tools/running/'],
   // Sign-up addresses: the product takes people from its waitlist (Dec 2026).
   ['/join', '/waitlist/'],
   // The 2025 site, removed 12 Dec 2025.
