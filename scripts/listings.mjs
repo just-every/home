@@ -34,6 +34,7 @@ const listings = [
       headline: seed.headline ?? null,
       replaces: seed.replaces,
       primaryReplace: seed.primaryReplace,
+      movesFrom: page.moveIn,
       accent: seed.accent,
       ink: seed.ink,
       paper: seed.paper,

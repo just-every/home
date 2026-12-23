@@ -12,11 +12,11 @@ export const seedLimits: Readonly<Record<string, string>> = {
   terrace:
     'US residential property management. It is not a commercial-property, HOA or short-term vacation-rental system.',
   uptime:
-    'Its checks are scheduled HTTP(S), keyword, heartbeat and browser-flow checks, and it alerts by email, signed webhook or Slack. It never phones, texts or pages anyone, has no on-call escalation, does not connect to databases itself and publishes no status page.',
+    'Its checks are scheduled HTTP(S), keyword, port, DNS, certificate, domain-expiry, heartbeat and browser-flow checks, and it alerts by email, signed webhook or Slack. It never phones, texts or pages anyone itself, has no on-call escalation, does not connect to databases itself and publishes no status page.',
   happytohelp:
-    'A person presses Send on every reply; it never answers customers on its own.',
+    'Email and website chat; its phone support is unfinished. AI replies are off, wait as drafts or go out by themselves, as the owner chooses.',
   nook: 'It notifies people by email only, for mentions, urgent requests and commitments; it never pages anyone.',
-  lamp: 'It does not monitor or probe services, schedule on-call or page anyone, send text or voice notifications, or host private status pages.',
+  lamp: 'It does not monitor or probe services, schedule on-call or page anyone, phone anyone, or host private status pages. Texts to subscribers go through your own Twilio account.',
   cradle:
     'It does not sync two ways with spreadsheets or other tools, track general tasks, run content calendars or feedback tracking, publish public views, or ship native mobile apps.',
   vector:
@@ -24,11 +24,11 @@ export const seedLimits: Readonly<Record<string, string>> = {
   slate:
     'One workspace per install; no template marketplace, screen recorder or native mobile app.',
   pencil:
-    'It does not take payments or orders, book appointments, accept file uploads, signatures, video or audio answers, or offer single sign-on.',
+    'It takes payments only through your own Stripe account, in US dollars. It does not take orders, book appointments, accept file uploads, signatures, video or audio answers, or offer single sign-on.',
   orbit:
     'It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
   mango:
-    'It sends no order, shipping or account messages and nothing without your approval; it builds no signup forms or landing pages, runs no social or ad campaigns, and has no A/B tests or journey automation.',
+    'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series; it runs no social or ad campaigns.',
   dial: 'One host per install: no team round-robin, group events or classes, payments, recurring bookings, or SMS, WhatsApp or phone reminders.',
   penny:
     'It is not a support inbox, survey or NPS tool, community chat or forum, and it has no AI classification or scoring, Gantt charts or sprint planning.',

@@ -89,7 +89,7 @@ export const COMPARISONS = [
       'You want the page to look and work your way.',
     ],
     moves:
-      'Components and groups, incident history at its original times, maintenance windows, and email, text and webhook subscribers with the services they follow. A dry run shows every record first. The import itself sends nothing, and nobody has to confirm again.',
+      'Components and groups, incident history at its original times, maintenance windows, and email, text and webhook subscribers with the services they follow. A dry run shows every record first. The import itself sends nothing, and nobody has to confirm again. Copy the list again whenever you like: whoever left the old page since then is stopped in Lamp too. While both pages run, one switch keeps Lamp from writing to anybody.',
     stays:
       'Private pages, IP restrictions and Slack subscribers do not come across. Old links to a statuspage.io address stop when you close that page, so move your own domain name over.',
     proof: 'So far this move has been tested on a made-up page, not on a customer’s. Only one page should send updates at a time.',
@@ -230,14 +230,14 @@ export const COMPARISONS = [
       [
         'How it tells you',
         'Email, text message, voice call and app integrations, more of them on the bigger plans.',
-        'Email, Slack and signed webhooks. No text messages, calls, Teams or Discord.',
+        'Email, Slack and signed webhooks. Texts only through a text message company you set up yourself. No calls, Teams or Discord.',
       ],
       ['Status page', 'Included, basic on Free.', 'Not included. Lamp, our status page, is a separate tool.'],
       ['Code and data', 'UptimeRobot’s, in its cloud.', 'MIT licence. The code is in your GitHub and the data in your Cloudflare account.'],
     ],
     stay: [
       'A check every five minutes is enough and you fit in the free plan.',
-      'You need a phone call or a text message when something breaks.',
+      'Somebody must be woken by a phone call when something breaks.',
       'You need to know whether your site is down in one part of the world only.',
     ],
     choose: [
