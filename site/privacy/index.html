@@ -30,9 +30,9 @@
     <h1 class="h1">Privacy policy</h1>
     <p class="lede">How we handle information when you browse, contact us or authorise us to help manage your software.</p>
     <div class="legal-details prose small">
-      <p>Last updated: 20 September 2026</p>
+      <p>Last updated: 23 December 2026</p>
       <p>Early-access privacy: read the <a href="https://runeditrun.com/legal/site2026-10-06-privacy-v2.1/">Privacy addendum v2.1</a>, which names Stripe and SendGrid as processors and supplements Privacy v2.</p>
-      <p><b>Moved document.</b> Published at <a href="https://runeditrun.com/privacy">runeditrun.com/privacy</a> and fetched on 1 December 2026. The text below is carried over unchanged, with its own dates.</p>
+      <p><b>Moved document.</b> Published at <a href="https://runeditrun.com/privacy">runeditrun.com/privacy</a> and fetched on 1 December 2026. Sections 04, 06 and 08 were corrected on 23 December 2026. The rest is carried over unchanged.</p>
     </div>
   </header>
   <div class="legal-layout section is-ruled">
@@ -88,7 +88,8 @@
       <section id="cookies">
         <h2 class="h2"><span class="small num">04</span>Cookies, fonts and external links</h2>
         <div class="prose">
-          <p>The public marketing site does not set cookies or include advertising or analytics trackers. It loads typefaces from Google Fonts, so your browser makes requests to Google that disclose technical information, including your IP address. See <a href="https://developers.google.com/fonts/faq/privacy">Google’s explanation of Google Fonts privacy</a>.</p>
+          <p>We count visits to justevery.com ourselves: page views, a short list of events such as a click through to a tool’s code, and errors in our own scripts. Each page view gets a random number that is used for that view only. We store the page, the campaign named in the link you followed, the time, and whether you used a phone, a tablet or a computer. We store no IP address with it.</p>
+          <p>The homepage sets one cookie, <code>je_arm</code>, for 90 days. It holds only which version of the homepage you were shown. If you follow an ad or campaign link and then join the waitlist, we keep that link’s campaign and click details with your sign-up. The site has no third-party analytics or advertising scripts, and it serves its own typefaces.</p>
           <p>A management sign-in uses session cookies and authentication records. GitHub, Cloudflare and other services you connect or visit have their own privacy practices and may use their own cookies. This public-site statement does not describe cookies used by independently operated applications deployed from our code.</p>
         </div>
       </section>
@@ -102,8 +103,19 @@
       <section id="providers">
         <h2 class="h2"><span class="small num">06</span>Providers and disclosure</h2>
         <div class="prose">
-          <p>The website and management infrastructure use Cloudflare. Management connects to GitHub for identity, repositories and build workflows, and to Cloudflare for authorised cloud operations. Hosted AI features use OpenAI for conversation, engineering agents and, where enabled, image generation and voice. When video generation is enabled, we send the video prompt to fal.ai to generate the requested video using its Veo model service. The context needed to perform the requested work is sent to those services; it may contain personal information you or your application include.</p>
-          <p>If you use a local agent, its selected provider also processes the context supplied to that agent under your provider arrangement. Provider processing and retention depend on the feature, account and applicable terms. We do not promise that content stays on your device or make a blanket promise about every provider’s training or retention practices.</p>
+          <p>These companies process information for us:</p>
+          <ul>
+            <li><strong>Anthropic (Claude) and OpenAI (Codex):</strong> when our own agents run a company, they work through one of these, which processes what those agents read and write. That can include customers’ messages and records.</li>
+            <li><strong>Anthropic</strong> also answers the Ask button in this site’s tool directory: it receives the words you type there.</li>
+            <li><strong>OpenAI</strong> also runs our hosted AI features: conversation, engineering agents and, where enabled, image generation and voice.</li>
+            <li><strong>Cloudflare</strong> runs our website and our management service, and holds its database and files. We also work in the Cloudflare account you connect, as you authorise.</li>
+            <li><strong>GitHub</strong> is used for sign-in, repositories and builds. It also runs our database backups and keeps encrypted copies of them.</li>
+            <li><strong>SendGrid (Twilio)</strong> delivers our mail: sign-in links, notices, and mail that tools send through us.</li>
+            <li><strong>Stripe</strong> handles payments, if you pay.</li>
+            <li><strong>fal.ai</strong> receives the video prompt when video generation is enabled, to make the requested video with its Veo model service.</li>
+          </ul>
+          <p>We send each of them what the work needs. That may contain personal information you or your application include.</p>
+          <p>If you use your own agent, such as Claude Code or Codex, its provider processes what that agent reads and writes, under your agreement with that provider. Provider processing and retention depend on the feature, account and applicable terms. We do not promise that content stays on your device or make a blanket promise about every provider’s training or retention practices.</p>
           <p>We may disclose information to people and providers supporting the authorised service, professional advisers, parties involved in a business transfer subject to appropriate protections, or authorities where required or permitted by law. We may also disclose information with your consent or at your direction.</p>
         </div>
       </section>
@@ -121,7 +133,7 @@
           <p>We retain information for the time needed to provide and support the service, maintain useful change and release evidence, address security issues, and meet legal or business record obligations. Retention varies by record type and provider. We do not currently promise a fixed automatic deletion period for all management content.</p>
           <p>We delete a request-access lead 12 months after its last activity.</p>
           <p>Temporary preview environments have separate cleanup arrangements. The current preview system schedules cleanup after 24 hours; replacement previews and provider or access failures can affect the timing. Preview resources, their data and associated preview artifacts may be deleted. They are not production storage: keep an independent copy of anything you need. Preview access links expire separately and should be kept confidential. Expiry of a link does not mean every stored copy has been deleted.</p>
-          <p>Disconnecting a provider disables its use by management. If revocation cannot be confirmed, encrypted credentials may remain for a subsequent revocation attempt. Disconnecting does not automatically erase historical conversations, source artifacts or release records. You may also revoke access in the provider’s settings and contact us about deletion. Copies held in your own repositories, cloud accounts or exports remain under your control; Standalone and Assisted resources remain in the customer accounts that own them, unless an Assisted owner explicitly chooses to remove the recorded Cloudflare resources and their data when leaving. Leaving Managed takes the app offline at once and deletes its running resources, including queues and Durable Object storage; unfinished removal continues in the background. We keep its databases, files and key-value data for 30 days after hosting ends, then delete them automatically. The general data download includes databases and files, but not key-value data or Durable Object storage. Source is archived read-only and remains downloadable for 30 days; its repository becomes eligible for automatic deletion 30 days after that window ends. Failed cleanup is retried. Download your app, source and required data exports before leaving; copies you have downloaded remain under your control. See <a href="../terms/#ending">Cancellation and leaving</a>.</p>
+          <p>Disconnecting a provider disables its use by management. An agent’s access to GitHub repositories you approved is separate: to end it, press Stop, or uninstall our app in GitHub. If revocation cannot be confirmed, encrypted credentials may remain for a subsequent revocation attempt. Disconnecting does not automatically erase historical conversations, source artifacts or release records. You may also revoke access in the provider’s settings and contact us about deletion. Copies held in your own repositories, cloud accounts or exports remain under your control; Standalone and Assisted resources remain in the customer accounts that own them, unless an Assisted owner explicitly chooses to remove the recorded Cloudflare resources and their data when leaving. Leaving Managed takes the app offline at once and deletes its running resources, including queues and Durable Object storage; unfinished removal continues in the background. We keep its databases, files and key-value data for 30 days after hosting ends, then delete them automatically. The general data download includes databases and files, but not key-value data or Durable Object storage. Source is archived read-only and remains downloadable for 30 days; its repository becomes eligible for automatic deletion 30 days after that window ends. Failed cleanup is retried. Download your app, source and required data exports before leaving; copies you have downloaded remain under your control. See <a href="../terms/#ending">Cancellation and leaving</a>.</p>
         </div>
       </section>
       <section id="rights">
