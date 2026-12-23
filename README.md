@@ -154,6 +154,13 @@ npm test                  # the API through the Worker, and the old addresses
 npm run build:cloudflare
 ```
 
+## Comparison pages
+
+`/compare/` and `/compare/<slug>/` are written by the build (`scripts/site/compare.mjs`) from
+`scripts/site/compare-data.mjs`, not by the harness site project, so a sync keeps them. The data file says when
+the other providers' prices were read: change prices and that date together. The same script writes `/llms.txt`.
+The `public/<32 hex characters>.txt` file is the site's IndexNow key, which is public by design.
+
 ## Keeping the site current
 
 A seed sync (`npm run seeds:sync -- --apply`, then `npm run listings`) updates

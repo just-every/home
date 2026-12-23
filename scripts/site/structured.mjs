@@ -22,6 +22,7 @@ const HUBS = {
   'how-it-works': { name: 'How it works', path: 'how-it-works/' },
   tools: { name: 'Tools', path: 'tools/' },
   keys: { name: 'Keys and data', path: 'keys/' },
+  compare: { name: 'Compare', path: 'compare/' },
 };
 
 const home = { name: 'JustEvery', path: '' };
