@@ -1,0 +1,111 @@
+// Tools the site lists as coming soon that already have a public release: anyone can run them on their own
+// computer with one command, though they are not in the plans yet. Their pages, directory cards and the lists of
+// coming tools say so. Made here and not in site/, so a site:sync keeps it. Moving a tool to the released ones is a
+// separate decision (src/data/upcoming.ts); it then leaves this list, or the build stops. Auth stays out by the
+// owner's intent, and Crank because its new installations are on hold.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { DIST } from './paths.mjs';
+
+export const RUN_NOW = [
+  'blotter', 'evidence', 'inkwell', 'mallet', 'pane', 'placemat',
+  'platter', 'plinth', 'satchel', 'stall', 'strap', 'vane',
+];
+
+const SOON = '<span class="tag-soon">Coming soon</span>';
+const NOW = '<span class="tag">Run it yourself</span>';
+const NUMBERS = { 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen' };
+
+/** Edits a file of dist/ with [what to find, what to put there, how often it is there]; throws when it is not. */
+function edit(file, changes) {
+  const path = join(DIST, file);
+  let html = readFileSync(path, 'utf8');
+  for (const [from, to, times = 1] of changes) {
+    const found = html.split(from).length - 1;
+    if (found !== times) throw new Error(`${file}: expected ${times} of "${from}", found ${found}`);
+    html = html.replaceAll(from, () => to);
+  }
+  writeFileSync(path, html);
+}
+
+const runSection = name => `<section class="section" id="run" aria-labelledby="run-h">
+    <div class="section-head">
+      <h2 class="h2" id="run-h">Run ${name} yourself</h2>
+      <p class="lede">The first release is out, free and open source under the MIT licence.</p>
+    </div>
+    <div class="card">
+      <p>One command clones ${name}, installs it and starts it on your computer with you as the owner. You need Node.js 22 and Git, on macOS, Linux or Windows with WSL2.</p>
+      <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-SLUG</code><button type="button" data-copy>Copy</button></div>
+    </div>
+  </section>
+
+  `;
+
+function toolPage({ slug, name }) {
+  const file = `${slug}/index.html`;
+  const html = readFileSync(join(DIST, file), 'utf8');
+  const ask = `<a class="btn btn-say" href="../tools/suggest/?q=${name}">Ask for it</a>`;
+  const [, olds] = html.match(new RegExp(`<p class="lede">${name} is coming to replace ([^<]+?)\\. Your agents will run it`)) ?? [];
+  if (!olds) throw new Error(`${file}: no line on what ${name} replaces`);
+  edit(file, [
+    [SOON, NOW, 2],
+    [
+      `<p class="lede">Try the demo today. Ask for it, and we'll tell you when it's out.</p>`,
+      `<p class="lede">Run it on your own computer today, free, with one command. It is not in our plans yet: ask for it if you want agents to run it for you.</p>`,
+    ],
+    [ask, `<a class="btn btn-say" href="#run">Run it yourself</a><a class="btn" href="../tools/suggest/?q=${name}">Ask for it</a>`],
+    [
+      `${name} is coming to replace ${olds}. Your agents will run it in your own Cloudflare account, and every line of it is yours to change.`,
+      `${name} is an open-source alternative to ${olds}. It runs in your own Cloudflare account, and every line of it is yours to change.`,
+    ],
+    ['<section class="section" aria-labelledby="more-h">', `${runSection(name).replace('SLUG', slug)}<section class="section" aria-labelledby="more-h">`],
+  ]);
+  const path = join(DIST, file);
+  const next = readFileSync(path, 'utf8');
+  const described = next.replace(/(<meta name="description" content="[^"]*) Ask for it\.">/, '$1 Run it yourself with one command.">');
+  if (described === next) throw new Error(`${file}: its description no longer ends with "Ask for it."`);
+  writeFileSync(path, described);
+}
+
+/** Says on every page that lists them that these tools can be run today. */
+export function markRunNow(tools) {
+  const upcoming = tools.filter(tool => !tool.released);
+  const now = upcoming.filter(tool => RUN_NOW.includes(tool.slug));
+  if (now.length !== RUN_NOW.length) {
+    throw new Error('run-now.mjs lists a tool that is released or gone from the site: take it out of RUN_NOW');
+  }
+  now.forEach(toolPage);
+  const count = NUMBERS[now.length];
+  const all = NUMBERS[upcoming.length];
+  if (!count || !all) throw new Error('run-now.mjs: write the new number of tools in words');
+
+  const directory = join(DIST, 'tools/index.html');
+  let html = readFileSync(directory, 'utf8');
+  for (const { slug } of now) {
+    const start = html.indexOf(`<li class="tool-card is-soon" data-slug="${slug}"`);
+    const tag = html.indexOf(SOON, start);
+    if (start < 0 || tag < 0 || tag > html.indexOf('</li>', start)) throw new Error(`tools/index.html: no coming-soon card of ${slug}`);
+    html = html.slice(0, tag) + NOW + html.slice(tag + SOON.length);
+  }
+  writeFileSync(directory, html);
+  edit('tools/index.html', [
+    [
+      `${all.toLowerCase()} more are coming soon.<!-- /build:counts -->`,
+      `${all.toLowerCase()} more are coming soon. ${count} of those already run on your own computer with one command.<!-- /build:counts -->`,
+    ],
+  ]);
+  edit('tools/suggest/index.html', [
+    [
+      `${all} more tools are on the way, and each has a demo you can try today. Ask for the one you want first.`,
+      `${all} more tools are on the way, and each has a demo you can try today. ${count} already run on your own computer: the command is on the tool's page. Ask for the one you want in our plans first.`,
+    ],
+  ]);
+  edit('register/index.html', [
+    [
+      `${all} more tools on the way. Each has its own page, where you can ask for it.`,
+      `${all} more tools on the way. ${count} can already be run on your own computer: each has its own page, with the command.`,
+    ],
+  ]);
+  return now.length;
+}

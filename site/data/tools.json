@@ -2993,7 +2993,7 @@
   "order": 29,
   "released": true,
   "version": "v0.2.8",
-  "oneLine": "Bank and card feeds, receipts, invoices and a monthly close for US small businesses.",
+  "oneLine": "Invoices, receipts, bank reconciliation and a monthly close, in your business's own currency.",
   "fn": "bookkeeping",
   "area": "finance",
   "category": "Finance",
@@ -3048,7 +3048,7 @@
     "text": "Work through the month-end checklist, lock the period and hand over a package with the reports, ledger and reconciliation records."
    }
   ],
-  "suits": "Pantry suits a US service business with one legal entity, a bookkeeper and an outside accountant. It’s a fit when bank downloads, receipts and invoice records are spread across systems and your team has to pull them together at every close.",
+  "suits": "Pantry suits a service business with one legal entity, a bookkeeper and an outside accountant. US businesses get US tax forms and state sales tax; a business elsewhere keeps its books in its own currency and sets its own VAT or GST rates. Pantry files no tax returns. It’s a fit when bank downloads, receipts and invoice records are spread across systems and your team has to pull them together at every close.",
   "agents": "JustEvery agents set up Pantry in your Cloudflare account and help bring in opening balances and connect the bank feeds you authorize. During the month they propose matches and journal entries that cite source records, then prepare the close packet. Proposed entries come to you or your bookkeeper with the records you need to approve them, and you decide who can lock the month.",
   "command": "npx -y @runeditrun/rer dev just-every/run-pantry",
   "screens": [

@@ -697,7 +697,7 @@ export const seeds: Seed[] = [
     area: 'finance',
     replaces: ['QuickBooks Online', 'Xero', 'FreshBooks'],
     primaryReplace: 'QuickBooks Online',
-    line: 'Bank and card feeds, receipts, invoices and a monthly close for US small businesses.',
+    line: "Invoices, receipts, bank reconciliation and a monthly close, in your business's own currency.",
     headline: null,
     repo: 'https://github.com/just-every/run-pantry',
     homepage: 'https://run-pantry.com',
