@@ -17,6 +17,7 @@ import { assemble } from './assemble.mjs';
 import { optimiseAssets } from './assets.mjs';
 import { checkReferences } from './check.mjs';
 import { linkComparisons, writeComparisons, writeLlms } from './compare.mjs';
+import { captionFilms } from './films.mjs';
 import { decoratePages, localiseFiles } from './head.mjs';
 import { writeHeaders } from './headers.mjs';
 import { applyListings, readListings, readSiteTools } from './listings.mjs';
@@ -34,10 +35,11 @@ const stubs = new Set(
 removeStubs(stubs);
 const pages = allPages.filter(page => !stubs.has(page));
 const compareLinks = linkComparisons(pages);
+const films = captionFilms(pages, readSiteTools());
 const arms = checkArms(pages);
 const localised = localiseFiles(filesUnder(DIST));
 const optimised = await optimiseAssets();
-decoratePages(pages, readSiteTools(), readListings());
+decoratePages(pages, readSiteTools(), readListings(), films);
 const headTags = checkArmHeads(readArms());
 writeNotFound();
 writeLlms(pages, readSiteTools());
@@ -59,6 +61,7 @@ console.log(
     `A/B test: ${arms.assigned} arms assigned (src/ab/arms.json), ${arms.marked} with section marks (src/ab/sections.json), every head control's (${headTags} tags)`,
     `pages: ${pages.length} (${stubs.size} moved-page stubs left out), 404.html, llms.txt`,
     `comparisons: ${comparisons} pages, linked from ${compareLinks} footers`,
+    `films: ${films.length} tool pages, reached from the READMEs' /#vol-<slug>`,
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
