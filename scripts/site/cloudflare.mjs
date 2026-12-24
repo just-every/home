@@ -104,7 +104,7 @@ ${rows}
       <div class="feature"><h3 class="h3">Where the free plan can be enough</h3><p>Lamp’s guide says the free plan has everything it uses. Vane’s says the free plan suits a trial or a small site. Uptime checking twelve addresses every minute uses about 8,640 of the 10,000 queue operations the free plan allows in a day.</p></div>
       <div class="feature"><h3 class="h3">Where to expect US$5 a month</h3><p>Workers Paid starts at US$5 a month for your whole account, not for each tool. Pencil’s guide asks for it, and so does moving your old tickets into HappyToHelp. The free allowance is shared, so running several tools can use it up.</p></div>
     </div>
-    <p class="small">Cloudflare’s <a class="link" href="https://developers.cloudflare.com/workers/platform/pricing/">Workers prices</a> and <a class="link" href="https://developers.cloudflare.com/queues/platform/pricing/">Queues prices</a> were read on ${READ}. They change, so check before you decide. Email goes through a provider you choose.</p>
+    <p class="small" style="margin-top:var(--s5)">Cloudflare’s <a class="link" href="https://developers.cloudflare.com/workers/platform/pricing/">Workers prices</a> and <a class="link" href="https://developers.cloudflare.com/queues/platform/pricing/">Queues prices</a> were read on ${READ}. They change, so check before you decide. Email goes through a provider you choose.</p>
   </section>
 
   <section class="section" aria-labelledby="agents-h">
