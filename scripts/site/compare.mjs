@@ -16,11 +16,11 @@ const FORM = 'https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/p
 
 const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
-const esc = text =>
+export const esc = text =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = items => `<ul class="bullets">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 
-function shell({ depth, title, description, main }) {
+export function shell({ depth, title, description, main }) {
   const page = readFileSync(join(DIST, SHELL_PAGE), 'utf8');
   const up = '../'.repeat(depth);
   const place = html =>

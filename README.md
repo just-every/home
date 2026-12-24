@@ -161,6 +161,12 @@ npm run build:cloudflare
 the other providers' prices were read: change prices and that date together. The same script writes `/llms.txt`.
 The `public/<32 hex characters>.txt` file is the site's IndexNow key, which is public by design.
 
+## The Cloudflare Workers page
+
+`/cloudflare-workers/` and the "You can self-host" line on each tool's page are written by `scripts/site/cloudflare.mjs`.
+Its list of Cloudflare services comes from each repository's own wrangler file. The build stops when a tool anyone can
+run is missing from it.
+
 ## Tools to run yourself before they are in the plans
 
 `scripts/site/run-now.mjs` lists the coming tools that already have a public release. The build says on their pages,
