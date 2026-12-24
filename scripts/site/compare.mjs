@@ -61,6 +61,16 @@ function previewSection(entry) {
 `;
 }
 
+/** For a tool that can also work beside the old service, without a move. */
+function keepSection(entry) {
+  return `  <section class="section" aria-labelledby="keep-h">
+    <div class="section-head"><h2 class="h2" id="keep-h">Or keep ${esc(entry.rival)}</h2><p class="lede">${esc(entry.keep)}</p></div>
+    <p class="small">${esc(entry.keepLimit)}</p>
+  </section>
+
+`;
+}
+
 function comparisonPage(entry, tool) {
   const { rival } = entry;
   const { name } = tool;
@@ -98,7 +108,7 @@ ${rows}
     </div>
   </section>
 
-${entry.preview ? previewSection(entry) : ''}  <section class="section" aria-labelledby="move-h">
+${entry.preview ? previewSection(entry) : ''}${entry.keep ? keepSection(entry) : ''}  <section class="section" aria-labelledby="move-h">
     <div class="section-head"><h2 class="h2" id="move-h">Moving from ${esc(rival)}</h2><p class="lede">${esc(entry.proof)}</p></div>
     <div class="cols-2 is-ruled">
       <div class="feature"><h3 class="h3">What comes across</h3><p>${esc(entry.moves)}</p></div>

@@ -134,6 +134,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Get suggested replies drafted from your own articles, with the source shown',
       'Collect a thumbs up or down on resolved conversations and see reports you can export',
       'Connect with scoped API tokens, signed webhooks and Slack',
+      'Let your own agent in with a key you make: it reads tickets and leaves drafts and notes, cannot send a reply, and stops the moment you say so',
       'Bring over your help center and history from Zendesk, Help Scout, Intercom or Freshdesk while your current helpdesk keeps running',
     ],
     promises: [
@@ -190,7 +191,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Zendesk', 'Help Scout', 'Intercom', 'Freshdesk'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.4.123',
+    version: 'v0.4.125',
     contractUrl: 'https://happytohelp.com/contract',
     seoTitle: 'HappyToHelp: free, open-source alternative to Zendesk',
     seoDescription:
@@ -895,7 +896,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Doodle',
     ],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.5.26',
+    version: 'v0.5.27',
     contractUrl: 'https://run-dial.com/contract',
     seoTitle: 'Dial: free, open-source alternative to Calendly',
     seoDescription:
@@ -969,7 +970,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Canny', 'UserVoice', 'Productboard', 'Aha! Ideas', 'Featurebase'],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.2.28',
+    version: 'v0.2.29',
     contractUrl: 'https://run-penny.com/contract',
     seoTitle: 'Penny: free, open-source alternative to Canny',
     seoDescription:
@@ -1097,7 +1098,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Sentry', 'Datadog Error Tracking', 'Rollbar', 'Bugsnag'],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.7.85',
+    version: 'v0.7.86',
     contractUrl: 'https://run-spool.com/contract',
     seoTitle: 'Spool: free, open-source alternative to Sentry',
     seoDescription:
@@ -1651,7 +1652,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     runsOn:
       'Your own computer to try it; your own Cloudflare account to run it for real',
-    version: 'v0.1.14',
+    version: 'v0.1.16',
     contractUrl: 'https://run-glove.com/contract',
     seoTitle: 'Glove: free, open-source alternative to Jobber',
     seoDescription:
@@ -1967,7 +1968,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     runsOn:
       'Your own Cloudflare account; a local copy on your computer to try it',
-    version: 'v0.1.44',
+    version: 'v0.1.47',
     contractUrl: 'https://run-nectar.com/contract',
     seoTitle: 'Nectar: free, open-source alternative to Stripe Billing',
     seoDescription:
@@ -2042,7 +2043,7 @@ export const seedPageContent: SeedPageContent[] = [
     moveIn: ['QuickBooks Online', 'Xero', 'FreshBooks'],
     runsOn:
       'Your own computer to try it; your own Cloudflare account to run it for real',
-    version: 'v0.3.32',
+    version: 'v0.3.33',
     contractUrl: 'https://run-pantry.com/contract',
     seoTitle: 'Pantry: free, open-source alternative to QuickBooks Online',
     seoDescription:
@@ -2117,7 +2118,7 @@ export const seedPageContent: SeedPageContent[] = [
     moveIn: ['Cin7 Core', 'inFlow Inventory', 'Fishbowl Warehouse'],
     runsOn:
       'Your own computer to try it; deploys to an owner-configured Cloudflare target when you choose',
-    version: 'v0.1.10',
+    version: 'v0.1.11',
     contractUrl: 'https://run-pier.com/contract',
     seoTitle: 'Pier: free, open-source alternative to Cin7',
     seoDescription:
@@ -2591,7 +2592,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Velaris',
     ],
     runsOn: 'your own Cloudflare account (or on your computer to try it)',
-    version: 'v0.1.32',
+    version: 'v0.1.34',
     contractUrl: 'https://run-buoy.com/contract',
     seoTitle: 'Buoy: free, open-source alternative to Gainsight',
     seoDescription:

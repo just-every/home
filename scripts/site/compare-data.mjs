@@ -49,6 +49,9 @@ export const COMPARISONS = [
     preview:
       'Once your old tickets are in, your agent writes the answer it would have given to customers’ messages from up to the last 90 days, without seeing what your people wrote. You then read both side by side, wrong answers first. No customer hears anything.',
     previewLimit: 'Your agent judges its own answers, so read the wrong ones and the ones about money yourself.',
+    keep: 'You do not have to move. HappyToHelp can also work beside the Zendesk you have: your agent sees who has waited longest, looks up how you answered the same question before, and leaves its answer on the ticket as a private note. Your team sends it, changes it or throws it away in Zendesk. Customers notice no change.',
+    keepLimit:
+      'New in version 0.4.125. It has been tried on a made-up Zendesk, not yet on a real account, and it needs a Run Edit Run Business, which is by invitation for now.',
     sources: [['Zendesk pricing', 'https://www.zendesk.com/pricing/']],
   },
   {
