@@ -26,6 +26,7 @@ import { writeNotFound } from './not-found.mjs';
 import { DIST, filesUnder, pagePaths, readArms } from './paths.mjs';
 import { isStub, removeStubs, writeRoutes } from './routes.mjs';
 import { markRunNow } from './run-now.mjs';
+import { offerToday } from './today.mjs';
 
 const copied = assemble();
 const fresh = applyListings();
@@ -41,6 +42,7 @@ const pages = allPages.filter(page => !stubs.has(page));
 const compareLinks = linkComparisons(pages);
 const workersLinks = linkWorkers(pages);
 const films = captionFilms(pages, readSiteTools());
+const today = offerToday(pages, readSiteTools());
 const arms = checkArms(pages);
 const localised = localiseFiles(filesUnder(DIST));
 const optimised = await optimiseAssets();
@@ -70,6 +72,7 @@ console.log(
     `films: ${films.length} tool pages, reached from the READMEs' /#vol-<slug>`,
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
     `run it yourself: ${runNow} tools that are not in the plans yet`,
+    `run one today: said beside the waitlist on ${today} pages`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
     `_redirects: ${routes.redirects} rules; sitemap.xml: ${routes.sitemap} pages`,
