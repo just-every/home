@@ -68,6 +68,33 @@ function toolPage({ slug, name }) {
   writeFileSync(path, described);
 }
 
+/** The open-source page counts and offers every tool anyone can run, whether or not it is in the plans. */
+function openSourcePage(now, released) {
+  const file = 'open-source/index.html';
+  const html = readFileSync(join(DIST, file), 'utf8');
+  const [list, inside] = html.match(/<select id="run-tool"[^>]*>([\s\S]*?)<\/select>/) ?? [];
+  const options = inside?.match(/<option [^>]*>[^<]+<\/option>/g) ?? [];
+  if (options.length !== released) throw new Error(`${file}: expected ${released} tools to choose, found ${options.length}`);
+  const added = now.map(({ slug, name, fn, colors, markUrl }) => {
+    const mark = new URL(markUrl).pathname;
+    const does = fn[0].toUpperCase() + fn.slice(1);
+    return `<option value="${slug}" data-fn="${does}" data-accent="${colors.accent}" data-pastel="${colors.pastel}" data-mark="${mark}">${name}</option>`;
+  });
+  const nameOf = option => option.match(/>([^<]+)</)[1];
+  const all = [...options, ...added].sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en'));
+  edit(file, [
+    [list, list.replace(inside, () => all.join(''))],
+    [`<span class="numeral-n">${released}</span>`, `<span class="numeral-n">${all.length}</span>`],
+    [
+      'Open-source tools out now, every one under the MIT licence.',
+      'Open-source tools you can run today, every one under the MIT licence.',
+    ],
+  ]);
+  edit('open-source/page.js', [
+    ['`../marks/${select.value}.svg`', 'option.dataset.mark ?? `../marks/${select.value}.svg`'],
+  ]);
+}
+
 /** Says on every page that lists them that these tools can be run today. */
 export function markRunNow(tools) {
   const upcoming = tools.filter(tool => !tool.released);
@@ -76,6 +103,7 @@ export function markRunNow(tools) {
     throw new Error('run-now.mjs lists a tool that is released or gone from the site: take it out of RUN_NOW');
   }
   now.forEach(toolPage);
+  openSourcePage(now, tools.length - upcoming.length);
   const count = NUMBERS[now.length];
   const all = NUMBERS[upcoming.length];
   if (!count || !all) throw new Error('run-now.mjs: write the new number of tools in words');
