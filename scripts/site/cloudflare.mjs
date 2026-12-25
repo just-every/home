@@ -85,7 +85,7 @@ function page(tools) {
   <section class="section" aria-labelledby="run-h">
     <div class="section-head"><h2 class="h2" id="run-h">Try one on your computer first</h2><p class="lede">One command clones a tool, installs it and starts it with you as the owner. It needs Node.js 22 and Git, and no Cloudflare account.</p></div>
     <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-uptime</code><button type="button" data-copy>Copy</button></div>
-    <p class="small" style="margin-top:var(--s4)">Put another tool’s name after <code>run-</code>. To put it on your own account, follow the deploy guide in that tool’s repository.</p>
+    <p class="small" style="margin-top:var(--s4)">Put another tool’s name after <code>run-</code>. To put it on your own account, follow the deploy guide in that tool’s repository. Run Edit Run, which makes the command, <a class="link" href="https://runeditrun.com/projects/">lists each tool’s requirements and current release</a>, for example <a class="link" href="https://runeditrun.com/projects/lamp">Lamp</a>, <a class="link" href="https://runeditrun.com/projects/uptime">Uptime</a> and <a class="link" href="https://runeditrun.com/projects/happytohelp">HappyToHelp</a>.</p>
   </section>
 
   <section class="section" id="tools" aria-labelledby="tools-h">
@@ -102,7 +102,7 @@ ${rows}
     <div class="section-head"><h2 class="h2" id="plan-h">Free plan or paid?</h2><p class="lede">The software costs nothing. Cloudflare bills you for running it, and its free plan now includes D1, R2, Queues and Durable Objects within limits.</p></div>
     <div class="cols-2 is-ruled">
       <div class="feature"><h3 class="h3">Where the free plan can be enough</h3><p>Lamp’s guide says the free plan has everything it uses. Vane’s says the free plan suits a trial or a small site. Uptime checking twelve addresses every minute uses about 8,640 of the 10,000 queue operations the free plan allows in a day.</p></div>
-      <div class="feature"><h3 class="h3">Where to expect US$5 a month</h3><p>Workers Paid starts at US$5 a month for your whole account, not for each tool. Pencil’s guide asks for it, and so does moving your old tickets into HappyToHelp. The free allowance is shared, so running several tools can use it up.</p></div>
+      <div class="feature"><h3 class="h3">Where to expect US$5 a month</h3><p>Workers Paid starts at US$5 a month for your whole account, not for each tool. The guides of HappyToHelp, Dial and Pencil ask for it. The free allowance is shared, so running several tools can use it up.</p></div>
     </div>
     <p class="small" style="margin-top:var(--s5)">Cloudflare’s <a class="link" href="https://developers.cloudflare.com/workers/platform/pricing/">Workers prices</a> and <a class="link" href="https://developers.cloudflare.com/queues/platform/pricing/">Queues prices</a> were read on ${READ}. They change, so check before you decide. Email goes through a provider you choose.</p>
   </section>

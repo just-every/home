@@ -24,6 +24,7 @@ import { writeHeaders } from './headers.mjs';
 import { applyListings, readListings, readSiteTools } from './listings.mjs';
 import { writeNotFound } from './not-found.mjs';
 import { DIST, filesUnder, pagePaths, readArms } from './paths.mjs';
+import { sayPlainly } from './plain.mjs';
 import { isStub, removeStubs, writeRoutes } from './routes.mjs';
 import { markRunNow } from './run-now.mjs';
 import { offerToday } from './today.mjs';
@@ -31,6 +32,7 @@ import { offerToday } from './today.mjs';
 const copied = assemble();
 const fresh = applyListings();
 const runNow = markRunNow(readSiteTools());
+const plain = sayPlainly();
 const comparisons = writeComparisons(readSiteTools());
 const onWorkers = writeWorkers(readSiteTools());
 const allPages = pagePaths(filesUnder(DIST));
@@ -72,6 +74,7 @@ console.log(
     `films: ${films.length} tool pages, reached from the READMEs' /#vol-<slug>`,
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
     `run it yourself: ${runNow} tools that are not in the plans yet`,
+    `what it is, said first: on ${plain} tool pages`,
     `run one today: said beside the waitlist on ${today} pages`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
