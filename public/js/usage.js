@@ -1,6 +1,7 @@
 // The site's first-party usage log (POST /api/events; report: npm run usage).
 // One record per page view, one per click that leaves for a tool (its code on
-// GitHub, its demo or site), one per copied command and one per error in the
+// GitHub, its demo or site), one per click to the plan request form, one per
+// copied command, one per page view that used a search box and one per error in the
 // site's own scripts (its type, file, line and column; never its message). A
 // page view is a random id minted here: no cookie, nothing else about the
 // visitor. Added to every page by scripts/site/head.mjs. Measurement never
@@ -37,6 +38,7 @@ beacon({
 
 const REPO = /^https:\/\/github\.com\/just-every\/([^/?#]+)/i;
 const RUN_SITE = /^https:\/\/(?:demo\.)?(run-[a-z]+|happytohelp)\.com\//i;
+const PLAN_REQUEST = /^https:\/\/pencil-[a-z0-9.-]+\/f\/plan-request(?:[?#]|$)/i;
 const tool = () => document.body.dataset.tool;
 
 document.addEventListener('click', e => {
@@ -46,8 +48,17 @@ document.addEventListener('click', e => {
     if (repo) return event('github_click', repo);
     const site = RUN_SITE.exec(link.href)?.[1];
     if (site) return event('run_site_click', site.replace(/^run-/, ''));
+    if (PLAN_REQUEST.test(link.href)) return event('plan_request_click');
   }
   if (e.target.closest?.('[data-copy]')) event('command_copied', tool());
+});
+
+// That a search box was used, once a page view; never what was typed.
+let searched = false;
+document.addEventListener('input', e => {
+  if (searched || !e.target.matches?.('input[type="search"]')) return;
+  searched = true;
+  event('search');
 });
 
 

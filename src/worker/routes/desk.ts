@@ -3,7 +3,7 @@ import { errorResponse, json } from '@/server/http';
 
 /**
  * GET /api/desk/usage ?at=<ms>, signed by the company's manager
- * (src/server/desk/service.ts) -> 200 { days, paths, sources, events }: the
+ * (src/server/desk/service.ts) -> 200 { days, paths, pages, sources, events }: the
  * usage log as counts. Anyone else gets 401 and nothing is read.
  */
 export function deskUsage(publicKey?: string) {

@@ -56,29 +56,35 @@ const COUNTS = {
     ${VIEWS} GROUP BY day, device ORDER BY day, device`,
   paths: `SELECT path, COUNT(*) AS views ${VIEWS}
     GROUP BY path ORDER BY views DESC, path LIMIT 100`,
+  // Which page was seen on which day, so that a change can be judged by the
+  // days after it.
+  pages: `SELECT substr(created_at, 1, 10) AS day, path, COUNT(*) AS views
+    ${VIEWS} GROUP BY day, path ORDER BY day DESC, views DESC, path LIMIT 3000`,
   sources: `SELECT LOWER(utm_source) AS source, COUNT(*) AS views ${VIEWS}
     AND utm_source IS NOT NULL GROUP BY source ORDER BY views DESC LIMIT 50`,
   events: `SELECT substr(created_at, 1, 10) AS day, name, detail,
+      (SELECT path FROM page_views WHERE view_id = events.view_id LIMIT 1) AS page,
       COUNT(*) AS count, MAX(created_at) AS last
     FROM events WHERE created_at >= ${SINCE}
       AND view_id NOT IN (SELECT view_id FROM page_views WHERE device = 'bot')
-    GROUP BY day, name, detail ORDER BY last DESC LIMIT 500`,
+    GROUP BY day, name, detail, page ORDER BY last DESC LIMIT 500`,
 } as const;
 
 /**
  * The usage log as counts, bots left out: page views by day, path and source,
- * and events (script errors among them) by day. No visitor's row is in it.
+ * and events (script errors among them) by day and the page they were on. No visitor's row is in it.
  */
 export async function readDeskCounts(
   env: CloudflareEnv
 ): Promise<Record<keyof typeof COUNTS, Record<string, unknown>[]>> {
   const db = requireDb(env);
-  const [days, paths, sources, events] = await db.batch<
+  const [days, paths, pages, sources, events] = await db.batch<
     Record<string, unknown>
   >(Object.values(COUNTS).map(sql => db.prepare(sql)));
   return {
     days: days.results,
     paths: paths.results,
+    pages: pages.results,
     sources: sources.results,
     events: events.results,
   };
