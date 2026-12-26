@@ -3,6 +3,9 @@
 // spoke of agents first, and none said "Cloudflare". Three only, so that they can be compared with the rest. Every line
 // here was checked against the tool's own README and guides on 25 December 2026. Made here and not in site/, so a
 // site:sync keeps it; the headline and the line under it stay as they are.
+// `first` stands under the start command: what to do on the first screen to see the tool do its job once. Each was walked
+// from the command to that result on 26 December 2026 (Uptime 0.5.100, Lamp 1.11.120, HappyToHelp 0.4.141). Walk it again
+// before changing a line, or when a release changes the first screens.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -15,6 +18,8 @@ const PLAIN = {
       'Shared inbox, email, website chat and help center in your own Cloudflare account (Workers, D1, R2). Works with or without AI. MIT licence. A Zendesk and Intercom alternative.',
     words:
       'A shared inbox, website chat and help center for a small team, in your own Cloudflare account. There is no price per seat: you pay Cloudflare, from US$5 a month, and the email provider you choose. It works with people alone. If you want, your own Codex or Claude can draft replies and look into the bug behind a ticket.',
+    first:
+      'The first start takes two to three minutes. Open the sign-in link it prints, choose See everything in Setup, then Open test chat. Write a question as a customer would: it lands in your inbox, and your answer shows in the chat. You need no website, AI key or email provider for this, and no email is sent.',
   },
   lamp: {
     title: 'Lamp: self-hosted status page on Cloudflare, Statuspage alternative',
@@ -22,6 +27,8 @@ const PLAIN = {
       'Open source status page you run in your own Cloudflare account: incidents, maintenance, uptime history and email subscribers. MIT licence. An alternative to Atlassian Statuspage and Instatus.',
     words:
       'An open source status page in your own Cloudflare account, apart from your own servers. Customers subscribe by email to only the services they use. Lamp does not check your site itself: connect <a class="link" href="../uptime/">Uptime</a> or the checker you have. You pay Cloudflare, and an email provider if you send updates by email.',
+    first:
+      'The first start takes about two minutes. Open the sign-in link it prints and give your website’s address: Lamp makes a status page with your name and colour. Then add a service under Components and publish a test incident, choosing that service and its state, to see what customers would read. No email is sent.',
   },
   uptime: {
     title: 'Uptime: self-hosted uptime monitoring on Cloudflare Workers',
@@ -29,6 +36,8 @@ const PLAIN = {
       'Open source uptime monitoring in your own Cloudflare account. Checks websites, APIs and scheduled jobs; alerts by email, Slack or webhook once a failure is confirmed. MIT licence.',
     words:
       'Open source uptime monitoring that runs on Cloudflare Workers in your own account. It checks websites, APIs and scheduled jobs, up to once a minute, and alerts by email, Slack or webhook. It has no public status page: <a class="link" href="../lamp/">Lamp</a> is for that. You pay Cloudflare and your email provider.',
+    first:
+      'The first start takes about two minutes. Open the sign-in link it prints, type your website’s address and press Check. Uptime proposes a few checks; start them, and the first results show within a minute or so. Checks run only while your computer is on, until you put Uptime in your Cloudflare account.',
   },
 };
 
@@ -38,7 +47,7 @@ export function sayPlainly() {
     if (html.match(new RegExp(spot.source, 'g'))?.length !== 1) throw new Error(`${slug}/index.html: not one ${spot}`);
     return html.replace(spot, put);
   };
-  for (const [slug, { title, description, words }] of Object.entries(PLAIN)) {
+  for (const [slug, { title, description, words, first }] of Object.entries(PLAIN)) {
     const path = join(DIST, slug, 'index.html');
     let html = readFileSync(path, 'utf8');
     html = one(html, slug, /<title>[^<]*<\/title>/, () => `<title>${title} | JustEvery</title>`);
@@ -48,6 +57,12 @@ export function sayPlainly() {
       slug,
       /(<h1 class="h1">[^<]*<\/h1>\s*<p class="lede">[^<]*<\/p>)/,
       whole => `${whole}\n      <p class="measure" style="margin-top:var(--s4)">${words}</p>`
+    );
+    html = one(
+      html,
+      slug,
+      /(<div class="cmd"><code>npx -y @runeditrun\/rer dev just-every\/run-[a-z]+<\/code><button type="button" data-copy>Copy<\/button><\/div>)/,
+      whole => `${whole}\n        <p>${first}</p>`
     );
     writeFileSync(path, html);
   }
