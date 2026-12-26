@@ -1,5 +1,5 @@
 import { isUsageEvent, isViewId } from '@/lib/usage';
-import type { UsageEventName } from '@/lib/usage';
+import type { FormEventName, UsageEventName } from '@/lib/usage';
 
 import { isAutomated } from '../agents';
 import { requireDb } from '../env';
@@ -118,4 +118,22 @@ export async function storeBeacon(
     .prepare('INSERT INTO events (view_id, name, detail) VALUES (?1, ?2, ?3)')
     .bind(beacon.viewId, beacon.name, beacon.detail)
     .run();
+}
+
+/**
+ * Counts a saved form after the answer, never failing it. The row holds a
+ * fresh random id, the name and the time: no page view and nothing typed.
+ */
+export function countForm(
+  env: CloudflareEnv,
+  ctx: ExecutionContext,
+  name: FormEventName
+): void {
+  ctx.waitUntil(
+    requireDb(env)
+      .prepare('INSERT INTO events (view_id, name) VALUES (?1, ?2)')
+      .bind(crypto.randomUUID(), name)
+      .run()
+      .catch(error => console.error(`${name} not counted`, error))
+  );
 }

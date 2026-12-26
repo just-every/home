@@ -17,14 +17,22 @@ export const USAGE_EVENTS = [
   'github_click',
   'run_site_click',
   'command_copied',
-  'suggestion_sent',
-  'contact_sent',
   'hero_pick',
   'hero_cta',
   'script_error',
 ] as const;
 
 export type UsageEventName = (typeof USAGE_EVENTS)[number];
+
+/**
+ * Counted by the Worker itself when a form's row is saved, so a page cannot
+ * send them: a message, a suggestion and a new address on the waitlist. Only
+ * that it happened, never what was typed or who typed it.
+ */
+export type FormEventName =
+  | 'contact_sent'
+  | 'suggestion_sent'
+  | 'waitlist_joined';
 
 export function isUsageEvent(value: unknown): value is UsageEventName {
   return (USAGE_EVENTS as readonly unknown[]).includes(value);

@@ -10,7 +10,7 @@ import { after, before, beforeEach, test } from 'node:test';
 
 import worker from '../src/worker/index';
 
-import { startPlatform, type Platform } from './platform';
+import { collectingContext, startPlatform, type Platform } from './platform';
 
 let proxy: Platform;
 let env: CloudflareEnv;
@@ -312,6 +312,8 @@ test('events: stores page views and events without an IP; refuses unknown beacon
 
   assert.equal((await beacon({ ...click, view_id: 'nope' })).status, 400);
   assert.equal((await beacon({ ...click, name: 'scrolled' })).status, 400);
+  // A page cannot claim that a form was sent.
+  assert.equal((await beacon({ ...click, name: 'contact_sent' })).status, 400);
   assert.equal((await beacon({ ...pageView, path: undefined })).status, 400);
   assert.equal((await beacon({ ...click, kind: 'exposure' })).status, 400);
 
@@ -328,9 +330,39 @@ test('events: stores page views and events without an IP; refuses unknown beacon
     },
   ]);
   const stored = await proxy.env.DB.prepare(
-    'SELECT view_id, name, detail FROM events'
-  ).all();
+    'SELECT view_id, name, detail FROM events WHERE view_id = ?1'
+  )
+    .bind(view)
+    .all();
   assert.deepEqual(stored.results, [
     { view_id: view, name: 'hero_cta', detail: 'uptime' },
+  ]);
+});
+
+test('forms: a saved form counts once, with nothing that was typed; a refused or repeated one does not', async () => {
+  useEnv({});
+  const { ctx, settled } = collectingContext();
+  const send = async (path: string, body: object) => {
+    const request = post(path, body, '198.51.100.40');
+    const { status } = await worker.fetch(request, env, ctx);
+    await settled();
+    return status;
+  };
+  await proxy.env.DB.prepare('DELETE FROM events').run();
+
+  const email = 'forms@example.com';
+  assert.equal(await send('/api/contact', { email, message: 'Hello' }), 201);
+  assert.equal(await send('/api/contact', { email }), 400);
+  assert.equal(await send('/api/suggest', { product: 'Payroll' }), 201);
+  assert.equal(await send('/api/waitlist', { email }), 201);
+  assert.equal(await send('/api/waitlist', { email }), 200);
+
+  const { results } = await proxy.env.DB.prepare(
+    'SELECT name, detail FROM events ORDER BY name'
+  ).all();
+  assert.deepEqual(results, [
+    { name: 'contact_sent', detail: null },
+    { name: 'suggestion_sent', detail: null },
+    { name: 'waitlist_joined', detail: null },
   ]);
 });
