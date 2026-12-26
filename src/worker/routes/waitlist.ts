@@ -8,6 +8,7 @@ import {
   json,
   readJsonObject,
 } from '@/server/http';
+import { countForm } from '@/server/usage/service';
 import { joinWaitlist } from '@/server/waitlist/service';
 
 /**
@@ -33,6 +34,7 @@ export async function waitlist(
       arm,
       forced,
     });
+    if (!joined.returning) countForm(env, ctx, 'waitlist_joined');
     if (arm && !joined.returning) {
       countLater(ctx, 'sign-up', () =>
         count(requireDb(env), arm, forced ? 'forced_signup' : 'signup')
