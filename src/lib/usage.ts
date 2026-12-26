@@ -7,7 +7,9 @@
 /**
  * The events recorded. Two belong to the hero: `hero_pick` is a pick in its
  * rented-tool picker and `hero_cta` a click on its "Switch to <Seed>" button
- * or one of its seed rows. `script_error` is an error in one of the site's own
+ * or one of its seed rows. `search` is a first use of a search box in a page
+ * view, never what was typed. `plan_request_click` opens the plan request form.
+ * `script_error` is an error in one of the site's own
  * scripts: its type, file, line and column, never its message.
  */
 export const USAGE_EVENTS = [
@@ -17,6 +19,7 @@ export const USAGE_EVENTS = [
   'github_click',
   'run_site_click',
   'command_copied',
+  'plan_request_click',
   'hero_pick',
   'hero_cta',
   'script_error',

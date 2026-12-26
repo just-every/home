@@ -57,6 +57,11 @@ test('desk: a signed read gets counts, bots left out, and no view id', async () 
   assert.equal(body.events.length, 1);
   assert.equal(body.events[0].detail, 'TypeError /js/ab.js:3:9');
   assert.equal(body.events[0].count, 2);
+  assert.equal(body.events[0].page, '/plans/');
+  assert.equal(body.pages.length, 1);
+  assert.match(body.pages[0].day, /^\d{4}-\d\d-\d\d$/);
+  assert.equal(body.pages[0].path, '/plans/');
+  assert.equal(body.pages[0].views, 2);
 });
 
 test('desk: refuses no signature, another key, an old time, no time and a changed address', async () => {
