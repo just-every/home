@@ -38,6 +38,8 @@
 .waitlist-done { gap: var(--s3); }
 .waitlist-done:focus { outline: none; }
 .waitlist-title { font-size: var(--fs-h3); font-weight: 650; letter-spacing: -.026em; line-height: 1.25; }
+.waitlist-done.is-dark .btn-quiet { border-color: var(--wl-help); color: var(--paper); }
+.waitlist-done.is-dark .btn-quiet:hover { border-color: var(--paper); }
 .waitlist-done p { max-width: 34rem; color: var(--wl-help); line-height: 1.55; }
 .waitlist-done .waitlist-front {
   justify-self: start; padding: .3rem .8rem; border-radius: var(--radius-pill);
