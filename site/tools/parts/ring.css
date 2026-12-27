@@ -59,6 +59,8 @@
 @media (max-width: 900px) {
   .tool-ring { justify-self: center; width: min(100%, 24rem); margin-top: var(--s4); }
 }
+/* on a phone the ring's marks are too small to choose and push the search below the first screen: the cards do the job */
+@media (max-width: 760px) { .tool-ring { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .ring-mark:hover, .ring-mark:focus-visible { transform: none; }
 }
