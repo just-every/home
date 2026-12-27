@@ -45,12 +45,20 @@ function references(file, text) {
   return [];
 }
 
+// A tool's demo lives at demo.run-<tool>.com. Until 27 Dec 2026 HappyToHelp's button led to demo.happytohelp.com,
+// another program's sign-in page, so a demo link to any other address fails the build.
+const STRAY_DEMO = /https:\/\/demo\.(?!run-[a-z]+\.com[/"'])[^"'\s<]*/g;
+
 /** Missing targets as "file -> reference", given the redirects' sources. */
 export function checkReferences(files, redirectSources) {
   const missing = [];
+  const strayDemos = [];
   for (const file of files.filter(name => /\.(html|css|js)$/.test(name))) {
     if (file.includes('/vendor/')) continue;
     const text = readFileSync(join(DIST, file), 'utf8');
+    if (file.endsWith('.html')) {
+      strayDemos.push(...[...text.matchAll(STRAY_DEMO)].map(match => `${file} -> ${match[0]}`));
+    }
     const base = new URL(`${ORIGIN}/${file}`);
     for (const ref of references(file, text)) {
       if (!ref || SKIP.test(ref) || ref.includes('${')) continue;
@@ -59,6 +67,9 @@ export function checkReferences(files, redirectSources) {
       if (redirectSources.has(url.pathname)) continue;
       if (!servedFile(url.pathname)) missing.push(`${file} -> ${ref}`);
     }
+  }
+  if (strayDemos.length) {
+    throw new Error(`Demo links that lead elsewhere:\n${strayDemos.join('\n')}`);
   }
   if (missing.length) {
     throw new Error(`Missing files (${missing.length}):\n${missing.slice(0, 40).join('\n')}`);
