@@ -50,7 +50,20 @@ document.addEventListener('click', e => {
     if (site) return event('run_site_click', site.replace(/^run-/, ''));
     if (PLAN_REQUEST.test(link.href)) return event('plan_request_click');
   }
-  if (e.target.closest?.('[data-copy]')) event('command_copied', tool());
+  // Counted once the button says "Copied": where the browser refuses, it only selects the command.
+  const button = e.target.closest?.('[data-copy]');
+  if (!button) return;
+  const seen = new MutationObserver(() => {
+    seen.disconnect();
+    if (button.textContent === 'Copied') event('command_copied', tool());
+  });
+  seen.observe(button, { childList: true });
+  setTimeout(() => seen.disconnect(), 5000);
+});
+
+// A command selected and copied by hand counts too.
+document.addEventListener('copy', () => {
+  if (getSelection()?.anchorNode?.parentElement?.closest('.cmd')) event('command_copied', tool());
 });
 
 // That a search box was used, once a page view; never what was typed.
