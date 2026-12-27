@@ -9,6 +9,7 @@ import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'no
 import { join } from 'node:path';
 
 import { DIST, PUBLIC } from './paths.mjs';
+import { SEARCH_WORDS } from './search-words.mjs';
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -124,9 +125,13 @@ function spellings(name) {
 
 /**
  * The directory's search box asks for the tool a visitor uses now, so it also
- * finds a tool by the products it brings records in from (never shown there).
+ * finds a tool by the products it brings records in from and by what people call
+ * its kind (search-words.mjs). Neither is shown there.
  */
-function applyMovesFrom(listings) {
+function applySearchWords(listings) {
+  const nameless = listings.filter(({ slug }) => !SEARCH_WORDS[slug]);
+  if (nameless.length)
+    throw new Error(`search-words.mjs has no words for ${nameless.map(l => l.slug)}`);
   const path = join(DIST, 'data/tools.js');
   const source = readFileSync(path, 'utf8');
   const found = source.match(/^export const TOOLS = (\[.*\]);$/m);
@@ -140,7 +145,11 @@ function applyMovesFrom(listings) {
   const tools = JSON.parse(found[1]).map(tool => ({
     ...tool,
     searchLine: [
-      ...new Set([tool.searchLine, ...(from.get(tool.slug) ?? [])]),
+      ...new Set([
+        tool.searchLine,
+        SEARCH_WORDS[tool.slug],
+        ...(from.get(tool.slug) ?? []),
+      ]),
     ]
       .filter(Boolean)
       .join(' '),
@@ -157,6 +166,6 @@ export function applyListings() {
   compare(listings, readSiteTools());
   const versions = applyVersions(listings);
   const marks = applyMarks();
-  const searchable = applyMovesFrom(listings);
+  const searchable = applySearchWords(listings);
   return { tools: listings.length, versions, marks, searchable };
 }
