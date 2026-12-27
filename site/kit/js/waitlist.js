@@ -82,17 +82,23 @@ function answer(form, sent, joined) {
     title.textContent = joined.returning ? 'You’re already on the list.' : 'You’re on the list.';
     text.textContent = joined.invite === 'unknown'
       ? `We did not recognise the code “${sent.code.trim()}”, so you are in the main queue for now. Check the code and try it again.`
-      : `We email ${email} as soon as your place comes up. Have an invite code? Add it to move to the front of the queue.`;
-    done.append(title, text, retry(form, sent, joined.invite === 'unknown'));
+      : `We email ${email} as soon as your place comes up. Until then, seven short questions tell us what to set up first.`;
+    done.append(title, text);
   }
 
+  // most people have no code: what they can do next is the main button, the code comes after it
+  const wrong = joined.invite === 'unknown';
+  const code = joined.priority ? null : retry(form, sent, wrong);
   const next = document.createElement('p');
   const link = document.createElement('a');
-  link.className = 'link';
+  link.className = wrong ? 'link' : 'btn btn-say';
   link.href = PLAN_REQUEST;
   link.textContent = 'Tell us which tools to set up first';
-  next.append(link, ' (seven short questions).');
-  done.append(next);
+  if (wrong) next.append(link, ' (seven short questions).');
+  else next.append(link);
+  if (code && wrong) done.append(code, next);
+  else if (code) done.append(next, code);
+  else done.append(next);
 
   if (old) old.replaceWith(done);
   else { form.hidden = true; form.after(done); }
@@ -105,8 +111,8 @@ function retry(form, sent, wrong) {
   const box = document.createElement('form');
   box.className = 'waitlist-retry';
   box.noValidate = true;
-  box.innerHTML = `<label>Invite code<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" aria-describedby="${id}-code-error"></label>
-    <button class="btn btn-say" type="submit">Use this code</button>
+  box.innerHTML = `<label>${wrong ? 'Invite code' : 'Have an invite code? It moves you to the front.'}<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" aria-describedby="${id}-code-error"></label>
+    <button class="btn ${wrong ? 'btn-say' : 'btn-quiet'}" type="submit">Use this code</button>
     <span class="waitlist-error" id="${id}-code-error"></span>
     <p class="waitlist-status" role="alert"></p>`;
   const input = box.elements.code;
