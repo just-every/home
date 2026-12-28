@@ -61,9 +61,13 @@ document.addEventListener('click', e => {
   setTimeout(() => seen.disconnect(), 5000);
 });
 
-// A command selected and copied by hand counts too.
+// Count a manual copy only when it contains the whole command.
 document.addEventListener('copy', () => {
-  if (getSelection()?.anchorNode?.parentElement?.closest('.cmd')) event('command_copied', tool());
+  const selection = getSelection();
+  const anchor = selection?.anchorNode;
+  const element = anchor instanceof Element ? anchor : anchor?.parentElement;
+  const code = element?.closest('.cmd')?.querySelector('code');
+  if (code && selection.toString().trim() === code.textContent.trim()) event('command_copied', tool());
 });
 
 // That a search box was used, once a page view; never what was typed.

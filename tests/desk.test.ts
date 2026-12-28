@@ -41,7 +41,7 @@ function request(path: string, key: KeyObject | null, signedPath = path) {
   return new Request(`https://justevery.com${path}`, { headers });
 }
 
-test('desk: a signed read gets counts, bots left out, and no view id', async () => {
+async function usageCounts() {
   const response = await deskUsage(PUBLIC)(
     request(`/api/desk/usage?at=${Date.now()}`, ours.privateKey),
     platform.env
@@ -50,7 +50,11 @@ test('desk: a signed read gets counts, bots left out, and no view id', async () 
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const text = await response.text();
   assert.ok(!text.includes(VIEW));
-  const body = JSON.parse(text);
+  return JSON.parse(text);
+}
+
+test('desk: a signed read gets counts, bots left out, and no view id', async () => {
+  const body = await usageCounts();
   assert.deepEqual(body.paths, [{ path: '/plans/', views: 2 }]);
   assert.deepEqual(body.sources, [{ source: 'hn', views: 1 }]);
   assert.equal(body.days.length, 2);
@@ -62,6 +66,60 @@ test('desk: a signed read gets counts, bots left out, and no view id', async () 
   assert.match(body.pages[0].day, /^\d{4}-\d\d-\d\d$/);
   assert.equal(body.pages[0].path, '/plans/');
   assert.equal(body.pages[0].views, 2);
+  assert.deepEqual(body.uptimePlacement, []);
+});
+
+test('desk: a tagged Uptime view and its first copy count on their own UTC days', async () => {
+  const now = Date.now();
+  const day = (ago: number) =>
+    new Date(now - ago * 86_400_000).toISOString().slice(0, 10);
+  const post = async (
+    id: number,
+    body: Record<string, string | null>,
+    time: string,
+    agent = 'Mozilla/5.0'
+  ) => {
+    const response = await worker.fetch(
+      new Request('http://localhost/api/events', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': agent },
+        body: JSON.stringify({ view_id: VIEW + id, ...body }),
+      }),
+      platform.env,
+      collectingContext().ctx
+    );
+    assert.equal(response.status, 201);
+    // Replay each receipt on a finished UTC day in the local database.
+    const table = body.kind === 'view' ? 'page_views' : 'events';
+    await platform.env.DB.prepare(
+      `UPDATE ${table} SET created_at = ? WHERE id = (SELECT MAX(id) FROM ${table})`
+    )
+      .bind(time)
+      .run();
+  };
+  const view = {
+    kind: 'view',
+    path: '/uptime/#keep-h',
+    utm_source: 'awesome-cloudflare-uptime',
+  };
+  const copy = { kind: 'event', name: 'command_copied', detail: 'uptime' };
+  const late = day(1) + 'T12:00:00.000Z';
+  await post(4, view, day(3) + 'T23:59:00.000Z');
+  await post(4, view, day(3) + 'T23:59:01.000Z');
+  await post(4, copy, day(2) + 'T00:01:00.000Z');
+  await post(5, { ...view, path: '/uptime/' }, late);
+  await post(6, view, late);
+  await post(6, { ...view, utm_source: 'elsewhere' }, late);
+  await post(7, view, late, 'Googlebot/2.1');
+  await post(8, { ...view, utm_source: null }, late);
+  for (const id of [4, 5, 6, 7, 8])
+    await post(id, copy, day(1) + 'T12:01:00.000Z');
+
+  assert.deepEqual((await usageCounts()).uptimePlacement, [
+    { day: day(3), views: 1, copy_views: 0, latest_copy_landing_day: null },
+    { day: day(2), views: 0, copy_views: 1, latest_copy_landing_day: day(3) },
+    { day: day(1), views: 1, copy_views: 1, latest_copy_landing_day: day(1) },
+  ]);
 });
 
 test('desk: refuses no signature, another key, an old time, no time and a changed address', async () => {
