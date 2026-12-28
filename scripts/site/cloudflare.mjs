@@ -108,7 +108,7 @@ ${rows}
   </section>
 
   <section class="section" aria-labelledby="agents-h">
-    <div class="section-head"><h2 class="h2" id="agents-h">Rather not run it yourself?</h2><p class="lede">Agents can set up a tool and look after it, in your Cloudflare account or in ours. Both plans are in early access.</p></div>
+    <div class="section-head"><h2 class="h2" id="agents-h">Rather not run it yourself?</h2><p class="lede">With Assisted, your agent runs on your computer and sets up the tool in your Cloudflare account. Managed hosting is paused for new companies.</p></div>
     <div class="btn-row"><a class="btn btn-ink" href="../plans/">See plans</a><a class="btn" href="../compare/">Compare with what you use now</a></div>
   </section>`;
   return shell({

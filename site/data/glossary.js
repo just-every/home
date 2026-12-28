@@ -62,15 +62,15 @@ export const GLOSSARY = {
  },
  "assisted": {
   "term": "Assisted",
-  "def": "We look after a tool that runs in your own Cloudflare and GitHub accounts."
+  "def": "Your agent runs on your computer and looks after a tool in your own Cloudflare and GitHub accounts. Access is by invitation."
  },
  "managed": {
   "term": "Managed",
-  "def": "We run a tool in our own cloud, with its code in a private repository."
+  "def": "We host a tool in our own cloud, with its code in a private repository. Managed is paused for new companies."
  },
  "credit": {
   "term": "Credit",
-  "def": "The monthly AI allowance included in Assisted and Managed."
+  "def": "The AI allowance for management and updates during a paid month."
  },
  "early access": {
   "term": "Early access",
