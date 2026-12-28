@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Business: one account for your whole company | JustEvery</title>
-<meta name="description" content="The Business is your company's account: your details entered once, three ways to run each tool, your own agent or ours, and moving in from the tools you use now.">
+<meta name="description" content="The Business is where your agents look after the tools you choose. See how to run them yourself or join the Assisted waitlist.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -152,8 +152,8 @@
 
   <section class="section is-ruled" id="ways" aria-labelledby="ways-h">
     <div class="section-head">
-      <h2 class="h2" id="ways-h">Three ways to run each tool</h2>
-      <p class="lede">You choose for each tool. You can run one yourself and have us look after another.</p>
+      <h2 class="h2" id="ways-h">How each tool runs</h2>
+      <p class="lede">Run a tool yourself or join the Assisted waitlist. Managed hosting is paused for new companies.</p>
     </div>
     <div class="stack">
       <table class="ruled stack" data-plan-choices>
@@ -164,32 +164,32 @@
         <tbody>
           <tr><th scope="row">What it is</th>
             <td data-plan="self" data-label="Run it yourself">The full source code, on your own computer or in your own Cloudflare account. No management charge.</td>
-            <td data-plan="assisted" data-label="Assisted">The tool runs in your own Cloudflare and GitHub accounts. We look after it: setup, updates and the day-to-day passes.</td>
+            <td data-plan="assisted" data-label="Assisted">Your agent sets up and looks after the tool in your own Cloudflare and GitHub accounts.</td>
             <td data-plan="managed" data-label="Managed">We run the tool in our cloud, with its code in a private repository.</td></tr>
           <tr><th scope="row">Who does the work</th>
             <td data-plan="self" data-label="Run it yourself">You, or your own agent working from our harness.</td>
-            <td data-plan="assisted" data-label="Assisted">Our agents, using the AI credit included in the plan.</td>
-            <td data-plan="managed" data-label="Managed">Our agents, using the AI credit included in the plan.</td></tr>
+            <td data-plan="assisted" data-label="Assisted">Your agent on your computer, using your AI account.</td>
+            <td data-plan="managed" data-label="Managed">Our agents, for our own companies only.</td></tr>
           <tr><th scope="row">Where it runs</th>
             <td data-plan="self" data-label="Run it yourself">Your Cloudflare account. Your code in your GitHub.</td>
             <td data-plan="assisted" data-label="Assisted">Your accounts stay the home. If you leave, the tool keeps running there.</td>
             <td data-plan="managed" data-label="Managed">Our Cloudflare account. You need no cloud account of your own.</td></tr>
           <tr><th scope="row">Price</th>
             <td data-plan="self" data-label="Run it yourself"><p><strong>US$0.</strong></p><p class="small">You pay others directly for what you use: Cloudflare (it has a free plan; Workers Paid, which some tools need, starts at US$5 a month), email, and any AI.</p></td>
-            <td data-plan="assisted" data-label="Assisted"><p><a class="link" href="https://runeditrun.com/pricing">Pricing and availability</a></p><p class="small">Early access, with hands-on onboarding.</p></td>
-            <td data-plan="managed" data-label="Managed"><p><a class="link" href="https://runeditrun.com/pricing">Pricing and availability</a></p><p class="small">Terms are confirmed before you pay.</p></td></tr>
+            <td data-plan="assisted" data-label="Assisted"><p>A Business is <a class="link" href="https://runeditrun.com/pricing">free while access is by invitation</a>. We set the price before access opens.</p><p class="small">Early access, with hands-on onboarding.</p></td>
+            <td data-plan="managed" data-label="Managed"><p><a class="link" href="https://runeditrun.com/pricing">Paused for new companies</a>.</p></td></tr>
         </tbody>
       </table>
-      <p>Coming: one plan for the whole business, up to ten tools with pooled credit. See <a class="link" href="../plans/">Plans</a> for everything you pay.</p>
-      <p class="small"><a class="link" href="../waitlist/">Join the waitlist</a> for Assisted and Managed. An invite code puts you at the front of the queue.</p>
+      <p>No subscription starts unless you choose it. See <a class="link" href="../plans/#pay-others">what you pay other providers</a>.</p>
+      <p class="small"><a class="link" href="../waitlist/">Join the waitlist</a> for Assisted. An invite code puts you at the front of the queue.</p>
     </div>
   </section>
 
   <section class="section is-ruled" id="agents" aria-labelledby="agents-h">
     <div class="section-head">
       <p class="eyebrow">Whose agent does the work</p>
-      <h2 class="h2" id="agents-h">Your own Claude or Codex, or ours</h2>
-      <p class="lede">The work is done by agents following the same <a class="link" href="../how-it-works/harness/">harness</a>: the same roles, the same skills, the same rules. You choose whose agent runs it.</p>
+      <h2 class="h2" id="agents-h">Your own Claude Code or Codex</h2>
+      <p class="lede">The work is done by agents following the same <a class="link" href="../how-it-works/harness/">harness</a>: the same roles, the same skills, the same rules. For Assisted, connect your own agent on your computer.</p>
     </div>
     <div class="cols-2">
       <div class="card">
@@ -197,15 +197,15 @@
         <ul class="bullets">
           <li>You pair your own Claude Code or Codex with your Business. Paste the connect prompt, run <code>rer business connect</code>, tick what that computer may do, press <b>Approve</b>.</li>
           <li>Your agent works from the harness, which is open source: <a class="link" href="https://github.com/runeditrun/agent-harness">github.com/runeditrun/agent-harness</a>, MIT.</li>
-          <li>You pay your AI provider directly, on your own account. You can use it instead of our hosted credit.</li>
+          <li>You pay your AI provider directly, on your own account.</li>
           <li>AI requests go to your own provider, not through us.</li>
           <li>You can disconnect the computer at any time. Its connection lapses after 30 days without use.</li>
         </ul>
       </div>
       <div class="card">
-        <h3 class="h3">Our agents</h3>
+        <h3 class="h3">Hosted agents</h3>
         <ul class="bullets">
-          <li>Included with Assisted and Managed, paid from the plan's monthly AI credit.</li>
+          <li>Only our own companies use our agents and hosting. Assisted uses your own agent.</li>
           <li>Extra paid work needs your separate approval.</li>
           <li>They work from the same harness and the same rules as your own agent.</li>
           <li>Every session ends with a one-line report in your Business.</li>

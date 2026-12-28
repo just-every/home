@@ -1,5 +1,5 @@
 // What runs where (plan-run.css): the switch [data-plan-stop] (aria-pressed) swaps each card's .plan-run between
-// paying and "if you stop paying". Each .plan-run carries both texts: data-who / data-where (paying) and
+// running and "if you leave". Each .plan-run carries both texts: data-who / data-where (running) and
 // data-who-off / data-where-off (stopped); data-offline marks the plan whose tool goes offline. The change is announced
 // in [data-plan-stop-status] (aria-live). An example: nothing here changes a plan.
 export function setupPlanRun(root = document){
@@ -17,7 +17,7 @@ export function setupPlanRun(root = document){
     }
     status.textContent = off
       ? runs.map((r) => `${r.dataset.plan}: ${r.dataset.whoOff} ${r.dataset.whereOff}`).join(' ')
-      : 'Paying: every plan as it runs today.';
+      : 'Showing how each plan runs.';
   }
   btn.addEventListener('click', () => show(btn.getAttribute('aria-pressed') !== 'true'));
   show(false);

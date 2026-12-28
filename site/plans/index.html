@@ -4,8 +4,8 @@
 <!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plans: self-host, Assisted or Managed | JustEvery</title>
-<meta name="description" content="Self-host for free, or let us look after your tools on Assisted or Managed. What each plan includes, what it costs, and what you pay others directly.">
+<title>Plans: self-host or request Assisted | JustEvery</title>
+<meta name="description" content="Self-host for free or join the Assisted waitlist. Managed hosting is paused for new companies. See what you pay providers directly.">
 <link rel="icon" type="image/svg+xml" href="../kit/favicon.svg">
 <link rel="preload" href="../kit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kit/kit.css">
@@ -28,9 +28,9 @@
 <main id="main" class="wrap">
   <header class="page-head has-figure">
     <div class="page-head-text">
-      <p class="eyebrow">Self-host, Assisted, Managed</p>
+      <p class="eyebrow">Self-host and Assisted</p>
       <h1 class="h1">Plans</h1>
-      <p class="lede">Every tool is free to run yourself. Self-host and Assisted run in your own cloud account; Managed includes hosting.</p>
+      <p class="lede">A Business is free while access is by invitation. We’ll set the price before access opens. No subscription starts unless you choose it. Managed hosting is paused for new companies. <a class="link" href="#pay-others">Your own provider costs</a> are separate.</p>
     </div>
     <figure class="head-window" style="--ratio:16 / 10">
       <img src="art/night-1200.webp" srcset="art/night-720.webp 720w, art/night-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 36rem" width="1200" height="750" decoding="async" alt="A hall of desks at night, every desk's lamp lit and the work going on to the horizon. In front, your own desk with its lamp on and one sheet waiting.">
@@ -39,8 +39,8 @@
 
   <section class="pricing-summary stack-lg" id="plans-plate" aria-label="Plans at a glance">
     <div class="plan-stop-row">
-      <button type="button" class="plan-stop" data-plan-stop aria-pressed="false"><span class="plan-stop-track" aria-hidden="true"></span>If you stop paying</button>
-      <p class="plan-stop-note">Lamp, as an example tool on each plan. Press to see what happens to it if you stop paying.</p>
+      <button type="button" class="plan-stop" data-plan-stop aria-pressed="false"><span class="plan-stop-track" aria-hidden="true"></span>If you leave</button>
+      <p class="plan-stop-note">Use Lamp as an example. Press to see what happens to it if you leave.</p>
       <p class="sr-only" data-plan-stop-status aria-live="polite"></p>
     </div>
     <div class="cols-3 pricing-cards" id="plate-plans">
@@ -54,21 +54,21 @@
       <article class="card is-wash">
         <svg class="drawing plan-art" viewBox="0 0 270 172" role="img" aria-label="Your Cloudflare account"><use href="../kit/draw/drawings.svg#cloudflare"/></svg>
         <h2 class="h3">Assisted.</h2>
-        <p><strong class="billing"><a class="link" href="https://runeditrun.com/pricing">Pricing and availability</a></strong></p>
-        <p class="measure">We set up and look after the tool in your accounts.</p>
-        <p class="plan-run" data-plan="Assisted" data-who="We look after it." data-where="Your Cloudflare account." data-who-off="Our management stops." data-where-off="Keep running in your Cloudflare account." data-changed><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
+        <p><strong class="h2">Free</strong> <span class="small billing">while access is by invitation.</span></p>
+        <p class="measure">Your agent runs on your computer and looks after the tool in your accounts.</p>
+        <p class="plan-run" data-plan="Assisted" data-who="Your agent manages it." data-where="Your Cloudflare account." data-who-off="Management stops." data-where-off="Keep running in your Cloudflare account." data-changed><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
       </article>
       <article class="card">
         <svg class="drawing plan-art" viewBox="0 0 290 156" role="img" aria-label="Our server"><use href="../kit/draw/drawings.svg#server"/></svg>
         <h2 class="h3">Managed.</h2>
-        <p><strong class="billing"><a class="link" href="https://runeditrun.com/pricing">Pricing and availability</a></strong></p>
-        <p class="measure">We run the tool for you, under our roof.</p>
-        <p class="plan-run" data-plan="Managed" data-who="We run it for you." data-where="Our Cloudflare account." data-who-off="Your tools go offline at once." data-where-off="Your data is kept for 30 days for you to take." data-changed data-offline><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
+        <p><strong class="h2">Paused</strong> <span class="small billing">for new companies.</span></p>
+        <p class="measure">On this plan, we host the tool in our own account.</p>
+        <p class="plan-run" data-plan="Managed" data-who="Existing hosting only." data-where="Our Cloudflare account." data-who-off="Tools go offline when hosting ends." data-where-off="Download your source and export your data before leaving." data-changed data-offline><span class="plan-run-key"><span class="app-key" style="--tool-pastel:#fbde9c"><img src="../marks/lamp.svg" alt="" width="30" height="30"></span></span><span class="plan-run-who"></span><span class="plan-run-where"></span></p>
       </article>
     </div>
     <div class="callout">
-      <h2 class="h3 callout-title"><a class="link" href="#whole-business">One plan for the whole business.</a></h2>
-      <p class="measure">Up to ten tools with pooled credit. <span class="tag-soon">Coming soon.</span></p>
+      <h2 class="h3 callout-title"><a class="link" href="#whole-business">Need help with several tools?</a></h2>
+      <p class="measure">Tell us what you run today and what you’d like your agents to look after.</p>
     </div>
   </section>
 
@@ -85,11 +85,11 @@
         <tbody>
           <tr><th scope="row">Price</th>
             <td data-label="Self-host"><strong class="num">US$0</strong> <span class="small">for good</span></td>
-            <td data-label="Assisted"><a class="link" href="https://runeditrun.com/pricing">See pricing</a></td>
-            <td data-label="Managed"><a class="link" href="https://runeditrun.com/pricing">See pricing</a></td></tr>
+            <td data-label="Assisted"><a class="link" href="https://runeditrun.com/pricing">Free while access is by invitation</a></td>
+            <td data-label="Managed"><a class="link" href="https://runeditrun.com/pricing">Paused for new companies</a></td></tr>
           <tr><th scope="row">What you get</th>
             <td data-label="Self-host">The full source, and the harness your own agent works from. No management charge.</td>
-            <td data-label="Assisted">We set up the tool, look after it and keep it updated. Your Cloudflare and GitHub accounts stay its home.</td>
+            <td data-label="Assisted">Your agent sets up and updates the tool in your own Cloudflare and GitHub accounts.</td>
             <td data-label="Managed">We run the tool in our cloud, with its code in a private repository, and look after all of it for you.</td></tr>
           <tr><th scope="row">Where it runs</th>
             <td data-label="Self-host">Your own Cloudflare account.</td>
@@ -101,39 +101,36 @@
             <td data-label="Managed">Customer-facing AI and any outside services you connect. See below.</td></tr>
           <tr><th scope="row">Availability</th>
             <td data-label="Self-host"><b>Now,</b> for anyone. Start from any tool's page.</td>
-            <td data-label="Assisted"><b>Early access,</b> with hands-on onboarding.</td>
-            <td data-label="Managed"><a class="link" href="https://runeditrun.com/pricing">Check availability</a>. Terms are confirmed with you before you pay.</td></tr>
+            <td data-label="Assisted"><b>Early access,</b> by invitation, with hands-on onboarding.</td>
+            <td data-label="Managed"><b>Paused</b> for new companies.</td></tr>
           <tr class="plan-start"><th scope="row">How to start</th>
             <td data-label="Self-host"><p><a class="btn btn-sm" href="../tools/">Run one</a></p></td>
             <td data-label="Assisted"><div class="stack">
               <p>Join the waitlist. An invite code puts you at the front of the queue.</p>
               <a class="btn btn-sm" href="../waitlist/">Join the waitlist</a>
             </div></td>
-            <td data-label="Managed"><div class="stack">
-              <p>The same waitlist and invite code.</p>
-              <a class="btn btn-sm" href="../waitlist/">Join the waitlist</a>
-            </div></td></tr>
+            <td data-label="Managed">We aren’t taking new companies on this plan.</td></tr>
         </tbody>
       </table>
   </section>
 
   <section class="section is-aside is-ruled" id="whole-business" aria-labelledby="whole-business-h">
-    <header class="section-head"><h2 class="h2" id="whole-business-h">One plan for the whole business</h2><p><span class="tag-soon">Coming soon.</span></p></header>
+    <header class="section-head"><h2 class="h2" id="whole-business-h">Request help with your tools</h2></header>
     <div class="section-body">
-      <p class="measure">One plan for everything, coming soon: up to ten tools with pooled credit, so the AI credit goes where the work is. Tell us what you need running, and we agree the price with you before anything is charged.</p>
+      <p class="measure">Choose the tools you’d like help with and tell us how you run them today.</p>
       <div class="btn-row"><a class="btn btn-say" href="https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/plan-request">Tell us what you need</a></div>
     </div>
   </section>
 
   <section class="section is-aside is-ruled" id="credit" aria-labelledby="credit-h">
-    <header class="section-head"><h2 class="h2" id="credit-h">How the included credit works</h2></header>
+    <header class="section-head"><h2 class="h2" id="credit-h">How credit works on paid plans</h2></header>
     <div class="section-body">
       <ul class="checklist measure">
         <li><button type="button" class="term" data-term="Credit">Credit</button> pays for the AI our agents use to manage and update your tools.</li>
         <li>It is never topped up automatically, so there is no surprise overage.</li>
         <li>Extra paid work needs your separate approval first.</li>
-        <li>Each month starts with a fresh allowance.</li>
-        <li>You can use your own Claude Code or Codex instead, on your own AI account.</li>
+        <li>Each paid month starts with a fresh allowance.</li>
+        <li>During invitation access, Assisted uses your own Claude Code or Codex account. Your provider bills you directly.</li>
       </ul>
     </div>
   </section>
@@ -148,7 +145,7 @@
           <tr><th scope="row">Cloudflare</th><td data-label="For">Running your tools (Self-host and Assisted)</td><td data-label="Notes">Free plan available, with one daily allowance shared by all your tools. Workers Paid starts at US$5 a month: some tools need it, and so does a busy account.</td></tr>
           <tr><th scope="row">GitHub</th><td data-label="For">Holding your code (Self-host and Assisted)</td><td data-label="Notes">Your own account. Managed includes a private repository.</td></tr>
           <tr><th scope="row">Email</th><td data-label="For">Sending mail from your tools</td><td data-label="Notes">Billed by the provider if your edition needs a separate email service.</td></tr>
-          <tr><th scope="row">AI</th><td data-label="For">Your own agent or customer-facing AI</td><td data-label="Notes">Billed by your provider. Management and update AI uses the included credit on Assisted and Managed.</td></tr>
+          <tr><th scope="row">AI</th><td data-label="For">Your own agent or customer-facing AI</td><td data-label="Notes">Billed by your provider. On paid plans, management and updates use the included AI credit.</td></tr>
           <tr><th scope="row">Other services</th><td data-label="For">Anything else a tool connects to</td><td data-label="Notes">Billed on your own account with that service.</td></tr>
         </tbody>
       </table>
@@ -166,9 +163,9 @@
   <section class="section is-ruled" id="questions" aria-labelledby="questions-h">
     <header class="section-head"><h2 class="h2" id="questions-h">Questions about plans</h2><p class="small">More on <a class="link" href="../keys/questions/#money">the money questions</a>.</p></header>
     <dl class="defs">
-      <div><dt>How do I get Assisted or Managed?</dt><dd><p class="measure"><a class="link" href="../waitlist/">Join the waitlist</a>. An invite code puts you at the front of the queue.</p></dd></div>
+      <div><dt>How do I get access?</dt><dd><p class="measure">For Assisted, <a class="link" href="../waitlist/">join the waitlist</a>. An invite code puts you at the front of the queue. Managed is paused for new companies.</p></dd></div>
       <div><dt>How much will my tools cost?</dt><dd><p class="measure">See <a class="link" href="https://runeditrun.com/pricing">current pricing and availability</a> for Assisted and Managed.</p></dd></div>
-      <div><dt>What happens to my tools if I stop paying?</dt><dd><p class="measure">On Assisted, they keep running in your own accounts. On Managed, they go offline and your data is kept for 30 days for you to take. See <a class="link" href="../ownership/">What is yours, and how to leave</a>.</p></dd></div>
+      <div><dt>What happens to my tools if I leave?</dt><dd><p class="measure">On Assisted, they keep running in your own accounts. On Managed, they go offline when hosting ends. Download your source and export your data before leaving. See <a class="link" href="../terms/#ending">what you can keep and for how long</a>.</p></dd></div>
       <div><dt>Do I need my own Cloudflare account?</dt><dd><p class="measure">For Self-host and Assisted, yes: your tools run there, under your name. On Managed they run in ours.</p></dd></div>
     </dl>
   </section>
@@ -176,7 +173,7 @@
   <section class="cta" aria-labelledby="close-h">
     <div>
       <h2 class="h2" id="close-h">Start with one tool, or the whole business.</h2>
-      <p>Your agents set up and look after every tool you choose. Join the waitlist, and an invite code puts you at the front of the queue.</p>
+      <p>Your agents set up and look after every tool you choose. Join the Assisted waitlist. An invite code puts you at the front of the queue.</p>
       <a class="btn btn-say" href="../waitlist/">Join the waitlist <span aria-hidden="true">→</span></a>
     </div>
     <svg class="drawing cta-art" viewBox="0 0 420 300" aria-hidden="true"><use href="../kit/draw/drawings.svg#desk-inbox"/></svg>
