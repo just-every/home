@@ -28,6 +28,7 @@ import { sayPlainly } from './plain.mjs';
 import { isStub, removeStubs, writeRoutes } from './routes.mjs';
 import { markRunNow } from './run-now.mjs';
 import { offerToday } from './today.mjs';
+import { saySystems } from './windows.mjs';
 
 const copied = assemble();
 const fresh = applyListings();
@@ -45,6 +46,7 @@ const compareLinks = linkComparisons(pages);
 const workersLinks = linkWorkers(pages);
 const films = captionFilms(pages, readSiteTools());
 const today = offerToday(pages, readSiteTools());
+const systems = saySystems(pages);
 const arms = checkArms(pages);
 const localised = localiseFiles(filesUnder(DIST));
 const optimised = await optimiseAssets();
@@ -76,6 +78,7 @@ console.log(
     `run it yourself: ${runNow} tools that are not in the plans yet`,
     `what it is, said first: on ${plain} tool pages`,
     `run one today: said beside the waitlist on ${today} pages`,
+    `systems the start command runs on: said on ${systems} pages`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
     `_redirects: ${routes.redirects} rules; sitemap.xml: ${routes.sitemap} pages`,
