@@ -1,16 +1,17 @@
 // Nearly every page closes with one button, the waitlist, though anyone can run most of the tools on their own computer
 // today. Beside that button, a second one goes to the command: on a tool's own page to that tool's, elsewhere to the
 // open-source page, where every tool can be chosen. The waitlist page says it under its form, where it stays when the
-// answer replaces the form. Made here and not in site/, so a site:sync keeps it. The homepages are left alone: they are
-// being tested against each other.
+// answer replaces the form. Every homepage version says the same line under its form, in the same words, so the test between
+// them stays fair. Made here and not in site/, so a site:sync keeps it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { DIST } from './paths.mjs';
+import { DIST, readArms } from './paths.mjs';
 import { RUN_NOW } from './run-now.mjs';
 
 const CLOSE = /<section class="cta( is-compact)?"[\s\S]*?<\/section>/g;
 const JOIN = /<a class="btn btn-say" href="((?:\.\.\/)+)waitlist\/">Join the waitlist <span aria-hidden="true">→<\/span><\/a>/;
+const HOME_FORM = /<form class="waitlist[^"]*"[\s\S]*?<\/form>/;
 const COMMAND = 'rer dev just-every/run-';
 
 /** The id on a tool's page nearest above its own command. */
@@ -60,5 +61,21 @@ export function offerToday(pages, tools) {
     html.replace(form, whole => `${whole}
       <p class="measure" style="margin-top:var(--s5)">No need to wait to try one: <a class="link" href="../open-source/#run">run any of ${canRun} tools yourself</a> today, free, on your own computer with one command.</p>`)
   );
-  return count + 1;
+  return count + 1 + offerOnHomepages(canRun);
+}
+
+/** The line under the waitlist form of every homepage version; a version without the form stops the build. */
+function offerOnHomepages(canRun) {
+  const homes = Object.keys(readArms()).map(id => (id === 'control' ? '' : `h/${id}/`));
+  for (const home of homes) {
+    const path = join(DIST, home, 'index.html');
+    const html = readFileSync(path, 'utf8');
+    if (!HOME_FORM.test(html)) throw new Error(`${home || 'the homepage'} has no waitlist form to add to`);
+    writeFileSync(
+      path,
+      html.replace(HOME_FORM, form => `${form}
+      <p class="run-today" style="margin:16px 0 0;font-size:15px;line-height:1.5;color:inherit">No need to wait to try one: <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="/open-source/#run">run any of ${canRun} tools yourself</a> today, free, on your own computer with one command.</p>`)
+    );
+  }
+  return homes.length;
 }
