@@ -92,6 +92,8 @@ function openSourcePage(now, released) {
   ]);
   edit('open-source/page.js', [
     ['`../marks/${select.value}.svg`', 'option.dataset.mark ?? `../marks/${select.value}.svg`'],
+    // Back can restore the selection after the module runs, without a change event. Read it before the next paint.
+    ['\nsyncTool();', "\nwindow.addEventListener('pageshow', () => requestAnimationFrame(syncTool));"],
   ]);
 }
 

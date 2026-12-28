@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { FORM as PLAN_REQUEST } from './films.mjs';
 import { DIST } from './paths.mjs';
 
 const PLAIN = {
@@ -64,6 +65,23 @@ export function sayPlainly() {
       /(<div class="cmd"><code>npx -y @runeditrun\/rer dev just-every\/run-[a-z]+<\/code><button type="button" data-copy>Copy<\/button><\/div>)/,
       whole => `${whole}\n        <p>${first}</p>`
     );
+    // The /uptime/#keep-h link lands below the film. Pencil asks about work by category.
+    if (slug === 'uptime') {
+      html = one(
+        html, slug, /Have agents run Uptime in your own accounts[^<]+/,
+        'Run Uptime yourself for free or ask for help. You keep the code.'
+      );
+      html = one(
+        html,
+        slug,
+        /<h3 class="h3">Have agents run it<\/h3>\s*<p>Agents set up Uptime [^<]+<\/p>\s*<div class="btn-row">(.*?)<\/div>/,
+        (_, links) => `<h3 class="h3">Assisted (by invitation)</h3>
+        <p>Your agent runs on your computer and sets up Uptime in your Cloudflare account.</p>
+        <p id="uptime-request">You can ask without installing anything. When the form asks what to hand over first, choose <strong>Uptime&nbsp;alerts</strong>.</p>
+        <a class="btn btn-ink" href="${PLAN_REQUEST}" aria-describedby="uptime-request">Open the plan request form</a>
+        <div class="link-row">${links.replace(/class="btn(?: btn-ink)?"/g, 'class="link"')}</div>`
+      );
+    }
     writeFileSync(path, html);
   }
   return Object.keys(PLAIN).length;
