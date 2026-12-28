@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 import { DIST } from './paths.mjs';
 
-const FORM = 'https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/plan-request';
+export const FORM = 'https://pencil-rerb7bfc8fd0634b259ce860.runeditrun.workers.dev/f/plan-request';
 const CAPTION = /(<figure class="tool-film[^>]*data-film[\s\S]*?<figcaption>[^<]*)(<\/figcaption>)/;
 
 /** The slugs of the tools whose page has a film; adds the line under each film. */
