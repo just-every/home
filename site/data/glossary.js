@@ -30,7 +30,7 @@ export const GLOSSARY = {
  },
  "installation": {
   "term": "Installation",
-  "def": "One tool running for one company; our published prices are per installation."
+  "def": "One tool running for one company."
  },
  "handover": {
   "term": "Handover",
