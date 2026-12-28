@@ -123,7 +123,7 @@ ${entry.preview ? previewSection(entry) : ''}${entry.keep ? keepSection(entry) :
         <p>One command starts ${esc(name)} on your own computer with you as the owner. You need Node.js 22 and Git.</p>
         <div class="cmd"><code>npx -y @runeditrun/rer dev just-every/run-${tool.slug}</code><button type="button" data-copy>Copy</button></div></div>
       <div class="card is-wash"><h3 class="h3">Have agents run it</h3>
-        <p>Assisted is US$10 a month in your own accounts and Managed is US$100 a month in ours, for each tool. Both are in early access.</p>
+        <p>With Assisted, we look after the tool in your accounts. With Managed, we run it in ours. See <a class="link" href="https://runeditrun.com/pricing">current pricing and availability</a>.</p>
         <div class="btn-row"><a class="btn btn-ink" href="${FORM}">Tell us what you need</a><a class="btn" href="../../plans/">See plans</a></div></div>
     </div>
   </section>`;
@@ -217,7 +217,7 @@ export function writeLlms(pages, tools) {
 
 > ${decode(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<meta name="description" content="([^"]*)">/)[1])}
 
-Every tool is open source under the MIT licence and runs on Cloudflare Workers, in your own account. Running a tool yourself is free. Assisted is US$10 a month and Managed US$100 a month for each installation; both are in early access through the waitlist. The code is at https://github.com/just-every.
+Every tool is open source under the MIT licence and runs on Cloudflare Workers, in your own account. Running a tool yourself is free. For Assisted and Managed, see [current pricing and availability](https://runeditrun.com/pricing). The code is at https://github.com/just-every.
 
 ## Tools out now
 
