@@ -2,13 +2,8 @@ import { type AbConfig } from '@/server/ab/arms';
 import { signupArm } from '@/server/ab/assign';
 import { count, countLater } from '@/server/ab/counts';
 import { requireDb } from '@/server/env';
-import {
-  clientAddress,
-  errorResponse,
-  json,
-  readJsonObject,
-} from '@/server/http';
-import { countForm } from '@/server/usage/service';
+import { clientAddress, json, readJsonObject } from '@/server/http';
+import { countForm, formFailure } from '@/server/usage/service';
 import { joinWaitlist } from '@/server/waitlist/service';
 
 /**
@@ -42,6 +37,6 @@ export async function waitlist(
     }
     return json(joined, joined.returning ? 200 : 201);
   } catch (error) {
-    return errorResponse(error);
+    return formFailure(request, env, ctx, 'waitlist', error);
   }
 }

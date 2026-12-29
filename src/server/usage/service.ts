@@ -1,9 +1,9 @@
-import { isUsageEvent, isViewId } from '@/lib/usage';
-import type { FormEventName, UsageEventName } from '@/lib/usage';
+import { FORM_FAILED, isUsageEvent, isViewId } from '@/lib/usage';
+import type { FormEventName, FormName, UsageEventName } from '@/lib/usage';
 
 import { isAutomated } from '../agents';
 import { requireDb } from '../env';
-import { ApiError } from '../http';
+import { ApiError, errorResponse } from '../http';
 import { takeRateLimit } from '../rate-limit';
 
 export type DeviceClass = 'mobile' | 'tablet' | 'desktop' | 'bot';
@@ -136,4 +136,42 @@ export function countForm(
       .run()
       .catch(error => console.error(`${name} not counted`, error))
   );
+}
+
+/** Rows kept a day for one form and error code, so a script cannot fill the log. */
+export const FORM_FAILURES_A_DAY = 50;
+
+/**
+ * The visitor's answer when a form fails, counted after it: which form and
+ * which error code, so that a sign-up that did not save is not lost in
+ * silence. Known programs are left out. A count that fails is only logged;
+ * while the database is down, nothing here can be counted.
+ */
+export function formFailure(
+  request: Request,
+  env: CloudflareEnv,
+  ctx: ExecutionContext,
+  form: FormName,
+  error: unknown
+): Response {
+  if (!isAutomated(request.headers.get('user-agent'))) {
+    const code = error instanceof ApiError ? error.code : 'crashed';
+    const detail = `${form} ${code}`;
+    const counted = async () => {
+      await requireDb(env)
+        .prepare(
+          `INSERT INTO events (view_id, name, detail)
+           SELECT ?1, ?2, ?3 WHERE (
+             SELECT COUNT(*) FROM events WHERE name = ?2 AND detail = ?3
+               AND created_at >= strftime('%Y-%m-%dT00:00:00.000Z', 'now')
+           ) < ${FORM_FAILURES_A_DAY}`
+        )
+        .bind(crypto.randomUUID(), FORM_FAILED, detail)
+        .run();
+    };
+    ctx.waitUntil(
+      counted().catch(reason => console.error(`${detail} not counted`, reason))
+    );
+  }
+  return errorResponse(error);
 }

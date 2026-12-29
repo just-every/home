@@ -3,13 +3,8 @@ import {
   CONTACT_BODY_MAX_BYTES,
   storeContactMessage,
 } from '@/server/contact/service';
-import {
-  clientAddress,
-  errorResponse,
-  json,
-  readJsonObject,
-} from '@/server/http';
-import { countForm } from '@/server/usage/service';
+import { clientAddress, json, readJsonObject } from '@/server/http';
+import { countForm, formFailure } from '@/server/usage/service';
 
 /** POST { topic?, name?, email, message, website (honeypot) } -> 201 { ok: true }. */
 export async function contact(
@@ -24,6 +19,6 @@ export async function contact(
     const created: SuggestResponse = { ok: true };
     return json(created, 201);
   } catch (error) {
-    return errorResponse(error);
+    return formFailure(request, env, ctx, 'contact', error);
   }
 }
