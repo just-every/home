@@ -82,18 +82,36 @@ function openSourcePage(now, released) {
   });
   const nameOf = option => option.match(/>([^<]+)</)[1];
   const all = [...options, ...added].sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en'));
+  // Back can restore the select after the module runs, without a change event. Keep the choice
+  // with this history entry so it is already correct while the rest of the page is loading.
+  edit('open-source/page.js', [
+    ['`../marks/${select.value}.svg`', 'option.dataset.mark ?? `../marks/${select.value}.svg`'],
+    ['function syncTool() {', `let rendered;
+function syncTool() {
+  if (rendered === select.value) return;
+  rendered = select.value;
+  code.closest('.cmd').querySelector('[data-copy]').textContent = 'Copy';`],
+    ["select.addEventListener('change', syncTool);", `const saved = history.state?.runTool;
+if ([...select.options].some(option => option.value === saved)) select.value = saved;
+select.addEventListener('change', () => {
+  syncTool();
+  history.replaceState({ ...history.state, runTool: select.value }, '');
+});
+card.addEventListener('click', syncTool, true);
+window.addEventListener('pageshow', () => requestAnimationFrame(syncTool));`],
+  ]);
+  // Run the generated picker before the shared Copy handler without waiting for another download.
+  const kit = '<script type="module" src="../kit/js/kit.js"></script>';
+  const picker = readFileSync(join(DIST, 'open-source/page.js'), 'utf8');
   edit(file, [
+    [`${kit}\n<script type="module" src="page.js"></script>`, `<script type="module">${picker}</script>\n${kit}`],
+    ['<code id="run-cmd">', '<code id="run-cmd" style="white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance">'],
     [list, list.replace(inside, () => all.join(''))],
     [`<span class="numeral-n">${released}</span>`, `<span class="numeral-n">${all.length}</span>`],
     [
       'Open-source tools out now, every one under the MIT licence.',
       'Open-source tools you can run today, every one under the MIT licence.',
     ],
-  ]);
-  edit('open-source/page.js', [
-    ['`../marks/${select.value}.svg`', 'option.dataset.mark ?? `../marks/${select.value}.svg`'],
-    // Back can restore the selection after the module runs, without a change event. Read it before the next paint.
-    ['\nsyncTool();', "\nwindow.addEventListener('pageshow', () => requestAnimationFrame(syncTool));"],
   ]);
 }
 
