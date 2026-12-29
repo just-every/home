@@ -15,6 +15,7 @@ import { checkArmHeads } from './arm-heads.mjs';
 import { checkArms } from './arms.mjs';
 import { assemble } from './assemble.mjs';
 import { optimiseAssets } from './assets.mjs';
+import { sayCautions } from './cautions.mjs';
 import { checkReferences } from './check.mjs';
 import { linkComparisons, writeComparisons, writeLlms } from './compare.mjs';
 import { linkWorkers, writeWorkers } from './cloudflare.mjs';
@@ -34,6 +35,7 @@ const copied = assemble();
 const fresh = applyListings();
 const runNow = markRunNow(readSiteTools());
 const plain = sayPlainly();
+const cautions = sayCautions();
 const comparisons = writeComparisons(readSiteTools());
 const onWorkers = writeWorkers(readSiteTools());
 const allPages = pagePaths(filesUnder(DIST));
@@ -77,6 +79,7 @@ console.log(
     `listings: ${fresh.tools} tools, ${fresh.versions} versions updated, ${fresh.marks.changed} of ${fresh.marks.marks} marks updated`,
     `run it yourself: ${runNow} tools that are not in the plans yet`,
     `what it is, said first: on ${plain} tool pages`,
+    `what to know before using it: on ${cautions} tool pages`,
     `run one today: said beside the waitlist on ${today} pages`,
     `systems the start command runs on: said on ${systems} pages`,
     `files pointed at this deployment: ${localised}`,

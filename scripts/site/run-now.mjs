@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { CAUTIONS } from './cautions.mjs';
 import { DIST } from './paths.mjs';
 
 export const RUN_NOW = [
@@ -81,7 +82,11 @@ function openSourcePage(now, released) {
     return `<option value="${slug}" data-fn="${does}" data-accent="${colors.accent}" data-pastel="${colors.pastel}" data-mark="${mark}">${name}</option>`;
   });
   const nameOf = option => option.match(/>([^<]+)</)[1];
-  const all = [...options, ...added].sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en'));
+  const noted = option => {
+    const caution = CAUTIONS[option.match(/value="([^"]+)"/)[1]];
+    return caution ? option.replace('<option ', () => `<option data-note="${caution.words}" `) : option;
+  };
+  const all = [...options, ...added].map(noted).sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'en'));
   // Back can restore the select after the module runs, without a change event. Keep the choice
   // with this history entry so it is already correct while the rest of the page is loading.
   edit('open-source/page.js', [
@@ -90,7 +95,10 @@ function openSourcePage(now, released) {
 function syncTool() {
   if (rendered === select.value) return;
   rendered = select.value;
-  code.closest('.cmd').querySelector('[data-copy]').textContent = 'Copy';`],
+  code.closest('.cmd').querySelector('[data-copy]').textContent = 'Copy';
+  const note = document.getElementById('run-note');
+  note.textContent = select.selectedOptions[0].dataset.note ?? '';
+  note.hidden = !note.textContent;`],
     ["select.addEventListener('change', syncTool);", `const saved = history.state?.runTool;
 if ([...select.options].some(option => option.value === saved)) select.value = saved;
 select.addEventListener('change', () => {
@@ -105,6 +113,7 @@ window.addEventListener('pageshow', () => requestAnimationFrame(syncTool));`],
   const picker = readFileSync(join(DIST, 'open-source/page.js'), 'utf8');
   edit(file, [
     [`${kit}\n<script type="module" src="page.js"></script>`, `<script type="module">${picker}</script>\n${kit}`],
+    ['<div class="cmd"><code id="run-cmd">', '<p id="run-note" role="status" hidden></p>\n        <div class="cmd"><code id="run-cmd">'],
     ['<code id="run-cmd">', '<code id="run-cmd" style="white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance">'],
     [list, list.replace(inside, () => all.join(''))],
     [`<span class="numeral-n">${released}</span>`, `<span class="numeral-n">${all.length}</span>`],
