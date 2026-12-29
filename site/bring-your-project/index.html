@@ -53,11 +53,16 @@
           <input type="hidden" name="topic" value="project">
           <label><span>Name <span class="opt">(optional)</span></span><input name="name" autocomplete="name"></label>
           <label><span>Email</span><input name="email" type="email" required autocomplete="email"><span class="help">We use it only to reply.</span></label>
-          <label><span>Message <span class="counter" aria-hidden="true"></span></span><textarea name="message" required maxlength="5000" placeholder="Where is the code, and what does it do?"></textarea></label>
+          <div class="field">
+            <label for="contact-message">Message <span class="counter" aria-hidden="true"></span></label>
+            <p class="field-note" id="contact-message-note"></p>
+            <textarea id="contact-message" name="message" required aria-describedby="contact-message-note" placeholder="Where is the code, and what does it do?"></textarea>
+          </div>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="btn-row"><button class="btn btn-say" type="submit">Send</button></div>
           <p class="after">We keep only what you type here. We do not record your IP address.</p>
           <p class="form-status" aria-live="polite"></p>
+          <div class="form-saved" aria-live="polite"></div>
         </form>
       </div>
     </div>

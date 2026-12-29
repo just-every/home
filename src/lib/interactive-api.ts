@@ -13,7 +13,14 @@ export const SUGGEST_NOTE_MAX = 500;
 export const SUGGEST_EMAIL_MAX = 254;
 
 export const CONTACT_NAME_MAX = 120;
+/** Longest text a visitor may write to us, on any topic. */
 export const CONTACT_MESSAGE_MAX = 5000;
+/**
+ * The line the form puts above a "Bring your project" message, so it can be
+ * told from a question. Stored with the message; not part of its length. The
+ * same words are in the site's contact/form.js (TOPICS.project.line).
+ */
+export const CONTACT_PROJECT_LINE = 'Topic: Bring your project\n\n';
 
 /** One product picked for the visitor, with Claude's one-sentence reason. */
 export interface MatchItem {

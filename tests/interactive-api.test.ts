@@ -204,6 +204,27 @@ test('contact: stores the message, refuses the honeypot and bad input, then rate
   assert.equal(statuses[9], 429);
 });
 
+test('contact: a project message gets the full 5,000 characters, and its topic line alone is not a message', async () => {
+  useEnv({});
+  const email = 'project@example.com';
+  const line = 'Topic: Bring your project\n\n';
+  const send = async (message: string) =>
+    (await contact(post('/api/contact', { email, message }, '198.51.100.10')))
+      .status;
+
+  assert.equal(await send(line + 'x'.repeat(5000)), 201);
+  assert.equal(await send(line + 'x'.repeat(5001)), 400);
+  assert.equal(await send('x'.repeat(5001)), 400);
+  assert.equal(await send(`${line}   `), 400);
+
+  const { results } = await proxy.env.DB.prepare(
+    'SELECT message FROM contact_messages WHERE email = ?1'
+  )
+    .bind(email)
+    .all();
+  assert.deepEqual(results, [{ message: line + 'x'.repeat(5000) }]);
+});
+
 test('waitlist: joins, a valid code moves an address to the front, joining again updates its row', async () => {
   useEnv({ WAITLIST_INVITE_CODES: 'SYDNEY26, other-code' });
   const join = async (body: object) => {
