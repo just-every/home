@@ -37,6 +37,13 @@ export type FormEventName =
   | 'suggestion_sent'
   | 'waitlist_joined';
 
+/**
+ * Counted by the Worker when it turns a form or the Ask box away: which one
+ * and the error code (`waitlist unavailable`), never what was typed.
+ */
+export const FORM_FAILED = 'form_failed';
+export type FormName = 'waitlist' | 'contact' | 'suggest' | 'ask';
+
 export function isUsageEvent(value: unknown): value is UsageEventName {
   return (USAGE_EVENTS as readonly unknown[]).includes(value);
 }

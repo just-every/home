@@ -366,3 +366,69 @@ test('forms: a saved form counts once, with nothing that was typed; a refused or
     { name: 'waitlist_joined', detail: null },
   ]);
 });
+
+test('forms: a failure is counted by form and code, kept to a daily limit, and never changes the answer', async () => {
+  useEnv({});
+  const { ctx, settled } = collectingContext();
+  const send = async (
+    path: string,
+    body: object,
+    use: CloudflareEnv = env,
+    agent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148'
+  ) => {
+    const request = post(path, body, '198.51.100.41');
+    request.headers.set('user-agent', agent);
+    const { status } = await worker.fetch(request, use, ctx);
+    await settled();
+    return status;
+  };
+  const failures = async () => {
+    const { results } = await proxy.env.DB.prepare(
+      "SELECT detail, COUNT(*) AS n FROM events WHERE name = 'form_failed' GROUP BY detail ORDER BY detail"
+    ).all<{ detail: string; n: number }>();
+    return Object.fromEntries(results.map(({ detail, n }) => [detail, n]));
+  };
+  await proxy.env.DB.prepare('DELETE FROM events').run();
+
+  const email = 'failed@example.com';
+  const filled = { email, website: 'https://example.com' };
+  assert.equal(await send('/api/waitlist', filled), 400);
+  assert.equal(await send('/api/waitlist', { email: 'nope' }), 400);
+  assert.equal(await send('/api/suggest', {}), 400);
+  assert.equal(await send('/api/match', {}), 400);
+  // A sign-up that breaks on our side.
+  const broken = { ...env, WAITLIST_RATE_LIMITER: undefined };
+  assert.equal(
+    await send('/api/waitlist', { email }, broken as unknown as CloudflareEnv),
+    503
+  );
+  // Known programs are answered and not counted.
+  assert.equal(await send('/api/contact', {}, env, 'curl/8.7.1'), 400);
+  assert.deepEqual(await failures(), {
+    'ask invalid_request': 1,
+    'suggest invalid_request': 1,
+    'waitlist invalid_request': 1,
+    'waitlist not_configured': 1,
+    'waitlist rejected': 1,
+  });
+
+  // No database: the visitor still gets the answer, and nothing throws.
+  const noDb = { ...env, DB: undefined } as unknown as CloudflareEnv;
+  assert.equal(await send('/api/waitlist', { email }, noDb), 503);
+
+  await proxy.env.DB.prepare(
+    `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 60)
+     INSERT INTO events (view_id, name, detail)
+     SELECT 'x', 'form_failed', 'waitlist rejected' FROM n`
+  ).run();
+  assert.equal(await send('/api/waitlist', filled), 400);
+  assert.equal((await failures())['waitlist rejected'], 61);
+
+  // A page cannot claim that a form failed.
+  const claim = {
+    kind: 'event',
+    view_id: crypto.randomUUID(),
+    name: 'form_failed',
+  };
+  assert.equal(await send('/api/events', claim), 400);
+});
