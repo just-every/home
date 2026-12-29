@@ -1,6 +1,7 @@
 import {
   CONTACT_MESSAGE_MAX,
   CONTACT_NAME_MAX,
+  CONTACT_PROJECT_LINE,
   SUGGEST_EMAIL_MAX,
 } from '@/lib/interactive-api';
 
@@ -40,7 +41,10 @@ function text(value: unknown, max: number, label: string): string | null {
   return trimmed || null;
 }
 
-/** The fields as stored, or an `invalid_request` naming what is wrong. */
+/**
+ * The fields as stored, or an `invalid_request` naming what is wrong. The
+ * project line counts neither towards the limit nor as a message.
+ */
 export function readContactMessage(body: Record<string, unknown>) {
   const name = text(body.name, CONTACT_NAME_MAX, 'The name');
   const email = text(body.email, SUGGEST_EMAIL_MAX, 'The email');
@@ -53,11 +57,19 @@ export function readContactMessage(body: Record<string, unknown>) {
       'That email address does not look right.'
     );
   }
-  const message = text(body.message, CONTACT_MESSAGE_MAX, 'The message');
-  if (!message) {
+  const raw = body.message;
+  const project =
+    typeof raw === 'string' && raw.startsWith(CONTACT_PROJECT_LINE);
+  const written = text(
+    project ? raw.slice(CONTACT_PROJECT_LINE.length) : raw,
+    CONTACT_MESSAGE_MAX,
+    'The message'
+  );
+  if (!written) {
     throw new ApiError('invalid_request', 'Write a message first.');
   }
   const topic: ContactTopic = body.topic === 'maker' ? 'maker' : 'general';
+  const message = project ? CONTACT_PROJECT_LINE + written : written;
   return { topic, name, email, message };
 }
 
