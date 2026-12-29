@@ -26,7 +26,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   pencil:
     'It takes payments only through your own Stripe account, in US dollars. It does not take orders, book appointments, accept file uploads, signatures, video or audio answers, or offer single sign-on.',
   orbit:
-    'For now it is for made-up customers only: until a release fixes a known fault, load no customer lists and send nothing from it. It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
+    'Before loading a customer list, take out anyone erased earlier, or Orbit can bring them back. It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
   mango:
     'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series; it runs no social or ad campaigns.',
   dial: 'One host per install: no team round-robin, group events or classes, payments, recurring bookings, or SMS, WhatsApp or phone reminders.',

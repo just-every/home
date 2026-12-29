@@ -16,8 +16,8 @@ const repo = slug => `https://github.com/just-every/run-${slug}`;
 export const CAUTIONS = {
   orbit: {
     words:
-      'Try Orbit with made-up customers only for now. Loading a customer list can bring back a person you erased. Load no lists and send nothing from it until a release fixes this.',
-    more: [`${repo('orbit')}#readme`, 'Read the full warning'],
+      'You can load your customer lists into a new Orbit; load the people who asked not to be contacted first. If you have ever erased someone, take them out of every list before even a preview, or Orbit can bring them back. If a message to someone comes back twice, check that Orbit shows Do not contact for them, because version 0.4.72 can miss it.',
+    more: [`${repo('orbit')}/blob/main/docs/imports/MOVING.md`, 'How to move your records in'],
     first:
       'Open the sign-in link it prints, give your name and a business name, and choose Finish setup. Then choose See an example: twelve made-up customers show how Orbit ranks deals and says why. That example sends no email.',
   },
