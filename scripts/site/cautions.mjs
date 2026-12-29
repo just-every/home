@@ -1,0 +1,67 @@
+// What somebody has to know before using a tool, where its own README opens with a warning or a limit that its page here
+// left out. Said under the page's first lines, again above its start command, in the picker of the open-source page and in
+// llms.txt. Every line is taken from the tool's README, guides or release notes, read on 29 December 2026. Take a line out
+// when the README no longer says it. Made here and not in site/, so a site:sync keeps it.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { DIST } from './paths.mjs';
+
+const repo = slug => `https://github.com/just-every/run-${slug}`;
+
+/**
+ * `words` is plain text; `more` is where the tool itself says it in full. `first` stands under the start command: what to
+ * do on the first screens to see the tool do its job once, walked on 29 December 2026 (Orbit 0.4.72, Oncall 0.5.100).
+ */
+export const CAUTIONS = {
+  orbit: {
+    words:
+      'Try Orbit with made-up customers only for now. Loading a customer list can bring back a person you erased. Load no lists and send nothing from it until a release fixes this.',
+    more: [`${repo('orbit')}#readme`, 'Read the full warning'],
+    first:
+      'Open the sign-in link it prints, give your name and a business name, and choose Finish setup. Then choose See an example: twelve made-up customers show how Orbit ranks deals and says why. That example sends no email.',
+  },
+  oncall: {
+    words:
+      'Oncall makes no phone calls, so keep a pager that rings beside it. A copy on your own computer pages nobody. Hosted with an email sender it pages by email, once a monitor sends it alerts.',
+    more: [`${repo('oncall')}/blob/main/docs/paging.md`, 'How paging works'],
+    first:
+      'Open the sign-in link it prints and add a service, such as your website. Then choose New rota, name it, press Continue three times and choose Create rota. On call shows who has duty now and which hours have no backup.',
+  },
+  balm: {
+    words: 'Balm is new. Keep real patient data out of it until your clinic has completed its own privacy review.',
+  },
+  pantry: {
+    words:
+      'Read the notes of version 0.3.42 before you keep real books in Pantry. It mends a fault that could put a card refund on the wrong credit, and its independent bookkeeping check was never finished.',
+    more: [`${repo('pantry')}/blob/main/CHANGELOG.md`, 'Read the notes'],
+  },
+};
+
+const line = ({ words, more }, style) =>
+  `<p class="measure"${style}><strong>Before you use it:</strong> ${words}${more ? ` <a class="link" href="${more[0]}">${more[1]}</a>.` : ''}</p>`;
+
+function one(html, file, spot, put) {
+  if (html.match(new RegExp(spot.source, 'g'))?.length !== 1) throw new Error(`${file}: not one ${spot}`);
+  return html.replace(spot, put);
+}
+
+/** Adds each line to its tool's page; answers on how many pages. Runs after the other scripts have changed the first lines. */
+export function sayCautions() {
+  for (const [slug, caution] of Object.entries(CAUTIONS)) {
+    const file = `${slug}/index.html`;
+    const path = join(DIST, file);
+    let html = readFileSync(path, 'utf8');
+    html = one(html, file, /<h1 class="h1">[^<]*<\/h1>\s*<p class="lede">[^<]*<\/p>/, whole =>
+      `${whole}\n      ${line(caution, ' style="margin-top:var(--s4)"')}`);
+    html = one(html, file, /<div class="cmd"><code>npx -y @runeditrun\/rer dev just-every\/run-[a-z]+<\/code><button type="button" data-copy>Copy<\/button><\/div>/, whole =>
+      `${line(caution, '')}\n        ${whole}${caution.first ? `\n        <p>${caution.first}</p>` : ''}`);
+    // The page of a tool that rings nobody cannot say that it replaces one that does.
+    if (slug === 'oncall') {
+      html = one(html, file, /Oncall replaces PagerDuty and Opsgenie\./, () =>
+        'Oncall takes over the rota and the incident record from PagerDuty and Opsgenie, not their phone calls.');
+    }
+    writeFileSync(path, html);
+  }
+  return Object.keys(CAUTIONS).length;
+}

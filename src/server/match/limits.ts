@@ -26,7 +26,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   pencil:
     'It takes payments only through your own Stripe account, in US dollars. It does not take orders, book appointments, accept file uploads, signatures, video or audio answers, or offer single sign-on.',
   orbit:
-    'It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
+    'For now it is for made-up customers only: until a release fixes a known fault, load no customer lists and send nothing from it. It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
   mango:
     'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series; it runs no social or ad campaigns.',
   dial: 'One host per install: no team round-robin, group events or classes, payments, recurring bookings, or SMS, WhatsApp or phone reminders.',
@@ -58,7 +58,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
     'It prepares billing packets but issues no tax or statutory invoices, takes no payments, runs no payroll and handles no retainers; it connects to no accounting providers.',
   glove:
     'It is not a full accounting or tax system; invoices and payments sync to QuickBooks Online for the books.',
-  balm: 'Built for US therapy clinics (PT, OT and speech); it does no prescribing or clinical decision support.',
+  balm: 'Built for US therapy clinics (PT, OT and speech); it does no prescribing or clinical decision support. It is new: real patient data stays out of it until the clinic has completed its own privacy review.',
   larder:
     "It does not keep statutory books, file tax, run payroll, post journals, handle multiple entities or currencies, schedule by finite capacity, or certify regulated quality or recalls; it hands off to the accountant's own ledger.",
   locket:
@@ -68,5 +68,5 @@ export const seedLimits: Readonly<Record<string, string>> = {
   nectar:
     'It never collects payments, holds cards or retries charges, and sends no invoices or reminders; no merchant-of-record service, revenue recognition, multiple entities or currencies, and tax only for one declared US state policy.',
   pantry:
-    'One business in one currency, chosen at set-up; US tax forms, state sales tax, check printing and card payments through Stripe are for US businesses in USD. No payment initiation, tax filing or advice, conversion between currencies, multi-entity consolidation or inventory valuation, and it does not run payroll (Gusto does).',
+    'One business in one currency, chosen at set-up; US tax forms, state sales tax, check printing and card payments through Stripe are for US businesses in USD. No payment initiation, tax filing or advice, conversion between currencies, multi-entity consolidation or inventory valuation, and it does not run payroll (Gusto does). Before real books go in: version 0.3.42 mends a fault that could put a card refund on the wrong credit, and its independent bookkeeping check was never finished.',
 };
