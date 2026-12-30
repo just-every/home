@@ -1,7 +1,7 @@
 // The comparison pages (/compare/<slug>/), written by compare.mjs. Every price was read on the provider's own page
 // on READ, and every limit of ours comes from the tool's own documentation at its current release. When one of them
 // changes, change it here and move READ. Text is plain: compare.mjs escapes it.
-export const READ = '23 December 2026';
+export const READ = '30 December 2026';
 
 export const COMPARISONS = [
   {
@@ -51,7 +51,8 @@ export const COMPARISONS = [
     previewLimit: 'Your agent judges its own answers, so read the wrong ones and the ones about money yourself.',
     keep: 'You do not have to move. HappyToHelp can also work beside the Zendesk you have: your agent sees who has waited longest, looks up how you answered the same question before, and leaves its answer on the ticket as a private note. Your team sends it, changes it or throws it away in Zendesk. Customers notice no change.',
     keepLimit:
-      'New in version 0.4.125. It has been tried on a made-up Zendesk, not yet on a real account, and it needs a Run Edit Run Business, which is by invitation for now.',
+      'You can do this today, without an invitation. You need HappyToHelp on your own computer or in your Cloudflare account, an agent such as Claude Code or Codex, and a key you make for it. Ask Zendesk first whether you may use your own OAuth client. It has been tried on a made-up Zendesk, not yet on a real account.',
+    keepGuide: ['How to set it up', 'https://github.com/just-every/run-happytohelp/blob/main/docs/keep-your-desk.md'],
     sources: [['Zendesk pricing', 'https://www.zendesk.com/pricing/']],
   },
   {
@@ -78,11 +79,11 @@ export const COMPARISONS = [
         'Your team, or your monitoring through Statuspage’s API.',
         'Your team, or an alert from your monitoring, which opens a draft for a person to check. Lamp does not watch your services itself.',
       ],
-      ['Private pages', 'Yes, on separate plans.', 'No. Every Lamp page is public.'],
+      ['Private pages', 'Yes, on separate plans.', 'Only for people who sign in to your Lamp. A page your customers read is public.'],
       ['Code and data', 'Atlassian’s, in Atlassian’s cloud.', 'MIT licence. The code is in your GitHub and the data in your Cloudflare account.'],
     ],
     stay: [
-      'You need a private page for staff, or a different page for each customer.',
+      'You need a private page for customers, or a different page for each customer.',
       'You are happy inside the free plan.',
       'Your product runs on Cloudflare too, and you want your status page to stand somewhere else.',
     ],
@@ -119,7 +120,7 @@ export const COMPARISONS = [
       [
         'Questions',
         'A wider choice, with file upload on paid plans and video.',
-        '13 kinds, from short text and ratings to NPS, dates and consent, with branching and calculations. No file upload.',
+        '23 kinds, from short text and ratings to NPS, dates, postal addresses and matrix grids, with branching and calculations. No file upload.',
       ],
       ['Taking money', 'On paid plans.', 'Through your own Stripe account, in US dollars.'],
       ['Your branding', 'Typeform’s name comes off from Plus up.', 'Your name, colour and logo. No Pencil credit unless you switch it on.'],
@@ -223,12 +224,12 @@ export const COMPARISONS = [
       [
         'Where it checks from',
         'Its own data centers, with four regions to choose from: North America, Europe, Asia and Australia.',
-        'Cloudflare’s network, with no choice of region. Add runners of your own for more places.',
+        'Cloudflare’s network. Once it runs in your Cloudflare account, a website or keyword check can come from North America, Europe or Asia-Pacific, which leaves out Australia. Add a runner of your own for other places.',
       ],
       [
         'What it can check',
         'Websites, keywords, APIs, ports, ping, UDP, DNS, certificates, domain expiry and scheduled jobs.',
-        'Websites, keywords, ports, DNS, certificates, domain expiry and scheduled jobs. Ping needs a runner of your own.',
+        'Websites, keywords, ports, DNS, certificates, domain expiry and scheduled jobs. Ping and UDP need a runner of your own.',
       ],
       [
         'How it tells you',
@@ -241,7 +242,7 @@ export const COMPARISONS = [
     stay: [
       'A check every five minutes is enough and you fit in the free plan.',
       'Somebody must be woken by a phone call when something breaks.',
-      'You need to know whether your site is down in one part of the world only.',
+      'You want checks from Australia without a machine of your own there.',
     ],
     choose: [
       'You want checks every minute on more sites than the small plans cover.',

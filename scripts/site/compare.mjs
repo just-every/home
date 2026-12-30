@@ -66,7 +66,7 @@ function previewSection(entry) {
 function keepSection(entry) {
   return `  <section class="section" aria-labelledby="keep-h">
     <div class="section-head"><h2 class="h2" id="keep-h">Or keep ${esc(entry.rival)}</h2><p class="lede">${esc(entry.keep)}</p></div>
-    <p class="small">${esc(entry.keepLimit)}</p>
+    <p class="small">${esc(entry.keepLimit)}${entry.keepGuide ? ` <a class="link" href="${esc(entry.keepGuide[1])}">${esc(entry.keepGuide[0])}</a>` : ''}</p>
   </section>
 
 `;
