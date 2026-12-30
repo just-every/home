@@ -1,6 +1,6 @@
 // What somebody has to know before using a tool, where its own README opens with a warning or a limit that its page here
 // left out. Said under the page's first lines, again above its start command, in the picker of the open-source page and in
-// llms.txt. Every line is taken from the tool's README, guides or release notes, read on 29 December 2026. Take a line out
+// llms.txt. Every line is taken from the tool's README, guides or release notes, read on 29 December 2026, Orbit's again on 30 December (0.4.77). Take a line out
 // when the README no longer says it. Made here and not in site/, so a site:sync keeps it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +16,7 @@ const repo = slug => `https://github.com/just-every/run-${slug}`;
 export const CAUTIONS = {
   orbit: {
     words:
-      'You can load your customer lists into a new Orbit; load the people who asked not to be contacted first. If you have ever erased someone, take them out of every list before even a preview, or Orbit can bring them back. If a message to someone comes back twice, check that Orbit shows Do not contact for them; versions before 0.4.73 could miss it. Being on a list is not permission to write to someone.',
+      'You can load your customer lists into a new Orbit; load the people who asked not to be contacted first. If you have ever erased someone, take them out of every list before even a preview, or Orbit can bring them back. If a message to someone comes back twice, check that Orbit shows Do not contact for them; versions before 0.4.73 could miss it. Read the notes in your original files yourself too: a request to stop that stands only in a notes column does not become a stop in Orbit. Being on a list is not permission to write to someone.',
     more: [`${repo('orbit')}/blob/main/docs/imports/MOVING.md`, 'How to move your records in'],
     first:
       'Open the sign-in link it prints, give your name and a business name, and choose Finish setup. Then choose See an example: twelve made-up customers show how Orbit ranks deals and says why. That example sends no email.',
