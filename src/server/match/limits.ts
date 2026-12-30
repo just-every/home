@@ -41,10 +41,10 @@ export const seedLimits: Readonly<Record<string, string>> = {
   chest:
     'It does not preview every file type or apply statutory retention and automatic destruction.',
   coffer:
-    'For US nonprofits. It takes text-to-give through your own Twilio number, tracks grants, planned gifts and in-kind gifts, and syncs with QuickBooks Online. It has no PayPal or Venmo and no native phone apps, and it gives no tax advice and does not value non-cash gifts.',
+    'For US nonprofits. It takes text-to-give through your own Twilio number, records planned gifts and in-kind gifts, and syncs with QuickBooks Online. It tracks the grants a nonprofit applies for, from foundations and companies: deadlines, documents, status, payments and reports. It has no PayPal or Venmo and no native phone apps, and it gives no tax advice and does not value non-cash gifts.',
   easel:
     'It plans in several currencies, has formulas of your own and imports a spreadsheet model with its formulas; it reads actuals from QuickBooks Online. Consolidating several companies is unfinished. It posts no journals and does not correct the ledger, runs no payroll, files no tax or statutory statements, and runs no spreadsheet macros.',
-  pier: 'Finished-goods wholesale for one US business. It tracks serial numbers, lots and expiry dates, and builds kits and bundles from stocked goods. It does no manufacturing, keeps no general ledger and files no tax; card payments are unfinished, and the books stay in QuickBooks Online or Xero.',
+  pier: 'It keeps stock by serial number, lot and expiry date, for one US business that sells finished goods. It builds kits and bundles from stocked goods. It does no manufacturing, keeps no general ledger and files no tax; card payments are unfinished, and the books stay in QuickBooks Online or Xero.',
   purse:
     'It asks suppliers for quotes and records their answers, and exports invoices for accounting as CSV. It does not execute payments, connect to accounting software, determine tax, find new suppliers or negotiate for you.',
   willow:
