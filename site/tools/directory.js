@@ -167,7 +167,7 @@ form.addEventListener('submit', async (e) => {
   try {
     const res = await fetch('/api/suggest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     if (res.status === 429) { fstatus.textContent = 'Too many messages at once. Try again in a minute.'; return; }
-    if (!res.ok) throw new Error(`suggest ${res.status}`);
+    if (!res.ok || (await res.json().catch(() => null))?.ok !== true) throw new Error(`suggest ${res.status}`);
     const current = new FormData(form);
     if (Object.entries(body).every(([name, value]) => current.get(name) === value)) form.reset();
     fstatus.textContent = 'Thanks. Your suggestion is in.';
