@@ -210,8 +210,8 @@ export function writeLlms(pages, tools) {
     const html = readFileSync(join(DIST, page, 'index.html'), 'utf8');
     const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]).replace(/ \| JustEvery$/, '');
     const text = decode(html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '');
-    const caution = CAUTIONS[page.slice(0, -1)]?.words;
-    return `- [${title}](${ORIGIN}/${page})${text ? `: ${text}` : ''}${caution ? ` Before you use it: ${caution}` : ''}`;
+    const caution = CAUTIONS[page.slice(0, -1)];
+    return `- [${title}](${ORIGIN}/${page})${text ? `: ${text}` : ''}${caution ? ` ${caution.label ?? 'Before you use it:'} ${caution.words}` : ''}`;
   };
   const slugs = new Map(tools.map(tool => [`${tool.slug}/`, tool]));
   const group = test => pages.filter(page => page && !page.startsWith(`${ARM_PAGES}/`) && !UNLISTED.has(page) && test(page)).map(about).join('\n');

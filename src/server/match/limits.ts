@@ -18,18 +18,18 @@ export const seedLimits: Readonly<Record<string, string>> = {
   nook: 'It notifies people by email and browser push only, both off by default. It sends no text messages or native mobile push, and never pages anyone.',
   lamp: 'It does not monitor or probe services, schedule on-call or page anyone, phone anyone, or host private status pages for customers; its protected pages are only for people who sign in to that Lamp. Texts to subscribers go through your own Twilio account.',
   cradle:
-    'It does not sync two ways with spreadsheets or other tools, track general tasks, run content calendars or feedback tracking, publish public views, or ship native mobile apps.',
+    'It syncs records with Google Calendar and Outlook calendars and has public forms you can share by link, but it does not sync tables two ways with spreadsheets or other databases, embed views in other sites, track general tasks, run content calendars or feedback tracking, or ship native mobile apps.',
   vector:
-    'It has no roadmaps, Gantt charts or time tracking, no customer portals or public roadmaps, no AI triage, and no built-in Sentry, Slack, GitLab, Jira or email integrations.',
+    'It has a timeline and calendar view and brings issues in from Jira by CSV, and it posts to Slack and links errors from Sentry and Datadog. It has no roadmap timeline or time tracking, no customer portals or customer requests, no AI triage, and no GitHub App or GitLab sync.',
   slate:
     'One workspace per install; no template marketplace, screen recorder or native mobile app.',
   pencil:
     'It takes payments only through your own Stripe account, in US dollars. It does not take orders, book appointments, accept file uploads, signatures, video or audio answers, or offer single sign-on.',
   orbit:
-    'Before loading a customer list, take out anyone erased earlier, or Orbit can bring them back. It sends no bulk campaigns or sequences and does no autonomous outreach or SMS, phone or social sending; it has no revenue forecasting, hosted forms, landing pages, ads or attribution.',
+    'Before loading a customer list, take out anyone erased earlier, or Orbit can bring them back. It has a weighted sales forecast with quotas, and forms for your website that bring enquiries in. It sends no bulk campaigns; sequences of several emails are unfinished. It does no autonomous outreach or SMS or social sending, and has no ads or attribution.',
   mango:
     'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series; it runs no social or ad campaigns.',
-  dial: 'One host per install: no team round-robin, group events or classes, payments, recurring bookings, or SMS, WhatsApp or phone reminders.',
+  dial: 'It takes payments and deposits through your own Stripe account, charges late-cancellation and no-show fees, offers free group sessions with a set number of seats, and an agent can set up several hosts and a page they share. It has no recurring bookings, no Zoom or Teams meetings, and no SMS, WhatsApp or phone reminders. Microsoft calendars are unfinished.',
   penny:
     'It is not a support inbox, survey or NPS tool, community chat or forum, and it has no AI classification or scoring, Gantt charts or sprint planning.',
   oncall:
@@ -37,36 +37,36 @@ export const seedLimits: Readonly<Record<string, string>> = {
   spool:
     'It handles errors only (other Sentry telemetry is counted and discarded), and it never pages anyone.',
   cabin:
-    'Airbnb, Vrbo and Booking.com calendars sync by iCal, not partner APIs, so prices and messages do not flow through them; it has no dynamic pricing, no live QuickBooks Online connection (QuickBooks gets export files), no owner disbursements or lodging-tax filing, and no review replies.',
+    'Airbnb, Vrbo and Booking.com calendars sync by iCal; its direct connections to them are unfinished, so do not count on prices and messages flowing through them. It posts books to QuickBooks Online once the owner approves each batch. It has no live dynamic pricing, no owner disbursements or lodging-tax filing, and does not post review replies.',
   chest:
     'It does not preview every file type or apply statutory retention and automatic destruction.',
   coffer:
-    'For US nonprofits: no PayPal, Venmo or text-to-give, no live QuickBooks Online connection, no native phone apps, prospect research, grants or planned giving, and it gives no tax advice or values non-cash gifts.',
+    'For US nonprofits. It takes text-to-give through your own Twilio number, tracks grants, planned gifts and in-kind gifts, and syncs with QuickBooks Online. It has no PayPal or Venmo and no native phone apps, and it gives no tax advice and does not value non-cash gifts.',
   easel:
-    'One company only: no multi-entity consolidation or currency conversion, no posting journals or correcting the ledger, no payroll, tax or statutory statements, and it does not run spreadsheet formulas or macros.',
-  pier: 'Finished-goods wholesale for one US business: no manufacturing or assemblies, serial or expiry tracking, payments, general ledger or tax filing; the books stay in QuickBooks Online or Xero.',
+    'It plans in several currencies, has formulas of your own and imports a spreadsheet model with its formulas; it reads actuals from QuickBooks Online. Consolidating several companies is unfinished. It posts no journals and does not correct the ledger, runs no payroll, files no tax or statutory statements, and runs no spreadsheet macros.',
+  pier: 'Finished-goods wholesale for one US business. It tracks serial numbers, lots and expiry dates, and builds kits and bundles from stocked goods. It does no manufacturing, keeps no general ledger and files no tax; card payments are unfinished, and the books stay in QuickBooks Online or Xero.',
   purse:
-    'It does not execute payments, post to accounting, determine tax, find suppliers, or send supplier messages or negotiate for you.',
+    'It asks suppliers for quotes and records their answers, and exports invoices for accounting as CSV. It does not execute payments, connect to accounting software, determine tax, find new suppliers or negotiate for you.',
   willow:
     'It does not calculate payroll, tax or payments, track applicants, rank candidates, or apply statutory entitlement rules; it carries payroll, benefits and access changes to the providers you already use.',
-  beam: 'It builds courses from your own procedures; no accreditation or statements of competence, SCORM or xAPI playback, course sales, or learners who are children.',
+  beam: 'It builds courses from your own procedures and plays SCORM 1.2 and SCORM 2004 courses; xAPI is unfinished. It gives no accreditation or statements of competence, sells no courses, and is not for learners who are children.',
   coaster:
-    'It records reimbursement but never moves money or makes payment files; no card issuing or feeds, payroll, travel booking, multi-currency claims, receipt reading by OCR or model, accounting software sync or tax determination. Finance exports a CSV.',
+    'It records reimbursement but never moves money or makes payment files. It takes claims in foreign currencies, matches receipts to card transactions, and connects to QuickBooks Desktop. It issues no cards, runs no payroll, books no travel, determines no tax and does not sync with QuickBooks Online or Xero; reading receipts automatically is unfinished.',
   gasket:
-    'One site only: it never certifies equipment as safe or compliant, takes no sensor or IoT feeds and controls no equipment, and has no purchasing, costs, depreciation or contractor work for customers.',
+    'One site only. It has purchase orders with spend approval, and keeps labor, parts and contractor costs by repair and by asset. It never certifies equipment as safe or compliant, takes no sensor or IoT feeds and controls no equipment, and has no depreciation.',
   gauge:
-    'It prepares billing packets but issues no tax or statutory invoices, takes no payments, runs no payroll and handles no retainers; it connects to no accounting providers.',
+    'It bills recurring retainers and prepares numbered invoices from approved time. Card and bank payment through Stripe is unfinished. It works out no sales tax, runs no payroll and connects to no accounting software.',
   glove:
     'It is not a full accounting or tax system; invoices and payments sync to QuickBooks Online for the books.',
   balm: 'Built for US therapy clinics (PT, OT and speech); it does no prescribing or clinical decision support. It is new: real patient data stays out of it until the clinic has completed its own privacy review.',
   larder:
-    "It does not keep statutory books, file tax, run payroll, post journals, handle multiple entities or currencies, schedule by finite capacity, or certify regulated quality or recalls; it hands off to the accountant's own ledger.",
+    "It schedules by finite capacity and quotes in a customer's own currency, with its own books in US dollars. It does not keep statutory books, file tax, run payroll, post journals, handle several companies, or certify regulated quality or recalls; it hands off to the accountant's own ledger.",
   locket:
     'It organises and prepares agreements but gives no legal advice, does not sign or re-sign anything, and does not validate signatory authority; signing happens in the service you already use.',
   lodge:
-    'It sends no email and syncs no calendars; it does not reject, rank or score candidates automatically, record or run interviews, do background checks, payroll, employee records or e-signature, or post to job boards.',
+    'It has its own e-signature for offer letters, a job board for your website, and lets candidates pick an interview time; emails to applicants are off until an admin turns them on. It does not reject, rank or score candidates automatically, record or run interviews, sync calendars, do background checks, payroll or employee records, or post to outside job boards such as LinkedIn or Indeed.',
   nectar:
-    'It never collects payments, holds cards or retries charges, and sends no invoices or reminders; no merchant-of-record service, revenue recognition, multiple entities or currencies, and tax only for one declared US state policy.',
+    "It keeps ASC 606 revenue schedules, sends invoices, has payment links, and can charge a customer's saved card through your own Stripe account, and retry a failed one, when the owner confirms; collecting, retrying and reminding with nobody confirming is unfinished. It is no merchant of record, and sales tax through a tax provider is unfinished.",
   pantry:
     'One business in one currency, chosen at set-up; US tax forms, state sales tax, check printing and card payments through Stripe are for US businesses in USD. No payment initiation, tax filing or advice, conversion between currencies, multi-entity consolidation or inventory valuation, and it does not run payroll (Gusto does). Before real books go in: version 0.3.42 mends a fault that could put a card refund on the wrong credit, and its independent bookkeeping check was never finished.',
 };

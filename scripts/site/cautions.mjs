@@ -10,10 +10,41 @@ import { DIST } from './paths.mjs';
 const repo = slug => `https://github.com/just-every/run-${slug}`;
 
 /**
- * `words` is plain text; `more` is where the tool itself says it in full. `first` stands under the start command: what to
+ * `words` is plain text, `label` what stands in bold before it; `more` is where the tool itself says it in full. `first` stands under the start command: what to
  * do on the first screens to see the tool do its job once, walked on 29 December 2026 (Orbit 0.4.72, Oncall 0.5.100).
  */
 export const CAUTIONS = {
+  // Named beside a product they do not fully replace: the job of it they leave out, read in each CONTRACT.md on 30 December 2026.
+  blotter: {
+    label: 'What it leaves out today:',
+    words:
+      'Blotter files no tax returns and calculates no tax. It does not connect to QuickBooks, Xero, your tax software or your mailbox.',
+  },
+  satchel: {
+    label: 'What it leaves out today:',
+    words:
+      'Satchel does not work out court deadlines: a person enters and confirms each one. It does not file with courts, and it does not sync with Google or Outlook mail and calendars.',
+  },
+  strap: {
+    label: 'What it leaves out today:',
+    words:
+      'Strap does not charge memberships by itself: you take payments through the processor you use now and record them in Strap. It sends no text messages and has no phone app for members.',
+  },
+  placemat: {
+    label: 'What it leaves out today:',
+    words:
+      'Placemat sends no text messages, and taking deposits is unfinished. It is not connected to Reserve with Google or to your point of sale.',
+  },
+  mallet: {
+    label: 'What it leaves out today:',
+    words:
+      'Mallet does not text your customers and does not order from PartsTech, Nexpart or Worldpac. Taking cards through Stripe is unfinished.',
+  },
+  stall: {
+    label: 'What it needs:',
+    words:
+      'Stall keeps its stock in Pier, another of our tools, so a shop needs both. Card payments go through your own Stripe account.',
+  },
   orbit: {
     words:
       'You can load your customer lists into a new Orbit; load the people who asked not to be contacted first. If you have ever erased someone, take them out of every list before even a preview, or Orbit can bring them back. If a message to someone comes back twice, check that Orbit shows Do not contact for them; versions before 0.4.73 could miss it. Read the notes in your original files yourself too: a request to stop that stands only in a notes column does not become a stop in Orbit. Being on a list is not permission to write to someone.',
@@ -38,8 +69,8 @@ export const CAUTIONS = {
   },
 };
 
-const line = ({ words, more }, style) =>
-  `<p class="measure"${style}><strong>Before you use it:</strong> ${words}${more ? ` <a class="link" href="${more[0]}">${more[1]}</a>.` : ''}</p>`;
+const line = ({ label = 'Before you use it:', words, more }, style) =>
+  `<p class="measure"${style}><strong>${label}</strong> ${words}${more ? ` <a class="link" href="${more[0]}">${more[1]}</a>.` : ''}</p>`;
 
 function one(html, file, spot, put) {
   if (html.match(new RegExp(spot.source, 'g'))?.length !== 1) throw new Error(`${file}: not one ${spot}`);
