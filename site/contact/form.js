@@ -52,7 +52,11 @@ async function post(sent) {
   const body = { topic: api, name: sent.name, email: sent.email, message: line + sent.message.trim(), website: sent.website };
   try {
     const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout?.(ANSWER_WAIT) });
-    if (res.ok) return { kind: 'saved' };
+    if (res.ok) {
+      // Only the endpoint's own receipt counts. Something between us and it can answer 200 with a page of its own.
+      if ((await res.json().catch(() => null))?.ok === true) return { kind: 'saved' };
+      throw new Error(`contact ${res.status} without a receipt`);
+    }
     if (res.status === 429) return { kind: 'refused', why: 'Too many messages at once. Try again in a minute.' };
     // The Worker's own words name the field that is wrong.
     if (res.status < 500) return { kind: 'refused', why: (await res.json().catch(() => null))?.error?.message ?? '' };

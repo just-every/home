@@ -64,7 +64,7 @@ form.addEventListener('submit', async (event) => {
       status.textContent = 'Too many messages at once. Try again in a minute.';
       return;
     }
-    if (!response.ok) throw new Error(`suggest ${response.status}`);
+    if (!response.ok || (await response.json().catch(() => null))?.ok !== true) throw new Error(`suggest ${response.status}`);
     const current = new FormData(form);
     if (Object.entries(body).every(([name, value]) => current.get(name) === value)) {
       form.reset();
