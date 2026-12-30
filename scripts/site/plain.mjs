@@ -38,7 +38,7 @@ const PLAIN = {
     words:
       'Open source uptime monitoring that runs on Cloudflare Workers in your own account. It checks websites, APIs and scheduled jobs, up to once a minute, and alerts by email, Slack or webhook. It has no public status page: <a class="link" href="../lamp/">Lamp</a> is for that. You pay Cloudflare and your email provider.',
     first:
-      'The first start takes about two minutes. Open the sign-in link it prints, type your website’s address and press Check. Uptime proposes a few checks; start them, and the first results show within a minute or so. Checks run only while that terminal is open and your computer is awake, until you put Uptime in your Cloudflare account, and this copy sends no email. After Ctrl+C, the same command from the same folder brings your checks back.',
+      'The first start takes about two minutes, on Windows with WSL2 up to four. Open the sign-in link it prints, type your website’s address and press Check. Uptime proposes a few checks; start them, and the first results show within a minute or so. Checks run only while that terminal is open and your computer is awake, until you put Uptime in your Cloudflare account, and this copy sends no email. After Ctrl+C, the same command from the same folder brings your checks back.',
   },
 };
 
