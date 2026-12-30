@@ -16,7 +16,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   happytohelp:
     'Email and website chat; its phone support is unfinished. AI replies are off, wait as drafts or go out by themselves, as the owner chooses.',
   nook: 'It notifies people by email and browser push only, both off by default. It sends no text messages or native mobile push, and never pages anyone.',
-  lamp: 'It does not monitor or probe services, schedule on-call or page anyone, phone anyone, or host private status pages. Texts to subscribers go through your own Twilio account.',
+  lamp: 'It does not monitor or probe services, schedule on-call or page anyone, phone anyone, or host private status pages for customers; its protected pages are only for people who sign in to that Lamp. Texts to subscribers go through your own Twilio account.',
   cradle:
     'It does not sync two ways with spreadsheets or other tools, track general tasks, run content calendars or feedback tracking, publish public views, or ship native mobile apps.',
   vector:

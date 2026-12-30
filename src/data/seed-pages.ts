@@ -116,7 +116,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Pingdom', 'UptimeRobot', 'Better Stack Uptime', 'Site24x7'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.5.118',
+    version: 'v0.5.119',
     contractUrl: 'https://run-uptime.com/contract',
     seoTitle: 'Uptime: free, open-source alternative to Pingdom',
     seoDescription:
@@ -191,7 +191,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Zendesk', 'Help Scout', 'Intercom', 'Freshdesk'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.4.159',
+    version: 'v0.4.160',
     contractUrl: 'https://happytohelp.com/contract',
     seoTitle: 'HappyToHelp: free, open-source alternative to Zendesk',
     seoDescription:
@@ -735,7 +735,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Outlook mail and calendar',
     ],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.4.77',
+    version: 'v0.4.78',
     contractUrl: 'https://run-orbit.com/contract',
     seoTitle: 'Orbit: free, open-source alternative to HubSpot',
     seoDescription:
@@ -1652,7 +1652,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     runsOn:
       'Your own computer to try it; your own Cloudflare account to run it for real',
-    version: 'v0.1.22',
+    version: 'v0.1.23',
     contractUrl: 'https://run-glove.com/contract',
     seoTitle: 'Glove: free, open-source alternative to Jobber',
     seoDescription:
@@ -2118,7 +2118,7 @@ export const seedPageContent: SeedPageContent[] = [
     moveIn: ['Cin7 Core', 'inFlow Inventory', 'Fishbowl Warehouse'],
     runsOn:
       'Your own computer to try it; deploys to an owner-configured Cloudflare target when you choose',
-    version: 'v0.1.12',
+    version: 'v0.1.13',
     contractUrl: 'https://run-pier.com/contract',
     seoTitle: 'Pier: free, open-source alternative to Cin7',
     seoDescription:
@@ -3050,7 +3050,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Legion',
     ],
     runsOn: 'your own Cloudflare account (or on your computer to try it)',
-    version: 'v0.1.15',
+    version: 'v0.1.16',
     contractUrl: 'https://run-lanyard.com/contract',
     seoTitle: 'Lanyard: free, open-source alternative to Deputy',
     seoDescription:
