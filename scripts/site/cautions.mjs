@@ -66,6 +66,102 @@ export const CAUTIONS = {
     first:
       'Open the sign-in link it prints, give your name and choose Finish setup. In Settings, name the business and add one expense category with its account and tax codes. Then choose New claim and add an expense. Before a claim can be submitted, somebody has to be set as its approving manager in Settings.',
   },
+  // The same for nineteen more tools, read in each CONTRACT.md, README and guide on 31 December 2026.
+  spool: {
+    label: 'What it leaves out today:',
+    words:
+      'Spool handles errors only: it has no performance monitoring and no session replay. It has not been tried with iPhone, Android, React Native or Flutter apps. It tells you by email, Slack or a signed webhook, and pages nobody.',
+  },
+  nook: {
+    label: 'What it leaves out today:',
+    words:
+      'Nook has no voice or video calls and no screen sharing. You use it in the browser, with notices by email and browser push: there are no iPhone, Android or desktop apps. Channels shared with other companies are not there yet.',
+  },
+  glove: {
+    label: 'What it leaves out today:',
+    words:
+      'Glove takes no live card payments: you record what was paid elsewhere. It cannot connect to a live QuickBooks company, so you download invoices as a CSV file. Phones in the field and links for customers work only once Glove is hosted online.',
+  },
+  cabin: {
+    label: 'What it leaves out today:',
+    words:
+      'Cabin keeps Airbnb, Vrbo and Booking.com calendars in step by calendar link. Its connections to their prices and guest messages are unfinished. It has no dynamic pricing, and it does not pay your owners.',
+  },
+  purse: {
+    label: 'What it leaves out today:',
+    words:
+      'Purse pays no suppliers and issues no cards. It does not connect to QuickBooks, Xero or NetSuite: you export invoices as a CSV file. Approvals happen in Purse, not in Slack or Teams.',
+  },
+  gauge: {
+    label: 'What it leaves out today:',
+    words:
+      'Gauge does not connect to QuickBooks or Xero, nor to Google or Outlook calendars. Paying its invoices by card or bank is unfinished, and it works out no sales tax. The timer runs in the browser: there is no phone or desktop app.',
+  },
+  lodge: {
+    label: 'What it leaves out today:',
+    words:
+      'Lodge does not post jobs to LinkedIn, Indeed or other job boards: candidates apply on your own page. It does not connect to Google or Outlook mail and calendars, and it sets up no video interviews.',
+  },
+  buoy: {
+    label: 'What it leaves out today:',
+    words:
+      'Buoy does not connect to Salesforce, HubSpot, Zendesk or Intercom: customer and support records come in from files. It can read billing from Stripe. It does not send email from your own mailbox.',
+  },
+  uptime: {
+    label: 'What it leaves out today:',
+    words:
+      'Uptime phones and texts nobody, has no on-call rota and publishes no status page. Browser journeys, ping and checks that sign in need a small program on a computer of yours.',
+  },
+  pencil: {
+    label: 'What it leaves out today:',
+    words:
+      'Pencil’s forms cannot take files or signatures, and each form is in one language. It does not connect to HubSpot, Salesforce or Zapier; answers can go to Google Sheets or a signed webhook.',
+  },
+  terrace: {
+    label: 'What it leaves out today:',
+    words:
+      'Terrace does not collect rent: you record rent paid elsewhere. It does not screen applicants, post listings to Zillow or Apartments.com, or collect signatures on leases. It does not connect to your bank or QuickBooks.',
+  },
+  mango: {
+    label: 'What it leaves out today:',
+    words:
+      'Mango has no abandoned-cart series and no visual builder that sends for you. Text messages go to Australian mobile numbers only; US numbers are unfinished. It sends no order or shipping messages and runs no ads.',
+  },
+  lamp: {
+    label: 'What it leaves out today:',
+    words:
+      'Lamp has one public status page per installation, in one language, and no private pages for single customers.',
+  },
+  chest: {
+    label: 'What it leaves out today:',
+    words:
+      'Chest is used in the browser. It has no Mac or iPhone app, and no folder that stays in step both ways; a read-only Windows 11 companion and Android photo uploads exist, and you build both yourself. Editing a document together needs the Collabora editor beside it.',
+  },
+  gasket: {
+    label: 'What it leaves out today:',
+    words:
+      'Gasket runs one site today; several sites are unfinished. Technicians use it in the browser: it has no app of its own. It takes no readings from sensors.',
+  },
+  easel: {
+    label: 'What it leaves out today:',
+    words:
+      'Consolidating several companies is unfinished. Easel reads actuals from QuickBooks Online or a ledger file; it does not connect to NetSuite or Sage Intacct.',
+  },
+  happytohelp: {
+    label: 'What it leaves out today:',
+    words:
+      'Phone support is unfinished. WhatsApp, Instagram, Facebook Messenger and text messages have not been tried with a real account yet. It does not change or refund Shopify orders.',
+  },
+  willow: {
+    label: 'What it leaves out today:',
+    words:
+      'Willow has no live connection to Gusto, ADP or QuickBooks Payroll: you hand over a file. It does not run benefits: there are no plan rates, open enrollment or links to insurers.',
+  },
+  pier: {
+    label: 'What it leaves out today:',
+    words:
+      'Pier does no manufacturing. Its books go to Pantry, another of our tools, or out as a CSV file; the connections to QuickBooks Online and Xero are unfinished. Shopify and Amazon connect through an app you register yourself, and have not been tried with a real store yet.',
+  },
   orbit: {
     words:
       'You can load your customer lists into a new Orbit; load the people who asked not to be contacted first. If you have ever erased someone, take them out of every list before even a preview, or Orbit can bring them back. If a message to someone comes back twice, check that Orbit shows Do not contact for them; versions before 0.4.73 could miss it. Read the notes in your original files yourself too: a request to stop that stands only in a notes column does not become a stop in Orbit. Being on a list is not permission to write to someone.',
@@ -98,13 +194,13 @@ function one(html, file, spot, put) {
   return html.replace(spot, put);
 }
 
-/** Adds each line to its tool's page; answers on how many pages. Runs after the other scripts have changed the first lines. */
+/** Adds each line to its tool's page, below what plain.mjs says the tool is; answers on how many pages. Runs after the other scripts have changed the first lines. */
 export function sayCautions() {
   for (const [slug, caution] of Object.entries(CAUTIONS)) {
     const file = `${slug}/index.html`;
     const path = join(DIST, file);
     let html = readFileSync(path, 'utf8');
-    html = one(html, file, /<h1 class="h1">[^<]*<\/h1>\s*<p class="lede">[^<]*<\/p>/, whole =>
+    html = one(html, file, /<h1 class="h1">[^<]*<\/h1>\s*<p class="lede">[^<]*<\/p>(?:\s*<p class="measure" style="margin-top:var\(--s4\)">(?:(?!<\/p>).)*<\/p>)?/s, whole =>
       `${whole}\n      ${line(caution, ' style="margin-top:var(--s4)"')}`);
     html = one(html, file, /<div class="cmd"><code>npx -y @runeditrun\/rer dev just-every\/run-[a-z]+<\/code><button type="button" data-copy>Copy<\/button><\/div>/, whole =>
       `${line(caution, '')}\n        ${whole}${caution.first ? `\n        <p>${caution.first}</p>` : ''}`);
