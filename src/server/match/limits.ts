@@ -28,7 +28,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   orbit:
     'Before loading a customer list, take out anyone erased earlier, or Orbit can bring them back. It has a weighted sales forecast with quotas, and forms for your website that bring enquiries in. It sends no bulk campaigns; sequences of several emails are unfinished. It does no autonomous outreach or SMS or social sending, and has no ads or attribution.',
   mango:
-    'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series; it runs no social or ad campaigns.',
+    'It sends no order, shipping or account messages and nothing without your approval. It has signup forms, signup landing pages and a welcome series, but no abandoned-cart series; its text messages go to Australian numbers only. It runs no social or ad campaigns.',
   dial: 'It takes payments and deposits through your own Stripe account, charges late-cancellation and no-show fees, offers free group sessions with a set number of seats, and an agent can set up several hosts and a page they share. It has no recurring bookings, no Zoom or Teams meetings, and no SMS, WhatsApp or phone reminders. Microsoft calendars are unfinished.',
   penny:
     'It is not a support inbox, survey or NPS tool, community chat or forum, and it has no AI classification or scoring, Gantt charts or sprint planning.',
@@ -44,7 +44,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
     'For US nonprofits. It takes text-to-give through your own Twilio number, records planned gifts and in-kind gifts, and syncs with QuickBooks Online. It tracks the grants a nonprofit applies for, from foundations and companies: deadlines, documents, status, payments and reports. It has no PayPal or Venmo and no native phone apps, and it gives no tax advice and does not value non-cash gifts.',
   easel:
     'It plans in several currencies, has formulas of your own and imports a spreadsheet model with its formulas; it reads actuals from QuickBooks Online. Consolidating several companies is unfinished. It posts no journals and does not correct the ledger, runs no payroll, files no tax or statutory statements, and runs no spreadsheet macros.',
-  pier: 'It keeps stock by serial number, lot and expiry date, for one US business that sells finished goods. It builds kits and bundles from stocked goods. It does no manufacturing, keeps no general ledger and files no tax; card payments are unfinished, and the books stay in QuickBooks Online or Xero.',
+  pier: 'It keeps stock by serial number, lot and expiry date, for one US business that sells finished goods. It builds kits and bundles from stocked goods. It does no manufacturing, keeps no general ledger and files no tax; card payments are unfinished. Its books go to Pantry or out as CSV; direct connections to QuickBooks Online and Xero are unfinished.',
   purse:
     'It asks suppliers for quotes and records their answers, and exports invoices for accounting as CSV. It does not execute payments, connect to accounting software, determine tax, find new suppliers or negotiate for you.',
   willow:
@@ -57,7 +57,7 @@ export const seedLimits: Readonly<Record<string, string>> = {
   gauge:
     'It bills recurring retainers and prepares numbered invoices from approved time. Card and bank payment through Stripe is unfinished. It works out no sales tax, runs no payroll and connects to no accounting software.',
   glove:
-    'It is not a full accounting or tax system; invoices and payments sync to QuickBooks Online for the books.',
+    'It is not a full accounting or tax system. It takes no live card payments, cannot connect to a live QuickBooks company (invoices go out as CSV) and runs no payroll; no assistant answers calls.',
   balm: 'Built for US therapy clinics (PT, OT and speech); it does no prescribing or clinical decision support. It is new: real patient data stays out of it until the clinic has completed its own privacy review.',
   larder:
     "It schedules by finite capacity and quotes in a customer's own currency, with its own books in US dollars. It does not keep statutory books, file tax, run payroll, post journals, handle several companies, or certify regulated quality or recalls; it hands off to the accountant's own ledger.",
