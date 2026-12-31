@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { COMPARISONS } from '../scripts/site/compare-data.mjs';
 import { filesUnder, pagePaths, SITE } from '../scripts/site/paths.mjs';
 import { redirectRules } from '../scripts/site/routes.mjs';
 
@@ -60,5 +61,15 @@ test('every page answers its address without the slash with a 301', () => {
     const [, to, status] = rule.split(' ');
     assert.equal(status, '301', `${bare} is not a 301`);
     assert.ok(isPage(to), `${bare} goes to no page`);
+  }
+});
+
+test("a compared product's name leads to its comparison and hides no page", () => {
+  const rules = redirectRules(pages);
+  for (const { slug } of COMPARISONS) {
+    assert.ok(!isPage(`/${slug}/`), `/${slug}/ is a page of its own`);
+    for (const path of [`/${slug}`, `/${slug}/`]) {
+      assert.equal(land(path, rules), `/compare/${slug}/`);
+    }
   }
 });

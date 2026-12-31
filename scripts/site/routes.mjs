@@ -8,6 +8,7 @@
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { COMPARISONS } from './compare-data.mjs';
 import { lastModified } from './lastmod.mjs';
 import { ARM_PAGES, DIST, ORIGIN, UNLISTED } from './paths.mjs';
 
@@ -50,6 +51,10 @@ export const MOVED = [
   // Homepage experiments: numbered variants (Dec 2025), hero previews and
   // variants (Oct 2026), review pages.
   ...Array.from({ length: 10 }, (_, index) => [`/${index + 1}`, '/']),
+  // The name of a product typed as an address: visitors opened /zendesk,
+  // /statuspage, /typeform, /sentry and /uptimerobot in December 2026 and met
+  // "not found", though each has a comparison page.
+  ...COMPARISONS.map(({ slug }) => [`/${slug}`, `/compare/${slug}/`]),
 ];
 
 /** Old address families, by prefix (Cloudflare splats). */
