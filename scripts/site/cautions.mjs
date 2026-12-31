@@ -11,10 +11,10 @@ const repo = slug => `https://github.com/just-every/run-${slug}`;
 
 /**
  * `words` is plain text, `label` what stands in bold before it; `more` is where the tool itself says it in full. `first` stands under the start command: what to
- * do on the first screens to see the tool do its job once, walked on 29 December 2026 (Orbit 0.4.72, Oncall 0.5.100).
+ * do on the first screens to see the tool do its job once, walked on 29 December 2026 (Orbit 0.4.72, Oncall 0.5.100) and 31 December (Dial 0.5.37, Vector 0.5.5, Coaster 0.1.7).
  */
 export const CAUTIONS = {
-  // Named beside a product they do not fully replace: the job of it they leave out, read in each CONTRACT.md on 30 December 2026.
+  // Named beside a product they do not fully replace: the job of it they leave out, read in each CONTRACT.md on 30 December 2026 (Dial, Vector and Coaster on 31 December).
   blotter: {
     label: 'What it leaves out today:',
     words:
@@ -44,6 +44,27 @@ export const CAUTIONS = {
     label: 'What it needs:',
     words:
       'Stall keeps its stock in Pier, another of our tools, so a shop needs both. Card payments go through your own Stripe account.',
+  },
+  dial: {
+    label: 'What it leaves out today:',
+    words:
+      'Dial does not create Zoom or Microsoft Teams meetings: it adds Google Meet links, or you give your own meeting link. It checks Google Calendar; Outlook calendars are unfinished and iCloud calendars do not connect. It sends no text messages and takes no repeating bookings.',
+    first:
+      'Open the sign-in link it prints and save your profile with a time zone. Make an event type with a place that needs no calendar, such as In person, and publish it. Then open its booking link and book a time as a customer would. A copy on your own computer sends no email.',
+  },
+  vector: {
+    label: 'What it leaves out today:',
+    words:
+      'Vector does not keep issues in step with GitHub or GitLab; pull requests on GitHub can be linked to its issues. It has no time tracking and no place where customers send in requests themselves. Issues from Jira and Linear come in from files you export, not over a live connection.',
+    first:
+      'Open the sign-in link it prints and choose Open my workspace. Choose New issue, then Intake, give it a title and a team, and create it. Under Make the triage call, assign it to yourself and choose Accept and route work. My work then shows it under Next.',
+  },
+  coaster: {
+    label: 'What it leaves out today:',
+    words:
+      'Coaster does not pay your staff: you pay them outside it, then record the date and reference. It does not sync with QuickBooks Online or Xero; it connects to QuickBooks Desktop and gives you CSV files for other books. It issues no company cards.',
+    first:
+      'Open the sign-in link it prints, give your name and choose Finish setup. In Settings, name the business and add one expense category with its account and tax codes. Then choose New claim and add an expense. Before a claim can be submitted, somebody has to be set as its approving manager in Settings.',
   },
   orbit: {
     words:
