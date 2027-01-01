@@ -7,6 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { DIST, ROOT } from './paths.mjs';
+import { withoutYear } from './year.mjs';
 
 const LEDGER = join(ROOT, 'scripts/site/lastmod.json');
 const today = () => new Date().toISOString().slice(0, 10);
@@ -18,7 +19,7 @@ export function lastModified(pages) {
   for (const page of pages) {
     const key = page || '/';
     const hash = createHash('sha256')
-      .update(readFileSync(join(DIST, page, 'index.html')))
+      .update(withoutYear(readFileSync(join(DIST, page, 'index.html'), 'utf8')))
       .digest('hex')
       .slice(0, 16);
     const day = known[key]?.hash === hash ? known[key].day : today();
