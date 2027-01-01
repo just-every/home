@@ -21,6 +21,10 @@ const PLAIN = {
       'A shared inbox, website chat and help center for a small team, in your own Cloudflare account. There is no price per seat: you pay Cloudflare, from US$5 a month, and the email provider you choose. It works with people alone. If you want, your own Codex or Claude can draft replies and look into the bug behind a ticket.',
     first:
       'The first start takes two to three minutes. Open the sign-in link it prints, choose See everything in Setup, then Open test chat. Write a question as a customer would: it lands in your inbox, and your answer shows in the chat. You need no website, AI key or email provider for this, and no email is sent.',
+    // For a team that keeps its desk: the tool's docs/keep-your-desk.md, read 1 January 2027 (0.4.168). It says what was
+    // tried and on what; take the last sentence but one out when a real desk has been worked on.
+    beside:
+      '<strong>Keeping Zendesk or Freshdesk?</strong> HappyToHelp can work beside it. Your agent reads the tickets that wait there and leaves its answer as a private note. Your team sends it, changes it or throws it away. So far this was tried on made-up accounts, not on a real one. <a class="link" href="https://github.com/just-every/run-happytohelp/blob/main/docs/keep-your-desk.md">How to set it up</a>.',
   },
   lamp: {
     title: 'Lamp: self-hosted status page on Cloudflare, Statuspage alternative',
@@ -48,7 +52,7 @@ export function sayPlainly() {
     if (html.match(new RegExp(spot.source, 'g'))?.length !== 1) throw new Error(`${slug}/index.html: not one ${spot}`);
     return html.replace(spot, put);
   };
-  for (const [slug, { title, description, words, first }] of Object.entries(PLAIN)) {
+  for (const [slug, { title, description, words, first, beside }] of Object.entries(PLAIN)) {
     const path = join(DIST, slug, 'index.html');
     let html = readFileSync(path, 'utf8');
     html = one(html, slug, /<title>[^<]*<\/title>/, () => `<title>${title} | JustEvery</title>`);
@@ -59,6 +63,11 @@ export function sayPlainly() {
       /(<h1 class="h1">[^<]*<\/h1>\s*<p class="lede">[^<]*<\/p>)/,
       whole => `${whole}\n      <p class="measure" style="margin-top:var(--s4)">${words}</p>`
     );
+    // Below the buttons, so that the demo stays as near as it was.
+    if (beside) {
+      html = one(html, slug, /<ul class="meta"><li>Version [^<]*<\/li>.*?<\/ul>/, whole =>
+        `${whole}\n      <p class="measure" id="keep-your-desk" style="margin-top:var(--s4)">${beside}</p>`);
+    }
     html = one(
       html,
       slug,
