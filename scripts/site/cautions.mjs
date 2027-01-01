@@ -40,10 +40,11 @@ export const CAUTIONS = {
     words:
       'Mallet does not text your customers and does not order from PartsTech, Nexpart or Worldpac. Taking cards through Stripe is unfinished.',
   },
+  // Its README's own warning, read on 1 January 2027 (0.1.28).
   stall: {
-    label: 'What it needs:',
     words:
-      'Stall keeps its stock in Pier, another of our tools, so a shop needs both. Card payments go through your own Stripe account.',
+      'Stall adds no US sales tax until you turn it on, which needs Stripe Tax, and nobody has tried that with real money yet. Stall keeps its stock in Pier, another of our tools, so a shop needs both, and card payments go through your own Stripe account. It delivers within the United States, or in Australia and New Zealand, and does not buy shipping labels.',
+    more: [`${repo('stall')}/blob/main/docs/SALES-TAX.md`, 'Read about sales tax'],
   },
   dial: {
     label: 'What it leaves out today:',
@@ -181,7 +182,7 @@ export const CAUTIONS = {
   },
   pantry: {
     words:
-      'Read the notes of version 0.3.42 before you keep real books in Pantry. It mends a fault that could put a card refund on the wrong credit, and its independent bookkeeping check was never finished.',
+      'Read the notes of versions 0.3.42 and 0.3.43 before you keep real books in Pantry. The first mends a fault that could put a card refund on the wrong credit, and its independent bookkeeping check was never finished. The second corrects what those notes said about refunds from before your books start.',
     more: [`${repo('pantry')}/blob/main/CHANGELOG.md`, 'Read the notes'],
   },
 };
