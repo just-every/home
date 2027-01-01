@@ -116,7 +116,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Pingdom', 'UptimeRobot', 'Better Stack Uptime', 'Site24x7'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.5.119',
+    version: 'v0.5.120',
     contractUrl: 'https://run-uptime.com/contract',
     seoTitle: 'Uptime: free, open-source alternative to Pingdom',
     seoDescription:
@@ -191,7 +191,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Zendesk', 'Help Scout', 'Intercom', 'Freshdesk'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.4.160',
+    version: 'v0.4.168',
     contractUrl: 'https://happytohelp.com/contract',
     seoTitle: 'HappyToHelp: free, open-source alternative to Zendesk',
     seoDescription:
@@ -346,7 +346,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Atlassian Statuspage', 'Better Stack', 'Instatus', 'Sorry'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v1.11.131',
+    version: 'v1.11.132',
     contractUrl: 'https://run-lamp.com/contract',
     seoTitle: 'Lamp: free, open-source alternative to Atlassian Statuspage',
     seoDescription:
@@ -655,7 +655,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Typeform', 'Google Forms', 'SurveyMonkey', 'Jotform'],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.7.51',
+    version: 'v0.7.52',
     contractUrl: 'https://run-pencil.com/contract',
     seoTitle: 'Pencil: free, open-source alternative to Typeform',
     seoDescription:
@@ -735,7 +735,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Outlook mail and calendar',
     ],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.4.78',
+    version: 'v0.4.79',
     contractUrl: 'https://run-orbit.com/contract',
     seoTitle: 'Orbit: free, open-source alternative to HubSpot',
     seoDescription:
@@ -815,7 +815,7 @@ export const seedPageContent: SeedPageContent[] = [
       'CSV files',
     ],
     runsOn: 'Your computer, or your own Cloudflare account',
-    version: 'v0.5.61',
+    version: 'v0.5.62',
     contractUrl: 'https://run-mango.com/contract',
     seoTitle: 'Mango: free, open-source alternative to Mailchimp',
     seoDescription:
@@ -896,7 +896,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Doodle',
     ],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.5.37',
+    version: 'v0.5.39',
     contractUrl: 'https://run-dial.com/contract',
     seoTitle: 'Dial: free, open-source alternative to Calendly',
     seoDescription:
@@ -970,7 +970,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Canny', 'UserVoice', 'Productboard', 'Aha! Ideas', 'Featurebase'],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.2.39',
+    version: 'v0.2.40',
     contractUrl: 'https://run-penny.com/contract',
     seoTitle: 'Penny: free, open-source alternative to Canny',
     seoDescription:
@@ -1044,7 +1044,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['PagerDuty', 'Opsgenie', 'Splunk On-Call', 'Better Stack'],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.5.103',
+    version: 'v0.5.104',
     contractUrl: 'https://run-oncall.com/contract',
     seoTitle: 'Oncall: free, open-source alternative to PagerDuty',
     seoDescription:
@@ -1098,7 +1098,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Sentry', 'Datadog Error Tracking', 'Rollbar', 'Bugsnag'],
     runsOn: 'your own computer, or your own Cloudflare account',
-    version: 'v0.7.94',
+    version: 'v0.7.96',
     contractUrl: 'https://run-spool.com/contract',
     seoTitle: 'Spool: free, open-source alternative to Sentry',
     seoDescription:
@@ -1183,7 +1183,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     runsOn:
       'your own computer; going live needs your own Cloudflare account and a verified email sender',
-    version: 'v0.1.7',
+    version: 'v0.1.8',
     contractUrl: 'https://run-beam.com/contract',
     seoTitle: 'Beam: free, open-source alternative to TalentLMS',
     seoDescription:
@@ -1570,7 +1570,7 @@ export const seedPageContent: SeedPageContent[] = [
       'Float',
     ],
     runsOn: 'your own computer',
-    version: 'v0.1.8',
+    version: 'v0.1.9',
     contractUrl: 'https://run-gauge.com/contract',
     seoTitle: 'Gauge: free, open-source alternative to Kantata',
     seoDescription:
@@ -1727,7 +1727,7 @@ export const seedPageContent: SeedPageContent[] = [
     moveIn: ['Katana', 'MRPeasy', 'Fishbowl', 'Odoo', 'Fulcrum', 'DOSS'],
     runsOn:
       'Your own computer to try it; your own Cloudflare account to run it for real',
-    version: 'v0.1.9',
+    version: 'v0.1.10',
     contractUrl: 'https://run-larder.com/contract',
     seoTitle: 'Larder: free, open-source alternative to Katana',
     seoDescription:
@@ -2193,7 +2193,7 @@ export const seedPageContent: SeedPageContent[] = [
     moveIn: ['Procurify', 'Coupa', 'Precoro', 'Spreadsheets (CSV)'],
     runsOn:
       'Your own computer to try it; your own Cloudflare account to run it for real',
-    version: 'v0.2.7',
+    version: 'v0.2.8',
     contractUrl: 'https://run-purse.com/contract',
     seoTitle: 'Purse: free, open-source alternative to Procurify',
     seoDescription:
