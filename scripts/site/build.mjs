@@ -30,6 +30,7 @@ import { isStub, removeStubs, writeRoutes } from './routes.mjs';
 import { markRunNow } from './run-now.mjs';
 import { offerToday } from './today.mjs';
 import { saySystems } from './windows.mjs';
+import { sayThisYear } from './year.mjs';
 
 const copied = assemble();
 const fresh = applyListings();
@@ -55,6 +56,7 @@ const optimised = await optimiseAssets();
 decoratePages(pages, readSiteTools(), readListings(), films);
 const headTags = checkArmHeads(readArms());
 writeNotFound();
+const dated = sayThisYear(filesUnder(DIST));
 writeLlms(pages, readSiteTools());
 const routes = writeRoutes(pages);
 writeHeaders();
@@ -82,6 +84,7 @@ console.log(
     `what to know before using it: on ${cautions} tool pages`,
     `run one today: said beside the waitlist on ${today} pages`,
     `systems the start command runs on: said on ${systems} pages`,
+    `this year in the foot: on ${dated} pages`,
     `files pointed at this deployment: ${localised}`,
     `assets: ${optimised.css} stylesheets flattened and minified, ${optimised.js} scripts minified, ${optimised.removed} inlined files removed (${optimised.kept} kept for other pages), scene bundled`,
     `_redirects: ${routes.redirects} rules; sitemap.xml: ${routes.sitemap} pages`,
