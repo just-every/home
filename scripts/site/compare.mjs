@@ -56,7 +56,9 @@ ${place(block(page, 'foot'))}
 function previewSection(entry) {
   return `  <section class="section" aria-labelledby="see-h">
     <div class="section-head"><h2 class="h2" id="see-h">See it before you switch</h2><p class="lede">${esc(entry.preview)}</p></div>
-    <p class="small">${esc(entry.previewLimit)}</p>
+    <p class="small">${esc(entry.previewLimit)}</p>${entry.look ? `
+    <p>${esc(entry.look)}</p>
+    <p class="small">${esc(entry.lookLimit)}</p>` : ''}
   </section>
 
 `;
