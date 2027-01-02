@@ -100,6 +100,9 @@ export const COMPARISONS = [
     preview:
       'Your agent runs up to 92 days of your old page’s incidents and maintenance through Lamp’s own rules. For each event you see what both pages would have shown, when, and how many people each would have told. Nothing is published and nobody is told.',
     previewLimit: 'It says where the old page did better and what it could not compare.',
+    look: 'Want only a first look? Start Lamp on your own computer with the command below, give it the address of the website that links to your Statuspage, and tick “Bring its incident history too”. Your past incidents then stand in the history of a Lamp page on that computer. You need no key and no account with us, nobody is told, and your Statuspage stays as it is.',
+    lookLimit:
+      'It is a copy of that moment: finished incidents among the newest 50. Open incidents, maintenance and subscribers stay out, and every service starts as working. On 2 January 2027 we tried it with a large company’s public page, and 50 past incidents came across.',
     sources: [['Statuspage pricing', 'https://www.atlassian.com/software/statuspage/pricing']],
   },
   {
