@@ -64,6 +64,16 @@ function previewSection(entry) {
 `;
 }
 
+/** A first look at the visitor's own content, where the tool has no replay of the old service's history. */
+function lookSection(entry) {
+  return `  <section class="section" aria-labelledby="see-h">
+    <div class="section-head"><h2 class="h2" id="see-h">See it before you switch</h2><p class="lede">${esc(entry.look)}</p></div>
+    <p class="small" style="max-width:52em">${esc(entry.lookLimit)}</p>
+  </section>
+
+`;
+}
+
 /** For a tool that can also work beside the old service, without a move. */
 function keepSection(entry) {
   return `  <section class="section" aria-labelledby="keep-h">
@@ -111,7 +121,7 @@ ${rows}
     </div>
   </section>
 
-${entry.preview ? previewSection(entry) : ''}${entry.keep ? keepSection(entry) : ''}  <section class="section" aria-labelledby="move-h">
+${entry.preview ? previewSection(entry) : entry.look ? lookSection(entry) : ''}${entry.keep ? keepSection(entry) : ''}  <section class="section" aria-labelledby="move-h">
     <div class="section-head"><h2 class="h2" id="move-h">Moving from ${esc(rival)}</h2><p class="lede">${esc(entry.proof)}</p></div>
     <div class="cols-2 is-ruled">
       <div class="feature"><h3 class="h3">What comes across</h3><p>${esc(entry.moves)}</p></div>

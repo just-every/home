@@ -143,7 +143,10 @@ export const COMPARISONS = [
       'A form’s questions and jumps, from Typeform’s own form file, and its past answers from a CSV export. You review the result question by question before it becomes a draft.',
     stays:
       'File uploads, payments, matrix questions, pictures and video, calculations and links to other products do not come across. Phone and website questions become plain text.',
-    proof: 'So far this move has been tested on example files, not on a customer’s account. Test your form before you publish it.',
+    proof: 'So far the questions have been tried on public forms and the answers only on example files, not on a customer’s account. Test your form before you publish it.',
+    look: 'If your form is public, you can see its questions in Pencil without a key. Open api.typeform.com/forms/ in your browser with your form’s ID behind it (the part after /to/ in its link), and save what you see as a file ending in .json. Start Pencil on your own computer with the command below, choose “Import a form”, then Typeform, and give it that file as the form definition. You need no account with us, and your Typeform stays as it is.',
+    lookLimit:
+      'You get the questions and paths, not the answers, and a list of what was changed or left out. A question that quotes an earlier answer may need repair. On 2 January 2027 we tried 31 public forms, most of them Typeform’s templates. Pencil could read 28. It refused three whole, each time over something in a question, such as a text that was too long. We took two all the way to a draft.',
     sources: [['Typeform pricing', 'https://www.typeform.com/pricing']],
   },
   {
