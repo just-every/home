@@ -2666,7 +2666,7 @@ export const seedPageContent: SeedPageContent[] = [
     ],
     moveIn: ['Guesty', 'Hostaway', 'OwnerRez'],
     runsOn: 'your own Cloudflare account (or on your computer to try it)',
-    version: 'v0.1.18',
+    version: 'v0.1.19',
     contractUrl: 'https://run-cabin.com/contract',
     seoTitle: 'Cabin: free, open-source alternative to Guesty',
     seoDescription:
